@@ -2825,7 +2825,11 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     c.beginPath(); c.arc(a.x, a.y, 9, 0, Math.PI * 2);
     c.fillStyle = "#FFE27A"; c.fill();
     c.restore();
-    cgPill(c, "추천 에임", a.x, a.y - 102, { align: "center", size: 30, h: 50, padX: 18, bg: "rgba(7,49,32,.82)", color: "#F3DD96", stroke: "rgba(212,175,55,.95)" });
+    // 라벨은 홀컵 반대쪽(에임 점 바깥)에 두어 깃발·홀컵 마커와 겹치지 않게
+    const hdx = a.x - g.hole.x, hdy = a.y - g.hole.y;
+    const hl = Math.hypot(hdx, hdy) || 1;
+    const lx = a.x + (hdx / hl) * 96, ly = a.y + (hdy / hl) * 96;
+    cgPill(c, "추천 에임", lx, ly - 25, { align: "center", size: 30, h: 50, padX: 18, bg: "rgba(7,49,32,.82)", color: "#F3DD96", stroke: "rgba(212,175,55,.95)" });
   }
 
   function drawBall(c, m) {
