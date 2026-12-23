@@ -467,6 +467,62 @@ details.art summary::-webkit-details-marker { display: none; }
 .shot-actions .btn { min-height: 48px; }
 .shot-msg { margin: 8px 2px 0; font-size: 12px; font-weight: 600; color: var(--key); text-align: center; line-height: 1.45; min-height: 17px; }
 .shot-tip { margin: 6px 2px 0; font-size: 11.5px; color: var(--quiet); text-align: center; line-height: 1.45; }
+
+/* ===== v6: 📸 당구선 코스 공략기 (카메라 + 사진 오버레이 · 100% 기기 내 Canvas) ===== */
+.cg-card {
+  position: relative; overflow: hidden;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 36%);
+  box-shadow: 0 10px 30px rgba(7, 49, 32, .13);
+  padding-top: 20px;
+}
+.cg-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: linear-gradient(90deg, #0D4A30 0%, #1E7A52 35%, #D4AF37 72%, #F6E2A0 100%);
+}
+.cg-head { margin-bottom: 12px; }
+.cg-kicker {
+  display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em;
+  color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--gold-line);
+  border-radius: 999px; padding: 3px 9px; margin-bottom: 7px;
+}
+.cg-title { font-size: 19px; font-weight: 800; color: var(--key-deep); margin: 0 0 5px; letter-spacing: -0.015em; }
+.cg-sub { font-size: 12.5px; line-height: 1.5; color: var(--quiet); margin: 0; }
+.cg-sub b { color: var(--key); }
+.cg-src-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cg-src-btn { min-height: 48px; font-size: 13.5px; }
+.cg-demo-btn { margin-top: 8px; }
+.cg-stage {
+  margin-top: 10px; border-radius: 14px; overflow: hidden;
+  border: 1.5px solid var(--gold-line); background: #0A2E1F;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .28), 0 4px 14px rgba(7, 49, 32, .15);
+}
+#cgCanvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+  touch-action: manipulation; cursor: crosshair; background: #0A2E1F;
+}
+.cg-sec-lbl { font-size: 11.5px; font-weight: 800; color: var(--gold-ink); letter-spacing: .02em; margin: 12px 2px 5px; }
+.cg-sec-lbl span { font-weight: 600; color: var(--quiet); letter-spacing: 0; margin-left: 4px; }
+.cg-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.cg-tools .chip { min-height: 36px; padding: 0 12px; font-size: 12px; }
+.cg-tools-sub { margin-top: 6px; }
+.cg-chip-undo { background: var(--gold-tint) !important; border-color: var(--gold-line) !important; color: var(--gold-ink) !important; }
+.cg-chip-undo:active { transform: scale(.98); }
+.cg-chip-reset { background: var(--red-bg) !important; border-color: #F3D3CD !important; color: var(--red) !important; }
+.cg-chip-reset:active { transform: scale(.98); }
+.cg-slopes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.cg-slopes .chip { min-height: 34px; padding: 0 11px; font-size: 11.5px; }
+.cg-tipbox { background: var(--gold-tint); border: 1px solid var(--gold-line); border-radius: 14px; padding: 10px 12px; }
+.cg-warn {
+  background: var(--red-bg); border: 1px solid #F3C9C0; color: var(--red);
+  font-size: 12.5px; font-weight: 800; border-radius: 10px; padding: 7px 10px; margin-bottom: 7px; line-height: 1.4;
+}
+.cg-tip { font-size: 13.5px; font-weight: 800; color: var(--key-deep); line-height: 1.45; letter-spacing: -0.01em; }
+.cg-note { font-size: 11px; color: #8A968E; line-height: 1.45; margin: 8px 2px 0; }
+.cg-note b { color: var(--gold-ink); font-weight: 700; }
+.cg-actions { margin-top: 12px; }
+.cg-actions .btn { min-height: 48px; font-size: 13.5px; }
+.cg-msg { margin: 8px 2px 0; font-size: 12px; font-weight: 600; color: var(--key); text-align: center; line-height: 1.45; min-height: 17px; }
 </style>
 </head>
 <body>
@@ -609,6 +665,62 @@ details.art summary::-webkit-details-marker { display: none; }
 
   <!-- TAB 4: STRATEGY -->
   <section id="panel-strategy" class="hidden">
+    <!-- v6: 📸 당구선 코스 공략기 (카메라 + 사진 오버레이 · 100% 기기 내 HTML5 Canvas) -->
+    <div class="card cg-card" id="cgCard">
+      <div class="cg-head">
+        <div class="cg-kicker">v6 · COURSE AIM GUIDE</div>
+        <h2 class="cg-title">📸 당구선 코스 공략기</h2>
+        <p class="cg-sub">코스 사진 위에 <b>공 · 홀컵 · 경유지</b>를 톡톡 찍으면 <b>황금 당구선</b>과 <b>한 줄 캐디 팁</b>을 자동으로 그려 드려요.</p>
+      </div>
+
+      <div class="cg-src-row">
+        <button class="btn primary cg-src-btn" id="cgCamBtn" type="button">📷 카메라 촬영</button>
+        <button class="btn cg-src-btn" id="cgPickBtn" type="button">🖼 사진 선택</button>
+      </div>
+      <button class="more-btn shot-btn cg-demo-btn" id="cgDemoBtn" type="button">⛳ 예시 코스로 미리보기</button>
+      <input type="file" id="cgCamInput" class="hidden" accept="image/*" capture="environment">
+      <input type="file" id="cgPickInput" class="hidden" accept="image/*">
+
+      <div class="cg-stage">
+        <canvas id="cgCanvas" width="1200" height="900" aria-label="당구선 코스 공략 캔버스"></canvas>
+      </div>
+
+      <div class="cg-sec-lbl">① 마커 도구 <span>찍을 위치를 고르고 캔버스를 탭하세요</span></div>
+      <div class="cg-tools" id="cgTools" role="toolbar" aria-label="공략 마커 도구">
+        <button class="chip active" data-cg-mode="ball" type="button">⚪ 공 위치</button>
+        <button class="chip" data-cg-mode="hole" type="button">⛳ 홀컵</button>
+        <button class="chip" data-cg-mode="via" type="button">📍 경유지</button>
+        <button class="chip" data-cg-mode="hill" type="button">▲ 언덕</button>
+        <button class="chip" data-cg-mode="bunker" type="button">⚠ 벙커</button>
+        <button class="chip" data-cg-mode="ob" type="button">🚫 OB</button>
+      </div>
+      <div class="cg-tools cg-tools-sub">
+        <button class="chip cg-chip-undo" id="cgUndoBtn" type="button">↩ 되돌리기</button>
+        <button class="chip cg-chip-reset" id="cgResetBtn" type="button">🧹 초기화</button>
+      </div>
+
+      <div class="cg-sec-lbl">② 경사 선택 <span>공·홀컵을 찍으면 자동으로 당구선이 그려져요</span></div>
+      <div class="cg-slopes" id="cgSlopes" role="group" aria-label="경사 선택">
+        <button class="chip active" data-cg-slope="flat" type="button">평지</button>
+        <button class="chip" data-cg-slope="left" type="button">좌측 기울기(우로 휘기)</button>
+        <button class="chip" data-cg-slope="right" type="button">우측 기울기(좌로 휘기)</button>
+        <button class="chip" data-cg-slope="up" type="button">오르막</button>
+        <button class="chip" data-cg-slope="down" type="button">내리막</button>
+      </div>
+
+      <div class="cg-tipbox">
+        <div class="cg-warn hidden" id="cgWarn"></div>
+        <div class="cg-tip" id="cgTip">⚪ 공 위치와 ⛳ 홀컵을 찍으면 황금 당구선과 한 줄 캐디 팁이 자동으로 나타나요.</div>
+      </div>
+      <p class="cg-note">※ 일반 사진 기반의 <b>시각화·보조 참고용 가이드</b>이며, 실제 지면 경사·거리는 현장에서 확인하세요.</p>
+
+      <div class="shot-actions cg-actions">
+        <button class="btn primary" id="cgSaveBtn" type="button">💾 공략샷 저장 (PNG)</button>
+        <button class="btn gold" id="cgShareBtn" type="button">💬 카톡 공유</button>
+      </div>
+      <p class="cg-msg" id="cgMsg"></p>
+    </div>
+
     <div class="card">
       <h2 class="card-h">기본 자세 · 그립 · 스윙 핵심</h2>
       <p class="bullet"><b>그립(잡는 법)</b> 손가락이 아닌 손바닥과 손가락 경계에 자연스럽게 감싸 쥐고(오버래핑/인터로킹/베이스볼 중 편한 것), <b>달걀을 쥐듯 50~60% 힘</b>으로 가볍게 잡습니다.</p>
@@ -2236,6 +2348,921 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       statusEl.classList.remove("hidden");
     }, { timeout: 8000, maximumAge: 60000 });
   };
+})();
+
+// --- v6: 📸 당구선 코스 공략기 (100% 기기 내 HTML5 Canvas · 서버/유료 API 0) ---
+(function initCourseGuide() {
+  const W = 1200, H = 900, EXPORT_H = H + 190;
+  const byId = id => document.getElementById(id);
+  const cgToday = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  const escHtml = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const MARKER_NAME = { ball: "공 위치", hole: "홀컵", via: "경유지", hill: "언덕", bunker: "벙커", ob: "OB" };
+  const HAZARD_NAME = { hill: "언덕", bunker: "벙커", ob: "OB" };
+  const SLOPE_BOW = { flat: 0.06, left: 0.26, right: -0.26, up: 0.08, down: -0.08 };
+  const SLOPE_POWER = { flat: 80, left: 85, right: 85, up: 90, down: 65 };
+  const SLOPE_NOTE = { flat: "", left: "우로 휘기 감안", right: "좌로 휘기 감안", up: "오르막 감안", down: "내리막 감안" };
+  const HZ_WARN_R = 150;   // 위험 마커 경고 반경(px · 1200×900 캔버스 기준)
+  const HZ_PUSH_R = 190;   // 우회 커브 밀어내기 반경
+  const HZ_PUSH = 150;     // 최대 밀어내기(px)
+  const CUP_AIM = 54;      // 추천 에임 가상 점 기본 거리(px)
+  const FONT = 'Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif';
+
+  const canvas = byId("cgCanvas");
+  let ctx = null;
+  let baseImg = null;
+  let isDemo = false;
+  let hasBase = false;
+  let markers = [];
+  let mode = "ball";
+  let slope = "flat";
+
+  function ensureCtx() {
+    if (ctx) return ctx;
+    try { ctx = canvas.getContext("2d"); } catch (e) { ctx = null; }
+    return ctx;
+  }
+
+  function cgMsg(txt, color) {
+    const el = byId("cgMsg");
+    if (!el) return;
+    el.textContent = txt || "";
+    el.style.color = color || "var(--key)";
+  }
+
+  function markerOf(type) {
+    for (let i = markers.length - 1; i >= 0; i--) if (markers[i].type === type) return markers[i];
+    return null;
+  }
+  function viasOf() { return markers.filter(m => m.type === "via"); }
+  function hazardsOf() { return markers.filter(m => m.type === "hill" || m.type === "bunker" || m.type === "ob"); }
+
+  // ---------- geometry ----------
+  function segInfo(p, a, b) {
+    const vx = b.x - a.x, vy = b.y - a.y;
+    const L2 = vx * vx + vy * vy || 1;
+    let t = ((p.x - a.x) * vx + (p.y - a.y) * vy) / L2;
+    t = Math.max(0, Math.min(1, t));
+    const qx = a.x + vx * t, qy = a.y + vy * t;
+    const dist = Math.hypot(p.x - qx, p.y - qy);
+    const cross = vx * (p.y - a.y) - vy * (p.x - a.x);
+    return { dist: dist, side: cross >= 0 ? "right" : "left" };
+  }
+
+  function qpt(p0, c, p1, t) {
+    const mt = 1 - t, a = mt * mt, b = 2 * mt * t, cc = t * t;
+    return { x: a * p0.x + b * c.x + cc * p1.x, y: a * p0.y + b * c.y + cc * p1.y };
+  }
+
+  function catmull(pts, perSeg) {
+    const out = [];
+    const n = pts.length;
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = pts[i === 0 ? 0 : i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2 < n ? i + 2 : n - 1];
+      for (let j = 0; j < perSeg; j++) {
+        const t = j / perSeg, t2 = t * t, t3 = t2 * t;
+        out.push({
+          x: 0.5 * (2 * p1.x + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
+          y: 0.5 * (2 * p1.y + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3)
+        });
+      }
+    }
+    out.push({ x: pts[n - 1].x, y: pts[n - 1].y });
+    return out;
+  }
+
+  function buildBasePath(ball, hole, vias) {
+    if (!vias.length) {
+      const dx = hole.x - ball.x, dy = hole.y - ball.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const px = -dy / len, py = dx / len; // 진행 방향 기준 오른쪽 단위벡터
+      const bowK = SLOPE_BOW[slope] || 0;
+      const mx = (ball.x + hole.x) / 2, my = (ball.y + hole.y) / 2;
+      const ctrl = { x: mx + px * 2 * bowK * len, y: my + py * 2 * bowK * len };
+      const out = [];
+      for (let i = 0; i <= 64; i++) out.push(qpt(ball, ctrl, hole, i / 64));
+      return out;
+    }
+    return catmull([ball].concat(vias, [hole]), 26);
+  }
+
+  function pushAway(base, hazards) {
+    if (!hazards.length) return base.map(p => ({ x: p.x, y: p.y }));
+    const n = base.length;
+    return base.map((p, i) => {
+      const t = i / (n - 1);
+      const w = Math.max(0, Math.min(1, Math.min(t / 0.18, (1 - t) / 0.18)));
+      if (w <= 0) return { x: p.x, y: p.y };
+      let dx = 0, dy = 0;
+      for (let k = 0; k < hazards.length; k++) {
+        const h = hazards[k];
+        const dist = Math.hypot(p.x - h.x, p.y - h.y);
+        if (dist < HZ_PUSH_R) {
+          const f = 1 - dist / HZ_PUSH_R;
+          const ux = dist > 0.01 ? (p.x - h.x) / dist : 0;
+          const uy = dist > 0.01 ? (p.y - h.y) / dist : -1;
+          dx += ux * f * f * HZ_PUSH * w;
+          dy += uy * f * f * HZ_PUSH * w;
+        }
+      }
+      return { x: p.x + dx, y: p.y + dy };
+    });
+  }
+
+  function findWarns(route, basePts, hazards) {
+    const out = [];
+    for (let k = 0; k < hazards.length; k++) {
+      const h = hazards[k];
+      let best = null;
+      for (let i = 0; i < route.length - 1; i++) {
+        const info = segInfo(h, route[i], route[i + 1]);
+        if (!best || info.dist < best.dist) best = info;
+      }
+      let bestCurve = Infinity;
+      for (let i = 0; i < basePts.length; i += 2) {
+        const d = Math.hypot(h.x - basePts[i].x, h.y - basePts[i].y);
+        if (d < bestCurve) bestCurve = d;
+      }
+      const d = Math.min(best.dist, bestCurve);
+      if (best.dist <= HZ_WARN_R || bestCurve <= HZ_WARN_R * 0.8) {
+        out.push({ type: h.type, name: HAZARD_NAME[h.type], dist: Math.round(d), side: best.side });
+      }
+    }
+    out.sort((a, b) => a.dist - b.dist);
+    return out;
+  }
+
+  function computeAim(ball, hole, warns) {
+    const slopeAim = slope === "left" ? "left" : (slope === "right" ? "right" : "center");
+    let avoid = null;
+    if (warns.length) avoid = warns[0].side === "right" ? "left" : "right";
+    const side = avoid || slopeAim;
+    const dx = hole.x - ball.x, dy = hole.y - ball.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const px = -dy / len, py = dx / len; // 오른쪽 단위벡터
+    const sgn = side === "left" ? -1 : (side === "right" ? 1 : 0);
+    return { side: side, x: hole.x + px * sgn * CUP_AIM, y: hole.y + py * sgn * CUP_AIM };
+  }
+
+  function uniqueNames(warns) {
+    const names = [];
+    warns.forEach(w => { if (names.indexOf(w.name) < 0) names.push(w.name); });
+    return names.join("·");
+  }
+
+  function buildTip(g) {
+    const parts = [];
+    const a = g.aim;
+    let aimTxt = "홀컵 정면";
+    if (a.side === "left") aimTxt = "홀컵 좌측 1~1.5컵";
+    else if (a.side === "right") aimTxt = "홀컵 우측 1~1.5컵";
+    parts.push("추천 에임: " + aimTxt);
+    const power = SLOPE_POWER[slope] || 80;
+    const note = SLOPE_NOTE[slope] || "";
+    parts.push("힘 " + power + "%" + (note ? " (" + note + ")" : ""));
+    if (g.warns.length) {
+      const w0 = g.warns[0];
+      parts.push("⚠ " + (w0.side === "right" ? "우측" : "좌측") + " " + w0.name + " 회피");
+      if (g.warns.length > 1) {
+        const w1 = g.warns[1];
+        if (w1.name !== w0.name || w1.side !== w0.side) {
+          parts.push("⚠ " + (w1.side === "right" ? "우측" : "좌측") + " " + w1.name + " 주의");
+        }
+      }
+    }
+    return parts.join(" · ");
+  }
+
+  function computeGuide() {
+    const ball = markerOf("ball"), hole = markerOf("hole");
+    const vias = viasOf();
+    const hazards = hazardsOf();
+    const g = { hasPath: false, ball: ball, hole: hole, vias: vias, hazards: hazards, warns: [], points: [], aim: null, tip: "", warnText: "" };
+    if (!ball || !hole) {
+      if (ball) g.tip = "공 위치 확인! 이제 ⛳ 홀컵을 찍어 주세요.";
+      else if (hole) g.tip = "홀컵 확인! 이제 ⚪ 공 위치를 찍어 주세요.";
+      else g.tip = "⚪ 공 위치와 ⛳ 홀컵을 찍으면 황금 당구선과 한 줄 캐디 팁이 자동으로 나타나요.";
+      return g;
+    }
+    const dx = hole.x - ball.x, dy = hole.y - ball.y;
+    if (Math.hypot(dx, dy) < 10) {
+      g.tip = "공과 홀컵이 너무 가까워요. 조금 떨어뜨려 다시 찍어 주세요.";
+      return g;
+    }
+    g.hasPath = true;
+    const route = [ball].concat(vias, [hole]);
+    const basePts = buildBasePath(ball, hole, vias);
+    g.warns = findWarns(route, basePts, hazards);
+    g.points = pushAway(basePts, hazards);
+    g.aim = computeAim(ball, hole, g.warns);
+    g.tip = buildTip(g);
+    g.warnText = g.warns.length ? "⚠ " + uniqueNames(g.warns) + " 주의! 안전 우회 라인 권장" : "";
+    return g;
+  }
+
+  // ---------- canvas helpers ----------
+  function cgFont(weight, size) { return weight + " " + size + "px " + FONT; }
+  function cgTw(c, text) { try { return c.measureText(String(text)).width; } catch (e) { return String(text).length * 12; } }
+
+  function cgRR(c, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.lineTo(x + w - rr, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr);
+    c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    c.lineTo(x + rr, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rr);
+    c.lineTo(x, y + rr);
+    c.quadraticCurveTo(x, y, x + rr, y);
+    c.closePath();
+  }
+
+  function cgPill(c, text, x, y, o) {
+    o = o || {};
+    const size = o.size || 22;
+    c.save();
+    c.font = cgFont(o.weight || 800, size);
+    const tw = cgTw(c, text);
+    const padX = o.padX != null ? o.padX : 14;
+    const h = o.h || (size + 16);
+    const w = tw + padX * 2;
+    let left = x;
+    if (o.align === "center") left = x - w / 2;
+    else if (o.align === "right") left = x - w;
+    c.shadowColor = "rgba(0,0,0,.4)";
+    c.shadowBlur = 10; c.shadowOffsetY = 3;
+    c.fillStyle = o.bg || "rgba(7,49,32,.82)";
+    cgRR(c, left, y, w, h, h / 2);
+    c.fill();
+    c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    if (o.stroke) { c.lineWidth = 2.5; c.strokeStyle = o.stroke; c.stroke(); }
+    c.fillStyle = o.color || "#FFFFFF";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(text, left + w / 2, y + h / 2 + 1);
+    c.restore();
+    return w;
+  }
+
+  // ---------- scene layers ----------
+  function drawEmptyScene(c) {
+    const g = c.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#0F5A3A"); g.addColorStop(1, "#062A1B");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = "rgba(212,175,55,.28)"; c.lineWidth = 3;
+    c.beginPath(); c.arc(W / 2, H / 2, 230, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(W / 2, H / 2, 330, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = "#F3DD96"; c.font = cgFont(800, 58);
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("📸 코스 사진을 준비해 주세요", W / 2, H / 2 - 44);
+    c.fillStyle = "rgba(255,255,255,.88)"; c.font = cgFont(700, 36);
+    c.fillText("카메라 촬영 · 사진 선택 · 또는 예시 코스로 미리보기", W / 2, H / 2 + 38);
+    c.fillStyle = "rgba(255,255,255,.62)"; c.font = cgFont(500, 30);
+    c.fillText("사진 위에 공·홀컵·경유지를 찍으면 황금 당구선이 자동으로 그려져요", W / 2, H / 2 + 108);
+  }
+
+  function drawCover(c, img) {
+    const iw = (img && (img.naturalWidth || img.width)) || W;
+    const ih = (img && (img.naturalHeight || img.height)) || H;
+    const s = Math.max(W / iw, H / ih);
+    const dw = iw * s, dh = ih * s;
+    const dx = (W - dw) / 2, dy = (H - dh) / 2;
+    try { c.drawImage(img, dx, dy, dw, dh); } catch (e) {}
+    // 마커 가독성을 위한 은은한 비네트
+    const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.72);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,20,12,.28)");
+    c.fillStyle = vg; c.fillRect(0, 0, W, H);
+  }
+
+  function drawDemoScene(c) {
+    // 1) 페어웨이 잔디
+    const bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#2A8659"); bg.addColorStop(0.55, "#2F9161"); bg.addColorStop(1, "#24764D");
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    // 2) 잔디 깎은 줄무늬
+    for (let y = 0; y < H; y += 72) {
+      c.fillStyle = (Math.floor(y / 72) % 2 === 0) ? "rgba(255,255,255,.055)" : "rgba(0,40,20,.05)";
+      c.fillRect(0, y, W, 36);
+    }
+    // 3) 러프 가장자리
+    const roughL = c.createLinearGradient(0, 0, 100, 0);
+    roughL.addColorStop(0, "rgba(15,70,45,.92)"); roughL.addColorStop(1, "rgba(15,70,45,0)");
+    c.fillStyle = roughL; c.fillRect(0, 0, 100, H);
+    const roughR = c.createLinearGradient(W - 124, 0, W, 0);
+    roughR.addColorStop(0, "rgba(15,70,45,0)"); roughR.addColorStop(1, "rgba(15,70,45,.92)");
+    c.fillStyle = roughR; c.fillRect(W - 124, 0, 124, H);
+    // 4) 언덕 (등고선 · 왼쪽 위)
+    const hx = 285, hy = 255;
+    const hillG = c.createRadialGradient(hx, hy, 20, hx, hy, 215);
+    hillG.addColorStop(0, "rgba(156,224,156,.38)"); hillG.addColorStop(1, "rgba(156,224,156,0)");
+    c.fillStyle = hillG;
+    c.beginPath(); c.ellipse(hx, hy, 215, 162, -0.25, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(224,248,205,.55)"; c.lineWidth = 4;
+    const rings = [70, 116, 162, 208];
+    for (let i = 0; i < rings.length; i++) {
+      const r = rings[i];
+      c.beginPath(); c.ellipse(hx, hy, r, r * 0.72, -0.25, 0, Math.PI * 2); c.stroke();
+    }
+    // 5) 그린 (오른쪽 위)
+    const gx = 850, gy = 275;
+    const greenG = c.createRadialGradient(gx - 30, gy - 30, 30, gx, gy, 250);
+    greenG.addColorStop(0, "#8FD9A8"); greenG.addColorStop(0.6, "#63BE86"); greenG.addColorStop(1, "#46A26D");
+    c.fillStyle = greenG;
+    c.beginPath(); c.ellipse(gx, gy, 245, 195, -0.12, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 4;
+    c.beginPath(); c.ellipse(gx, gy, 245, 195, -0.12, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = "rgba(255,255,255,.16)"; c.lineWidth = 3;
+    const gRings = [92, 150, 200];
+    for (let i = 0; i < gRings.length; i++) {
+      const r = gRings[i];
+      c.beginPath(); c.ellipse(gx, gy, r, r * 0.8, -0.12, 0, Math.PI * 2); c.stroke();
+    }
+    // 6) 홀컵 + 깃발 일러스트
+    const cx = gx - 10, cy = gy - 6;
+    c.beginPath(); c.arc(cx, cy, 15, 0, Math.PI * 2); c.fillStyle = "#12241B"; c.fill();
+    c.lineWidth = 4; c.strokeStyle = "#FFFFFF"; c.stroke();
+    c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx, cy - 112); c.lineWidth = 5; c.lineCap = "round"; c.strokeStyle = "#FFFFFF"; c.stroke();
+    c.beginPath(); c.moveTo(cx, cy - 112); c.lineTo(cx + 66, cy - 94); c.lineTo(cx, cy - 74); c.closePath();
+    c.fillStyle = "#F5C542"; c.fill(); c.strokeStyle = "#80621C"; c.lineWidth = 3; c.stroke();
+    // 7) 벙커 (모래)
+    c.save();
+    c.translate(745, 545); c.rotate(-0.32);
+    const bG = c.createLinearGradient(0, -70, 0, 70);
+    bG.addColorStop(0, "#F4E3B2"); bG.addColorStop(1, "#D9BE7C");
+    c.beginPath(); c.ellipse(0, 0, 122, 70, 0, 0, Math.PI * 2); c.fillStyle = bG; c.fill();
+    c.lineWidth = 5; c.strokeStyle = "#B79B54"; c.stroke();
+    c.beginPath(); c.ellipse(8, 6, 86, 42, 0, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,.22)"; c.fill();
+    for (let i = 0; i < 14; i++) {
+      const ang = i * 2.1, rr = 20 + (i * 37) % 70;
+      c.beginPath(); c.arc(Math.cos(ang) * rr, Math.sin(ang) * rr * 0.55, 2.6, 0, Math.PI * 2);
+      c.fillStyle = "rgba(150,120,50,.35)"; c.fill();
+    }
+    c.restore();
+    // 8) OB 라인 (오른쪽 경계)
+    c.save();
+    c.setLineDash([26, 20]); c.lineWidth = 8; c.strokeStyle = "rgba(255,255,255,.92)";
+    c.beginPath(); c.moveTo(1128, 0); c.lineTo(1128, H); c.stroke();
+    c.setLineDash([26, 20]); c.lineDashOffset = 26; c.strokeStyle = "rgba(217,45,32,.92)";
+    c.beginPath(); c.moveTo(1128, 0); c.lineTo(1128, H); c.stroke();
+    c.lineDashOffset = 0; c.setLineDash([]);
+    c.save();
+    c.translate(1156, 450); c.rotate(Math.PI / 2);
+    c.fillStyle = "rgba(217,45,32,.95)"; c.font = cgFont(900, 30);
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("O B   L I N E", 0, 0);
+    c.restore();
+    c.restore();
+    // 9) 티박스
+    c.save();
+    c.fillStyle = "rgba(255,255,255,.12)";
+    cgRR(c, 96, 668, 150, 108, 14); c.fill();
+    c.setLineDash([10, 8]); c.lineWidth = 3.5; c.strokeStyle = "rgba(255,255,255,.78)"; c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = "rgba(255,255,255,.85)"; c.font = cgFont(800, 28);
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("티박스", 171, 722);
+    c.restore();
+    // 10) 수풀 포인트
+    const bushes = [[60, 110, 34], [118, 88, 24], [1130, 120, 30], [1085, 95, 20], [640, 795, 28], [700, 820, 20], [430, 85, 26]];
+    for (let i = 0; i < bushes.length; i++) {
+      const bx = bushes[i][0], by = bushes[i][1], br = bushes[i][2];
+      c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fillStyle = "rgba(14,66,42,.9)"; c.fill();
+      c.beginPath(); c.arc(bx - br * 0.25, by - br * 0.3, br * 0.55, 0, Math.PI * 2); c.fillStyle = "rgba(46,120,80,.9)"; c.fill();
+    }
+    // 11) 예시 태그
+    cgPill(c, "예시 코스 · 샘플 일러스트", W - 26, H - 66, { align: "right", size: 26, h: 44, padX: 16, bg: "rgba(7,49,32,.62)", color: "#EAF5EE" });
+  }
+
+  // ---------- route / aim / markers ----------
+  function drawArrowHead(c, pts, idx, size) {
+    idx = Math.max(3, Math.min(pts.length - 1, idx));
+    const p = pts[idx], q = pts[Math.max(0, idx - 5)];
+    const ang = Math.atan2(p.y - q.y, p.x - q.x);
+    c.save();
+    c.translate(p.x, p.y);
+    c.rotate(ang);
+    c.beginPath();
+    c.moveTo(size * 0.72, 0);
+    c.lineTo(-size * 0.58, -size * 0.52);
+    c.lineTo(-size * 0.18, 0);
+    c.lineTo(-size * 0.58, size * 0.52);
+    c.closePath();
+    c.fillStyle = "#FFE27A";
+    c.strokeStyle = "#8A6412";
+    c.lineWidth = 4;
+    c.shadowColor = "rgba(255,205,70,.95)";
+    c.shadowBlur = 18;
+    c.fill();
+    c.stroke();
+    c.restore();
+  }
+
+  function drawRoute(c, g) {
+    const pts = g.points;
+    if (!pts || pts.length < 2) return;
+    c.save();
+    c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath();
+    c.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+    // 1) 골드 글로우
+    c.shadowColor = "rgba(255,205,70,.95)";
+    c.shadowBlur = 34;
+    c.strokeStyle = "rgba(255,205,70,.34)";
+    c.lineWidth = 34;
+    c.setLineDash([]);
+    c.stroke();
+    // 2) 메인 황금 점선 (당구선 스타일)
+    const lg = c.createLinearGradient(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y);
+    lg.addColorStop(0, "#FFF8D6");
+    lg.addColorStop(0.5, "#F7C948");
+    lg.addColorStop(1, "#CFA02E");
+    c.shadowBlur = 16;
+    c.strokeStyle = lg;
+    c.lineWidth = 15;
+    c.setLineDash([34, 20]);
+    c.stroke();
+    // 3) 밝은 코어 점선
+    c.shadowBlur = 0;
+    c.strokeStyle = "rgba(255,255,255,.82)";
+    c.lineWidth = 4.5;
+    c.setLineDash([34, 20]);
+    c.stroke();
+    c.setLineDash([]);
+    // 4) 화살촉 (중간 + 홀컵 도착)
+    drawArrowHead(c, pts, Math.floor(pts.length * 0.52), 34);
+    drawArrowHead(c, pts, pts.length - 1, 56);
+    c.restore();
+  }
+
+  function drawAim(c, g) {
+    if (!g.hasPath || !g.aim) return;
+    const a = g.aim;
+    c.save();
+    if (a.side === "center") {
+      c.setLineDash([10, 10]);
+      c.lineWidth = 4.5;
+      c.strokeStyle = "rgba(255,236,150,.9)";
+      c.beginPath(); c.arc(a.x, a.y, 84, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      c.restore();
+      return;
+    }
+    c.setLineDash([12, 10]);
+    c.lineWidth = 6.5;
+    c.strokeStyle = "rgba(255,236,150,.98)";
+    c.beginPath(); c.arc(a.x, a.y, 40, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(a.x - 60, a.y); c.lineTo(a.x + 60, a.y);
+    c.moveTo(a.x, a.y - 60); c.lineTo(a.x, a.y + 60);
+    c.stroke();
+    c.beginPath(); c.arc(a.x, a.y, 9, 0, Math.PI * 2);
+    c.fillStyle = "#FFE27A"; c.fill();
+    c.restore();
+    cgPill(c, "추천 에임", a.x, a.y - 102, { align: "center", size: 30, h: 50, padX: 18, bg: "rgba(7,49,32,.82)", color: "#F3DD96", stroke: "rgba(212,175,55,.95)" });
+  }
+
+  function drawBall(c, m) {
+    c.save();
+    c.beginPath(); c.arc(m.x, m.y + 8, 44, 0, Math.PI * 2); c.fillStyle = "rgba(0,0,0,.3)"; c.fill();
+    const rg = c.createRadialGradient(m.x - 14, m.y - 16, 4, m.x, m.y, 42);
+    rg.addColorStop(0, "#FFFFFF"); rg.addColorStop(0.55, "#ECF4F0"); rg.addColorStop(1, "#9FB4AB");
+    c.beginPath(); c.arc(m.x, m.y, 40, 0, Math.PI * 2); c.fillStyle = rg; c.fill();
+    c.lineWidth = 7; c.strokeStyle = "#0D4A30"; c.stroke();
+    c.beginPath(); c.arc(m.x - 13, m.y - 14, 9, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,.95)"; c.fill();
+    c.beginPath(); c.arc(m.x, m.y, 58, 0, Math.PI * 2); c.setLineDash([10, 9]); c.lineWidth = 4.5; c.strokeStyle = "rgba(255,255,255,.9)"; c.stroke(); c.setLineDash([]);
+    c.restore();
+    cgPill(c, "공", m.x, m.y + 72, { align: "center", size: 32, h: 52, padX: 22, bg: "rgba(7,49,32,.85)", color: "#FFFFFF", stroke: "rgba(255,255,255,.75)" });
+  }
+
+  function drawHole(c, m) {
+    c.save();
+    c.beginPath(); c.arc(m.x, m.y, 30, 0, Math.PI * 2); c.fillStyle = "#0B1F16"; c.fill();
+    c.lineWidth = 7; c.strokeStyle = "#FFFFFF"; c.stroke();
+    c.beginPath(); c.arc(m.x, m.y, 18, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke();
+    c.beginPath(); c.moveTo(m.x, m.y - 6); c.lineTo(m.x, m.y - 158); c.lineWidth = 8; c.lineCap = "round"; c.strokeStyle = "#FFFFFF"; c.stroke();
+    c.beginPath();
+    c.moveTo(m.x, m.y - 158);
+    c.lineTo(m.x + 104, m.y - 132);
+    c.lineTo(m.x, m.y - 104);
+    c.closePath();
+    const fg = c.createLinearGradient(m.x, m.y - 158, m.x + 104, m.y - 104);
+    fg.addColorStop(0, "#FFF4BC"); fg.addColorStop(0.5, "#F5C542"); fg.addColorStop(1, "#C9A24B");
+    c.fillStyle = fg; c.fill();
+    c.lineWidth = 5; c.strokeStyle = "#80621C"; c.stroke();
+    c.beginPath(); c.arc(m.x + 42, m.y - 131, 12, 0, Math.PI * 2); c.fillStyle = "#0D4A30"; c.fill();
+    c.beginPath(); c.arc(m.x, m.y, 46, 0, Math.PI * 2); c.setLineDash([8, 8]); c.lineWidth = 4.5; c.strokeStyle = "rgba(245,197,66,.95)"; c.stroke(); c.setLineDash([]);
+    c.restore();
+    cgPill(c, "홀컵", m.x, m.y + 56, { align: "center", size: 32, h: 52, padX: 20, bg: "#D4AF37", color: "#3A2A00", stroke: "rgba(255,255,255,.85)" });
+  }
+
+  function drawVia(c, m, idx) {
+    c.save();
+    c.beginPath(); c.arc(m.x, m.y, 34, 0, Math.PI * 2); c.fillStyle = "#F3DD96"; c.fill();
+    c.lineWidth = 7; c.strokeStyle = "#80621C"; c.stroke();
+    c.fillStyle = "#4E3800"; c.font = cgFont(900, 38); c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(String(idx), m.x, m.y + 2);
+    c.restore();
+    cgPill(c, "경유지 " + idx, m.x, m.y + 42, { align: "center", size: 26, h: 42, padX: 14, bg: "rgba(7,49,32,.82)", color: "#F3DD96" });
+  }
+
+  function drawHill(c, m) {
+    c.save();
+    c.strokeStyle = "rgba(255,232,170,.9)"; c.lineWidth = 4.5; c.setLineDash([9, 8]);
+    c.beginPath(); c.arc(m.x, m.y + 34, 84, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+    c.setLineDash([]);
+    c.beginPath();
+    c.moveTo(m.x, m.y - 56);
+    c.lineTo(m.x + 58, m.y + 40);
+    c.lineTo(m.x - 58, m.y + 40);
+    c.closePath();
+    const hg = c.createLinearGradient(m.x, m.y - 56, m.x, m.y + 40);
+    hg.addColorStop(0, "#FFD67E"); hg.addColorStop(1, "#E08A1E");
+    c.fillStyle = hg; c.fill();
+    c.lineWidth = 7; c.strokeStyle = "#7A4500"; c.stroke();
+    c.strokeStyle = "#5A3200"; c.lineWidth = 8; c.lineCap = "round";
+    c.beginPath(); c.moveTo(m.x, m.y + 18); c.lineTo(m.x, m.y - 22); c.stroke();
+    c.beginPath(); c.moveTo(m.x - 18, m.y - 4); c.lineTo(m.x, m.y - 24); c.lineTo(m.x + 18, m.y - 4); c.stroke();
+    c.restore();
+    cgPill(c, "언덕", m.x, m.y + 48, { align: "center", size: 30, h: 48, padX: 18, bg: "rgba(122,69,0,.9)", color: "#FFE9B8" });
+  }
+
+  function drawBunker(c, m) {
+    c.save();
+    c.beginPath(); c.arc(m.x, m.y, 128, 0, Math.PI * 2);
+    c.fillStyle = "rgba(255,170,60,.12)"; c.fill();
+    c.setLineDash([16, 12]); c.lineWidth = 6; c.strokeStyle = "rgba(255,178,70,.92)"; c.stroke(); c.setLineDash([]);
+    c.beginPath();
+    c.moveTo(m.x, m.y - 54);
+    c.lineTo(m.x + 58, m.y + 42);
+    c.lineTo(m.x - 58, m.y + 42);
+    c.closePath();
+    c.fillStyle = "#FFB020"; c.fill();
+    c.lineWidth = 7; c.strokeStyle = "#7A3E00"; c.stroke();
+    c.fillStyle = "#3A1C00"; c.font = cgFont(900, 56); c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("!", m.x, m.y + 8);
+    c.restore();
+    cgPill(c, "벙커", m.x, m.y + 52, { align: "center", size: 30, h: 48, padX: 18, bg: "rgba(122,62,0,.92)", color: "#FFE4A8" });
+  }
+
+  function drawOb(c, m) {
+    c.save();
+    c.beginPath(); c.arc(m.x, m.y, 138, 0, Math.PI * 2);
+    c.fillStyle = "rgba(217,45,32,.10)"; c.fill();
+    c.setLineDash([16, 12]); c.lineWidth = 6; c.strokeStyle = "rgba(255,90,75,.95)"; c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.arc(m.x, m.y, 46, 0, Math.PI * 2); c.fillStyle = "#D92D20"; c.fill();
+    c.lineWidth = 7; c.strokeStyle = "#FFFFFF"; c.stroke();
+    c.beginPath(); c.moveTo(m.x - 26, m.y + 26); c.lineTo(m.x + 26, m.y - 26);
+    c.lineWidth = 12; c.lineCap = "round"; c.strokeStyle = "#FFFFFF"; c.stroke();
+    c.restore();
+    cgPill(c, "OB", m.x, m.y + 56, { align: "center", size: 30, h: 48, padX: 22, bg: "rgba(160,22,14,.95)", color: "#FFFFFF" });
+  }
+
+  function drawWarnBanner(c, g) {
+    if (!g.warnText) return;
+    cgPill(c, g.warnText, 24, 22, { size: 30, h: 60, padX: 24, bg: "rgba(160,26,18,.94)", color: "#FFF4E0", stroke: "rgba(255,214,140,.95)" });
+  }
+
+  function drawWatermark(c) {
+    const text = "파크골프의 모든 것";
+    c.save();
+    c.font = cgFont(800, 30);
+    const tw = cgTw(c, text);
+    const w = tw + 44, h = 52, x = W - 24 - w, y = 24;
+    c.fillStyle = "rgba(7,49,32,.66)";
+    cgRR(c, x, y, w, h, 26); c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = "rgba(212,175,55,.9)"; c.stroke();
+    c.fillStyle = "#F3DD96"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(text, x + w / 2, y + h / 2 + 1);
+    c.restore();
+  }
+
+  // ---------- render ----------
+  function renderTip(g) {
+    const warnEl = byId("cgWarn"), tipEl = byId("cgTip");
+    if (g && g.warnText) {
+      warnEl.textContent = g.warnText;
+      warnEl.classList.remove("hidden");
+    } else {
+      warnEl.textContent = "";
+      warnEl.classList.add("hidden");
+    }
+    tipEl.textContent = (g && g.tip) || "";
+  }
+
+  function cgRender() {
+    const g = computeGuide();
+    const c = ensureCtx();
+    if (c) {
+      try {
+        c.save();
+        c.clearRect(0, 0, W, H);
+        if (!hasBase) drawEmptyScene(c);
+        else if (isDemo) drawDemoScene(c);
+        else drawCover(c, baseImg);
+        if (hasBase) {
+          if (g.hasPath) drawRoute(c, g);
+          let viaNo = 0;
+          markers.forEach(m => {
+            if (m.type === "via") { viaNo++; drawVia(c, m, viaNo); }
+            else if (m.type === "hill") drawHill(c, m);
+            else if (m.type === "bunker") drawBunker(c, m);
+            else if (m.type === "ob") drawOb(c, m);
+          });
+          if (g.hasPath) drawAim(c, g);
+          markers.forEach(m => {
+            if (m.type === "ball") drawBall(c, m);
+            else if (m.type === "hole") drawHole(c, m);
+          });
+          if (g.warnText) drawWarnBanner(c, g);
+          drawWatermark(c);
+        }
+        c.restore();
+      } catch (e) {}
+    }
+    renderTip(g);
+  }
+
+  // ---------- export (PNG · 공유) ----------
+  function dataUrlToBlobP(dataUrl) {
+    try {
+      const parts = String(dataUrl).split(",");
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+      const bin = atob(parts[1] || "");
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e) { return null; }
+  }
+
+  function canvasToBlobP(cv) {
+    return new Promise(resolve => {
+      try {
+        if (typeof cv.toBlob === "function") {
+          let done = false;
+          const fallback = () => { if (!done) { done = true; resolve(dataUrlToBlobP(cv.toDataURL("image/png"))); } };
+          try {
+            cv.toBlob(b => { if (!done) { done = true; resolve(b || dataUrlToBlobP(cv.toDataURL("image/png"))); } }, "image/png");
+            setTimeout(fallback, 1500);
+          } catch (e) { fallback(); }
+          return;
+        }
+        resolve(dataUrlToBlobP(cv.toDataURL("image/png")));
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function fitTextSize(c, text, weight, maxSize, maxWidth, minSize) {
+    let size = maxSize;
+    while (size > minSize) {
+      c.font = cgFont(weight, size);
+      if (cgTw(c, text) <= maxWidth) break;
+      size -= 2;
+    }
+    c.font = cgFont(weight, size);
+    return size;
+  }
+
+  function drawExport(g) {
+    const out = document.createElement("canvas");
+    out.width = W; out.height = EXPORT_H;
+    const c = out.getContext("2d");
+    if (!c) return null;
+    // 1) 미리보기 캔버스(사진 + 황금 당구선 + 마커 + 워터마크) 그대로
+    try { c.drawImage(canvas, 0, 0, W, H); } catch (e) {}
+    // 2) 하단 푸터 (딥 에메랄드 + 골드 라인)
+    const fg = c.createLinearGradient(0, H, W, EXPORT_H);
+    fg.addColorStop(0, "#0D4A30"); fg.addColorStop(1, "#062A1B");
+    c.fillStyle = fg; c.fillRect(0, H, W, EXPORT_H - H);
+    c.fillStyle = "#D4AF37"; c.fillRect(0, H, W, 5);
+    c.fillStyle = "rgba(212,175,55,.35)"; c.fillRect(0, H + 5, W, 2);
+    // 3) 한 줄 캐디 팁
+    const tip = (g && g.tip) || "";
+    c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillStyle = "#F8EBC4";
+    if (tip) {
+      fitTextSize(c, tip, 800, 38, W - 72, 22);
+      c.fillText(tip, 36, H + 56);
+    }
+    // 4) 안내문
+    const note = "※ 일반 사진 기반의 시각화·보조 참고용 가이드이며, 실제 지면 경사·거리는 현장에서 확인하세요.";
+    let ns = 24;
+    c.font = cgFont(600, ns);
+    while (ns > 16 && cgTw(c, note) > W - 72) { ns -= 1; c.font = cgFont(600, ns); }
+    c.fillStyle = "rgba(255,255,255,.80)";
+    c.fillText(note, 36, H + 118);
+    // 5) 브랜드 워터마크 + 날짜
+    c.font = cgFont(800, 26);
+    c.fillStyle = "#F3DD96";
+    c.fillText("파크골프의 모든 것", 36, H + 160);
+    c.textAlign = "right";
+    c.fillStyle = "rgba(255,255,255,.75)";
+    c.font = cgFont(700, 24);
+    c.fillText(cgToday(), W - 36, H + 160);
+    return out;
+  }
+
+  function exportGuide() {
+    const g = computeGuide();
+    const cv = drawExport(g);
+    if (!cv) return Promise.resolve(null);
+    return canvasToBlobP(cv).then(blob => {
+      if (!blob) return null;
+      return { blob: blob, name: "parkgolf-course-guide-" + cgToday() + ".png", guide: g };
+    });
+  }
+
+  function canSharePng(file) {
+    try { return !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; }
+  }
+
+  // ---------- interactions ----------
+  function syncModeChips() {
+    document.querySelectorAll("#cgTools [data-cg-mode]").forEach(b => b.classList.toggle("active", b.dataset.cgMode === mode));
+  }
+  function syncSlopeChips() {
+    document.querySelectorAll("#cgSlopes [data-cg-slope]").forEach(b => b.classList.toggle("active", b.dataset.cgSlope === slope));
+  }
+
+  function addMarker(type, x, y) {
+    if (type === "ball" || type === "hole") markers = markers.filter(m => m.type !== type);
+    markers.push({ type: type, x: x, y: y });
+    if (type === "ball") cgMsg("공 위치를 찍었어요. 이제 ⛳ 홀컵을 찍어 보세요!", "var(--key)");
+    else if (type === "hole") cgMsg("홀컵을 찍었어요!", "var(--key)");
+    else cgMsg(MARKER_NAME[type] + " 마커를 추가했어요.", "var(--key)");
+    cgRender();
+  }
+
+  function canvasPoint(e) {
+    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+    const rw = rect && rect.width ? rect.width : W;
+    const rh = rect && rect.height ? rect.height : H;
+    const left = rect && rect.left ? rect.left : 0;
+    const top = rect && rect.top ? rect.top : 0;
+    const cx = e && typeof e.clientX === "number" ? e.clientX : 0;
+    const cy = e && typeof e.clientY === "number" ? e.clientY : 0;
+    const x = (cx - left) * (W / rw);
+    const y = (cy - top) * (H / rh);
+    return { x: Math.max(0, Math.min(W, Math.round(x))), y: Math.max(0, Math.min(H, Math.round(y))) };
+  }
+
+  document.querySelectorAll("#cgTools [data-cg-mode]").forEach(btn => {
+    btn.onclick = () => {
+      mode = btn.dataset.cgMode;
+      syncModeChips();
+      cgMsg(MARKER_NAME[mode] + " 모드예요. 캔버스에서 찍을 위치를 탭하세요.", "var(--key)");
+    };
+  });
+
+  document.querySelectorAll("#cgSlopes [data-cg-slope]").forEach(btn => {
+    btn.onclick = () => {
+      slope = btn.dataset.cgSlope;
+      syncSlopeChips();
+      cgRender();
+    };
+  });
+
+  canvas.addEventListener("click", e => {
+    if (!hasBase) {
+      cgMsg("먼저 사진을 불러오거나 [예시 코스로 미리보기]를 눌러 주세요.", "var(--gold-ink)");
+      return;
+    }
+    const p = canvasPoint(e);
+    addMarker(mode, p.x, p.y);
+  });
+
+  byId("cgUndoBtn").onclick = () => {
+    if (!markers.length) { cgMsg("되돌릴 마커가 없어요.", "var(--gold-ink)"); return; }
+    const removed = markers.pop();
+    cgMsg(MARKER_NAME[removed.type] + " 마커를 되돌렸어요.", "var(--key)");
+    cgRender();
+  };
+
+  byId("cgResetBtn").onclick = () => {
+    if (!markers.length) { cgMsg("초기화할 마커가 없어요.", "var(--gold-ink)"); return; }
+    markers = [];
+    slope = "flat";
+    mode = "ball";
+    syncModeChips(); syncSlopeChips();
+    cgMsg("마커를 모두 지우고 경사를 평지로 되돌렸어요.", "var(--key)");
+    cgRender();
+  };
+
+  byId("cgDemoBtn").onclick = () => {
+    baseImg = null; isDemo = true; hasBase = true;
+    markers = []; slope = "flat"; mode = "ball";
+    syncModeChips(); syncSlopeChips();
+    cgMsg("예시 코스가 준비됐어요. ⚪ 공 위치 → ⛳ 홀컵 순서로 캔버스를 톡톡 찍어 보세요!", "var(--key)");
+    cgRender();
+  };
+
+  byId("cgCamBtn").onclick = () => { const inp = byId("cgCamInput"); if (inp) inp.click(); };
+  byId("cgPickBtn").onclick = () => { const inp = byId("cgPickInput"); if (inp) inp.click(); };
+
+  function loadImageFile(file) {
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type)) { cgMsg("이미지 파일만 불러올 수 있어요.", "var(--red)"); return; }
+    cgMsg("사진을 불러오는 중이에요...", "var(--gold-ink)");
+    let reader = null;
+    try { reader = new FileReader(); } catch (e) { reader = null; }
+    if (!reader) { cgMsg("이 기기에서는 사진 불러오기를 지원하지 않아요.", "var(--red)"); return; }
+    reader.onload = () => {
+      try {
+        const img = new Image();
+        img.onload = () => {
+          baseImg = img; isDemo = false; hasBase = true;
+          markers = []; slope = "flat"; mode = "ball";
+          syncModeChips(); syncSlopeChips();
+          cgMsg("사진을 불러왔어요. 마커를 찍어 공략 라인을 그려 보세요!", "var(--key)");
+          cgRender();
+        };
+        img.onerror = () => cgMsg("사진을 여는 데 실패했어요. 다른 사진으로 다시 시도해 주세요.", "var(--red)");
+        img.src = String(reader.result || "");
+      } catch (e) {
+        cgMsg("사진을 여는 데 실패했어요. 다른 사진으로 다시 시도해 주세요.", "var(--red)");
+      }
+    };
+    reader.onerror = () => cgMsg("사진을 읽지 못했어요. 다시 시도해 주세요.", "var(--red)");
+    try { reader.readAsDataURL(file); } catch (e) { cgMsg("사진을 읽지 못했어요. 다시 시도해 주세요.", "var(--red)"); }
+  }
+
+  byId("cgCamInput").onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) loadImageFile(f);
+    try { e.target.value = ""; } catch (err) {}
+  };
+  byId("cgPickInput").onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) loadImageFile(f);
+    try { e.target.value = ""; } catch (err) {}
+  };
+
+  byId("cgSaveBtn").onclick = () => {
+    if (!hasBase) { cgMsg("먼저 사진을 불러오거나 [예시 코스로 미리보기]를 눌러 주세요.", "var(--gold-ink)"); return; }
+    const g0 = computeGuide();
+    if (!g0.hasPath) { cgMsg("⚪ 공 위치와 ⛳ 홀컵을 먼저 찍어 주세요.", "var(--gold-ink)"); return; }
+    exportGuide().then(res => {
+      if (!res) { cgMsg("이 브라우저에서는 공략샷 저장을 지원하지 않아요.", "var(--red)"); return; }
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 1200);
+      cgMsg("공략샷을 PNG로 저장했어요! (" + res.name + ")", "var(--key)");
+    });
+  };
+
+  byId("cgShareBtn").onclick = () => {
+    if (!hasBase) { cgMsg("먼저 사진을 불러오거나 [예시 코스로 미리보기]를 눌러 주세요.", "var(--gold-ink)"); return; }
+    const g0 = computeGuide();
+    if (!g0.hasPath) { cgMsg("⚪ 공 위치와 ⛳ 홀컵을 먼저 찍어 주세요.", "var(--gold-ink)"); return; }
+    exportGuide().then(res => {
+      if (!res) { cgMsg("이 브라우저에서는 공유 이미지를 만들지 못했어요.", "var(--red)"); return; }
+      let file = null;
+      try { file = new File([res.blob], res.name, { type: "image/png" }); } catch (e) { file = null; }
+      if (!file || !canSharePng(file) || typeof navigator.share !== "function") {
+        cgMsg("이 기기는 이미지 직접 공유가 안 돼요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
+        return;
+      }
+      let ret;
+      try {
+        ret = navigator.share({ files: [file], title: "파크골프 코스 공략 가이드", text: res.guide.tip });
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        cgMsg("공유가 안 됐어요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
+        return;
+      }
+      Promise.resolve(ret).then(() => {
+        cgMsg("공유 시트를 열었어요. 카톡으로 보내 보세요!", "var(--key)");
+      }).catch(e => {
+        if (e && e.name === "AbortError") return;
+        cgMsg("공유가 안 됐어요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
+      });
+    });
+  };
+
+  // 공략 탭이 열리면 캔버스 첫 그림(안내 화면)을 그린다 (숨김 상태에서 getContext 호출 방지)
+  try {
+    const panel = byId("panel-strategy");
+    if (panel && typeof MutationObserver === "function") {
+      const mo = new MutationObserver(() => {
+        if (!panel.classList.contains("hidden")) cgRender();
+      });
+      mo.observe(panel, { attributes: true, attributeFilter: ["class"] });
+    }
+  } catch (e) {}
+
+  syncModeChips();
+  syncSlopeChips();
 })();
 
 </script>
