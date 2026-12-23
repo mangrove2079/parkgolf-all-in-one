@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04170F">
+<meta name="description" content="파크골프 대회 실시간 전광판 — 본부석 대형 TV용. 5초마다 자동으로 순위가 바뀌어요.">
+<title>파크골프 실시간 전광판 · 파크골프의 모든 것</title>
+<style>
+  :root {
+    --bg: #04170F;
+    --bg2: #062A1D;
+    --panel: rgba(10, 51, 36, .86);
+    --line: rgba(212, 175, 55, .28);
+    --gold: #D4AF37;
+    --gold-l: #F6E3A1;
+    --gold-d: #8E6F1F;
+    --text: #F7F4E8;
+    --quiet: #9DB5A6;
+    --emerald: #4FC08A;
+    --red: #F08A7A;
+    --silver: #C7D0CC;
+    --bronze: #CD8C55;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-variant-numeric: tabular-nums;
+    background:
+      radial-gradient(1100px 600px at 100% 0%, rgba(212, 175, 55, .16) 0%, rgba(212, 175, 55, 0) 60%),
+      radial-gradient(900px 600px at 0% 100%, rgba(46, 158, 107, .20) 0%, rgba(46, 158, 107, 0) 60%),
+      linear-gradient(160deg, #06281C 0%, #04170F 58%, #020D08 100%);
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+  .stage { min-height: 100vh; padding: clamp(18px, 2.2vw, 44px) clamp(20px, 2.6vw, 56px) clamp(16px, 1.8vw, 36px); display: flex; flex-direction: column; }
+
+  /* ===== 코드 입력 화면 ===== */
+  .code-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: clamp(14px, 1.6vw, 28px); }
+  .code-capsule { display: inline-block; padding: 6px 18px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, .6); background: rgba(212, 175, 55, .12); color: var(--gold-l); font-weight: 800; letter-spacing: .16em; font-size: clamp(11px, .85vw, 18px); }
+  .code-title { margin: 0; font-size: clamp(34px, 4.6vw, 96px); font-weight: 900; letter-spacing: -0.02em; color: var(--gold-l); text-shadow: 0 4px 30px rgba(212, 175, 55, .25); }
+  .code-sub { margin: 0; font-size: clamp(15px, 1.35vw, 30px); color: var(--quiet); font-weight: 600; line-height: 1.5; }
+  .code-form { display: flex; gap: 12px; margin-top: clamp(6px, 1vw, 18px); flex-wrap: wrap; justify-content: center; }
+  .code-inp {
+    width: clamp(260px, 30vw, 560px); text-align: center; letter-spacing: .28em; text-transform: uppercase;
+    font: 900 clamp(28px, 3.4vw, 72px)/1.1 Pretendard, system-ui, sans-serif; color: var(--gold-l);
+    background: rgba(255, 255, 255, .06); border: 2px solid var(--line); border-radius: 18px; padding: 14px 10px 14px 24px; outline: none;
+  }
+  .code-inp:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, .22); }
+  .code-inp::placeholder { color: rgba(246, 227, 161, .25); }
+  .code-go {
+    border: 1px solid var(--gold); border-radius: 18px; cursor: pointer;
+    background: linear-gradient(160deg, #1B7A52 0%, #0D4A30 60%, #073120 100%); color: #FFFFFF;
+    font: 900 clamp(18px, 1.6vw, 36px)/1 Pretendard, system-ui, sans-serif; padding: 0 clamp(22px, 2.2vw, 48px); min-height: clamp(64px, 6vw, 120px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  }
+  .code-go:active { transform: scale(.98); }
+  .code-msg { min-height: 1.4em; font-size: clamp(14px, 1.15vw, 24px); font-weight: 700; color: var(--red); }
+  .code-tip { font-size: clamp(12px, .95vw, 20px); color: var(--quiet); line-height: 1.6; }
+
+  /* ===== 전광판 화면 ===== */
+  .board { flex: 1; display: flex; flex-direction: column; min-height: calc(100vh - 80px); }
+  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: clamp(10px, 1.1vw, 24px); border-bottom: 2px solid var(--line); }
+  .brand-capsule { display: inline-block; padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, .55); background: rgba(212, 175, 55, .12); color: var(--gold-l); font-weight: 800; letter-spacing: .14em; font-size: clamp(10px, .72vw, 15px); }
+  .room-title { margin: 8px 0 4px; font-size: clamp(30px, 3.5vw, 76px); font-weight: 900; letter-spacing: -0.02em; color: var(--gold-l); line-height: 1.12; }
+  .room-meta { font-size: clamp(14px, 1.2vw, 27px); color: var(--quiet); font-weight: 700; }
+  .room-meta b { color: var(--gold); letter-spacing: .12em; }
+  .top-right { text-align: right; flex: 0 0 auto; }
+  .clock { font-size: clamp(30px, 3.2vw, 68px); font-weight: 900; color: #FFFFFF; letter-spacing: .02em; line-height: 1; }
+  .live-line { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: clamp(12px, .95vw, 20px); font-weight: 800; color: var(--emerald); }
+  .live-dot { width: clamp(9px, .7vw, 14px); height: clamp(9px, .7vw, 14px); border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px rgba(79, 192, 138, .9); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
+  .updated-line { margin-top: 6px; font-size: clamp(11px, .82vw, 17px); color: var(--quiet); font-weight: 600; }
+
+  .banner { margin-top: clamp(10px, 1vw, 20px); padding: clamp(12px, 1vw, 22px) clamp(16px, 1.4vw, 28px); border-radius: 16px; font-size: clamp(15px, 1.3vw, 28px); font-weight: 800; line-height: 1.45; border: 1px solid var(--line); background: rgba(212, 175, 55, .12); color: var(--gold-l); }
+  .banner.err { background: rgba(240, 138, 122, .12); border-color: rgba(240, 138, 122, .45); color: #FFD3CB; }
+  .banner .banner-sub { display: block; margin-top: 6px; font-size: .72em; font-weight: 600; color: var(--quiet); }
+
+  .table-head { display: grid; grid-template-columns: 0.9fr 4.2fr 1.7fr 1.5fr 1.5fr; gap: clamp(8px, 1vw, 22px); padding: clamp(14px, 1.3vw, 26px) clamp(14px, 1.3vw, 28px) 6px; font-size: clamp(11px, .85vw, 18px); font-weight: 800; color: var(--gold); letter-spacing: .08em; }
+  .list { display: grid; gap: clamp(8px, .75vw, 16px); }
+  .row {
+    display: grid; grid-template-columns: 0.9fr 4.2fr 1.7fr 1.5fr 1.5fr; gap: clamp(8px, 1vw, 22px); align-items: center;
+    padding: clamp(10px, 1vw, 22px) clamp(14px, 1.3vw, 28px); border-radius: clamp(14px, 1.1vw, 22px);
+    background: rgba(255, 255, 255, .045); border: 2px solid rgba(255, 255, 255, .07);
+  }
+  .row .rank { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .row .rank .crown { font-size: clamp(22px, 2vw, 44px); line-height: 1; }
+  .row .rank .num { font-size: clamp(28px, 2.6vw, 58px); font-weight: 900; color: var(--quiet); }
+  .row .who { min-width: 0; }
+  .row .name { display: block; font-size: clamp(26px, 2.7vw, 62px); font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .subline { display: block; margin-top: 4px; font-size: clamp(11px, .82vw, 17px); color: var(--quiet); font-weight: 600; }
+  .row .group { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: .38em; font-weight: 800; vertical-align: middle; background: rgba(212, 175, 55, .16); color: var(--gold-l); border: 1px solid rgba(212, 175, 55, .4); letter-spacing: 0; }
+  .row .total { text-align: right; white-space: nowrap; }
+  .row .total b { font-size: clamp(34px, 3.6vw, 86px); font-weight: 900; color: #FFFFFF; line-height: 1; }
+  .row .total small { font-size: clamp(13px, 1.05vw, 24px); font-weight: 700; color: var(--quiet); margin-left: 4px; }
+  .row .diff { text-align: center; font-size: clamp(24px, 2.4vw, 54px); font-weight: 900; white-space: nowrap; }
+  .row .diff.under { color: var(--emerald); }
+  .row .diff.over { color: var(--red); }
+  .row .diff.even { color: var(--quiet); }
+  .row .holes { text-align: right; font-size: clamp(20px, 1.8vw, 42px); font-weight: 800; color: #E9E4D2; white-space: nowrap; }
+  .row .holes small { font-size: .55em; font-weight: 700; color: var(--quiet); margin-left: 2px; }
+
+  .row.r1 { border-color: rgba(212, 175, 55, .85); background: linear-gradient(90deg, rgba(212, 175, 55, .30) 0%, rgba(212, 175, 55, .09) 55%, rgba(212, 175, 55, .04) 100%); box-shadow: 0 0 44px rgba(212, 175, 55, .30), inset 0 0 0 1px rgba(246, 227, 161, .28); }
+  .row.r1 .rank .num { color: var(--gold-l); }
+  .row.r1 .name { color: #FFF6D8; }
+  .row.r2 { border-color: rgba(199, 208, 204, .65); background: linear-gradient(90deg, rgba(199, 208, 204, .20) 0%, rgba(199, 208, 204, .05) 60%, rgba(199, 208, 204, .02) 100%); }
+  .row.r2 .rank .num { color: var(--silver); }
+  .row.r3 { border-color: rgba(205, 140, 85, .65); background: linear-gradient(90deg, rgba(205, 140, 85, .20) 0%, rgba(205, 140, 85, .05) 60%, rgba(205, 140, 85, .02) 100%); }
+  .row.r3 .rank .num { color: var(--bronze); }
+
+  .empty-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: clamp(24px, 4vw, 90px) 10px; }
+  .empty-emoji { font-size: clamp(46px, 5vw, 110px); }
+  .empty-title { font-size: clamp(22px, 2vw, 44px); font-weight: 900; color: var(--gold-l); }
+  .empty-sub { font-size: clamp(14px, 1.1vw, 24px); color: var(--quiet); font-weight: 600; line-height: 1.5; }
+
+  .footer { margin-top: auto; padding-top: clamp(12px, 1.1vw, 22px); border-top: 1px solid rgba(212, 175, 55, .18); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: clamp(11px, .82vw, 17px); color: var(--quiet); font-weight: 600; }
+  .footer b { color: var(--gold); letter-spacing: .12em; }
+  .link-btn { border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--gold-l); border-radius: 12px; padding: 8px 14px; font: 800 clamp(11px, .82vw, 17px)/1 Pretendard, system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <!-- 코드 입력 화면 -->
+  <section class="code-screen" id="codeScreen">
+    <span class="code-capsule">PARKGOLF · LIVE SCOREBOARD</span>
+    <h1 class="code-title">🏆 파크골프 실시간 전광판</h1>
+    <p class="code-sub">본부석 대형 TV에서 열 대회방의 <b>6자리 코드</b>를 입력하세요.<br>5초마다 자동으로 순위가 바뀌어요.</p>
+    <div class="code-form">
+      <input class="code-inp" id="sbCodeInput" type="text" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" aria-label="대회방 6자리 코드" placeholder="ABC123">
+      <button class="code-go" id="sbCodeGo" type="button">전광판 열기</button>
+    </div>
+    <div class="code-msg" id="sbCodeMsg" role="status"></div>
+    <p class="code-tip">코드는 앱 [대회 &gt; 실시간 전광판]에서 대회방을 만들면 자동으로 생겨요.<br>주소 끝에 <b>?code=ABC123</b> 처럼 붙여도 바로 열려요.</p>
+  </section>
+
+  <!-- 전광판 화면 -->
+  <section class="board hidden" id="board">
+    <header class="topbar">
+      <div>
+        <span class="brand-capsule">PARKGOLF · LIVE SCOREBOARD</span>
+        <h1 class="room-title" id="sbTitle">파크골프 실시간 전광판</h1>
+        <div class="room-meta" id="sbMeta">대회방 코드 <b id="sbCodeMeta">------</b></div>
+      </div>
+      <div class="top-right">
+        <div class="clock" id="sbClock">--:--:--</div>
+        <div class="live-line"><span class="live-dot" aria-hidden="true"></span>LIVE · 5초 자동 갱신</div>
+        <div class="updated-line" id="sbUpdated">마지막 갱신 --:--:--</div>
+      </div>
+    </header>
+
+    <div class="banner hidden" id="sbBanner" role="status"></div>
+
+    <div id="sbTableWrap">
+      <div class="table-head">
+        <span>순위</span>
+        <span>참가자</span>
+        <span style="text-align:right;">총타수</span>
+        <span style="text-align:center;">파 대비</span>
+        <span style="text-align:right;">진행 홀수</span>
+      </div>
+      <div class="list" id="sbList"></div>
+    </div>
+
+    <div class="empty-box hidden" id="sbEmpty">
+      <div class="empty-emoji">⛳</div>
+      <div class="empty-title" id="sbEmptyTitle">아직 등록된 타수가 없어요</div>
+      <div class="empty-sub" id="sbEmptySub">참가자가 앱 [대회 &gt; 실시간 전광판]에서 코드를 입력하고 타수를 올리면<br>여기에 5초마다 자동으로 순위가 나타나요.</div>
+    </div>
+
+    <footer class="footer">
+      <span>대회방 코드 <b id="sbCodeFooter">------</b> · 파크골프의 모든 것 앱 실시간 전광판</span>
+      <span>
+        <button class="link-btn" id="sbChangeCode" type="button">다른 코드 입력</button>
+      </span>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  // 앱과 같은 공개(publishable) 키 — apikey 헤더에만 넣고 Authorization 헤더는 넣지 않는다.
+  var SB_URL = "https://jkpmnczmtgznkpdmziun.supabase.co";
+  var SB_KEY = "sb_publishable_eoblh_OVG75tSOKYXiPbUg_V2UdWUMv";
+  var POLL_MS = 5000;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function normalizeCode(v) { return String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
+  function isValidCode(v) { return /^[A-Z0-9]{6}$/.test(String(v == null ? "" : v)); }
+  function hhmmss(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds()); }
+
+  function sbUrl(path, params) {
+    var keys = Object.keys(params || {}).filter(function (k) { return params[k] !== undefined && params[k] !== null; });
+    var qs = keys.map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(String(params[k])); }).join("&");
+    return SB_URL + "/rest/v1/" + path + (qs ? "?" + qs : "");
+  }
+  function sbGet(path, params) {
+    if (typeof fetch !== "function") {
+      var e0 = new Error("no fetch"); e0.status = 0; e0.code = "NO_FETCH";
+      return Promise.reject(e0);
+    }
+    return fetch(sbUrl(path, params), {
+      method: "GET",
+      headers: { apikey: SB_KEY, Accept: "application/json" }
+    }).catch(function () {
+      var e1 = new Error("network"); e1.status = 0; e1.code = "NETWORK";
+      throw e1;
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+        if (!res.ok) {
+          var err = new Error((data && (data.message || data.error)) || ("HTTP " + res.status));
+          err.status = res.status;
+          err.code = data && data.code;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function rankRows(rows) {
+    var items = (rows || []).map(function (r) {
+      var strokes = Number(r.total_strokes) || 0;
+      var par = Number(r.total_par) || 0;
+      var holes = Number(r.holes_done) || 0;
+      return { raw: r, strokes: strokes, par: par, holes: holes, diff: strokes - par };
+    });
+    items.sort(function (a, b) {
+      return (a.diff - b.diff) || (b.holes - a.holes) || (a.strokes - b.strokes) ||
+        String(a.raw.player_name || "").localeCompare(String(b.raw.player_name || ""), "ko");
+    });
+    items.forEach(function (x) {
+      x.rank = 1 + items.filter(function (y) {
+        return ((y.diff - x.diff) || (x.holes - y.holes) || (x.strokes - y.strokes)) < 0;
+      }).length;
+    });
+    return items;
+  }
+  function diffLabel(d) { return d === 0 ? "±0" : (d > 0 ? "+" + d : String(d)); }
+  function diffClassOf(d) { return d < 0 ? "under" : (d > 0 ? "over" : "even"); }
+
+  var code = normalizeCode(new URLSearchParams(location.search).get("code") || "");
+  var room = null;
+  var loading = false;
+  var pollTimer = null;
+  var clockTimer = null;
+  var lastOk = 0;
+
+  function showCodeScreen() {
+    $("codeScreen").classList.remove("hidden");
+    $("board").classList.add("hidden");
+  }
+  function showBoard() {
+    $("codeScreen").classList.add("hidden");
+    $("board").classList.remove("hidden");
+    $("sbCodeMeta").textContent = code || "------";
+    $("sbCodeFooter").textContent = code || "------";
+  }
+  function setBanner(text, sub, isErr) {
+    var el = $("sbBanner");
+    if (!text) { el.classList.add("hidden"); el.textContent = ""; return; }
+    el.className = "banner" + (isErr ? " err" : "");
+    el.innerHTML = esc(text) + (sub ? '<span class="banner-sub">' + esc(sub) + "</span>" : "");
+  }
+  function errIsPermission(err) {
+    var st = err && err.status, c = err && err.code, m = String((err && err.message) || "");
+    return st === 401 || st === 403 || c === "42501" || /permission denied|row-level security/i.test(m);
+  }
+  function updateClock() {
+    $("sbClock").textContent = hhmmss(new Date());
+  }
+  function setUpdated(t) {
+    $("sbUpdated").textContent = "마지막 갱신 " + t;
+  }
+
+  function renderScores(rows) {
+    var list = $("sbList");
+    var wrap = $("sbTableWrap");
+    var empty = $("sbEmpty");
+    if (!rows || !rows.length) {
+      list.innerHTML = "";
+      wrap.classList.add("hidden");
+      empty.classList.remove("hidden");
+      $("sbEmptyTitle").textContent = "아직 등록된 타수가 없어요";
+      $("sbEmptySub").innerHTML = '참가자가 앱 [대회 &gt; 실시간 전광판]에서 코드를 입력하고 타수를 올리면<br>여기에 5초마다 자동으로 순위가 나타나요.';
+      return;
+    }
+    wrap.classList.remove("hidden");
+    empty.classList.add("hidden");
+    var ranked = rankRows(rows);
+    var holesTotal = room && room.holes ? Number(room.holes) : 0;
+    list.innerHTML = ranked.map(function (x) {
+      var r = x.raw;
+      var cls = x.rank === 1 ? " r1" : (x.rank === 2 ? " r2" : (x.rank === 3 ? " r3" : ""));
+      var crown = x.rank === 1 ? "👑" : (x.rank === 2 ? "🥈" : (x.rank === 3 ? "🥉" : ""));
+      var grp = r.group_name ? '<span class="group">' + esc(r.group_name) + "</span>" : "";
+      var holesTxt = holesTotal ? (x.holes + '<small>/' + holesTotal + "홀</small>") : (x.holes + "<small>홀</small>");
+      var upd = r.updated_at ? hhmmss(new Date(r.updated_at)) : "--:--:--";
+      return '<div class="row' + cls + '" data-rank="' + x.rank + '">' +
+        '<div class="rank">' + (crown ? '<span class="crown">' + crown + "</span>" : "") + '<span class="num">' + x.rank + "</span></div>" +
+        '<div class="who"><span class="name">' + esc(r.player_name || "이름 없음") + grp + "</span>" +
+        '<span class="subline">기준파 ' + x.par + " · 업데이트 " + esc(upd) + "</span></div>" +
+        '<div class="total"><b>' + x.strokes + "</b><small>타</small></div>" +
+        '<div class="diff ' + diffClassOf(x.diff) + '">' + diffLabel(x.diff) + "</div>" +
+        '<div class="holes">' + holesTxt + "</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function fetchAll() {
+    if (!isValidCode(code) || loading) return Promise.resolve();
+    loading = true;
+    return sbGet("tournament_rooms", { select: "code,title,course_name,holes,created_at", code: "eq." + code, limit: 1 })
+      .then(function (rooms) {
+        if (!rooms || !rooms.length) {
+          room = null;
+          $("sbTitle").textContent = "대회방을 찾을 수 없어요";
+          $("sbMeta").innerHTML = "대회방 코드 <b id=\"sbCodeMeta\">" + esc(code) + "</b>";
+          setBanner("코드 " + code + "인 대회방을 찾을 수 없어요. 코드를 다시 확인해 주세요.", "잠시 후 자동으로 다시 확인합니다. '다른 코드 입력'을 눌러 다시 입력할 수도 있어요.", true);
+          $("sbTableWrap").classList.add("hidden");
+          $("sbEmpty").classList.remove("hidden");
+          $("sbEmptyTitle").textContent = "대회방을 찾지 못했어요";
+          $("sbEmptySub").textContent = "앱에서 대회방을 만들었는지, 6자리 코드가 맞는지 확인해 주세요.";
+          return null;
+        }
+        room = rooms[0];
+        $("sbTitle").textContent = room.title || "파크골프 실시간 전광판";
+        $("sbMeta").innerHTML = esc(room.course_name || "구장 미정") + " · " + (Number(room.holes) || 18) + "홀 · 대회방 코드 <b id=\"sbCodeMeta\">" + esc(code) + "</b>";
+        return sbGet("tournament_scores", {
+          select: "id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at",
+          room_code: "eq." + code,
+          order: "total_strokes.asc",
+          limit: 100
+        }).then(function (scores) {
+          setBanner("", "", false);
+          renderScores(Array.isArray(scores) ? scores : []);
+          lastOk = Date.now();
+          setUpdated(hhmmss(new Date(lastOk)));
+        });
+      })
+      .catch(function (err) {
+        if (errIsPermission(err)) {
+          setBanner("실시간 서버 권한을 준비 중이에요. 잠시 후 자동으로 다시 시도합니다.", "권한이 열리면 이 화면이 5초 안에 자동으로 순위를 표시해요.", false);
+        } else {
+          setBanner("서버에 연결할 수 없어요. 자동으로 다시 시도 중…", "인터넷 연결을 확인해 주세요. 연결되면 5초 안에 자동으로 갱신돼요.", true);
+        }
+      })
+      .then(function () { loading = false; });
+  }
+
+  function restartTimers() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(function () {
+      if (!document.hidden) fetchAll();
+    }, POLL_MS);
+  }
+
+  function openCode(c) {
+    var n = normalizeCode(c);
+    if (!isValidCode(n)) {
+      $("sbCodeMsg").textContent = "6자리 코드를 입력해 주세요. (영문·숫자)";
+      return false;
+    }
+    code = n;
+    room = null;
+    $("sbCodeMsg").textContent = "";
+    try { history.replaceState(null, "", location.pathname + "?code=" + encodeURIComponent(code) + location.hash); } catch (e) {}
+    showBoard();
+    updateClock();
+    fetchAll();
+    restartTimers();
+    return true;
+  }
+
+  // ---- 이벤트 연결 ----
+  var inp = $("sbCodeInput");
+  inp.addEventListener("input", function () {
+    var v = normalizeCode(inp.value);
+    if (inp.value !== v) inp.value = v;
+  });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") openCode(inp.value); });
+  $("sbCodeGo").addEventListener("click", function () { openCode(inp.value); });
+  $("sbChangeCode").addEventListener("click", function () {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    code = "";
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    inp.value = "";
+    $("sbCodeMsg").textContent = "";
+    showCodeScreen();
+  });
+
+  updateClock();
+  clockTimer = setInterval(updateClock, 1000);
+
+  if (isValidCode(code)) {
+    showBoard();
+    fetchAll();
+    restartTimers();
+  } else {
+    showCodeScreen();
+  }
+
+  // 테스트용 읽기 전용 훅 (화면에 보이지 않음)
+  window.__sb = {
+    SB_URL: SB_URL, SB_KEY: SB_KEY, POLL_MS: POLL_MS,
+    normalizeCode: normalizeCode, isValidCode: isValidCode, rankRows: rankRows, diffLabel: diffLabel,
+    openCode: openCode, fetchAll: fetchAll,
+    getState: function () { return { code: code, room: room, loading: loading, lastOk: lastOk }; }
+  };
+})();
+</script>
+</body>
+</html>
