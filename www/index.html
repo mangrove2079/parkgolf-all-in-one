@@ -1145,6 +1145,191 @@ const REGIONS = ["전체","전남","광주","전북","서울","경기","인천",
 const TYPES = ["전체","KPGA 공인","36홀+","18~27홀","9홀 이하","찜함"];
 const PAGE = 40;
 
+// ---- 공용 네이티브 공유 헬퍼 (안드로이드 앱 OS 공유 시트 → 웹 공유 → 호출부 fallback) ----
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.khslab.parkgolf";
+const APP_SHARE_LINE = "📱 파크골프의 모든 것 앱으로 보기";
+// 카카오 디벨로퍼스 JavaScript 키 — 비어 있으면 카카오 SDK를 불러오지 않고 네이티브 공유를 사용해요.
+// 키를 받으면 아래 한 줄에 그대로 넣으면 말풍선(feed) 카드가 즉시 활성화돼요.
+window.KAKAO_JS_KEY = "";
+const KAKAO_SDK_URL = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";
+const KAKAO_FEED_IMAGE_URL = "https://raw.githubusercontent.com/mangrove2079/parkgolf-all-in-one/main/www/icon-512.png";
+let kakaoSdkLoading = null;
+
+function kakaoShareReady() {
+  try { return !!(window.KAKAO_JS_KEY && String(window.KAKAO_JS_KEY).trim()); } catch (e) { return false; }
+}
+
+function isShareCancel(err) {
+  const msg = String((err && err.name) || "") + " " + String((err && err.message) || err || "");
+  return /abort|cancel/i.test(msg);
+}
+
+function capacitorPlugin(name) {
+  try {
+    const P = window.Capacitor && window.Capacitor.Plugins;
+    return P && P[name] ? P[name] : null;
+  } catch (e) { return null; }
+}
+
+function hasNativeShare() {
+  const SH = capacitorPlugin("Share");
+  return !!(SH && typeof SH.share === "function");
+}
+
+function hasNativeFileShare() {
+  const SH = capacitorPlugin("Share");
+  const FS = capacitorPlugin("Filesystem");
+  return !!(SH && typeof SH.share === "function" && FS && typeof FS.writeFile === "function");
+}
+
+function shareDataUrlToBase64(dataUrl) {
+  const s = String(dataUrl || "");
+  const i = s.indexOf(",");
+  return i >= 0 ? s.slice(i + 1) : s;
+}
+
+function shareDataUrlToBlob(dataUrl) {
+  try {
+    const parts = String(dataUrl || "").split(",");
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+    const bin = atob(parts[1] || "");
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  } catch (e) { return null; }
+}
+
+function loadKakaoSdk() {
+  if (!kakaoShareReady()) return Promise.resolve(false);
+  try {
+    if (window.Kakao && typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized()) return Promise.resolve(true);
+  } catch (e) {}
+  if (kakaoSdkLoading) return kakaoSdkLoading;
+  kakaoSdkLoading = new Promise(resolve => {
+    try {
+      if (document.querySelector('script[data-kakao-sdk="1"]')) { resolve(false); return; }
+      const s = document.createElement("script");
+      s.setAttribute("data-kakao-sdk", "1");
+      s.src = KAKAO_SDK_URL;
+      s.async = true;
+      s.onload = () => {
+        try {
+          if (window.Kakao && !window.Kakao.isInitialized()) window.Kakao.init(String(window.KAKAO_JS_KEY).trim());
+          resolve(!!(window.Kakao && typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized()));
+        } catch (e) { resolve(false); }
+      };
+      s.onerror = () => { kakaoSdkLoading = null; resolve(false); };
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) { resolve(false); }
+  });
+  return kakaoSdkLoading;
+}
+
+// 카카오 디벨로퍼스 공식 말풍선(feed) 카드 — 버튼은 항상 '앱으로 보기 / 다운로드'
+function kakaoShareFeed(title, description, imageUrl) {
+  if (!kakaoShareReady()) return Promise.resolve(false);
+  return loadKakaoSdk().then(ok => {
+    if (!ok || !window.Kakao || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== "function") return false;
+    try {
+      const link = { mobileWebUrl: PLAY_STORE_URL, webUrl: PLAY_STORE_URL };
+      window.Kakao.Share.sendDefault({
+        objectType: "feed",
+        content: {
+          title: title || "파크골프의 모든 것",
+          description: description || "",
+          imageUrl: imageUrl || KAKAO_FEED_IMAGE_URL,
+          link: link
+        },
+        buttons: [{ title: "앱으로 보기 / 다운로드", link: { mobileWebUrl: PLAY_STORE_URL, webUrl: PLAY_STORE_URL } }]
+      });
+      return true;
+    } catch (e) { return false; }
+  });
+}
+
+function webShareText(title, text) {
+  if (typeof navigator === "undefined" || typeof navigator.share !== "function") return Promise.resolve(false);
+  try {
+    return Promise.resolve(navigator.share({ title: title || "", text: text || "" })).then(() => true).catch(e => isShareCancel(e));
+  } catch (e) { return Promise.resolve(isShareCancel(e)); }
+}
+
+function webSharePng(filename, dataUrl, title, text) {
+  if (typeof navigator === "undefined" || typeof navigator.share !== "function" || typeof File !== "function") return Promise.resolve(false);
+  let file = null;
+  try {
+    const blob = shareDataUrlToBlob(dataUrl);
+    if (!blob) return Promise.resolve(false);
+    file = new File([blob], filename, { type: blob.type || "image/png" });
+  } catch (e) { file = null; }
+  if (!file) return Promise.resolve(false);
+  let can = false;
+  try { can = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { can = false; }
+  if (!can) return Promise.resolve(false);
+  try {
+    return Promise.resolve(navigator.share({ files: [file], title: title || "", text: text || "" })).then(() => true).catch(e => isShareCancel(e));
+  } catch (e) { return Promise.resolve(isShareCancel(e)); }
+}
+
+function nativeShareTextCore(title, text) {
+  const SH = capacitorPlugin("Share");
+  if (SH && typeof SH.share === "function") {
+    try {
+      const ret = SH.share({ title: title || "", text: text || "", dialogTitle: title || "" });
+      return Promise.resolve(ret).then(() => true).catch(e => isShareCancel(e) ? true : webShareText(title, text));
+    } catch (e) {
+      if (isShareCancel(e)) return Promise.resolve(true);
+      return webShareText(title, text);
+    }
+  }
+  return webShareText(title, text);
+}
+
+function nativeShareText(title, text) {
+  if (kakaoShareReady()) {
+    const summary = String(text || "").split("\n").filter(Boolean).slice(0, 2).join(" · ");
+    return kakaoShareFeed(title, summary, KAKAO_FEED_IMAGE_URL).then(ok => ok ? true : nativeShareTextCore(title, text));
+  }
+  return nativeShareTextCore(title, text);
+}
+
+function nativeSharePngCore(filename, dataUrl, title, text) {
+  const SH = capacitorPlugin("Share"); const FS = capacitorPlugin("Filesystem");
+  if (SH && typeof SH.share === "function" && FS && typeof FS.writeFile === "function") {
+    const name = String(filename || "parkgolf-share.png").replace(/[^A-Za-z0-9._-]+/g, "_");
+    const base64 = shareDataUrlToBase64(dataUrl);
+    if (!base64) return webSharePng(filename, dataUrl, title, text);
+    return Promise.resolve()
+      .then(() => FS.writeFile({ path: name, data: base64, directory: "CACHE", recursive: true }))
+      .then(res => {
+        const uri = res && res.uri;
+        if (!uri) throw new Error("no-uri");
+        return SH.share({ title: title || "", text: text || "", files: [uri], dialogTitle: title || "" });
+      })
+      .then(() => true)
+      .catch(err => isShareCancel(err) ? true : webSharePng(filename, dataUrl, title, text));
+  }
+  return webSharePng(filename, dataUrl, title, text);
+}
+
+function nativeSharePng(filename, dataUrl, title, text) {
+  if (kakaoShareReady()) {
+    const summary = String(text || "").split("\n").filter(Boolean).slice(0, 2).join(" · ");
+    return kakaoShareFeed(title, summary, KAKAO_FEED_IMAGE_URL).then(ok => ok ? true : nativeSharePngCore(filename, dataUrl, title, text));
+  }
+  return nativeSharePngCore(filename, dataUrl, title, text);
+}
+
+// 테스트용 읽기 전용 훅 (화면에 보이지 않음)
+try {
+  window.__pgShare = {
+    PLAY_STORE_URL: PLAY_STORE_URL, APP_SHARE_LINE: APP_SHARE_LINE,
+    nativeShareText: nativeShareText, nativeSharePng: nativeSharePng,
+    kakaoShareFeed: kakaoShareFeed, hasNativeShare: hasNativeShare, hasNativeFileShare: hasNativeFileShare,
+    kakaoShareReady: kakaoShareReady
+  };
+} catch (e) {}
+
 let activeRegion = localStorage.getItem("pg_region") || "전체";
 let activeType = localStorage.getItem("pg_type") || "전체";
 let ruleMode = "summary";
@@ -1935,7 +2120,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       lines.push(`${x.tied ? "공동 " : ""}${x.rank}위 ${x.name} — ${x.sum}타 (파 대비 ${diffStr(x.diff)})`);
       lines.push(`   ${cr.played.map(k => `${k}코스 ${x.perCourse[k][x.p]}타`).join(" · ")}`);
     });
-    return lines.join("\n");
+    return lines.join("\n") + "\n\n" + APP_SHARE_LINE + "\n" + PLAY_STORE_URL;
   }
 
   function showCopy(txt, notice) {
@@ -1960,18 +2145,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       showCopy(text, "공유 기능을 쓸 수 없어 결과 박스를 열었어요. 길게 눌러 복사해 카톡·문자로 보내세요!");
       return false;
     };
-    if (typeof navigator.share !== "function") return Promise.resolve(fallback());
-    let ret;
-    try {
-      ret = navigator.share({ title, text });
-    } catch (e) {
-      if (e && e.name === "AbortError") return Promise.resolve(true);
-      return Promise.resolve(fallback());
-    }
-    return Promise.resolve(ret).then(() => true).catch(e => {
-      if (e && e.name === "AbortError") return true; // 사용자가 공유 시트를 닫음 = 오류 아님
-      return fallback();
-    });
+    return nativeShareText(title, text).then(ok => ok ? true : fallback());
   }
 
   // ---- v5: 에메랄드 & 골드 결과 인증샷 (순수 HTML5 canvas · 1080×1350 PNG) ----
@@ -2215,7 +2389,13 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillStyle = "rgba(255,255,255,0.84)";
     fitFont(ctx, footTxt, 600, 27, W - 150, 20);
-    ctx.fillText(footTxt, W / 2, 1272);
+    ctx.fillText(footTxt, W / 2, 1262);
+
+    // 앱으로 보기 · Play 스토어 링크
+    const storeTxt = APP_SHARE_LINE + " · " + PLAY_STORE_URL;
+    ctx.fillStyle = "#F3DD96";
+    fitFont(ctx, storeTxt, 700, 21, W - 150, 15);
+    ctx.fillText(storeTxt, W / 2, 1303);
 
     return canvas;
   }
@@ -2275,12 +2455,14 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const name = shotFileName(rec);
       const url = URL.createObjectURL(blob);
       const file = new File([blob], name, { type: "image/png" });
-      shotState = { url, blob, file, name, title: shareTitleOf(rec), text: buildCopyText(rec, cr) };
+      let dataUrl = "";
+      try { dataUrl = canvas.toDataURL("image/png"); } catch (e) { dataUrl = ""; }
+      shotState = { url, blob, file, name, title: shareTitleOf(rec), text: buildCopyText(rec, cr), dataUrl: dataUrl };
       byId("grpImgPreview").src = url;
       const dl = byId("grpImgSaveLink");
       dl.href = url;
       dl.download = name;
-      if (canShareFile(file)) setShotMsg("이미지 공유를 누르면 카톡·문자 등으로 바로 보낼 수 있어요.");
+      if (hasNativeFileShare() || kakaoShareReady() || canShareFile(file)) setShotMsg("이미지 공유를 누르면 카톡·문자 등으로 바로 보낼 수 있어요.");
       else setShotMsg("이 기기는 이미지 직접 공유가 안 돼요. PNG 저장 후 카톡·인스타에 올려 주세요.", "var(--gold-ink)");
       byId("grpImgModal").classList.add("open");
       return true;
@@ -2289,23 +2471,14 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
 
   function shareShotImage() {
     if (!shotState) return Promise.resolve();
-    if (!canShareFile(shotState.file) || typeof navigator.share !== "function") {
+    if (!hasNativeFileShare() && !kakaoShareReady() && !canShareFile(shotState.file)) {
       setShotMsg("이 기기는 이미지 직접 공유가 안 돼요. 아래 [PNG 저장]을 누른 뒤 카톡·인스타에 올려 주세요.", "var(--gold-ink)");
       return Promise.resolve();
     }
-    let ret;
-    try {
-      ret = navigator.share({ files: [shotState.file], title: shotState.title, text: shotState.text });
-    } catch (e) {
-      if (e && e.name === "AbortError") return Promise.resolve();
-      setShotMsg("이미지 공유가 안 됐어요. 아래 [PNG 저장]으로 저장한 뒤 올려 주세요.", "var(--red)");
-      return Promise.resolve();
-    }
-    return Promise.resolve(ret).then(() => {
-      setShotMsg("공유 시트를 열었어요. 카톡·문자로 보내 보세요!");
-    }).catch(e => {
-      if (e && e.name === "AbortError") return;
-      setShotMsg("이미지 공유가 안 됐어요. 아래 [PNG 저장]으로 저장한 뒤 올려 주세요.", "var(--red)");
+    return nativeSharePng(shotState.name, shotState.dataUrl, shotState.title, shotState.text).then(ok => {
+      if (ok) { setShotMsg("공유 시트를 열었어요. 카톡·문자로 보내 보세요!"); return; }
+      if (!canShareFile(shotState.file)) setShotMsg("이 기기는 이미지 직접 공유가 안 돼요. 아래 [PNG 저장]을 누른 뒤 카톡·인스타에 올려 주세요.", "var(--gold-ink)");
+      else setShotMsg("이미지 공유가 안 됐어요. 아래 [PNG 저장]으로 저장한 뒤 올려 주세요.", "var(--red)");
     });
   }
 
@@ -3299,19 +3472,24 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
     // 4) 안내문
     const note = "※ 일반 사진 기반의 시각화·보조 참고용 가이드이며, 실제 지면 경사·거리는 현장에서 확인하세요.";
-    let ns = 24;
+    let ns = 22;
     c.font = cgFont(600, ns);
-    while (ns > 16 && cgTw(c, note) > W - 72) { ns -= 1; c.font = cgFont(600, ns); }
+    while (ns > 15 && cgTw(c, note) > W - 72) { ns -= 1; c.font = cgFont(600, ns); }
     c.fillStyle = "rgba(255,255,255,.80)";
-    c.fillText(note, 36, H + 118);
+    c.fillText(note, 36, H + 104);
     // 5) 브랜드 워터마크 + 날짜
-    c.font = cgFont(800, 26);
+    c.font = cgFont(800, 24);
     c.fillStyle = "#F3DD96";
-    c.fillText("파크골프의 모든 것", 36, H + 160);
+    c.fillText("파크골프의 모든 것", 36, H + 140);
     c.textAlign = "right";
     c.fillStyle = "rgba(255,255,255,.75)";
-    c.font = cgFont(700, 24);
-    c.fillText(cgToday(), W - 36, H + 160);
+    c.font = cgFont(700, 22);
+    c.fillText(cgToday(), W - 36, H + 140);
+    // 6) 앱으로 보기 · Play 스토어 링크
+    c.textAlign = "left"; c.fillStyle = "#F3DD96";
+    const storeLine = APP_SHARE_LINE + " · " + PLAY_STORE_URL;
+    fitTextSize(c, storeLine, 700, 21, W - 72, 15);
+    c.fillText(storeLine, 36, H + 172);
     return out;
   }
 
@@ -3321,7 +3499,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (!cv) return Promise.resolve(null);
     return canvasToBlobP(cv).then(blob => {
       if (!blob) return null;
-      return { blob: blob, name: "parkgolf-course-guide-" + cgToday() + ".png", guide: g };
+      let dataUrl = "";
+      try { dataUrl = cv.toDataURL("image/png"); } catch (e) { dataUrl = ""; }
+      return { blob: blob, dataUrl: dataUrl, name: "parkgolf-course-guide-" + cgToday() + ".png", guide: g };
     });
   }
 
@@ -3476,23 +3656,15 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       if (!res) { cgMsg("이 브라우저에서는 공유 이미지를 만들지 못했어요.", "var(--red)"); return; }
       let file = null;
       try { file = new File([res.blob], res.name, { type: "image/png" }); } catch (e) { file = null; }
-      if (!file || !canSharePng(file) || typeof navigator.share !== "function") {
+      const shareText = "⛳ 파크골프 코스 공략 가이드\n" + res.guide.tip + "\n\n" + APP_SHARE_LINE + "\n" + PLAY_STORE_URL;
+      if (!hasNativeFileShare() && !kakaoShareReady() && (!file || !canSharePng(file))) {
         cgMsg("이 기기는 이미지 직접 공유가 안 돼요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
         return;
       }
-      let ret;
-      try {
-        ret = navigator.share({ files: [file], title: "파크골프 코스 공략 가이드", text: res.guide.tip });
-      } catch (e) {
-        if (e && e.name === "AbortError") return;
-        cgMsg("공유가 안 됐어요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
-        return;
-      }
-      Promise.resolve(ret).then(() => {
-        cgMsg("공유 시트를 열었어요. 카톡으로 보내 보세요!", "var(--key)");
-      }).catch(e => {
-        if (e && e.name === "AbortError") return;
-        cgMsg("공유가 안 됐어요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
+      nativeSharePng(res.name, res.dataUrl, "파크골프 코스 공략 가이드", shareText).then(ok => {
+        if (ok) { cgMsg("공유 시트를 열었어요. 카톡으로 보내 보세요!", "var(--key)"); return; }
+        if (!file || !canSharePng(file)) cgMsg("이 기기는 이미지 직접 공유가 안 돼요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
+        else cgMsg("공유가 안 됐어요. [공략샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
       });
     });
   };
@@ -4112,18 +4284,23 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     });
     // 4) 한 줄 교정 팁
     c.textAlign = "left"; c.fillStyle = "#F8EBC4";
-    fitTextSize(c, ev.tip, 800, 30, W - 72, 18);
-    c.fillText(ev.tip, 36, H + 244);
+    fitTextSize(c, ev.tip, 800, 28, W - 72, 17);
+    c.fillText(ev.tip, 36, H + 238);
     // 5) 안내문
-    let ns = 19; c.font = aiFont(600, ns);
-    while (ns > 13 && aiTw(c, NOTICE) > W - 72) { ns -= 1; c.font = aiFont(600, ns); }
+    let ns = 18; c.font = aiFont(600, ns);
+    while (ns > 12 && aiTw(c, NOTICE) > W - 72) { ns -= 1; c.font = aiFont(600, ns); }
     c.fillStyle = "rgba(255,255,255,.78)";
-    c.fillText(NOTICE, 36, H + 292);
+    c.fillText(NOTICE, 36, H + 278);
     // 6) 브랜드 + 날짜
-    c.textAlign = "left"; c.fillStyle = "#F3DD96"; c.font = aiFont(800, 22);
-    c.fillText("파크골프의 모든 것", 36, H + 334);
-    c.textAlign = "right"; c.fillStyle = "rgba(255,255,255,.75)"; c.font = aiFont(700, 20);
-    c.fillText(aiToday(), W - 36, H + 334);
+    c.textAlign = "left"; c.fillStyle = "#F3DD96"; c.font = aiFont(800, 21);
+    c.fillText("파크골프의 모든 것", 36, H + 310);
+    c.textAlign = "right"; c.fillStyle = "rgba(255,255,255,.75)"; c.font = aiFont(700, 19);
+    c.fillText(aiToday(), W - 36, H + 310);
+    // 7) 앱으로 보기 · Play 스토어 링크
+    c.textAlign = "left"; c.fillStyle = "#F3DD96";
+    const storeLine = APP_SHARE_LINE + " · " + PLAY_STORE_URL;
+    fitTextSize(c, storeLine, 700, 19, W - 72, 13);
+    c.fillText(storeLine, 36, H + 340);
     return out;
   }
 
@@ -4133,7 +4310,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (!cv) return Promise.resolve(null);
     return aiCanvasToBlob(cv).then(blob => {
       if (!blob) return null;
-      return { blob: blob, name: "parkgolf-swing-analysis-" + aiToday() + ".png", ev: ev };
+      let dataUrl = "";
+      try { dataUrl = cv.toDataURL("image/png"); } catch (e) { dataUrl = ""; }
+      return { blob: blob, dataUrl: dataUrl, name: "parkgolf-swing-analysis-" + aiToday() + ".png", ev: ev };
     });
   }
 
@@ -4451,24 +4630,15 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       if (!res) { aiMsg("이 브라우저에서는 공유 이미지를 만들지 못했어요.", "var(--red)"); return; }
       let file = null;
       try { file = new File([res.blob], res.name, { type: "image/png" }); } catch (e) { file = null; }
-      if (!file || !canSharePng(file) || typeof navigator.share !== "function") {
+      const shareText = "종합 참고 점수 " + res.ev.total + "점 · " + res.ev.tip + "\n\n" + APP_SHARE_LINE + "\n" + PLAY_STORE_URL;
+      if (!hasNativeFileShare() && !kakaoShareReady() && (!file || !canSharePng(file))) {
         aiMsg("이 기기는 이미지 직접 공유가 안 돼요. [분석샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
         return;
       }
-      const shareText = "종합 참고 점수 " + res.ev.total + "점 · " + res.ev.tip;
-      let ret;
-      try {
-        ret = navigator.share({ files: [file], title: "파크골프 AI 스윙 자세 분석", text: shareText });
-      } catch (e) {
-        if (e && e.name === "AbortError") return;
-        aiMsg("공유가 안 됐어요. [분석샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
-        return;
-      }
-      Promise.resolve(ret).then(() => {
-        aiMsg("공유 시트를 열었어요. 카톡으로 보내 보세요!", "var(--key)");
-      }).catch(e => {
-        if (e && e.name === "AbortError") return;
-        aiMsg("공유가 안 됐어요. [분석샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
+      nativeSharePng(res.name, res.dataUrl, "파크골프 AI 스윙 자세 분석", shareText).then(ok => {
+        if (ok) { aiMsg("공유 시트를 열었어요. 카톡으로 보내 보세요!", "var(--key)"); return; }
+        if (!file || !canSharePng(file)) aiMsg("이 기기는 이미지 직접 공유가 안 돼요. [분석샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
+        else aiMsg("공유가 안 됐어요. [분석샷 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
       });
     });
   };
