@@ -113,23 +113,23 @@ header .sub {
 .tabs {
   position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
   width: 100%; max-width: 780px; z-index: 40;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
   background: rgba(255, 255, 255, .93);
   -webkit-backdrop-filter: saturate(160%) blur(16px);
   backdrop-filter: saturate(160%) blur(16px);
   border-top: 1px solid var(--line);
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -6px 22px rgba(7, 49, 32, .09);
-  padding: 7px 6px calc(env(safe-area-inset-bottom, 0px) + 8px);
+  padding: 7px 3px calc(env(safe-area-inset-bottom, 0px) + 8px);
 }
 .tab {
-  position: relative; min-height: 60px; border: 0; border-radius: 14px; background: transparent;
-  color: #7B877F; cursor: pointer; padding: 8px 0 5px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font: 800 12px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.02em;
+  position: relative; min-height: 52px; min-width: 0; border: 0; border-radius: 12px; background: transparent;
+  color: #7B877F; cursor: pointer; padding: 6px 0 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font: 800 11px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.03em;
 }
 .tab svg {
-  width: 22px; height: 22px; display: block;
+  width: 20px; height: 20px; display: block;
   stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
 }
 .tab .tab-dot {
@@ -1032,6 +1032,117 @@ details.art summary::-webkit-details-marker { display: none; }
 .cert-rank-sub { grid-column: 2 / 3; font-size: 10.5px; color: var(--quiet); font-weight: 600; }
 .cert-rank-score { grid-row: 1 / span 2; grid-column: 3; font-size: 16px; font-weight: 900; color: var(--key); white-space: nowrap; }
 .cert-rank-empty { font-size: 12px; color: var(--quiet); text-align: center; padding: 12px 4px; margin: 0; }
+
+/* ===== 🗺️ 전국 공개 주요 구장 홀별 제원 · 코스 전략 (추가 구장) ===== */
+.venue-toggle { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 9px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--gold); background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; font: 800 13px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.venue-toggle[aria-expanded="true"] { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #F8EBC4; }
+.venue-strategy { margin-top: 10px; padding: 12px 12px 10px; border-radius: 14px; background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold-line); text-align: left; }
+.venue-strategy.hidden { display: none; }
+.venue-strategy .buju-head { margin-bottom: 8px; }
+.venue-strategy .buju-play-mini { flex-wrap: wrap; }
+.venue-strategy .buju-play-mini .mini-link { flex: 1 1 30%; }
+.venue-strategy .source a { color: var(--key); font-weight: 800; }
+
+/* ===== 🧊 3D 게임 시점 전환 (Three.js · 2.5D 자동 fallback) ===== */
+.game-view-row { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.game-view-lbl { font-size: 11px; font-weight: 800; color: var(--gold-ink); white-space: nowrap; }
+.game-view-seg { flex: 1; display: flex; border-radius: 12px; border: 1.5px solid var(--gold); overflow: hidden; background: #fff; }
+.game-view-btn { flex: 1; min-height: 40px; border: 0; background: transparent; color: #4E3800; font: 800 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; padding: 0 6px; }
+.game-view-btn + .game-view-btn { border-left: 1.5px solid var(--gold-line); }
+.game-view-btn.active { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #F8EBC4; }
+#game3dCanvas { display: none; width: 100%; height: auto; aspect-ratio: 720 / 1000; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: #0A2E1F; }
+.game-stage.mode3d #gameCanvas { display: none; }
+.game-stage.mode3d #game3dCanvas { display: block; }
+.game-stage.mode3d #gamePower { z-index: 5; }
+.game3d-badge { position: absolute; left: 10px; top: 10px; z-index: 4; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #073120; background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); border: 1px solid var(--gold); pointer-events: none; }
+.game3d-badge.hidden { display: none; }
+.game-3d-note { margin: 8px 2px 0; padding: 8px 10px; border-radius: 11px; background: var(--slate-tint); border: 1px solid var(--slate-line); font-size: 11.5px; font-weight: 700; color: var(--key-deep); line-height: 1.45; }
+.game-3d-note.hidden { display: none; }
+.game-3d-note.warn { color: #7A1E12; background: #FFF1EC; border-color: #F0B9AC; }
+
+/* ===== 🛠️ 통합 관리자 대시보드 (소통 > 🔒 관리자) ===== */
+.adm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.adm-head h3 { margin: 0; }
+.adm-updated { font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.adm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 8px 0 10px; }
+.adm-tab { min-height: 40px; border-radius: 10px; border: 1.5px solid var(--gold-line); background: #fff; color: var(--key-deep); font: 800 11.5px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; padding: 0 3px; }
+.adm-tab.active { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; border-color: var(--key); }
+.adm-pane.hidden { display: none; }
+.adm-pane-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; color: var(--key-deep); margin: 2px 0 7px; }
+.adm-pane-h .mini-link { min-height: 34px; margin: 0; padding: 0 10px; }
+.adm-item { padding: 11px 12px; border-radius: 13px; background: var(--cream); border: 1px solid #F0EBDD; }
+.adm-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.adm-item-title { font-size: 13px; font-weight: 800; color: var(--key-deep); margin: 2px 0; word-break: break-word; }
+.adm-item-body { font-size: 12.5px; color: var(--text); margin: 4px 0 0; line-height: 1.5; word-break: break-word; }
+.adm-item-meta { font-size: 11px; color: var(--quiet); font-weight: 600; margin-top: 4px; }
+.adm-item-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
+.adm-del-btn { min-height: 40px; border-radius: 10px; border: 1px solid #F0B9AC; background: #FFF1EC; color: #9B2C1B; font: 800 12px/1 Pretendard, system-ui, sans-serif; padding: 0 12px; cursor: pointer; }
+.adm-del-btn:disabled { opacity: .5; }
+.adm-note { margin-top: 8px; padding: 8px 10px; border-radius: 11px; background: var(--gold-tint); border: 1px solid var(--gold-line); font-size: 11px; font-weight: 700; color: #4E3800; line-height: 1.45; }
+.adm-empty { font-size: 12px; color: var(--quiet); text-align: center; padding: 10px 4px; margin: 0; }
+.adm-rank-row { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; column-gap: 7px; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 7px 9px; }
+.adm-rank-no { font-size: 13px; font-weight: 900; color: var(--gold-ink); text-align: center; }
+.adm-rank-name { font-size: 12.5px; font-weight: 800; color: var(--key-deep); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-rank-sub { grid-column: 2; font-size: 10.5px; color: var(--quiet); font-weight: 600; }
+.adm-rank-score { grid-row: 1 / span 2; grid-column: 3; font-size: 14px; font-weight: 900; color: var(--key); white-space: nowrap; }
+
+/* ===== 🧭 7탭 하단 내비게이션 보조 ===== */
+.tab span { white-space: nowrap; }
+
+/* ===== 🧊 3D 게임 상단 HUD · 하단 샷 조작 UI (KHS_LAB 딥에메랄드·골드·크림·테라코타) ===== */
+.game-stage.mode3d .game-power { display: none; }
+.game-stage.mode3d .game-toast { top: 92px; }
+.g3-hud { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.g3-hud.hidden { display: none; }
+.g3-hud-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.g3-badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.1; color: #073120; background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); border: 1px solid var(--gold); white-space: nowrap; box-shadow: 0 2px 6px rgba(7, 49, 32, .18); }
+.g3-badge-wide { background: rgba(11, 61, 46, .88); color: #F8F4E8; border-color: rgba(212, 175, 55, .85); }
+.g3-hud-btn { pointer-events: auto; margin-left: auto; min-height: 32px; padding: 0 9px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(11, 61, 46, .88); color: #F8F4E8; font: 800 10.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.g3-hud-btn.active { background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; }
+.g3-hud-btn + .g3-hud-btn { margin-left: 0; }
+#game3dCoursePanel { position: absolute; left: 8px; right: 8px; top: 86px; z-index: 6; max-height: 66%; overflow: auto; padding: 10px 11px 9px; border-radius: 14px; background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold); box-shadow: 0 10px 24px rgba(7, 49, 32, .35); text-align: left; }
+#game3dCoursePanel.hidden { display: none; }
+.g3cp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.g3cp-title { font-size: 12px; font-weight: 800; color: var(--key-deep); }
+.g3cp-close { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--gold-line); background: #fff; color: var(--key-deep); font-weight: 800; cursor: pointer; }
+.g3cp-sub { margin: 4px 0 6px; font-size: 11px; font-weight: 700; color: var(--gold-ink); }
+.g3cp-tbl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.g3cp-row { display: flex; align-items: center; border-radius: 7px; background: #fff; border: 1px dashed var(--gold-line); padding: 3px 6px; font-size: 10.5px; font-weight: 700; color: var(--text); gap: 4px; }
+.g3cp-row .g3cp-h { font-weight: 800; color: var(--gold-ink); }
+.g3cp-row.cur { border-style: solid; border-color: var(--gold); background: #FFF6DA; }
+.g3cp-tips { margin-top: 7px; }
+.g3cp-tip { margin: 3px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--text); }
+.g3-controls { margin: 9px 0 0; padding: 10px 10px 9px; border-radius: 14px; background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold-line); }
+.g3-controls.hidden { display: none; }
+.g3-power-wrap { margin-bottom: 10px; }
+.g3-power-lbl { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 800; color: var(--gold-ink); margin-bottom: 5px; }
+.g3-power-lbl b { color: var(--key-deep); }
+.g3-power-bar { position: relative; height: 16px; border-radius: 999px; background: #E9E1CB; border: 1px solid var(--gold); }
+.g3-power-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0B3D2E 0%, #14543D 45%, #D4AF37 100%); }
+.g3-power-marker { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #C2452D; box-shadow: 0 0 0 1.5px #F8F4E8; left: 100%; }
+.g3-power-marker-lbl { position: absolute; right: 2px; top: -19px; font-size: 10px; font-weight: 800; color: #A84A2E; white-space: nowrap; }
+.g3-btn-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 7px; align-items: stretch; }
+.g3-aim-btn { min-height: 58px; border-radius: 14px; border: 1.5px solid var(--gold); background: #fff; color: #0B3D2E; font: 900 18px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.g3-aim-btn:active { background: #F1E9D2; }
+.g3-shot-btn { min-height: 58px; border-radius: 16px; border: 2px solid var(--gold); background: linear-gradient(160deg, #14543D 0%, #0B3D2E 62%, #072A1F 100%); color: #F8F4E8; font: 900 16px/1.05 Pretendard, system-ui, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: 0 4px 12px rgba(7, 49, 32, .25); touch-action: none; }
+.g3-shot-btn small { font-size: 10px; font-weight: 700; color: #E8CE7A; letter-spacing: -0.01em; }
+.g3-shot-btn:active { transform: scale(0.98); background: linear-gradient(160deg, #0B3D2E 0%, #072A1F 100%); }
+.g3-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.g3-toggle-btn { min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--gold); background: #fff; color: #0B3D2E; font: 800 12px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.g3-toggle-btn.active { background: linear-gradient(155deg, #0B3D2E 0%, #14543D 70%); color: #F8F4E8; }
+.g3-legend { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; color: var(--quiet); }
+.g3-legend.hidden { display: none; }
+.g3-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 2px; }
+.g3-legend .hi { background: #C2452D; }
+.g3-legend .mid { background: #D4AF37; }
+.g3-legend .lo { background: #3E7C8C; }
+
+/* ===== HC-2 HUD 보정: 3D 모드 음소거 버튼 위치 · 파워 라벨 정렬 ===== */
+.game-stage.mode3d .game-mute { top: auto; bottom: 10px; right: 10px; width: 36px; height: 36px; font-size: 15px; }
+.g3-power-lbl { gap: 5px; }
+.g3-power-lbl .g3-marker-lbl { margin-left: auto; color: #A84A2E; font-weight: 800; white-space: nowrap; }
+.g3-power-lbl #g3PowerTxt { min-width: 32px; text-align: right; }
+.g3-hud-btn { font: 800 10px/1 Pretendard, system-ui, sans-serif; min-height: 30px; padding: 0 8px; }
 </style>
 </head>
 <body>
@@ -1065,6 +1176,14 @@ details.art summary::-webkit-details-marker { display: none; }
     <button class="tab" data-tab="analysis" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.8v3.2M12 19v3.2M1.8 12h3.2M19 12h3.2"/></svg>
       <span>분석</span><i class="tab-dot" aria-hidden="true"></i>
+    </button>
+    <button class="tab" data-tab="game" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5C5 8 6.2 7 7.7 7h8.6C17.8 7 19 8 19 9.5v4.2c0 1.5-1.2 2.6-2.7 2.6-.9 0-1.6-.4-2.2-1.1l-.6-.7h-3l-.6.7c-.6.7-1.3 1.1-2.2 1.1C6.2 16.3 5 15.2 5 13.7V9.5z"/><path d="M8.5 9.6v3.4M6.8 11.3h3.4"/><circle cx="15.2" cy="10.6" r=".7"/><circle cx="16.8" cy="12.2" r=".7"/></svg>
+      <span>게임</span><i class="tab-dot" aria-hidden="true"></i>
+    </button>
+    <button class="tab" data-tab="cert" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="13" height="15" rx="1.6"/><path d="M15.5 4.5V8H19"/><path d="M9 12h6M9 15.5h4"/></svg>
+      <span>자격증</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
     <button class="tab" data-tab="info" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></svg>
@@ -1299,13 +1418,12 @@ details.art summary::-webkit-details-marker { display: none; }
     </div>
   </section>
 
-  <!-- TAB: ANALYSIS (AI 자세 분석 · 코스 공략 라인 · 안전·쇼츠 · 게임) -->
+  <!-- TAB: ANALYSIS (AI 자세 분석 · 코스 공략 라인 · 안전·쇼츠) -->
   <section id="panel-analysis" class="hidden">
-    <div class="subtabs subtabs-4" id="analysisSubChips" role="tablist" aria-label="분석 메뉴">
+    <div class="subtabs subtabs-3" id="analysisSubChips" role="tablist" aria-label="분석 메뉴">
       <button class="subtab active" data-anmode="ai" type="button" role="tab" aria-selected="true">AI 자세 분석</button>
       <button class="subtab" data-anmode="cg" type="button" role="tab" aria-selected="false">코스 공략 라인</button>
       <button class="subtab" data-anmode="strategy" type="button" role="tab" aria-selected="false">안전 · 쇼츠</button>
-      <button class="subtab" data-anmode="game" type="button" role="tab" aria-selected="false">🎮 게임</button>
     </div>
 
     <div id="analysisAiBox">
@@ -1506,22 +1624,65 @@ details.art summary::-webkit-details-marker { display: none; }
     </div>
     </div>
 
-    <div id="analysisGameBox" class="hidden">
+
+  </section>
+
+  <!-- TAB: GAME — 🎮 3D/2.5D 파크골프 미니게임 (독립 탭) -->
+  <section id="panel-game" class="hidden">
+    <div id="analysisGameBox">
     <div class="card cg-card game-card" id="gameCard">
       <div class="cg-head">
-        <div class="cg-kicker">PARKGOLF SLINGSHOT · MOKPO BUJUSAN</div>
+        <div class="cg-kicker">PARKGOLF SLINGSHOT · 전국 6개 구장 22코스</div>
         <h2 class="cg-title">🎮 파크골프 미니게임</h2>
-        <p class="cg-sub">공을 손가락으로 <b>뒤로 당겼다 놓아</b> 슬링샷처럼 샷을 날려 보세요! <b>목포 부주산국제 파크골프장</b> 실제 9홀 거리·파로 9홀을 완주합니다.</p>
+        <p class="cg-sub">공을 손가락으로 <b>뒤로 당겼다 놓아</b> 슬링샷처럼 샷을 날려 보세요! <b>목포 부주산국제·구미 고아·밀양·이천 장호원·광주 북구·세종 금강</b> 공개 9홀 거리·파로 9홀을 완주합니다. 위에서 <b>2.5D 위에서 ↔ 3D 뒤에서</b> 시점을 바꿀 수 있어요.</p>
       </div>
       <div class="game-course-row">
         <label class="field-lbl" for="gameCourseSel">코스 선택</label>
         <div class="sel-wrap">
           <select class="search sel" id="gameCourseSel" aria-label="게임 코스 선택">
-            <option value="A">부주산 A코스 · 9홀 · 608m · Par 33</option>
-            <option value="B">부주산 B코스 · 9홀 · 593m · Par 33</option>
-            <option value="C">부주산 C코스 · 9홀 · 558m · Par 33</option>
+            <optgroup label="목포 부주산국제 파크골프장 (27홀)">
+              <option value="A">부주산 A코스 · 9홀 · 608m · Par 33</option>
+              <option value="B">부주산 B코스 · 9홀 · 593m · Par 33</option>
+              <option value="C">부주산 C코스 · 9홀 · 558m · Par 33</option>
+            </optgroup>
+            <optgroup label="구미 고아 파크골프장 (36홀 · 경북)">
+              <option value="goa_A">구미 고아 A코스 · 605m · Par 33</option>
+              <option value="goa_B">구미 고아 B코스 · 690m · Par 33</option>
+              <option value="goa_C">구미 고아 C코스 · 665m · Par 33</option>
+              <option value="goa_D">구미 고아 D코스 · 670m · Par 33</option>
+            </optgroup>
+            <optgroup label="밀양 파크골프장 (45홀 · 경남)">
+              <option value="my_A">밀양 A코스 · 632m · Par 33</option>
+              <option value="my_B">밀양 B코스 · 655m · Par 33</option>
+              <option value="my_C">밀양 C코스 · 573m · Par 33</option>
+              <option value="my_D">밀양 D코스 · 607m · Par 33</option>
+              <option value="my_E">밀양 E코스 · 585m · Par 33</option>
+            </optgroup>
+            <optgroup label="이천 장호원 파크골프장 (18홀 · 경기)">
+              <option value="jhw_A">이천 장호원 A코스 · 644m · Par 33</option>
+              <option value="jhw_B">이천 장호원 B코스 · 606m · Par 33</option>
+            </optgroup>
+            <optgroup label="광주 북구 파크골프장 (36홀 · 광주)">
+              <option value="gj_A">광주 북구 A코스 · 595m · Par 33</option>
+              <option value="gj_B">광주 북구 B코스 · 645m · Par 33</option>
+              <option value="gj_C">광주 북구 C코스 · 650m · Par 33</option>
+              <option value="gj_D">광주 북구 D코스 · 600m · Par 33</option>
+            </optgroup>
+            <optgroup label="세종 금강 파크골프장 (36홀 · 세종)">
+              <option value="sj_A">세종 금강 A코스 · 594m · Par 33</option>
+              <option value="sj_B">세종 금강 B코스 · 728m · Par 33</option>
+              <option value="sj_C">세종 금강 C코스 · 662m · Par 33</option>
+              <option value="sj_D">세종 금강 D코스 · 578m · Par 33</option>
+            </optgroup>
           </select>
           <span class="sel-arrow" aria-hidden="true">▼</span>
+        </div>
+      </div>
+      <div class="game-view-row" id="gameViewRow">
+        <span class="game-view-lbl">🎥 시점</span>
+        <div class="game-view-seg" role="group" aria-label="게임 시점 전환">
+          <button class="game-view-btn active" id="gameView2dBtn" type="button" aria-pressed="true">2.5D 위에서</button>
+          <button class="game-view-btn" id="gameView3dBtn" type="button" aria-pressed="false">3D 뒤에서</button>
         </div>
       </div>
       <div class="game-hud" id="gameHud">
@@ -1533,12 +1694,44 @@ details.art summary::-webkit-details-marker { display: none; }
       </div>
       <div class="game-stage" id="gameStage">
         <canvas id="gameCanvas" width="720" height="1000" aria-label="파크골프 미니게임 코스 맵"></canvas>
+        <canvas id="game3dCanvas" width="720" height="1000" aria-label="3D 파크골프 게임 화면"></canvas>
+        <div class="g3-hud hidden" id="game3dHud">
+          <div class="g3-hud-row">
+            <span class="g3-badge" id="g3Hole">1번 홀 · 파3</span>
+            <span class="g3-badge" id="g3Score">0타 · 합계 E</span>
+            <button class="g3-hud-btn" id="g3CourseBtn" type="button" aria-expanded="false">📋 코스 보기</button>
+          </div>
+          <div class="g3-hud-row">
+            <span class="g3-badge g3-badge-wide" id="g3Dist">홀까지 0.0m · 평지 · 페어웨이</span>
+            <button class="g3-hud-btn" id="g3MapBtn" type="button" aria-label="코스맵 2.5D 전환">🗺 코스맵(2.5D 전환)</button>
+          </div>
+        </div>
+        <div id="game3dCoursePanel" class="hidden" role="region" aria-label="코스 보기"></div>
         <div class="game-toast hidden" id="gameToast" role="status" aria-live="polite"></div>
         <div class="game-power hidden" id="gamePower" aria-hidden="true"><div class="game-power-fill" id="gamePowerFill"></div></div>
         <button class="game-mute" id="gameMuteBtn" type="button" aria-label="효과음 음소거" title="효과음 켜기/끄기">🔊</button>
       </div>
+      <p class="game-3d-note hidden" id="game3dNote" role="status" aria-live="polite"></p>
+      <div class="g3-controls hidden" id="game3dControls">
+        <div class="g3-power-wrap">
+          <div class="g3-power-lbl"><span>파워 <b id="g3AimTxt">조준 0°</b></span><span class="g3-marker-lbl" id="g3PowerMarkerLbl">홀까지 0.0m</span><span id="g3PowerTxt">0%</span></div>
+          <div class="g3-power-bar" aria-hidden="true">
+            <div class="g3-power-fill" id="g3PowerFill"></div>
+            <div class="g3-power-marker" id="g3PowerMarker"></div>
+          </div>
+        </div>
+        <div class="g3-btn-row">
+          <button class="g3-aim-btn" id="g3AimLeftBtn" type="button" aria-label="왼쪽으로 조준">◀</button>
+          <button class="g3-shot-btn" id="g3ShotBtn" type="button">샷<small>누르고 있다가 떼기</small></button>
+          <button class="g3-aim-btn" id="g3AimRightBtn" type="button" aria-label="오른쪽으로 조준">▶</button>
+        </div>
+        <div class="g3-toggle-row">
+          <button class="g3-toggle-btn" id="g3GridBtn" type="button" aria-pressed="false">🧭 격자 켜기</button>
+          <span class="g3-legend hidden" id="g3GridLegend"><i class="hi"></i>높음 <i class="mid"></i>평지 <i class="lo"></i>낮음</span>
+        </div>
+      </div>
       <div class="game-edu" id="gameEdu"><span class="game-edu-tag">📖 용어·규칙</span><b id="gameEduTitle">티샷 · 티잉 그라운드</b><span id="gameEduText"> — 티 위에 공을 올려놓고 치는 첫 샷! 먼저 치는 사람을 '오너'라고 해요.</span></div>
-      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)</p>
+      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 공 뒤를 따라가는 카메라로 3D 코스를 보고, 화면을 아래로 당겼다 놓아 샷을 날려요.</p>
       <div class="game-actions" id="gameMainActions">
         <button class="btn primary" id="gameRetryBtn" type="button">↺ 다시 치기</button>
         <button class="btn gold" id="gameNextBtn" type="button" disabled>다음 홀 ▶</button>
@@ -1570,14 +1763,13 @@ details.art summary::-webkit-details-marker { display: none; }
 
   <!-- TAB: INFO (소개·자격증 · 용품 · 규칙·용어 · 자격증 대비) -->
   <section id="panel-info" class="hidden">
-    <div class="subtabs subtabs-6 subtabs-7" id="infoSubChips" role="tablist" aria-label="소개 메뉴">
-      <button class="subtab active" data-inmode="intro" type="button" role="tab" aria-selected="true">소개 · 자격증</button>
+    <div class="subtabs subtabs-6" id="infoSubChips" role="tablist" aria-label="소개 메뉴">
+      <button class="subtab active" data-inmode="intro" type="button" role="tab" aria-selected="true">소개</button>
       <button class="subtab" data-inmode="gear" type="button" role="tab" aria-selected="false">용품</button>
       <button class="subtab" data-inmode="rules" type="button" role="tab" aria-selected="false">규칙 · 용어</button>
       <button class="subtab" data-inmode="community" type="button" role="tab" aria-selected="false">소통</button>
       <button class="subtab" data-inmode="news" type="button" role="tab" aria-selected="false">뉴스</button>
       <button class="subtab" data-inmode="guide" type="button" role="tab" aria-selected="false">이용 가이드</button>
-      <button class="subtab" data-inmode="cert" type="button" role="tab" aria-selected="false">📚 자격증 대비</button>
     </div>
 
     <div id="infoIntroBox">
@@ -1598,16 +1790,6 @@ details.art summary::-webkit-details-marker { display: none; }
       </div>
     </div>
 
-    <div class="card">
-      <h2 class="card-h">지도자 · 심판 자격증 안내</h2>
-      <p class="bullet"><b>공통 응시자격</b> 당해연도 대한파크골프협회 회원 + <b>회원등록 이력 1년 이상</b> 경과.</p>
-      <p class="bullet"><b>2급 지도자</b> 공통 응시자격 충족자.</p>
-      <p class="bullet"><b>1급 지도자</b> 공통 자격 + ① 2급 지도자 취득 후 1년+ ② 스포츠지도사(모든 종목) 취득 후 1년+ ③ 체육계열 전문학사 이상 졸업(예정) ④ 대학 파크골프 2학점+ 이수·추천 ⑤ 대학 파크골프 지도교수 ⑥ 이사회 인정.</p>
-      <p class="bullet"><b>3급 심판</b> 공통 자격 + ① 1급 지도자 취득 후 2년+(보수교육 이수) ② 파크골프 종목 스포츠지도사 취득 후 2년+.</p>
-      <p class="bullet"><b>2급 심판</b> 공통 자격 + ① 3급 심판 취득 후 3년+ ② 전국대회·자격검정 등 인정 심판 활동 <b>총 4회 이상</b>.</p>
-      <a class="link-btn" href="https://www.kpga7330.com/park-golf/certification" target="_blank" rel="noopener">협회 자격증 안내 원문 보기</a>
-    </div>
-    <p class="source">자료 출처: (사)대한파크골프협회 공식 홈페이지(kpga7330.com) 소개·자격증 안내<br>세부 제출서류·검정일정은 당해 자격검정 시행 공고를 꼭 확인하세요.</p>
     </div>
 
     <div id="infoGearBox" class="hidden">
@@ -1735,9 +1917,37 @@ details.art summary::-webkit-details-marker { display: none; }
         <div id="commAdminMsg" class="live-msg hidden"></div>
       </div>
       <div id="commAdminBox" class="comm-admin-box hidden">
-        <h3>🕒 승인 대기 영상</h3>
-        <div class="live-feed" id="commPendingList"></div>
-        <div id="commAdminActionMsg" class="live-msg hidden"></div>
+        <div class="adm-head">
+          <h3>🛠️ 통합 관리자 대시보드</h3>
+          <span class="adm-updated" id="admUpdated"></span>
+        </div>
+        <div class="adm-tabs" id="admTabs" role="tablist" aria-label="관리자 대시보드 탭">
+          <button class="adm-tab active" type="button" role="tab" aria-selected="true" data-admtab="pending">🎥 영상·글 승인</button>
+          <button class="adm-tab" type="button" role="tab" aria-selected="false" data-admtab="reviews">💬 한줄평 관리</button>
+          <button class="adm-tab" type="button" role="tab" aria-selected="false" data-admtab="rooms">🏆 대회방·랭킹</button>
+        </div>
+
+        <div class="adm-pane" id="admPanePending" data-admpane="pending">
+          <div class="adm-pane-h"><span>🕒 승인 대기 스윙 영상</span></div>
+          <div class="live-feed" id="commPendingList"></div>
+          <div id="commAdminActionMsg" class="live-msg hidden"></div>
+        </div>
+
+        <div class="adm-pane hidden" id="admPaneReviews" data-admpane="reviews">
+          <div class="adm-pane-h"><span>💬 구장 한줄평 최근 30건</span><button class="mini-link" id="admReviewsRefresh" type="button">새로고침</button></div>
+          <div class="live-feed" id="admReviewsList"></div>
+          <div id="admReviewsMsg" class="live-msg hidden"></div>
+        </div>
+
+        <div class="adm-pane hidden" id="admPaneRooms" data-admpane="rooms">
+          <div class="adm-pane-h"><span>🏆 대회방 최근 20개</span><button class="mini-link" id="admRoomsRefresh" type="button">새로고침</button></div>
+          <div class="live-feed" id="admRoomsList"></div>
+          <div class="adm-pane-h" style="margin-top:10px;"><span>🥇 QUIZ01 자격증 랭킹 상위 20명</span></div>
+          <div class="live-feed" id="admRankList"></div>
+          <div class="adm-note" id="admRoomsNote">대회방·랭킹은 여기서 <b>조회만</b> 할 수 있어요. 삭제 권한이 없으면 <b>Supabase 콘솔에서 삭제 가능</b>해요.</div>
+          <div id="admRoomsMsg" class="live-msg hidden"></div>
+        </div>
+
         <button class="comm-admin-open" id="commAdminHideBtn" type="button" style="margin-top:8px;">관리자 화면 닫기</button>
       </div>
     </div>
@@ -1756,7 +1966,7 @@ details.art summary::-webkit-details-marker { display: none; }
 
     <div id="infoGuideBox" class="hidden">
     <div class="card">
-      <h2 class="card-h">📖 10초 사용법 — 하단 5개 탭</h2>
+      <h2 class="card-h">📖 10초 사용법 — 하단 7개 탭</h2>
       <p class="body-p" style="margin-top:0;">어르신도 쉽게 따라 할 수 있게 큰 글씨로 정리했어요. 하나씩 눌러 보세요.</p>
       <div class="guide-list" id="guideTabList">
         <div class="guide-item">
@@ -1784,14 +1994,28 @@ details.art summary::-webkit-details-marker { display: none; }
           <span class="guide-num">4</span>
           <div>
             <h3 class="guide-t">분석 — 내 스윙과 안전 쇼츠</h3>
-            <p class="guide-d">「AI 자세 분석」으로 스윙 사진·영상을 체크하고, 「코스 공략 라인」으로 공략선을 그려 보세요. 「안전 · 쇼츠」에서 1분 파크골프 안전교실 쇼츠를, 「게임」에서 부주산 코스 슬링샷 미니게임을 즐길 수 있어요.</p>
+            <p class="guide-d">「AI 자세 분석」으로 스윙 사진·영상을 체크하고, 「코스 공략 라인」으로 공략선을 그려 보세요. 「안전 · 쇼츠」에서 1분 파크골프 안전교실 쇼츠를 바로 볼 수 있어요.</p>
           </div>
         </div>
         <div class="guide-item">
           <span class="guide-num">5</span>
           <div>
+            <h3 class="guide-t">게임 — 3D 뒤에서·2.5D 위에서</h3>
+            <p class="guide-d">「게임」 탭에서 바로 3D 파크골프를 즐겨요. 「3D 뒤에서」는 ◀ ▶ 조준과 샷 버튼(누르고 있다가 떼기), 경사 격자로 코스를 읽어요. 상단 「코스맵(2.5D 전환)」으로 탑뷰도 볼 수 있어요.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">6</span>
+          <div>
+            <h3 class="guide-t">자격증 — 문제은행·기록 &amp; 랭킹·자격증 안내</h3>
+            <p class="guide-d">「문제은행」에서 OX·단답형·구술 59문항을 풀고, 「기록 &amp; 랭킹」에서 내 점수와 전국 랭킹을 확인하세요. 「자격증 안내」에서 지도자·심판 응시 정보를 볼 수 있어요.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">7</span>
+          <div>
             <h3 class="guide-t">소개 — 규칙·용품·뉴스·소통</h3>
-            <p class="guide-d">「규칙 · 용어」에서 경기 규칙을, 「용품」에서 공인 업체를 확인하세요. 「뉴스」에서 최신 파크골프 기사를, 「소통」에서 동호회·클럽과 나눌 수 있고, 「자격증 대비」에서 지도자·심판 문제도 풀어 볼 수 있어요.</p>
+            <p class="guide-d">「규칙 · 용어」에서 경기 규칙을, 「용품」에서 공인 업체를 확인하세요. 「뉴스」에서 최신 파크골프 기사를, 「소통」에서 동호회·클럽과 나눌 수 있어요.</p>
           </div>
         </div>
       </div>
@@ -1813,8 +2037,18 @@ details.art summary::-webkit-details-marker { display: none; }
     </div>
     </div>
 
-    <div id="infoCertBox" class="hidden">
-    <div class="card cert-card" id="certCard">
+
+  </section>
+
+  <!-- TAB: CERT — 📚 자격증 (문제은행 · 기록 & 랭킹 · 자격증 안내) -->
+  <section id="panel-cert" class="hidden">
+    <div class="subtabs subtabs-3" id="certSubChips" role="tablist" aria-label="자격증 메뉴">
+      <button class="subtab active" data-cemode="bank" type="button" role="tab" aria-selected="true">문제은행</button>
+      <button class="subtab" data-cemode="rank" type="button" role="tab" aria-selected="false">기록 &amp; 랭킹</button>
+      <button class="subtab" data-cemode="guide" type="button" role="tab" aria-selected="false">자격증 안내</button>
+    </div>
+    <div id="certBankBox">
+<div class="card cert-card" id="certCard">
       <div class="cg-head">
         <div class="cg-kicker">KPGA CERTIFICATION PREP</div>
         <h2 class="cg-title">📚 자격증 대비 문제은행</h2>
@@ -1908,8 +2142,11 @@ details.art summary::-webkit-details-marker { display: none; }
       </div>
 
       <p class="source">대한파크골프협회 파크골프 경기규칙(개정 2024.02.05.) · 경기용구·설치물·파크골프장 공인 및 검정규정(개정 2025.03.20.) · 자격증 안내(kpga7330.com) 기반의 학습용 문제은행이에요.<br>실제 시험 공고와 당해 연도 규정이 우선이니 응시 전 협회 최신 공지를 꼭 확인하세요.</p>
-
-      <div class="cert-rank-section" id="certRankSection">
+    </div>
+    </div>
+    <div id="certRankBox" class="hidden">
+    <div class="card cert-card" id="certRankCard">
+<div class="cert-rank-section" id="certRankSection">
         <h3 class="cert-rank-title">🏆 기록 &amp; 랭킹</h3>
         <div class="cert-myrec" id="certMyRec">
           <div class="cert-rec-item"><span>최고 점수</span><b id="certBestScore">-</b></div>
@@ -1942,6 +2179,21 @@ details.art summary::-webkit-details-marker { display: none; }
         <div class="cert-rank-list" id="certRankList"></div>
         <p class="source">전국 랭킹은 닉네임·점수만 실시간 서버에 공개 저장돼요. 서버에 연결할 수 없을 때는 내 기기의 TOP 10으로 자동 전환돼요.</p>
       </div>
+    </div>
+    </div>
+    <div id="certGuideBox" class="hidden">
+    <div class="card cert-card" id="certGuideCard">
+      <div class="cg-kicker">KPGA CERTIFICATION GUIDE</div>
+      <h2 class="card-h" style="margin-top:6px;">📚 자격증 안내 — 지도자 · 심판 응시 정보</h2>
+
+      <p class="bullet"><b>공통 응시자격</b> 당해연도 대한파크골프협회 회원 + <b>회원등록 이력 1년 이상</b> 경과.</p>
+      <p class="bullet"><b>2급 지도자</b> 공통 응시자격 충족자.</p>
+      <p class="bullet"><b>1급 지도자</b> 공통 자격 + ① 2급 지도자 취득 후 1년+ ② 스포츠지도사(모든 종목) 취득 후 1년+ ③ 체육계열 전문학사 이상 졸업(예정) ④ 대학 파크골프 2학점+ 이수·추천 ⑤ 대학 파크골프 지도교수 ⑥ 이사회 인정.</p>
+      <p class="bullet"><b>3급 심판</b> 공통 자격 + ① 1급 지도자 취득 후 2년+(보수교육 이수) ② 파크골프 종목 스포츠지도사 취득 후 2년+.</p>
+      <p class="bullet"><b>2급 심판</b> 공통 자격 + ① 3급 심판 취득 후 3년+ ② 전국대회·자격검정 등 인정 심판 활동 <b>총 4회 이상</b>.</p>
+      <a class="link-btn" href="https://www.kpga7330.com/park-golf/certification" target="_blank" rel="noopener">협회 자격증 안내 원문 보기</a>
+    </div>
+    <p class="source">자료 출처: (사)대한파크골프협회 공식 홈페이지(kpga7330.com) 소개·자격증 안내<br>세부 제출서류·검정일정은 당해 자격검정 시행 공고를 꼭 확인하세요.</p>
     </div>
     </div>
   </section>
@@ -2421,6 +2673,212 @@ const BUJU_STRATEGY_HTML = `
     <p class="source">자료: 파크골프 안내소(golfrail.com) 부주산국제 파크골프장 코스 안내 (2026-12-23 확인)<br>거리·파·운영시간·요금은 현장 운영에 따라 달라질 수 있으니 방문 전 구장에 확인하세요.</p>
   </div>`;
 
+// 🗺️ 전국 공개 주요 구장 홀별 제원 · 코스 전략 (공개 안내 자료의 숫자만 수록)
+// 자료: 파크골프 안내소(golfrail.com) 각 구장 코스 안내 페이지 · 2026-12-23 확인
+// 원칙: 확인한 홀별 거리·파·운영시간·요금·전화만 수록. 추측·허구 수치 없음.
+const PG_VENUES = [
+  {
+    key: "goa",
+    match: /고아파크골프장/,
+    name: "구미 고아 파크골프장",
+    short: "구미 고아",
+    region: "경북",
+    holes: 36,
+    addr: "경상북도 구미시 고아읍 예강리 695-1",
+    phone: "054-480-4924",
+    tel: "0544804924",
+    hours: "08:30 ~ 17:30",
+    closed: "",
+    fee: "무료",
+    kicker: "GOA PARK GOLF · GUMI",
+    sourceUrl: "https://golfrail.com/gyeongbuk-gumi-goa-park-golf-course/",
+    checked: "2026-12-23 확인",
+    note: "구미시청 공식 시설현황 주소는 경북 구미시 고아읍 예강리 234-2예요. 관외 주민은 사전예약 원칙이라 방문 전 전화 확인을 권해요.",
+    courses: {
+      A: { total: 605, par: 33, holes: [[55, 3], [70, 4], [40, 3], [70, 4], [45, 3], [70, 4], [65, 3], [80, 4], [110, 5]] },
+      B: { total: 690, par: 33, holes: [[60, 3], [75, 4], [75, 4], [55, 3], [90, 4], [50, 3], [130, 5], [70, 3], [85, 4]] },
+      C: { total: 665, par: 33, holes: [[50, 3], [55, 3], [85, 4], [95, 4], [55, 3], [70, 4], [60, 3], [75, 4], [120, 5]] },
+      D: { total: 670, par: 33, holes: [[50, 3], [75, 4], [70, 4], [60, 3], [75, 4], [75, 4], [55, 3], [60, 3], [150, 5]] }
+    },
+    tips: [
+      "🏞️ <b>낙동강변 36홀</b> — A·B·C·D 4개 코스(각 9홀 · Par 33) · 총 2,630m · Par 132.",
+      "📏 <b>코스별 거리</b> — A 605m(가장 짧음) · B 690m(가장 김) · C 665m · D 670m. 홀 거리에 맞춰 스윙 강도를 조절하세요.",
+      "🏆 <b>승부홀</b> — <b>D9 150m</b> · <b>B7 130m</b> · <b>C9 120m</b> · <b>A9 110m</b> (모두 Par 5). 롱홀은 방향을 먼저 보고 분할 공략!"
+    ]
+  },
+  {
+    key: "my",
+    match: /밀양파크골프장/,
+    name: "밀양 파크골프장",
+    short: "밀양",
+    region: "경남",
+    holes: 45,
+    addr: "경상남도 밀양시 삼문동 631 (도로명 삼문강변로 213)",
+    phone: "055-359-4638",
+    tel: "0553594638",
+    hours: "06:30 ~ 19:00",
+    closed: "매주 월요일",
+    fee: "관내 1,000원 · 타 지역 5,000원",
+    kicker: "MILYANG PARK GOLF · GYEONGNAM",
+    sourceUrl: "https://golfrail.com/gyeongnam-milyang-park-golf-course/",
+    checked: "2026-12-23 확인",
+    note: "예약은 온라인으로 안내돼 있어요(밀양시시설관리공단 운영).",
+    courses: {
+      A: { total: 632, par: 33, holes: [[55, 3], [67, 4], [75, 4], [70, 4], [58, 3], [130, 5], [70, 4], [52, 3], [55, 3]] },
+      B: { total: 655, par: 33, holes: [[75, 4], [52, 3], [56, 3], [47, 3], [132, 5], [88, 4], [74, 4], [55, 3], [76, 4]] },
+      C: { total: 573, par: 33, holes: [[67, 4], [110, 5], [65, 4], [42, 3], [43, 3], [65, 4], [57, 3], [68, 4], [56, 3]] },
+      D: { total: 607, par: 33, holes: [[75, 4], [87, 4], [41, 3], [70, 4], [102, 5], [55, 3], [59, 3], [70, 4], [48, 3]] },
+      E: { total: 585, par: 33, holes: [[61, 4], [123, 5], [43, 3], [65, 4], [48, 3], [47, 3], [70, 4], [54, 3], [74, 4]] }
+    },
+    tips: [
+      "🏞️ <b>밀양강변 45홀</b> — A~E 5개 코스(각 9홀 · Par 33) · 총 3,052m · Par 165.",
+      "📏 <b>코스별 거리</b> — B 655m(가장 김) · A 632m · D 607m · E 585m · C 573m(가장 짧음).",
+      "🏆 <b>승부홀</b> — <b>B5 132m</b> · <b>A6 130m</b> · <b>E2 123m</b> · <b>C2 110m</b> · <b>D5 102m</b> (모두 Par 5)."
+    ]
+  },
+  {
+    key: "jhw",
+    match: /장호원파크골프장/,
+    name: "이천 장호원 파크골프장",
+    short: "이천 장호원",
+    region: "경기",
+    holes: 18,
+    addr: "경기도 이천시 장호원읍 오남리 300-1",
+    phone: "031-643-0977",
+    tel: "0316430977",
+    hours: "07:00 ~ 19:00",
+    closed: "",
+    fee: "무료",
+    kicker: "JANGHOWON PARK GOLF · ICHEON",
+    sourceUrl: "https://golfrail.com/gyeonggi-janghowon-park-golf-course/",
+    checked: "2026-12-23 확인",
+    note: "청미천 파크골프장으로도 불려요. 2026년 18홀 증설 사업이 추진돼 홀 배치가 달라질 수 있으니 현장 안내판을 우선 확인하세요.",
+    courses: {
+      A: { total: 644, par: 33, holes: [[85, 4], [60, 3], [45, 3], [70, 4], [64, 3], [85, 4], [130, 5], [65, 4], [40, 3]] },
+      B: { total: 606, par: 33, holes: [[60, 3], [45, 3], [75, 4], [67, 4], [52, 3], [125, 5], [66, 4], [76, 4], [40, 3]] }
+    },
+    tips: [
+      "🏞️ <b>청미천 둔치 18홀</b> — A·B 2개 코스(각 9홀 · Par 33) · 총 1,250m · Par 66.",
+      "🏆 <b>승부홀</b> — <b>A7 130m</b> · <b>B6 125m</b> (Par 5). A는 1번 홀 85m Par 4로 시작하고, B는 40~60m 짧은 홀 뒤에 롱홀이 이어져요.",
+      "⛳ <b>짧은 홀 팁</b> — A9·B9는 40m Par 3! 큰 스윙보다 일정한 방향과 힘으로 정확하게."
+    ]
+  },
+  {
+    key: "gj",
+    match: /북구파크골프장/,
+    name: "광주 북구 파크골프장",
+    short: "광주 북구",
+    region: "광주",
+    holes: 36,
+    addr: "광주광역시 북구 연제동 730번지(북구종합운동장내)",
+    phone: "062-710-0075",
+    tel: "0627100075",
+    hours: "07:00 ~ 18:00 (계절별 변동 · 11~2월 08:00~17:00)",
+    closed: "매주 월요일 · 3~4월 잔디 보호 정기 휴장기간",
+    fee: "관내 2,000원 · 타 지역 4,000원",
+    kicker: "GWANGJU BUKGU PARK GOLF",
+    sourceUrl: "https://golfrail.com/gwangju-bukgu-park-golf-course/",
+    checked: "2026-12-23 확인",
+    note: "구장 목록의 18홀 표기는 2024년 6월 첫 개장 기준이에요. 2024년 11월 18홀을 더해 현재 36홀(A~D)로 운영해요(2026년 5월 2일 정상 운영 재개).",
+    courses: {
+      A: { total: 595, par: 33, holes: [[65, 4], [45, 3], [70, 4], [70, 4], [120, 5], [45, 3], [70, 4], [55, 3], [55, 3]] },
+      B: { total: 645, par: 33, holes: [[60, 3], [50, 3], [70, 4], [130, 5], [70, 4], [95, 4], [45, 3], [45, 3], [80, 4]] },
+      C: { total: 650, par: 33, holes: [[70, 4], [45, 3], [110, 5], [80, 4], [85, 4], [60, 3], [60, 3], [85, 4], [55, 3]] },
+      D: { total: 600, par: 33, holes: [[60, 3], [105, 5], [45, 3], [50, 3], [75, 4], [80, 4], [45, 3], [70, 4], [70, 4]] }
+    },
+    tips: [
+      "🏞️ <b>북구종합운동장 36홀</b> — A~D 4개 코스(각 9홀 · Par 33) · 총 2,490m · Par 132.",
+      "📏 <b>코스별 거리</b> — C 650m(가장 김) · B 645m · D 600m · A 595m(가장 짧음).",
+      "🏆 <b>승부홀</b> — <b>B4 130m</b> · <b>A5 120m</b> · <b>C3 110m</b> · <b>D2 105m</b> (모두 Par 5). 현장 발권 후 이용해요."
+    ]
+  },
+  {
+    key: "sj",
+    match: /^금강파크골프장$/,
+    name: "세종 금강 파크골프장",
+    short: "세종 금강",
+    region: "세종",
+    holes: 36,
+    addr: "세종특별자치시 세종동 747-212",
+    phone: "044-850-4277",
+    tel: "0448504277",
+    hours: "동절기 06:00~12:00 · 13:00~19:00 / 하절기 07:00~12:00 · 13:00~18:00",
+    closed: "매주 월요일 · 12:00~13:00 구장정비(입장 불가)",
+    fee: "3,000원",
+    kicker: "GEUMGANG PARK GOLF · SEJONG",
+    sourceUrl: "https://golfrail.com/sejong-geumgang-park-golf-course/",
+    checked: "2026-12-23 확인",
+    note: "운영기간은 5월~1월로 안내돼 있어요. 세종시민과 관외 이용 방식이 다르니 방문 전 확인하세요.",
+    courses: {
+      A: { total: 594, par: 33, holes: [[45, 3], [48, 3], [64, 4], [50, 3], [89, 4], [70, 4], [55, 3], [63, 4], [110, 5]] },
+      B: { total: 728, par: 33, holes: [[45, 3], [150, 5], [50, 3], [95, 4], [100, 4], [90, 4], [70, 4], [64, 3], [64, 3]] },
+      C: { total: 662, par: 33, holes: [[100, 4], [70, 4], [51, 3], [63, 4], [59, 3], [59, 3], [57, 3], [70, 4], [133, 5]] },
+      D: { total: 578, par: 33, holes: [[62, 4], [44, 3], [56, 3], [52, 3], [107, 5], [66, 4], [67, 4], [83, 4], [41, 3]] }
+    },
+    tips: [
+      "🏞️ <b>금강변 36홀</b> — A~D 4개 코스(각 9홀 · Par 33) · 총 2,562m · Par 132.",
+      "📏 <b>코스별 거리</b> — B 728m(가장 김) · C 662m · A 594m · D 578m(가장 짧음).",
+      "🏆 <b>승부홀</b> — <b>B2 150m</b> · <b>C9 133m</b> · <b>A9 110m</b> · <b>D5 107m</b> (모두 Par 5)."
+    ]
+  }
+];
+
+function pgVenueByCourseName(name) {
+  const nm = String(name == null ? "" : name);
+  for (let i = 0; i < PG_VENUES.length; i++) {
+    if (PG_VENUES[i].match.test(nm)) return PG_VENUES[i];
+  }
+  return null;
+}
+
+function pgVenueStrategyHtmlFor(name) {
+  // 목포 부주산은 기존 27홀 코스 전략 카드(BUJU_STRATEGY_HTML)를 그대로 사용
+  if (/부주산/.test(String(name == null ? "" : name))) return "";
+  const v = pgVenueByCourseName(name);
+  return v ? pgVenueStrategyHtml(v) : "";
+}
+
+function pgVenueTableHtml(v, cid) {
+  const c = v.courses[cid];
+  const rows = c.holes.map((h, i) => `<div class="buju-row"><span class="buju-h">${i + 1}</span><span>${h[0]}m</span><span>Par ${h[1]}</span></div>`).join("");
+  return `<div class="buju-block" data-venue-course="${v.key}:${cid}"><div class="buju-block-h"><b>${cid}코스</b><span>${c.total}m · Par ${c.par}</span></div><div class="buju-tbl"><div class="buju-row buju-head"><span class="buju-h">홀</span><span>거리</span><span>Par</span></div>${rows}<div class="buju-row buju-total"><span class="buju-h">합계</span><span>${c.total}m</span><span>Par ${c.par}</span></div></div></div>`;
+}
+
+function pgVenueStrategyHtml(v) {
+  const keys = Object.keys(v.courses);
+  const total = keys.reduce((s, k) => s + v.courses[k].total, 0);
+  const par = keys.reduce((s, k) => s + v.courses[k].par, 0);
+  const sumTxt = keys.map(k => `${k} ${v.courses[k].total}m Par ${v.courses[k].par}`).join(" / ");
+  const tables = keys.map(k => pgVenueTableHtml(v, k)).join("");
+  const tips = v.tips.map(t => `<p class="bullet">${t}</p>`).join("\n      ");
+  const mins = keys.slice(1).map(k => `<button class="mini-link" type="button" data-venue-play="${v.key}_${k}">🎮 ${k}코스 게임</button>`).join("");
+  return `
+  <button class="venue-toggle" type="button" data-venue-toggle="${v.key}" aria-expanded="false">📋 ${v.holes}홀 코스 전략</button>
+  <div class="venue-strategy hidden" data-venue-box="${v.key}">
+    <div class="buju-head">
+      <div class="buju-kicker">${v.kicker}</div>
+      <h4 class="buju-title">📍 ${v.name} ${v.holes}홀 코스 전략</h4>
+      <p class="buju-sub">${keys.join(" · ")}코스 각 9홀 · <b>총 ${total.toLocaleString()}m · Par ${par}</b><br>(${sumTxt})</p>
+    </div>
+    <div class="buju-tables">${tables}</div>
+    <div class="buju-tips">
+      <h5>실전 핵심 포인트</h5>
+      ${tips}
+      <p class="bullet">🕗 <b>이용 정보</b> — ${v.hours}${v.closed ? " · " + v.closed : ""} · ${v.fee} · 문의 <a href="tel:${v.tel}">${v.phone}</a></p>
+      <p class="bullet">ℹ️ ${v.note}</p>
+    </div>
+    <div class="buju-play-row">
+      <button class="btn gold buju-play-btn" type="button" data-venue-play="${v.key}_${keys[0]}">🎮 이 코스로 게임하기</button>
+      <div class="buju-play-mini">${mins}</div>
+    </div>
+    <p class="source">자료: 파크골프 안내소(golfrail.com) ${v.name} 코스 안내 (${v.checked}) · <a href="${v.sourceUrl}" target="_blank" rel="noopener">원문 보기</a><br>거리·파·운영시간·요금은 현장 운영에 따라 달라질 수 있으니 방문 전 구장에 확인하세요.</p>
+  </div>`;
+}
+
+try {
+  window.__pgVenues = { venues: PG_VENUES, byCourseName: pgVenueByCourseName, strategyHtmlFor: pgVenueStrategyHtmlFor };
+} catch (e) {}
+
 function renderCourses() {
   const rc = document.getElementById("regionChips");
   rc.innerHTML = "";
@@ -2478,7 +2936,7 @@ function renderCourses() {
         <a class="mini-link" href="${naverMapSearchHref(name, addr || reg)}" target="_blank" rel="noopener">네이버 지도</a>
         <a class="mini-link" href="${kakaoMapHref(name, lat, lng)}" target="_blank" rel="noopener">${(lat && lng) ? "카카오맵 길찾기" : "카카오맵"}</a>
       </div>
-      ${/부주산/.test(name) ? BUJU_STRATEGY_HTML : ""}
+      ${/부주산/.test(name) ? BUJU_STRATEGY_HTML : ""}${pgVenueStrategyHtmlFor(name)}
     `;
     const main = el.querySelector(".item-main");
     main.onclick = () => openSheet(c);
@@ -2495,6 +2953,21 @@ function renderCourses() {
       };
       el.querySelectorAll("[data-buju-play]").forEach(pb => {
         pb.onclick = () => { try { if (window.__pgGame) window.__pgGame.openFromCourse(pb.dataset.bujuPlay || "A"); } catch (e) {} };
+      });
+    }
+    const vn = pgVenueByCourseName(name);
+    if (vn && !/부주산/.test(name)) {
+      el.classList.add("item-venue");
+      el.dataset.venueKey = vn.key;
+      const vtg = el.querySelector(".venue-toggle");
+      if (vtg) vtg.onclick = () => {
+        const box = el.querySelector(".venue-strategy");
+        const open = box.classList.toggle("hidden") === false;
+        vtg.setAttribute("aria-expanded", open ? "true" : "false");
+        vtg.textContent = open ? "📋 " + vn.holes + "홀 코스 전략 닫기" : "📋 " + vn.holes + "홀 코스 전략";
+      };
+      el.querySelectorAll("[data-venue-play]").forEach(pb => {
+        pb.onclick = () => { try { if (window.__pgGame) window.__pgGame.openFromCourse(pb.dataset.venuePlay); } catch (e) {} };
       });
     }
   });
@@ -2661,7 +3134,7 @@ document.querySelectorAll("#ruleModeChips .chip").forEach(b => {
   };
 });
 // --- 하단 5탭(스코어·구장·대회·분석·소개) + 통합 탭 서브탭 전환 ---
-const TAB_PANELS = ["log", "courses", "comps", "analysis", "info"];
+const TAB_PANELS = ["log", "courses", "comps", "analysis", "game", "cert", "info"];
 const SUBTAB_GROUPS = {
   courses: {
     chips: "coursesSubChips", attr: "comode",
@@ -2673,11 +3146,15 @@ const SUBTAB_GROUPS = {
   },
   analysis: {
     chips: "analysisSubChips", attr: "anmode",
-    boxes: { ai: "analysisAiBox", cg: "analysisCgBox", strategy: "analysisStrategyBox", game: "analysisGameBox" }
+    boxes: { ai: "analysisAiBox", cg: "analysisCgBox", strategy: "analysisStrategyBox" }
+  },
+  cert: {
+    chips: "certSubChips", attr: "cemode",
+    boxes: { bank: "certBankBox", rank: "certRankBox", guide: "certGuideBox" }
   },
   info: {
     chips: "infoSubChips", attr: "inmode",
-    boxes: { intro: "infoIntroBox", gear: "infoGearBox", rules: "infoRulesBox", community: "infoCommunityBox", news: "infoNewsBox", guide: "infoGuideBox", cert: "infoCertBox" }
+    boxes: { intro: "infoIntroBox", gear: "infoGearBox", rules: "infoRulesBox", community: "infoCommunityBox", news: "infoNewsBox", guide: "infoGuideBox" }
   }
 };
 function showTab(k) {
@@ -2720,11 +3197,12 @@ const LEGACY_TAB_MAP = {
   analysis: ["analysis", "ai"], ai: ["analysis", "ai"], pose: ["analysis", "ai"],
   cg: ["analysis", "cg"], aim: ["analysis", "cg"],
   strategy: ["analysis", "strategy"], safety: ["analysis", "strategy"],
-  game: ["analysis", "game"], slingshot: ["analysis", "game"], minigame: ["analysis", "game"],
+  game: ["game"], slingshot: ["game"], minigame: ["game"],
   info: ["info", "intro"], intro: ["info", "intro"], about: ["info", "intro"],
   gear: ["info", "gear"], rules: ["info", "rules"], glossary: ["info", "rules"],
   news: ["info", "news"], guide: ["info", "guide"], howto: ["info", "guide"],
-  cert: ["info", "cert"], quiz: ["info", "cert"], certificate: ["info", "cert"]
+  cert: ["cert", "bank"], quiz: ["cert", "bank"], certificate: ["cert", "bank"],
+  rank: ["cert", "rank"], myrank: ["cert", "rank"], certguide: ["cert", "guide"]
 };
 function switchTab(name) {
   const mapped = LEGACY_TAB_MAP[String(name == null ? "" : name).toLowerCase()] || ["log"];
@@ -2736,6 +3214,7 @@ window.switchTab = switchTab;
 document.querySelectorAll(".tab").forEach(t => { t.onclick = () => showTab(t.dataset.tab); });
 document.querySelectorAll("#analysisSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("analysis", b.dataset.anmode); });
 document.querySelectorAll("#infoSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("info", b.dataset.inmode); });
+document.querySelectorAll("#certSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("cert", b.dataset.cemode); });
 
 // --- ROUNDING LOG (per-item localStorage key: pg_log_<shortId>) ---
 (function initLog() {
@@ -6080,6 +6559,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   function sbPatch(table, filters, patch) {
     return sbRequest(table, { method: "PATCH", params: filters, body: patch, prefer: "return=representation" });
   }
+  function sbDelete(table, filter) {
+    return sbRequest(table, { method: "DELETE", params: filter, prefer: "return=representation" });
+  }
 
   function errText(err, fallback) {
     const st = err && err.status;
@@ -7074,10 +7556,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       <p class="live-item-comment" style="margin-top:0;">${esc(p.body)}</p>
       ${p.video_url ? `<a class="comm-video-link" href="${esc(p.video_url)}" target="_blank" rel="noopener">▶ 영상 보기 · ${esc(shortUrl(p.video_url))}</a>` : ""}
       <div class="live-item-nick">${esc(p.author || "익명")} · ${esc(fmtDateClock(p.created_at))}</div>
-      <button class="comm-approve-btn" data-approve-id="${esc(p.id)}" type="button" style="margin-top:8px;width:100%;">✅ 승인 공개</button>
+      <div class="adm-item-actions">
+        <button class="comm-approve-btn" data-approve-id="${esc(p.id)}" type="button" style="width:100%;">✅ 승인 공개</button>
+        <button class="adm-del-btn" data-del-post-id="${esc(p.id)}" type="button">🗑 삭제</button>
+      </div>
     </div>`).join("");
     box.querySelectorAll("button[data-approve-id]").forEach(btn => {
       btn.onclick = () => approveCommunityPost(btn.dataset.approveId, btn);
+    });
+    box.querySelectorAll("button[data-del-post-id]").forEach(btn => {
+      btn.onclick = () => deleteCommunityPost(btn.dataset.delPostId, btn);
     });
   }
 
@@ -7115,11 +7603,172 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       $("commAdminBox").classList.remove("hidden");
       $("commAdminPin").value = "";
       showMsg($("commAdminMsg"), "");
-      refreshPending();
+      setAdmTab("pending", true);
+      refreshDashAll();
     } else {
       showMsg($("commAdminMsg"), "PIN이 맞지 않아요.", "err");
     }
   }
+
+  // ---- 🛠️ 통합 관리자 대시보드: 탭 ② 한줄평 관리 · 탭 ③ 대회방·랭킹 ----
+  let admTab = "pending";
+
+  function delPermText(err) {
+    const st = err && err.status, code = err && err.code;
+    const msg = String((err && err.message) || "");
+    if (st === 401 || st === 403 || code === "42501" || /permission denied|row-level security/i.test(msg)) {
+      return "이 기기의 공개 키에는 삭제 권한이 아직 없어요. Supabase 콘솔에서 삭제할 수 있어요.";
+    }
+    return errText(err, "삭제하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+  function admStamp() {
+    const el = $("admUpdated");
+    if (el) el.textContent = "최신화 " + fmtClock(new Date().toISOString());
+  }
+  async function deleteCommunityPost(id, btn) {
+    if (!id || (btn && btn.disabled)) return false;
+    if (typeof window.confirm === "function" && !window.confirm("이 글을 삭제할까요? 되돌릴 수 없어요.")) return false;
+    if (btn) btn.disabled = true;
+    try {
+      await sbDelete("community_posts", { id: "eq." + id });
+      await refreshPending();
+      await refreshCommunity();
+      showMsg($("commAdminActionMsg"), "삭제했어요. 승인 대기 목록에서도 사라졌어요.", null);
+      return true;
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      showMsg($("commAdminActionMsg"), delPermText(err), "err");
+      return false;
+    }
+  }
+  function renderDashReviews(rows) {
+    const box = $("admReviewsList"); if (!box) return;
+    if (!rows || !rows.length) { box.innerHTML = `<p class="adm-empty">등록된 구장 한줄평이 없어요.</p>`; return; }
+    box.innerHTML = rows.map(r => {
+      const st = STATUS_LABELS[r.status] ? r.status : "normal";
+      return `<div class="adm-item" data-review-id="${esc(r.id)}">
+        <div class="adm-item-top">
+          <span class="st-badge ${st}">${esc(STATUS_LABELS[st])}</span>
+          <b class="live-item-course">${esc(r.course_name || "구장 미기재")}</b>
+          <span class="live-item-time">${esc(fmtAgo(r.created_at))}</span>
+        </div>
+        <p class="adm-item-body">${esc(r.comment || "")}</p>
+        <div class="adm-item-meta">${esc(r.nickname || "파크골퍼")} · ${esc(fmtDateClock(r.created_at))}</div>
+        <div class="adm-item-actions" style="grid-template-columns:1fr;">
+          <button class="adm-del-btn" type="button" data-del-review-id="${esc(r.id)}">🗑 삭제</button>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("button[data-del-review-id]").forEach(btn => {
+      btn.onclick = () => deleteDashReview(btn.dataset.delReviewId, btn);
+    });
+  }
+  async function refreshDashReviews() {
+    const box = $("admReviewsList");
+    try {
+      const rows = await sbSelect("course_live_reports", { select: "id,course_name,status,comment,nickname,created_at", order: "created_at.desc", limit: 30 });
+      renderDashReviews(Array.isArray(rows) ? rows : []);
+      showMsg($("admReviewsMsg"), "");
+      admStamp();
+    } catch (err) {
+      if (box) box.innerHTML = "";
+      showMsg($("admReviewsMsg"), errText(err, "한줄평을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."), "err");
+    }
+  }
+  async function deleteDashReview(id, btn) {
+    if (!id || (btn && btn.disabled)) return false;
+    if (typeof window.confirm === "function" && !window.confirm("이 한줄평을 삭제할까요? 되돌릴 수 없어요.")) return false;
+    if (btn) btn.disabled = true;
+    try {
+      await sbDelete("course_live_reports", { id: "eq." + id });
+      await refreshDashReviews();
+      try { await refreshLiveFeed(); } catch (eLive) {}
+      showMsg($("admReviewsMsg"), "한줄평을 삭제했어요.", null);
+      return true;
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      showMsg($("admReviewsMsg"), delPermText(err), "err");
+      return false;
+    }
+  }
+  function renderDashRooms(rows) {
+    const box = $("admRoomsList"); if (!box) return;
+    if (!rows || !rows.length) { box.innerHTML = `<p class="adm-empty">개설된 대회방이 없어요.</p>`; return; }
+    box.innerHTML = rows.map(r => `<div class="adm-item" data-room-code="${esc(r.code)}">
+      <div class="adm-item-top">
+        <span class="comm-board-badge">${esc(r.code || "-")}</span>
+        <span class="live-item-time">${esc(fmtAgo(r.created_at))}</span>
+      </div>
+      <p class="adm-item-title">${esc(r.title || "제목 없음")}</p>
+      <div class="adm-item-meta">${esc(r.course_name || "구장 미기재")} · ${esc(r.holes)}홀 · ${esc(fmtDateClock(r.created_at))}</div>
+    </div>`).join("");
+  }
+  async function refreshDashRooms() {
+    const box = $("admRoomsList");
+    try {
+      const rows = await sbSelect("tournament_rooms", { select: "code,title,course_name,holes,created_at", order: "created_at.desc", limit: 20 });
+      renderDashRooms(Array.isArray(rows) ? rows : []);
+      showMsg($("admRoomsMsg"), "");
+      admStamp();
+    } catch (err) {
+      if (box) box.innerHTML = "";
+      showMsg($("admRoomsMsg"), errText(err, "대회방 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."), "err");
+    }
+  }
+  function renderDashRanking(rows) {
+    const box = $("admRankList"); if (!box) return;
+    if (!rows || !rows.length) { box.innerHTML = `<p class="adm-empty">QUIZ01 랭킹 기록이 아직 없어요.</p>`; return; }
+    box.innerHTML = rows.map((r, i) => {
+      const no = i + 1;
+      const medal = no === 1 ? "🥇" : no === 2 ? "🥈" : no === 3 ? "🥉" : String(no);
+      return `<div class="adm-rank-row" data-rank-name="${esc(r.player_name)}">
+        <span class="adm-rank-no">${medal}</span>
+        <span class="adm-rank-name">${esc(r.player_name || "이름 없음")}</span>
+        <span class="adm-rank-sub">${esc(r.group_name || "종합")} · ${esc(r.holes_done)}문항 · ${esc(fmtAgo(r.updated_at))}</span>
+        <span class="adm-rank-score">${esc(r.total_strokes)}점</span>
+      </div>`;
+    }).join("");
+  }
+  async function refreshDashRanking() {
+    const box = $("admRankList");
+    try {
+      const rows = await sbSelect("tournament_scores", { select: "id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at", room_code: "eq.QUIZ01", order: "total_strokes.desc,updated_at.desc", limit: 20 });
+      renderDashRanking(Array.isArray(rows) ? rows : []);
+      showMsg($("admRoomsMsg"), "");
+      admStamp();
+    } catch (err) {
+      if (box) box.innerHTML = "";
+      showMsg($("admRoomsMsg"), errText(err, "랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."), "err");
+    }
+  }
+  function setAdmTab(tab, silent) {
+    const t = (tab === "reviews" || tab === "rooms") ? tab : "pending";
+    admTab = t;
+    document.querySelectorAll("#admTabs .adm-tab").forEach(b => {
+      const on = b.dataset.admtab === t;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    ["pending", "reviews", "rooms"].forEach(k => {
+      const p = $("admPane" + k.charAt(0).toUpperCase() + k.slice(1));
+      if (p) p.classList.toggle("hidden", k !== t);
+    });
+    if (silent) return;
+    if (t === "pending") { refreshPending(); }
+    else if (t === "reviews") { refreshDashReviews(); }
+    else if (t === "rooms") { refreshDashRooms(); refreshDashRanking(); }
+  }
+  function refreshDashAll() {
+    refreshPending();
+    refreshDashReviews();
+    refreshDashRooms();
+    refreshDashRanking();
+  }
+  try {
+    document.querySelectorAll("#admTabs .adm-tab").forEach(function (b) { b.onclick = function () { setAdmTab(b.dataset.admtab); }; });
+    const admR1 = $("admReviewsRefresh"); if (admR1) admR1.onclick = function () { refreshDashReviews(); };
+    const admR2 = $("admRoomsRefresh"); if (admR2) admR2.onclick = function () { refreshDashRooms(); refreshDashRanking(); };
+  } catch (e) {}
 
   function updateCommHint() {
     const b = $("commBoardSel").value;
@@ -7137,8 +7786,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
 
   // ---- 서브탭/탭 진입 시 자동 새로고침 ----
   window.__pgOnSubTab = function (group, key) {
-    try { if (group === "analysis" && window.__pgGame) window.__pgGame.setActive(key === "game"); } catch (e) {}
-    if (group === "info" && key === "cert") {
+    if (group === "cert") {
       try { if (window.__pgCert && window.__pgCert.onShowCert) window.__pgCert.onShowCert(); } catch (e) {}
     }
     if (group === "comps" && key === "live") {
@@ -7162,7 +7810,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     try {
       if (window.__pgGame) {
         const gb = document.getElementById("analysisGameBox");
-        window.__pgGame.setActive(tab === "analysis" && !!gb && !gb.classList.contains("hidden"));
+        window.__pgGame.setActive(tab === "game" && !!gb && !gb.classList.contains("hidden"));
       }
     } catch (e) {}
     const compsLive = $("compsLiveBox");
@@ -7290,8 +7938,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       setCommBoardState: setCommBoardState,
       refreshLiveFeed: refreshLiveFeed, submitLiveReport: submitLiveReport,
       refreshCommunity: refreshCommunity, submitCommunityPost: submitCommunityPost, reportCommunityPost: reportCommunityPost, approveCommunityPost: approveCommunityPost, refreshPending: refreshPending,
+      deleteCommunityPost: deleteCommunityPost, refreshDashReviews: refreshDashReviews, deleteDashReview: deleteDashReview, refreshDashRooms: refreshDashRooms, refreshDashRanking: refreshDashRanking, setAdmTab: setAdmTab, refreshDashAll: refreshDashAll,
       showMsg: showMsg, stopTimers: stopTimers,
-      getState: () => ({ tourCode: tourCode, tourRoom: tourRoom, liveStatus: liveStatus, commBoard: commBoard, commAdminUnlocked: commAdminUnlocked, tourPoll: !!tourPoll, livePoll: !!livePoll, rosterHoles: rosterHoles, rosterCount: roster.length, holesJsonOff: holesJsonOff, tourExpanded: Object.keys(tourExpanded) })
+      getState: () => ({ tourCode: tourCode, tourRoom: tourRoom, liveStatus: liveStatus, commBoard: commBoard, commAdminUnlocked: commAdminUnlocked, admTab: admTab, tourPoll: !!tourPoll, livePoll: !!livePoll, rosterHoles: rosterHoles, rosterCount: roster.length, holesJsonOff: holesJsonOff, tourExpanded: Object.keys(tourExpanded) })
     };
   } catch (e) {}
 })();
@@ -7531,11 +8180,27 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---- 실제 목포 부주산국제 파크골프장 A·B·C 27홀 (golfrail.com 코스 안내 · 2026-12-23 확인) ----
   const GAME_VENUE = { name: "목포 부주산국제 파크골프장", addr: "전라남도 목포시 부주로 159", phone: "061-281-6961", hours: "08:00~18:00", closed: "매주 월요일", fee: "관내 무료 · 타지역 4,000원" };
   const GAME_COURSES = {
-    A: { id: "A", name: "부주산 A코스", total: 608, par: 33, holes: [[49, 3], [80, 4], [50, 3], [43, 3], [49, 3], [61, 4], [78, 4], [73, 4], [125, 5]] },
-    B: { id: "B", name: "부주산 B코스", total: 593, par: 33, holes: [[55, 3], [55, 3], [70, 4], [52, 3], [71, 4], [65, 4], [64, 4], [61, 3], [100, 5]] },
-    C: { id: "C", name: "부주산 C코스", total: 558, par: 33, holes: [[64, 4], [41, 3], [102, 5], [56, 3], [62, 4], [44, 3], [61, 4], [52, 3], [76, 4]] }
+    A: { id: "A", venueKey: "buju", venueName: "목포 부주산국제 파크골프장", kicker: "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", name: "부주산 A코스", total: 608, par: 33, holes: [[49, 3], [80, 4], [50, 3], [43, 3], [49, 3], [61, 4], [78, 4], [73, 4], [125, 5]] },
+    B: { id: "B", venueKey: "buju", venueName: "목포 부주산국제 파크골프장", kicker: "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", name: "부주산 B코스", total: 593, par: 33, holes: [[55, 3], [55, 3], [70, 4], [52, 3], [71, 4], [65, 4], [64, 4], [61, 3], [100, 5]] },
+    C: { id: "C", venueKey: "buju", venueName: "목포 부주산국제 파크골프장", kicker: "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", name: "부주산 C코스", total: 558, par: 33, holes: [[64, 4], [41, 3], [102, 5], [56, 3], [62, 4], [44, 3], [61, 4], [52, 3], [76, 4]] }
   };
   const GAME_SEQ = ["A", "B", "C"];
+  // 🗺️ 전국 공개 주요 구장(구장 탭 코스 전략과 같은 PG_VENUES 데이터)을 게임 코스로 연결
+  try {
+    if (typeof PG_VENUES !== "undefined" && Array.isArray(PG_VENUES)) {
+      PG_VENUES.forEach(function (v) {
+        Object.keys(v.courses).forEach(function (cid) {
+          const cc = v.courses[cid];
+          const kid = v.key + "_" + cid;
+          GAME_COURSES[kid] = { id: kid, venueKey: v.key, venueName: v.name, kicker: v.kicker, name: v.short + " " + cid + "코스", total: cc.total, par: cc.par, holes: cc.holes };
+        });
+      });
+    }
+  } catch (e) {}
+  function gameVenueOf(courseId) {
+    const c = GAME_COURSES[courseId] || GAME_COURSES.A;
+    return { key: c.venueKey || "buju", name: c.venueName || GAME_VENUE.name, kicker: c.kicker || "MOKPO BUJUSAN INTERNATIONAL PARK GOLF" };
+  }
 
   // ---- 물리 상수 ----
   const BALL_R = 0.28;            // m
@@ -8117,7 +8782,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const tot = totalOf();
     const c = GAME_COURSES[G.courseId];
     const date = todayStr();
-    G.summary = { courseId: G.courseId, courseName: c.name, strokes: tot.strokes, par: tot.par, diff: tot.diff, holes: G.holeScores.slice(), date: date };
+    const vn = gameVenueOf(G.courseId);
+    G.summary = { courseId: G.courseId, venueKey: vn.key, venueName: vn.name, venueKicker: vn.kicker, courseName: c.name, strokes: tot.strokes, par: tot.par, diff: tot.diff, holes: G.holeScores.slice(), date: date };
+    try { const kEl = document.querySelector("#gameSummary .game-summary-kicker"); if (kEl) kEl.textContent = "ROUND COMPLETE · " + (vn.key === "buju" ? "BUJUSAN PARK GOLF" : vn.kicker); } catch (e) {}
     const best = readBest();
     const prev = best[G.courseId];
     let isNew = false;
@@ -8176,7 +8843,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
       c.textAlign = "center"; c.textBaseline = "middle";
       c.fillStyle = "#F3DD96"; c.font = `800 28px ${F}`;
-      c.fillText("MOKPO BUJUSAN INTERNATIONAL PARK GOLF", W / 2, 118);
+      c.fillText(sm.venueKicker || "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", W / 2, 118);
       c.fillStyle = "#FFFFFF"; c.font = `900 68px ${F}`;
       c.fillText("🎮 파크골프 미니게임", W / 2, 206);
       c.fillStyle = "#F8EBC4"; c.font = `800 36px ${F}`;
@@ -8225,7 +8892,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       c.fillText(`버디 이하 ${under}홀 · 파 ${parCnt}홀 · 보기 이상 ${over}홀`, W / 2, 1000);
 
       c.fillStyle = "rgba(255,255,255,0.72)"; c.font = `600 24px ${F}`;
-      c.fillText("실제 코스: 목포 부주산국제 파크골프장 A·B·C 27홀 (총 1,759m · Par 99)", W / 2, 1064);
+      const isBuju = sm.courseId === "A" || sm.courseId === "B" || sm.courseId === "C";
+      const venueLine = isBuju ? "실제 코스: 목포 부주산국제 파크골프장 A·B·C 27홀 (총 1,759m · Par 99)" : ("실제 코스: " + sm.venueName + " " + sm.courseName + " (공개 안내 golfrail.com)");
+      fitFont(c, venueLine, 600, 24, W - 120, 14);
+      c.fillText(venueLine, W / 2, 1064);
 
       // 푸터
       c.strokeStyle = "rgba(212,175,55,0.45)"; c.lineWidth = 2;
@@ -8626,7 +9296,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       }
     }
     updateConfetti(dt);
-    try { draw(); } catch (e) {}
+    let drew3d = false;
+    try { if (window.__pgGame3d && window.__pgGame3d.isRendering()) drew3d = window.__pgGame3d.renderFrame(); } catch (e3d) { drew3d = false; }
+    if (!drew3d) { try { draw(); } catch (e) {} }
     if (G.active) G.rafId = requestAnimationFrame(loop);
   }
   function setActive(on) {
@@ -8638,6 +9310,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (G.active) return;
       G.active = true; G.lastTs = 0; G.acc = 0;
       if (!G.rafId) { try { G.rafId = requestAnimationFrame(loop); } catch (e) { G.rafId = null; } }
+      try { if (window.__pgGame3d) window.__pgGame3d.onShow(); } catch (eg) {}
       try { draw(); } catch (e) {}
     } else {
       G.active = false;
@@ -8721,8 +9394,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
   function openFromCourse(courseId) {
     const cid = GAME_COURSES[courseId] ? courseId : "A";
-    try { switchTab("analysis"); } catch (e) {}
-    try { setSubTab("analysis", "game"); } catch (e) {}
+    try { switchTab("game"); } catch (e) {}
     ensureInit();
     startCourse(cid, 0);
     setActive(true);
@@ -8765,6 +9437,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     window.__pgGame = {
       VENUE: GAME_VENUE, courses: GAME_COURSES, seq: GAME_SEQ, FRICTION: FRICTION, OB_PENALTY: OB_PENALTY,
       CAPTURE_SPEED: CAPTURE_SPEED, MAX_SPEED: MAX_SPEED, CUP_R: CUP_R, BALL_R: BALL_R, TERMS: GAME_TERMS,
+      MAX_DRAG_PX: MAX_DRAG_PX, previewPoints: previewPoints, venueOf: gameVenueOf,
       getLayout: getLayout, terrainAt: terrainAt, nearestOnPath: nearestOnPath, scoreLabel: scoreLabel,
       startCourse: startCourse, loadHole: loadHole, resetHole: resetHole, nextHole: nextHole, goToHole: goToHole,
       restart: restart, launch: launch, shootAt: shootAt, stepPhysics: stepPhysics, tick: tick,
@@ -9462,6 +10135,889 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
           shortIds: S.shortList.map(function (q) { return q.id; }),
           oralIdx: S.oralIdx, oralRevealed: S.oralRevealed, oralIds: S.oralList.map(function (q) { return q.id; }),
           rankGroup: S.rankGroup, rankSource: S.rankSource, rankRows: S.rankRows.map(function (r) { return { name: r.player_name, group: r.group_name, score: r.total_strokes, hit: r.holes_done }; })
+        };
+      }
+    };
+  } catch (e) {}
+})();
+
+// ===== 🧊 3D 파크골프 게임 시점 (Three.js 경량 CDN 동적 로드 · 3인칭 따라가기 카메라) =====
+// - 2.5D 탑뷰(game_engine.js)와 같은 상태(공·타수·홀)를 공유하는 "보는 방식 + 조작 UI"
+// - KHS_LAB 오리지널 팔레트: 딥에메랄드 #0B3D2E · 골드 #D4AF37 · 크림 #F8F4E8 · 테라코타 #C9643F
+// - 오프라인/WebGL 미지원/CDN 실패 시 자동으로 2.5D 위에서 시점 유지 (JS 오류 0건)
+(function initParkgolfGame3d() {
+  const $ = id => document.getElementById(id);
+  const THREE_URLS = [
+    "https://unpkg.com/three@0.160.0/build/three.min.js",
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
+  ];
+  const CW = 720, CH = 1000;        // 3D 캔버스 논리 크기 (2.5D와 동일 비율)
+  const MAX_DRAG_3D = 90;           // 3D 화면 드래그 최대 파워 거리(CSS px)
+  const CHARGE_MS = 1100;           // 샷 버튼 길게 누르면 0→100% 차지 시간
+  const BALL_R = 0.28;
+  const CUP_R = 1.15;
+  const PI = Math.PI;
+
+  // KHS_LAB 오리지널 팔레트
+  const COL = {
+    emerald: 0x0B3D2E, emeraldMid: 0x14543D, emeraldLight: 0x2F7A57,
+    gold: 0xD4AF37, goldSoft: 0xE8CE7A, cream: 0xF8F4E8, terracotta: 0xC9643F, terracottaDeep: 0xA84A2E,
+    skin: 0xEBC6A0, wood: 0xB8873F, fairway: 0x4FA86A, rough: 0x2F6E40, ground: 0x1D4A30,
+    green: 0x86D890, sand: 0xEAD9A8, flag: 0xC9643F, cup: 0x07160F
+  };
+
+  const S = {
+    mode: "2d",              // "2d" | "3d"
+    threeState: "idle",      // idle | loading | ready | failed
+    pending: null,
+    three: null,
+    renderer: null,
+    camera: null,
+    scene: null,
+    world: null,
+    note: "",
+    drag: { on: false, px: 0, py: 0, power: 0, dir: { x: 0, y: 1 } },
+    charge: { on: false, t0: 0, power: 0 },
+    aimOff: 0,               // ◀ ▶ 조준 보정(라디안)
+    grid: false,             // 경사 컬러 그리드 토글
+    swing: { t0: -1 },
+    prevPhase: "aim",
+    ghostDone: false,
+    coursePanelOpen: false,
+    hudCache: {},
+    camPos: null,
+    camLook: null,
+    lastT: 0,
+    frames: 0
+  };
+
+  function nowMs() {
+    return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  }
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function webglOk() {
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      return !!gl;
+    } catch (e) { return false; }
+  }
+
+  // ---- 지형 높이 (경사 구역 = 완만한 언덕 + 잔잔한 언듈레이션) ----
+  function heightAt(lay, x, y) {
+    let h = 0;
+    const slopes = (lay && lay.slopes) ? lay.slopes : [];
+    for (let i = 0; i < slopes.length; i++) {
+      const s = slopes[i];
+      const d = Math.hypot(x - s.x, y - s.y);
+      const R = s.r * 1.9;
+      if (d < R) h += (s.mag || 1.5) * 0.38 * (0.5 + 0.5 * Math.cos((d / R) * PI));
+    }
+    h += 0.16 * Math.sin(x * 0.17) * Math.cos(y * 0.13);
+    return h;
+  }
+  function nearestPathIdx(lay, x, y) {
+    let bi = 0, bd = Infinity;
+    for (let i = 0; i < lay.pts.length; i++) {
+      const dx = lay.pts[i].x - x, dy = lay.pts[i].y - y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < bd) { bd = d2; bi = i; }
+    }
+    return bi;
+  }
+  // 공이 홀컵(경로 앞쪽)을 향하는 기본 방향
+  function baseDir(lay, bx, by) {
+    let tx = lay.cup.x, ty = lay.cup.y;
+    const distCup = Math.hypot(lay.cup.x - bx, lay.cup.y - by);
+    if (distCup > 6) {
+      const bi = nearestPathIdx(lay, bx, by);
+      const ahead = lay.pts[Math.min(lay.pts.length - 1, bi + 5)];
+      if (ahead) { tx = ahead.x; ty = ahead.y; }
+    }
+    let fx = tx - bx, fy = ty - by;
+    const fl = Math.hypot(fx, fy) || 1;
+    return { x: fx / fl, y: fy / fl };
+  }
+  function aimDirAt(lay, bx, by) {
+    const f = baseDir(lay, bx, by);
+    const c = Math.cos(S.aimOff), s = Math.sin(S.aimOff);
+    const x = f.x * c - f.y * s, y = f.x * s + f.y * c;
+    const l = Math.hypot(x, y) || 1;
+    return { x: x / l, y: y / l };
+  }
+  function rotateDir(f, off) {
+    const c = Math.cos(off), s = Math.sin(off);
+    const x = f.x * c - f.y * s, y = f.x * s + f.y * c;
+    const l = Math.hypot(x, y) || 1;
+    return { x: x / l, y: y / l };
+  }
+  function terrainLabel(t) {
+    return { tee: "티잉 그라운드", fairway: "페어웨이", rough: "러프", bunker: "벙커", green: "그린", ob: "OB" }[t] || "페어웨이";
+  }
+  function slopeAt(lay, x, y) {
+    for (let i = 0; i < lay.slopes.length; i++) {
+      const s = lay.slopes[i];
+      if (Math.hypot(x - s.x, y - s.y) <= s.r) return s;
+    }
+    return null;
+  }
+
+  // ---- Three.js 동적 로드 (CDN 3곳 순차 시도 · 12초 타임아웃) ----
+  function loadThree() {
+    if (typeof window !== "undefined" && window.THREE) return Promise.resolve(window.THREE);
+    if (typeof window.__pgThreeLoader === "function") {
+      return Promise.resolve().then(function () { return window.__pgThreeLoader(); }).then(function (T) {
+        if (!T) throw new Error("no three");
+        return T;
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      let idx = 0, done = false;
+      const finish = function (err, T) { if (done) return; done = true; if (err) reject(err); else resolve(T); };
+      const timer = setTimeout(function () { finish(new Error("timeout")); }, 12000);
+      const next = function () {
+        if (done) return;
+        if (idx >= THREE_URLS.length) { clearTimeout(timer); return finish(new Error("cdn failed")); }
+        const url = THREE_URLS[idx++];
+        let sc = null;
+        try { sc = document.createElement("script"); sc.src = url; sc.async = true; } catch (e) { return next(); }
+        sc.onload = function () {
+          if (window.THREE) { clearTimeout(timer); finish(null, window.THREE); }
+          else { try { if (sc.parentNode) sc.parentNode.removeChild(sc); } catch (e) {} next(); }
+        };
+        sc.onerror = function () { try { if (sc.parentNode) sc.parentNode.removeChild(sc); } catch (e) {} next(); };
+        try { (document.head || document.documentElement).appendChild(sc); } catch (e) { next(); }
+      };
+      next();
+    });
+  }
+
+  function buildRenderer(T) {
+    const cv = $("game3dCanvas");
+    if (!cv) throw new Error("no 3d canvas");
+    const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+    r.setPixelRatio(Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, 2));
+    r.setSize(CW, CH, false);
+    S.renderer = r;
+    S.camera = new T.PerspectiveCamera(58, CW / CH, 0.1, 600);
+  }
+
+  function disposeWorld() {
+    if (S.scene && S.scene.traverse) {
+      try {
+        S.scene.traverse(function (o) {
+          if (!o) return;
+          if (o.geometry && typeof o.geometry.dispose === "function") { try { o.geometry.dispose(); } catch (e) {} }
+          if (o.material) {
+            if (Array.isArray(o.material)) o.material.forEach(function (m) { try { if (m && m.dispose) m.dispose(); } catch (e) {} });
+            else if (typeof o.material.dispose === "function") { try { o.material.dispose(); } catch (e) {} }
+          }
+        });
+      } catch (e) {}
+    }
+    S.world = null; S.scene = null; S.camPos = null; S.camLook = null;
+  }
+
+  // ---- 지형 · 러프 · 페어웨이 메시 ----
+  function groundGeo(T, lay) {
+    const b = lay.bounds;
+    const w = (b.xMax - b.xMin) + 30, d = (b.yMax - b.yMin) + 30;
+    const cx = (b.xMin + b.xMax) / 2, cy = (b.yMin + b.yMax) / 2;
+    const g = new T.PlaneGeometry(w, d, 40, 40);
+    g.rotateX(-PI / 2);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const wx = pos.getX(i) + cx;
+      const wz = pos.getZ(i) - cy;      // THREE z = -world y
+      pos.setY(i, heightAt(lay, wx, -wz) - 0.05);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+  function ribbonGeo(T, lay, halfW, lift) {
+    const pts = lay.pts, N = pts.length;
+    const arr = new Float32Array(N * 2 * 3);
+    const idx = [];
+    for (let i = 0; i < N; i++) {
+      const p = pts[i];
+      const hw = (typeof halfW === "function") ? halfW(p) : halfW;
+      const lx = p.x + p.nx * hw, ly = p.y + p.ny * hw;
+      const rx = p.x - p.nx * hw, ry = p.y - p.ny * hw;
+      arr[i * 6 + 0] = lx; arr[i * 6 + 1] = heightAt(lay, lx, ly) + lift; arr[i * 6 + 2] = -ly;
+      arr[i * 6 + 3] = rx; arr[i * 6 + 4] = heightAt(lay, rx, ry) + lift; arr[i * 6 + 5] = -ry;
+      if (i < N - 1) {
+        const a = i * 2, b2 = i * 2 + 1, c = i * 2 + 2, d = i * 2 + 3;
+        idx.push(a, c, b2, b2, c, d);
+      }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(arr, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }
+
+  // ---- 경사 컬러 그리드 (높음 테라코타/주황 ↔ 보통 골드/초록 ↔ 낮음 틸블루) + 흐름 점선 ----
+  function elevColor(t) {
+    if (t >= 0.74) return [0.76, 0.28, 0.19];    // 높음 · 테라코타 레드
+    if (t >= 0.58) return [0.88, 0.55, 0.24];    // 높음 · 주황
+    if (t >= 0.43) return [0.84, 0.69, 0.22];    // 보통 · 골드 옐로
+    if (t >= 0.28) return [0.49, 0.69, 0.38];    // 보통 · 초록
+    return [0.24, 0.49, 0.56];                   // 낮음 · 틸 블루
+  }
+  function buildSlopeGrid(T, lay) {
+    const grp = new T.Group();
+    const b = lay.bounds;
+    const spanX = Math.max(1, b.xMax - b.xMin), spanY = Math.max(1, b.yMax - b.yMin);
+    const step = Math.max(3.4, Math.max(spanX, spanY) / 30);
+    const cols = Math.max(1, Math.ceil(spanX / step)), rows = Math.max(1, Math.ceil(spanY / step));
+    // 높이 범위(코스 주변만)
+    let hMin = Infinity, hMax = -Infinity;
+    const cellH = [];
+    for (let r = 0; r < rows; r++) {
+      cellH.push([]);
+      for (let c = 0; c < cols; c++) {
+        const cx = b.xMin + (c + 0.5) * step, cy = b.yMin + (r + 0.5) * step;
+        const h = heightAt(lay, cx, cy);
+        cellH[r].push(h);
+        const bi = nearestPathIdx(lay, cx, cy);
+        const p = lay.pts[bi];
+        const near = Math.hypot(p.x - cx, p.y - cy) <= p.corr + 4.5;
+        if (near) { if (h < hMin) hMin = h; if (h > hMax) hMax = h; }
+      }
+    }
+    if (!isFinite(hMin)) { hMin = 0; hMax = 1; }
+    const pos = [], col = [];
+    const flowPos = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x0 = b.xMin + c * step, x1 = b.xMin + (c + 1) * step;
+        const y0 = b.yMin + r * step, y1 = b.yMin + (r + 1) * step;
+        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        const bi = nearestPathIdx(lay, cx, cy);
+        const p = lay.pts[bi];
+        if (Math.hypot(p.x - cx, p.y - cy) > p.corr + 4.5) continue;
+        const h = cellH[r][c];
+        const t = (hMax > hMin) ? (h - hMin) / (hMax - hMin) : 0.5;
+        const cc = elevColor(clamp01(t));
+        const y00 = heightAt(lay, x0, y0) + 0.2, y01 = heightAt(lay, x0, y1) + 0.2;
+        const y10 = heightAt(lay, x1, y0) + 0.2, y11 = heightAt(lay, x1, y1) + 0.2;
+        // 두 삼각형 (DoubleSide)
+        pos.push(x0, y00, -y0, x0, y01, -y1, x1, y11, -y1,  x0, y00, -y0, x1, y11, -y1, x1, y10, -y0);
+        for (let k = 0; k < 6; k++) col.push(cc[0], cc[1], cc[2]);
+        // 흐름 점선(내리막 방향) — 한 칸 건너 표시
+        if ((r + c) % 2 === 0) {
+          const gx = heightAt(lay, cx + 0.6, cy) - heightAt(lay, cx - 0.6, cy);
+          const gy = heightAt(lay, cx, cy + 0.6) - heightAt(lay, cx, cy - 0.6);
+          const gm = Math.hypot(gx, gy);
+          if (gm > 0.015) {
+            const ux = -gx / gm, uy = -gy / gm;   // 내리막
+            const L = Math.min(step * 0.42, 0.9 + gm * 0.4);
+            const ax = cx - ux * L, ay = cy - uy * L, bx2 = cx + ux * L, by2 = cy + uy * L;
+            const ha = heightAt(lay, ax, ay) + 0.3, hb = heightAt(lay, bx2, by2) + 0.3;
+            flowPos.push(ax, ha, -ay, bx2, hb, -by2);
+          }
+        }
+      }
+    }
+    const gg = new T.BufferGeometry();
+    gg.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    gg.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+    const gridMesh = new T.Mesh(gg, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.62, depthWrite: false, side: T.DoubleSide }));
+    grp.add(gridMesh);
+    if (flowPos.length) {
+      const fg = new T.BufferGeometry();
+      fg.setAttribute("position", new T.Float32BufferAttribute(flowPos, 3));
+      grp.add(new T.LineSegments(fg, new T.LineBasicMaterial({ color: COL.cream, transparent: true, opacity: 0.9 })));
+    }
+    return grp;
+  }
+
+  // ---- KHS_LAB 오리지널 3D 골퍼 (딥에메랄드 상의 · 크림 바지 · 골드 브림 캡 · 테라코타 장갑·신발 · 우드 클럽) ----
+  function buildGolfer(T, MatL, MatB) {
+    const grp = new T.Group();
+    const body = new T.Group();
+    grp.add(body);
+    // 다리(크림) · 신발(테라코타)
+    [-0.14, 0.14].forEach(function (x) {
+      const leg = new T.Mesh(new T.BoxGeometry(0.17, 0.62, 0.2), new MatL({ color: COL.cream }));
+      leg.position.set(x, 0.36, 0);
+      body.add(leg);
+      const shoe = new T.Mesh(new T.BoxGeometry(0.2, 0.1, 0.32), new MatL({ color: COL.terracotta }));
+      shoe.position.set(x, 0.05, -0.05);
+      body.add(shoe);
+    });
+    // 몸통(딥에메랄드) + 골드 벨트 + 골드 단추
+    const torso = new T.Mesh(new T.BoxGeometry(0.5, 0.62, 0.3), new MatL({ color: COL.emerald }));
+    torso.position.set(0, 0.94, 0);
+    body.add(torso);
+    const belt = new T.Mesh(new T.BoxGeometry(0.52, 0.09, 0.32), new MatL({ color: COL.gold }));
+    belt.position.set(0, 0.64, 0);
+    body.add(belt);
+    const collar = new T.Mesh(new T.BoxGeometry(0.34, 0.07, 0.08), new MatL({ color: COL.cream }));
+    collar.position.set(0, 1.24, -0.14);
+    body.add(collar);
+    // 머리 + 크림 캡(골드 브림)
+    const head = new T.Mesh(new T.SphereGeometry(0.19, 14, 10), new MatL({ color: COL.skin }));
+    head.position.set(0, 1.44, 0);
+    body.add(head);
+    const cap = new T.Mesh(new T.SphereGeometry(0.205, 14, 8), new MatL({ color: COL.cream }));
+    cap.position.set(0, 1.53, 0.01);
+    cap.scale.set(1, 0.62, 1);
+    body.add(cap);
+    const brim = new T.Mesh(new T.BoxGeometry(0.36, 0.035, 0.24), new MatL({ color: COL.gold }));
+    brim.position.set(0, 1.52, -0.16);
+    body.add(brim);
+    // 왼팔(정지) · 오른팔(스윙 축) + 우드 클럽
+    const armL = new T.Mesh(new T.BoxGeometry(0.12, 0.46, 0.12), new MatL({ color: COL.cream }));
+    armL.position.set(-0.32, 1.04, -0.12);
+    armL.rotation.x = 0.55;
+    body.add(armL);
+    const arm = new T.Group();
+    arm.position.set(0.32, 1.2, 0);
+    const armMesh = new T.Mesh(new T.BoxGeometry(0.12, 0.44, 0.12), new MatL({ color: COL.cream }));
+    armMesh.position.set(0, -0.2, 0);
+    arm.add(armMesh);
+    const glove = new T.Mesh(new T.SphereGeometry(0.085, 10, 8), new MatL({ color: COL.terracotta }));
+    glove.position.set(0, -0.44, 0);
+    arm.add(glove);
+    const shaft = new T.Mesh(new T.CylinderGeometry(0.028, 0.034, 0.98, 6), new MatB({ color: COL.gold }));
+    shaft.position.set(0, -0.9, 0);
+    arm.add(shaft);
+    const clubHead = new T.Mesh(new T.BoxGeometry(0.26, 0.12, 0.16), new MatL({ color: COL.wood }));
+    clubHead.position.set(0, -1.4, -0.06);
+    arm.add(clubHead);
+    body.add(arm);
+    return { group: grp, body: body, arm: arm };
+  }
+
+  function buildWorld(T, lay, courseId, courseName) {
+    disposeWorld();
+    const scene = new T.Scene();
+    scene.background = new T.Color(COL.emerald);
+    scene.fog = new T.Fog(COL.emerald, 55, 190);
+    scene.add(new T.HemisphereLight(0xFFF7E0, 0x24523A, 1.05));
+    const sun = new T.DirectionalLight(0xFFF2CC, 1.0);
+    sun.position.set(lay.cup.x + 30, 70, -lay.cup.y + 25);
+    scene.add(sun);
+
+    const MatL = T.MeshLambertMaterial, MatB = T.MeshBasicMaterial, DS = T.DoubleSide;
+
+    // 바닥(러프 바깥 포함) · 러프 · 에메랄드 페어웨이
+    scene.add(new T.Mesh(groundGeo(T, lay), new MatL({ color: COL.ground })));
+    scene.add(new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03), new MatL({ color: COL.rough, side: DS })));
+    scene.add(new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07), new MatL({ color: COL.fairway, side: DS })));
+
+    // 그린 · 티잉 그라운드
+    const greenY = heightAt(lay, lay.cup.x, lay.cup.y);
+    const green = new T.Mesh(new T.CircleGeometry(lay.greenR, 28), new MatL({ color: COL.green }));
+    green.rotation.x = -PI / 2;
+    green.position.set(lay.cup.x, greenY + 0.11, -lay.cup.y);
+    scene.add(green);
+    const teeY = heightAt(lay, lay.tee.x, lay.tee.y);
+    const teePad = new T.Mesh(new T.CircleGeometry(1.8, 20), new MatL({ color: COL.goldSoft }));
+    teePad.rotation.x = -PI / 2;
+    teePad.position.set(lay.tee.x, teeY + 0.1, -lay.tee.y);
+    scene.add(teePad);
+
+    // 입체 벙커 (납작한 모래 언덕)
+    lay.bunkers.forEach(function (b) {
+      const bm = new T.Mesh(new T.SphereGeometry(1, 18, 10), new MatL({ color: COL.sand }));
+      bm.position.set(b.x, heightAt(lay, b.x, b.y) + 0.02, -b.y);
+      bm.scale.set(b.rx * 1.05, 0.4, b.ry * 1.05);
+      bm.rotation.y = b.ang || 0;
+      scene.add(bm);
+    });
+
+    // 3D 소나무 (기둥 원기둥 + 잎 원뿔 2단)
+    lay.trees.forEach(function (tr) {
+      const grp = new T.Group();
+      const trunk = new T.Mesh(new T.CylinderGeometry(0.16, 0.24, 1.5, 7), new MatL({ color: 0x6B5133 }));
+      trunk.position.y = 0.75;
+      grp.add(trunk);
+      const c1 = new T.Mesh(new T.ConeGeometry(tr.r * 0.95, 2.4, 9), new MatL({ color: 0x1E6640 }));
+      c1.position.y = 2.2;
+      grp.add(c1);
+      const c2 = new T.Mesh(new T.ConeGeometry(tr.r * 0.7, 1.9, 9), new MatL({ color: 0x2C8154 }));
+      c2.position.y = 3.4;
+      grp.add(c2);
+      grp.position.set(tr.x, heightAt(lay, tr.x, tr.y), -tr.y);
+      scene.add(grp);
+    });
+
+    // 홀컵 · 깃대 · 펄럭이는 깃발(테라코타)
+    const hole = new T.Mesh(new T.CircleGeometry(CUP_R * 0.82, 16), new MatB({ color: COL.cup }));
+    hole.rotation.x = -PI / 2;
+    hole.position.set(lay.cup.x, greenY + 0.125, -lay.cup.y);
+    scene.add(hole);
+    const pole = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 3.3, 6), new MatB({ color: COL.cream }));
+    pole.position.set(lay.cup.x, greenY + 1.65, -lay.cup.y);
+    scene.add(pole);
+    const flagBaseX = lay.cup.x + 0.7, flagBaseY = greenY + 2.85;
+    const flag = new T.Mesh(new T.PlaneGeometry(1.35, 0.8), new MatL({ color: COL.flag, side: DS }));
+    flag.position.set(flagBaseX, flagBaseY, -lay.cup.y);
+    scene.add(flag);
+
+    // 3D 공 + 그림자
+    const ball = new T.Mesh(new T.SphereGeometry(BALL_R, 20, 14), new MatL({ color: 0xFFFFFF }));
+    scene.add(ball);
+    const shadow = new T.Mesh(new T.CircleGeometry(BALL_R * 1.35, 16), new MatB({ color: 0x000000, transparent: true, opacity: 0.32 }));
+    shadow.rotation.x = -PI / 2;
+    scene.add(shadow);
+
+    // 조준 3D 점선 아크 (골드 점)
+    const dots = new T.Group();
+    dots.visible = false;
+    for (let i = 0; i < 30; i++) {
+      const dot = new T.Mesh(new T.SphereGeometry(0.17, 8, 6), new MatB({ color: COL.goldSoft }));
+      dot.visible = false;
+      dots.add(dot);
+    }
+    scene.add(dots);
+
+    // 3D 골퍼 캐릭터
+    const golfer = buildGolfer(T, MatL, MatB);
+    scene.add(golfer.group);
+
+    // 경사 컬러 그리드 (토글)
+    const grid = buildSlopeGrid(T, lay);
+    grid.visible = S.grid;
+    scene.add(grid);
+
+    S.scene = scene;
+    S.world = {
+      key: courseId + ":" + lay.holeIdx, lay: lay, courseId: courseId, courseName: courseName,
+      ball: ball, shadow: shadow, flag: flag, pole: pole, dots: dots, flagBaseX: flagBaseX, flagBaseY: flagBaseY,
+      golfer: golfer, grid: grid
+    };
+    S.aimOff = 0; S.swing.t0 = -1; S.prevPhase = "aim";
+    return S.world;
+  }
+
+  // ---- 3D HUD · 파워 게이지 UI ----
+  function setText(id, txt) {
+    if (S.hudCache[id] === txt) return;
+    S.hudCache[id] = txt;
+    const el = $(id);
+    if (el) el.textContent = txt;
+  }
+  function setPowerUI(power) {
+    const p = clamp01(power || 0);
+    const fill = $("g3PowerFill"), txt = $("g3PowerTxt");
+    if (fill) fill.style.width = Math.round(p * 100) + "%";
+    if (txt) txt.textContent = Math.round(p * 100) + "%";
+  }
+  function setMarkerUI(dist) {
+    const g = window.__pgGame;
+    const K = (g && g.MAX_SPEED && g.FRICTION) ? (g.MAX_SPEED * g.MAX_SPEED) / (2 * (g.FRICTION.fairway || 4.2)) : 57.6;
+    const need = Math.min(1, Math.sqrt(Math.max(0, dist || 0) / K));
+    const el = $("g3PowerMarker");
+    if (el) el.style.left = (need * 100).toFixed(1) + "%";
+    setText("g3PowerMarkerLbl", "홀까지 " + (Number(dist) || 0).toFixed(1) + "m");
+  }
+  function diffTxt(d) { if (d === 0) return "E"; return d > 0 ? "+" + d : String(d); }
+  function updateHud3d(st, lay, distCup) {
+    setText("g3Hole", (st.holeIdx + 1) + "번 홀 · 파" + lay.par);
+    let totTxt = "";
+    try {
+      const g = window.__pgGame;
+      const tot = g.totalOf ? g.totalOf() : { done: 0, diff: 0 };
+      totTxt = tot.done ? diffTxt(tot.diff) : "E";
+    } catch (e) { totTxt = "E"; }
+    setText("g3Score", st.strokes + "타 · 합계 " + totTxt);
+    const sl = slopeAt(lay, st.ball.x, st.ball.y);
+    setText("g3Dist", "홀까지 " + distCup.toFixed(1) + "m · " + (sl ? "경사" : "평지") + " · " + terrainLabel(st.terrain));
+    setMarkerUI(distCup);
+    const deg = Math.round(S.aimOff * 180 / PI);
+    setText("g3AimTxt", "조준 " + (deg > 0 ? "+" : "") + deg + "°");
+  }
+
+  // ---- 코스 보기 패널 ----
+  function stripTags(h) { return String(h == null ? "" : h).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); }
+  function venueTipsFor(courseId) {
+    const g = window.__pgGame;
+    const c = (g.courses && g.courses[courseId]) || null;
+    const vKey = c ? (c.venueKey || "buju") : "buju";
+    if (window.__pgVenues && Array.isArray(window.__pgVenues.venues)) {
+      const v = window.__pgVenues.venues.filter(function (x) { return x.key === vKey; })[0];
+      if (v) return v.tips.slice(0, 2).map(stripTags);
+    }
+    return ["완만한 구릉 · 언듈레이션 — 오르막은 크게(+1클럽), 내리막은 짧게.", "캐리 4 : 런 6 — 공은 40% 날고 60% 굴러가요. 굴러갈 자리를 먼저 보세요."];
+  }
+  function renderCoursePanel() {
+    const box = $("game3dCoursePanel");
+    if (!box) return;
+    const g = window.__pgGame; if (!g) return;
+    const st = g.getState();
+    const c = g.courses[st.courseId]; if (!c) return;
+    const vn = g.venueOf ? g.venueOf(st.courseId) : { name: c.venueName || "" };
+    const rows = c.holes.map(function (h, i) {
+      const cur = i === st.holeIdx ? " cur" : "";
+      return `<div class="g3cp-row${cur}"><span class="g3cp-h">${i + 1}홀</span><span>${h[0]}m</span><span>Par ${h[1]}</span></div>`;
+    }).join("");
+    const tips = venueTipsFor(st.courseId).map(function (t) { return `<p class="g3cp-tip">· ${t}</p>`; }).join("");
+    box.innerHTML = `<div class="g3cp-head">
+        <b class="g3cp-title">📋 ${vn.name} · ${c.name}</b>
+        <button class="g3cp-close" id="g3cpCloseBtn" type="button" aria-label="코스 보기 닫기">✕</button>
+      </div>
+      <p class="g3cp-sub">9홀 · 총 ${c.total}m · Par ${c.par} · 지금 <b>${st.holeIdx + 1}번 홀(${c.holes[st.holeIdx][0]}m · Par ${c.holes[st.holeIdx][1]})</b></p>
+      <div class="g3cp-tbl">${rows}</div>
+      <div class="g3cp-tips">${tips}</div>`;
+    const cb = $("g3cpCloseBtn");
+    if (cb) cb.onclick = function () { toggleCoursePanel(false); };
+  }
+  function toggleCoursePanel(force) {
+    const open = (force === true) ? true : (force === false ? false : !S.coursePanelOpen);
+    S.coursePanelOpen = open;
+    const box = $("game3dCoursePanel");
+    if (box) box.classList.toggle("hidden", !open);
+    const btn = $("g3CourseBtn");
+    if (btn) { btn.classList.toggle("active", open); btn.setAttribute("aria-expanded", String(open)); }
+    if (open) renderCoursePanel();
+  }
+
+  // ---- 골퍼 스윙 애니메이션 ----
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function swingAngle(now) {
+    const ADDR = 0.45, BACK = -1.95, IMPACT = 0.35, FOLLOW = 1.8;
+    if (S.swing.t0 < 0) return ADDR;
+    const t = (now - S.swing.t0) / 1000;
+    if (t < 0) return ADDR;
+    if (t < 0.24) return ADDR + (BACK - ADDR) * easeInOut(t / 0.24);
+    if (t < 0.36) return BACK + (IMPACT - BACK) * easeInOut((t - 0.24) / 0.12);
+    if (t < 0.58) return IMPACT + (FOLLOW - IMPACT) * easeInOut((t - 0.36) / 0.22);
+    if (t < 0.95) return FOLLOW;
+    if (t < 1.35) return FOLLOW + (ADDR - FOLLOW) * easeInOut((t - 0.95) / 0.4);
+    S.swing.t0 = -1;
+    return ADDR;
+  }
+
+  // ---- 프레임 렌더 (game_engine.js 루프에서 호출) ----
+  function renderFrame() {
+    if (S.mode !== "3d" || S.threeState !== "ready" || !S.renderer || !S.camera) return false;
+    const g = window.__pgGame; if (!g) return false;
+    const stage = $("gameStage");
+    if (stage && stage.classList.contains("hidden")) return false;
+    const st = g.getState();
+    const lay = g.getLayout(st.courseId, st.holeIdx);
+    const key = st.courseId + ":" + st.holeIdx;
+    const course = (g.courses && g.courses[st.courseId]) || { name: "" };
+    if (!S.world || S.world.key !== key) buildWorld(S.three, lay, st.courseId, course.name);
+    const W = S.world; if (!W) return false;
+
+    const now = nowMs();
+    const t = now / 1000;
+    const bx = st.ball.x, by = st.ball.y;
+    const distCup = Math.hypot(lay.cup.x - bx, lay.cup.y - by);
+
+    // 위상 전환 감지: 발사 순간 스윙 시작 · 공 정지 시 조준 초기화
+    if (st.phase === "moving" && S.prevPhase !== "moving") S.swing.t0 = now;
+    if (S.prevPhase === "moving" && st.phase !== "moving") {
+      S.aimOff = 0; S.charge.on = false; S.charge.power = 0;
+      if (S.drag.on) { S.drag.on = false; S.drag.power = 0; }
+      setPowerUI(0);
+    }
+    S.prevPhase = st.phase;
+
+    // 샷 버튼 길게 누르기 → 게이지 차오름
+    if (S.charge.on) {
+      S.charge.power = clamp01((now - S.charge.t0) / CHARGE_MS);
+      setPowerUI(S.charge.power);
+    }
+
+    // 공 · 그림자
+    const bh = heightAt(lay, bx, by);
+    W.ball.position.set(bx, bh + BALL_R + 0.02, -by);
+    W.shadow.position.set(bx, bh + 0.15, -by);
+
+    // 깃발 펄럭임
+    W.flag.scale.x = 0.86 + 0.14 * Math.sin(t * 6.2);
+    W.flag.rotation.y = 0.35 * Math.sin(t * 3.1);
+    W.flag.position.x = W.flagBaseX + 0.07 * Math.sin(t * 6.2);
+
+    // 골퍼 위치 · 회전 · 스윙
+    const anchor = (st.phase === "aim") ? { x: bx, y: by } : { x: st.shotStart.x, y: st.shotStart.y };
+    const af = baseDir(lay, anchor.x, anchor.y);
+    const ar = { x: af.y, y: -af.x };   // 오른쪽
+    const gx = anchor.x + ar.x * 0.66 - af.x * 0.28;
+    const gy = anchor.y + ar.y * 0.66 - af.y * 0.28;
+    const gf = rotateDir(af, S.aimOff);
+    W.golfer.group.position.set(gx, heightAt(lay, gx, gy) + 0.02, -gy);
+    W.golfer.group.rotation.y = Math.atan2(-gf.x, gf.y);
+    W.golfer.arm.rotation.x = swingAngle(now);
+
+    // 조준 3D 점선 아크 — 어드레스(조준) 중이면 항상 표시 (◀▶ 방향 · 샷 누르는 동안 길이 변화)
+    const previewPower = S.charge.on ? S.charge.power : (S.drag.on ? S.drag.power : 0.6);
+    if (st.phase === "aim" && typeof g.previewPoints === "function" && previewPower >= 0.06) {
+      const dirNow = S.drag.on ? S.drag.dir : aimDirAt(lay, bx, by);
+      const sp = g.MAX_SPEED * previewPower;
+      const pts = g.previewPoints(dirNow.x * sp, dirNow.y * sp) || [];
+      let n = 0;
+      for (let i = 0; i < W.dots.children.length; i++) {
+        const dot = W.dots.children[i];
+        if (i < pts.length) {
+          const p = pts[i];
+          dot.visible = true;
+          dot.position.set(p.x, heightAt(lay, p.x, p.y) + 0.42, -p.y);
+          n++;
+        } else dot.visible = false;
+      }
+      W.dots.visible = n > 0;
+    } else if (W.dots.visible) {
+      W.dots.visible = false;
+      for (let i = 0; i < W.dots.children.length; i++) W.dots.children[i].visible = false;
+    }
+
+    // 3D 팔로우 카메라: 샷 후에는 공 뒤를 가깝게 따라가고, 멈추면 어드레스 시점으로 복귀
+    let fx = af.x, fy = af.y;
+    if (S.drag.on && S.drag.power > 0.06) {
+      fx = S.drag.dir.x * 0.65 + fx * 0.35; fy = S.drag.dir.y * 0.65 + fy * 0.35;
+      const l2 = Math.hypot(fx, fy) || 1; fx /= l2; fy /= l2;
+    } else if (S.aimOff !== 0) {
+      fx = gf.x; fy = gf.y;
+    }
+    const moving = st.phase === "moving";
+    const camBack = moving ? 6.2 : 8.4;
+    const camUp = moving ? 3.5 : 5.0;
+    const lookAhead = moving ? 7.5 : Math.min(14, Math.max(4, distCup * 0.55));
+    const tgt = { x: bx - fx * camBack, y: bh + camUp, z: -(by - fy * camBack) };
+    const look = { x: bx + fx * lookAhead, y: heightAt(lay, bx + fx * lookAhead, by + fy * lookAhead) * 0.6 + 0.8, z: -(by + fy * lookAhead) };
+    if (!S.camPos || !S.camLook) {
+      S.camPos = { x: tgt.x, y: tgt.y, z: tgt.z };
+      S.camLook = { x: look.x, y: look.y, z: look.z };
+    } else {
+      const dt = S.lastT ? Math.min(0.25, Math.max(0.004, (now - S.lastT) / 1000)) : 0.2;
+      const speed = moving ? 6.5 : 4.2;
+      const k = Math.min(0.5, Math.max(0.05, dt * speed));
+      S.camPos.x += (tgt.x - S.camPos.x) * k; S.camPos.y += (tgt.y - S.camPos.y) * k; S.camPos.z += (tgt.z - S.camPos.z) * k;
+      S.camLook.x += (look.x - S.camLook.x) * k; S.camLook.y += (look.y - S.camLook.y) * k; S.camLook.z += (look.z - S.camLook.z) * k;
+    }
+    S.lastT = now;
+    S.camera.position.set(S.camPos.x, S.camPos.y, S.camPos.z);
+    S.camera.lookAt(S.camLook.x, S.camLook.y, S.camLook.z);
+
+    updateHud3d(st, lay, distCup);
+    if (S.coursePanelOpen) renderCoursePanel();
+
+    try { S.renderer.render(S.scene, S.camera); } catch (e) { return false; }
+    S.frames++;
+    return true;
+  }
+
+  // ---- UI 상태 ----
+  function setNote(text, warn) {
+    S.note = String(text || "");
+    const el = $("game3dNote");
+    if (!el) return;
+    el.textContent = S.note;
+    el.classList.toggle("hidden", !S.note);
+    el.classList.toggle("warn", !!warn);
+  }
+  function updateToggleUI() {
+    const is3 = S.mode === "3d";
+    const b2 = $("gameView2dBtn"), b3 = $("gameView3dBtn");
+    if (b2) { b2.classList.toggle("active", !is3); b2.setAttribute("aria-pressed", String(!is3)); }
+    if (b3) { b3.classList.toggle("active", is3); b3.setAttribute("aria-pressed", String(is3)); }
+    const stage = $("gameStage"); if (stage) stage.classList.toggle("mode3d", is3);
+    const badge = $("game3dBadge"); if (badge) badge.classList.toggle("hidden", !is3);
+    const hud = $("game3dHud"); if (hud) hud.classList.toggle("hidden", !is3);
+    const ctl = $("game3dControls"); if (ctl) ctl.classList.toggle("hidden", !is3);
+    if (!is3) toggleCoursePanel(false);
+    const gb = $("g3GridBtn");
+    if (gb) {
+      gb.textContent = S.grid ? "🧭 격자 끄기" : "🧭 격자 켜기";
+      gb.setAttribute("aria-pressed", String(S.grid));
+      gb.classList.toggle("active", S.grid);
+    }
+    const lg = $("g3GridLegend"); if (lg) lg.classList.toggle("hidden", !S.grid);
+  }
+  function activate3d() {
+    S.mode = "3d";
+    S.lastT = 0;
+    S.hudCache = {};
+    updateToggleUI();
+    setNote("", false);
+    try { renderFrame(); } catch (e) {}
+  }
+  function disable3d() {
+    S.mode = "2d";
+    S.drag.on = false; S.drag.power = 0; S.charge.on = false; S.charge.power = 0; S.lastT = 0;
+    const pwr = $("gamePower"); if (pwr) pwr.classList.add("hidden");
+    setPowerUI(0);
+    updateToggleUI();
+    setNote("", false);
+  }
+  function enable3d() {
+    if (S.mode === "3d") return Promise.resolve(true);
+    if (S.threeState === "ready" && S.renderer) { activate3d(); return Promise.resolve(true); }
+    if (S.threeState === "loading" && S.pending) return S.pending;
+    if (!webglOk()) {
+      S.threeState = "failed";
+      S.mode = "2d";
+      updateToggleUI();
+      setNote("이 기기·브라우저에서는 WebGL 3D를 지원하지 않아 2.5D 위에서 시점으로 계속 즐겨요.", true);
+      return Promise.resolve(false);
+    }
+    S.threeState = "loading";
+    setNote("3D 화면(Three.js)을 불러오는 중…", false);
+    S.pending = loadThree().then(function (T) {
+      S.three = T;
+      buildRenderer(T);
+      S.threeState = "ready";
+      activate3d();
+      return true;
+    }).catch(function () {
+      S.threeState = "failed";
+      S.renderer = null;
+      S.mode = "2d";
+      updateToggleUI();
+      setNote("3D 그래픽(Three.js)을 불러오지 못했어요. 오프라인이거나 CDN이 막혀 있으면 2.5D 위에서 시점으로 계속 즐길 수 있어요.", true);
+      return false;
+    });
+    return S.pending;
+  }
+
+  // ---- 3D 슬링샷 드래그 (캔버스) + ◀ ▶ 조준 + 샷 버튼 길게 누르기 ----
+  function update3dDrag(e) {
+    const g = window.__pgGame; if (!g) return;
+    const st = g.getState();
+    const lay = g.getLayout(st.courseId, st.holeIdx);
+    const dx = (e.clientX != null ? e.clientX : 0) - S.drag.px;
+    const dy = (e.clientY != null ? e.clientY : 0) - S.drag.py;
+    const dist = Math.hypot(dx, dy);
+    const power = clamp01(dist / MAX_DRAG_3D);
+    S.drag.power = power;
+    const f = aimDirAt(lay, st.ball.x, st.ball.y);
+    const rx = f.y, ry = -f.x;
+    // 화면 드래그: 아래로(dy>0) 당기면 앞으로, 왼쪽(dx<0) 당기면 오른쪽으로
+    const lx = f.x * dy - rx * dx, ly = f.y * dy - ry * dx;
+    const ll = Math.hypot(lx, ly);
+    if (ll > 0.5) S.drag.dir = { x: lx / ll, y: ly / ll };
+    setPowerUI(power);
+  }
+  function on3dDown(e) {
+    const g = window.__pgGame; if (!g) return;
+    const st = g.getState(); if (st.phase !== "aim") return;
+    S.drag.on = true; S.drag.power = 0;
+    S.drag.px = (e.clientX != null ? e.clientX : 0);
+    S.drag.py = (e.clientY != null ? e.clientY : 0);
+    try { if (e.pointerId != null && e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    update3dDrag(e);
+    try { e.preventDefault(); } catch (err) {}
+  }
+  function on3dMove(e) {
+    if (!S.drag.on) return;
+    update3dDrag(e);
+    try { e.preventDefault(); } catch (err) {}
+  }
+  function on3dUp(e) {
+    if (!S.drag.on) return;
+    update3dDrag(e);
+    S.drag.on = false;
+    const g = window.__pgGame;
+    const pw = S.drag.power, dir = S.drag.dir;
+    S.drag.power = 0;
+    if (g && pw >= 0.06) {
+      const sp = g.MAX_SPEED * pw;
+      try { g.launch(dir.x * sp, dir.y * sp); } catch (err) {}
+    }
+    setPowerUI(0);
+    try { e.preventDefault(); } catch (err) {}
+  }
+  function aimStep(sign) {
+    if (S.mode !== "3d") return S.aimOff;
+    S.aimOff = Math.max(-0.95, Math.min(0.95, S.aimOff + sign * 0.10));
+    S.hudCache = {};
+    return S.aimOff;
+  }
+  function chargeStart(e) {
+    const g = window.__pgGame; if (!g) return;
+    const st = g.getState(); if (st.phase !== "aim") return;
+    if (S.charge.on) return;
+    S.charge.on = true; S.charge.t0 = nowMs(); S.charge.power = 0;
+    try { if (e.pointerId != null && e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    setPowerUI(0);
+    try { e.preventDefault(); } catch (err) {}
+  }
+  function chargeEnd(e) {
+    if (!S.charge.on) return;
+    S.charge.on = false;
+    const g = window.__pgGame; if (!g) return;
+    const pw = S.charge.power;
+    S.charge.power = 0;
+    if (pw >= 0.06) {
+      const st = g.getState();
+      const lay = g.getLayout(st.courseId, st.holeIdx);
+      const d = aimDirAt(lay, st.ball.x, st.ball.y);
+      const sp = g.MAX_SPEED * pw;
+      try { g.launch(d.x * sp, d.y * sp); } catch (err) {}
+    }
+    setPowerUI(0);
+    try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+  }
+  function toggleGrid() {
+    S.grid = !S.grid;
+    if (S.world && S.world.grid) S.world.grid.visible = S.grid;
+    updateToggleUI();
+    return S.grid;
+  }
+  function onShow() {
+    if (S.mode === "3d") updateToggleUI();
+  }
+
+  function bind() {
+    const b2 = $("gameView2dBtn"), b3 = $("gameView3dBtn");
+    if (b2) b2.onclick = function () { disable3d(); };
+    if (b3) b3.onclick = function () { enable3d(); };
+    const cv = $("game3dCanvas");
+    if (cv && cv.addEventListener) {
+      cv.addEventListener("pointerdown", on3dDown);
+      cv.addEventListener("pointermove", on3dMove);
+      cv.addEventListener("pointerup", on3dUp);
+      cv.addEventListener("pointercancel", on3dUp);
+    }
+    const al = $("g3AimLeftBtn"), ar = $("g3AimRightBtn");
+    if (al) al.onclick = function () { aimStep(1); };    // ◀ 왼쪽 조준
+    if (ar) ar.onclick = function () { aimStep(-1); };   // ▶ 오른쪽 조준
+    const sb = $("g3ShotBtn");
+    if (sb && sb.addEventListener) {
+      sb.addEventListener("pointerdown", chargeStart);
+      sb.addEventListener("pointerup", chargeEnd);
+      sb.addEventListener("pointercancel", chargeEnd);
+      sb.addEventListener("pointerleave", function (e) { if (S.charge.on) chargeEnd(e); });
+    }
+    const gb = $("g3GridBtn"); if (gb) gb.onclick = function () { toggleGrid(); };
+    const mb = $("g3MapBtn"); if (mb) mb.onclick = function () { disable3d(); };
+    const cb = $("g3CourseBtn"); if (cb) cb.onclick = function () { toggleCoursePanel(); };
+    updateToggleUI();
+  }
+  bind();
+
+  function isRendering() {
+    return S.mode === "3d" && S.threeState === "ready" && !!S.renderer && !!S.camera;
+  }
+
+  // ---- 테스트/검증용 훅 ----
+  try {
+    window.__pgGame3d = {
+      url: THREE_URLS[0], urls: THREE_URLS.slice(), CW: CW, CH: CH, MAX_DRAG_3D: MAX_DRAG_3D, CHARGE_MS: CHARGE_MS,
+      PALETTE: COL,
+      enable3d: enable3d, disable3d: disable3d, isRendering: isRendering, renderFrame: renderFrame, onShow: onShow,
+      heightAt: heightAt, aimStep: aimStep, aimDirAt: aimDirAt, toggleGrid: toggleGrid, toggleCoursePanel: toggleCoursePanel,
+      chargeStart: chargeStart, chargeEnd: chargeEnd, setPowerUI: setPowerUI,
+      getState: function () {
+        return {
+          mode: S.mode, threeState: S.threeState, isRendering: isRendering(), frames: S.frames,
+          hasScene: !!S.scene, hasWorld: !!S.world, note: S.note,
+          noteWarn: (function () { const el = $("game3dNote"); return !!(el && el.classList.contains("warn")); })(),
+          drag: { on: S.drag.on, power: S.drag.power, dir: { x: S.drag.dir.x, y: S.drag.dir.y } },
+          charge: { on: S.charge.on, power: S.charge.power },
+          aimOff: S.aimOff, grid: S.grid, gridVisible: !!(S.world && S.world.grid && S.world.grid.visible), coursePanelOpen: S.coursePanelOpen,
+          swing: { t0: S.swing.t0, armAngle: (S.world && S.world.golfer) ? S.world.golfer.arm.rotation.x : null },
+          camPos: S.camPos ? { x: S.camPos.x, y: S.camPos.y, z: S.camPos.z } : null,
+          worldKey: S.world ? S.world.key : "",
+          hud: { hole: (($("g3Hole") || {}).textContent || ""), score: (($("g3Score") || {}).textContent || ""), dist: (($("g3Dist") || {}).textContent || ""), marker: (($("g3PowerMarker") || {}).style || {}).left || "", aim: (($("g3AimTxt") || {}).textContent || ""), power: (($("g3PowerTxt") || {}).textContent || "") }
         };
       }
     };
