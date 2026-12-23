@@ -535,7 +535,9 @@ details.art summary::-webkit-details-marker { display: none; }
 .ai-card[data-ai-mode="demo"] .ai-badge,
 .ai-card[data-ai-mode="demo_manual"] .ai-badge { color: var(--gold-ink); background: var(--gold-tint); border-color: var(--gold-line); }
 .ai-card[data-ai-mode="manual"] .ai-badge,
-.ai-card[data-ai-mode="manual_edited"] .ai-badge { color: #8A4B00; background: #FFF3DF; border-color: #F1D6A8; }
+.ai-card[data-ai-mode="manual_edited"] .ai-badge,
+.ai-card[data-ai-mode="nopose"] .ai-badge,
+.ai-card[data-ai-mode="nopose_edited"] .ai-badge { color: #8A4B00; background: #FFF3DF; border-color: #F1D6A8; }
 .ai-card[data-ai-mode="loading"] .ai-badge { color: var(--key); background: #FFFFFF; border-color: var(--emerald-line); }
 .ai-card[data-ai-mode="ai"] .ai-badge,
 .ai-card[data-ai-mode="ai_manual"] .ai-badge { color: #0B5B3B; background: #E6F4EC; border-color: #BFE0CE; }
@@ -3606,15 +3608,17 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   }
 
   // ---------- mode badge (실제 AI 인식 vs 수동/예시 체험을 투명하게 구분) ----------
-  function modeKind() {
-    if (!hasFrame) return "idle";
-    if (source === "demo") return manualEdited ? "demo_manual" : "demo";
-    if (aiLoading) return "loading";
-    if (detected === "ai") return manualEdited ? "ai_manual" : "ai";
-    return manualEdited ? "manual_edited" : "manual";
+  function modeKindFor(hasFrameV, sourceV, detectedV, manualEditedV, aiLoadingV) {
+    if (!hasFrameV) return "idle";
+    if (sourceV === "demo") return manualEditedV ? "demo_manual" : "demo";
+    if (aiLoadingV) return "loading";
+    if (detectedV === "ai") return manualEditedV ? "ai_manual" : "ai";
+    if (detectedV === "nopose") return manualEditedV ? "nopose_edited" : "nopose";
+    return manualEditedV ? "manual_edited" : "manual";
   }
-  function modeBadgeText() {
-    switch (modeKind()) {
+  function modeKind() { return modeKindFor(hasFrame, source, detected, manualEdited, aiLoading); }
+  function modeBadgeTextFor(kind) {
+    switch (kind) {
       case "idle": return "대기 중 · 사진·영상 또는 예시 체험을 골라 주세요";
       case "loading": return "AI 관절 인식 중… (기기 내 MediaPipe Pose)";
       case "demo": return "예시 체험 모드 · 샘플 관절 데이터";
@@ -3622,11 +3626,15 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       case "ai": return "AI 자동 인식 완료 · MediaPipe Pose (기기 내 분석)";
       case "ai_manual": return "AI 자동 인식 + 수동 보정";
       case "manual": return "수동 관절 보정 모드 · AI 미연결";
-      default: return "수동 관절 보정 모드 · 수동 조정됨";
+      case "manual_edited": return "수동 관절 보정 모드 · AI 미연결(수동 조정됨)";
+      case "nopose": return "수동 관절 보정 모드 · 자세 미인식";
+      case "nopose_edited": return "수동 관절 보정 모드 · 자세 미인식(수동 조정됨)";
+      default: return "대기 중";
     }
   }
-  function modeShort() {
-    switch (modeKind()) {
+  function modeBadgeText() { return modeBadgeTextFor(modeKind()); }
+  function modeShortFor(kind) {
+    switch (kind) {
       case "loading": return "AI 관절 인식 중…";
       case "demo": return "예시 체험 · 샘플 관절";
       case "demo_manual": return "예시 체험 · 수동 조정";
@@ -3634,9 +3642,12 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       case "ai_manual": return "AI 인식 + 수동 보정";
       case "manual": return "수동 보정 · AI 미연결";
       case "manual_edited": return "수동 보정 · 수동 조정";
+      case "nopose": return "수동 보정 · 자세 미인식";
+      case "nopose_edited": return "수동 보정 · 자세 미인식";
       default: return "대기 중";
     }
   }
+  function modeShort() { return modeShortFor(modeKind()); }
   function syncBadge() {
     const kind = modeKind();
     const card = byId("aiPoseCard");
@@ -3857,7 +3868,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const text = modeShort();
     const t = (kind === "ai" || kind === "ai_manual")
       ? { bg: "rgba(7,49,32,.88)", fg: "#B9F5D8", st: "rgba(124,240,192,.9)" }
-      : (kind === "manual" || kind === "manual_edited")
+      : (kind === "manual" || kind === "manual_edited" || kind === "nopose" || kind === "nopose_edited")
         ? { bg: "rgba(122,62,0,.92)", fg: "#FFE4A8", st: "rgba(255,214,140,.9)" }
         : { bg: "rgba(7,49,32,.86)", fg: "#F3DD96", st: "rgba(212,175,55,.9)" };
     aiPill(c, text, 24, 24, { align: "left", size: 26, h: 46, padX: 18, bg: t.bg, color: t.fg, stroke: t.st });
@@ -3925,7 +3936,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
     const ev = evaluatePose(computeMetrics(joints, armSide));
     if (scoreEl) scoreEl.textContent = String(ev.total);
-    if (lineEl) lineEl.textContent = (source === "frame" && detected === "template")
+    if (lineEl) lineEl.textContent = (source === "frame" && (detected === "template" || detected === "nopose"))
       ? "기본 템플릿 관절 기준 참고값이에요 — 캔버스를 톡톡 눌러 보정해 보세요."
       : (ev.outCount === 0 ? "4가지 항목 모두 이상 범위예요!" : ("4가지 항목 중 " + ev.outCount + "가지 교정이 필요해요."));
     rows.forEach(row => {
@@ -4087,9 +4098,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     return mpLoading;
   }
 
-  function applyTemplate(msgText, noteText) {
+  function applyTemplate(msgText, noteText, kind) {
     joints = cloneJoints(MANUAL_TEMPLATE); armSide = "R";
-    source = "frame"; detected = "template"; manualEdited = false;
+    source = "frame"; detected = kind || "template"; manualEdited = false;
     aiLoading = false; busy = false;
     statusNote = noteText || "기본 템플릿 관절이 놓였어요. 캔버스를 톡톡 눌러 실제 자세에 맞춰 보정해 보세요.";
     aiMsg(msgText, "var(--gold-ink)");
@@ -4112,7 +4123,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const lmks = res && res.landmarks && res.landmarks[0];
       const mapped = landmarksToJoints(lmks);
       if (!mapped) {
-        applyTemplate(NO_POSE_MSG);
+        applyTemplate(NO_POSE_MSG, null, "nopose");
         return;
       }
       lastAiJoints = { joints: cloneJoints(mapped.joints), armSide: mapped.armSide };
@@ -4298,7 +4309,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       joints = cloneJoints(lastAiJoints.joints); armSide = lastAiJoints.armSide; manualEdited = false;
     } else {
       joints = cloneJoints(MANUAL_TEMPLATE); armSide = "R"; manualEdited = false;
-      if (source !== "demo") detected = "template";
+      if (source !== "demo" && detected !== "nopose") detected = "template";
     }
     aiMsg("관절 포인트를 처음 위치로 되돌렸어요.", "var(--key)");
     aiRender();
@@ -4393,6 +4404,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       computeMetrics: computeMetrics,
       evaluatePose: evaluatePose,
       landmarksToJoints: landmarksToJoints,
+      modeKindFor: modeKindFor,
+      modeBadgeTextFor: modeBadgeTextFor,
+      modeShortFor: modeShortFor,
       demoJoints: () => cloneJoints(DEMO_JOINTS),
       template: () => cloneJoints(MANUAL_TEMPLATE),
       state: () => ({
