@@ -113,27 +113,27 @@ header .sub {
 .tabs {
   position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
   width: 100%; max-width: 780px; z-index: 40;
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
   background: rgba(255, 255, 255, .93);
   -webkit-backdrop-filter: saturate(160%) blur(16px);
   backdrop-filter: saturate(160%) blur(16px);
   border-top: 1px solid var(--line);
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -6px 22px rgba(7, 49, 32, .09);
-  padding: 5px 4px calc(env(safe-area-inset-bottom, 0px) + 6px);
+  padding: 7px 6px calc(env(safe-area-inset-bottom, 0px) + 8px);
 }
 .tab {
-  position: relative; min-height: 52px; border: 0; border-radius: 12px; background: transparent;
-  color: #7B877F; cursor: pointer; padding: 6px 0 4px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  font: 700 10.5px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.02em;
+  position: relative; min-height: 60px; border: 0; border-radius: 14px; background: transparent;
+  color: #7B877F; cursor: pointer; padding: 8px 0 5px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font: 800 12px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.02em;
 }
 .tab svg {
-  width: 21px; height: 21px; display: block;
-  stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+  width: 22px; height: 22px; display: block;
+  stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
 }
 .tab .tab-dot {
-  display: block; width: 4px; height: 4px; border-radius: 50%;
+  display: block; width: 5px; height: 5px; border-radius: 50%;
   background: var(--gold-bright); opacity: 0; transition: opacity .15s ease;
 }
 .tab.active { color: var(--key); font-weight: 800; }
@@ -594,6 +594,27 @@ details.art summary::-webkit-details-marker { display: none; }
   margin-top: 10px; background: var(--gold-tint); border: 1px solid var(--gold-line); border-radius: 14px;
   padding: 10px 12px; font-size: 13px; font-weight: 800; color: var(--key-deep); line-height: 1.5; letter-spacing: -0.01em;
 }
+/* ===== 상단 에메랄드 · 골드 서브탭 (분석 · 소개 통합 탭) ===== */
+.subtabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 5px; margin: 2px 0 12px;
+  background: linear-gradient(180deg, #FFFDF6 0%, var(--gold-tint) 100%);
+  border: 1px solid var(--gold-line); border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.subtab {
+  min-height: 46px; padding: 6px 4px; border-radius: 12px; border: 1px solid transparent;
+  background: transparent; color: #4E5D53; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 800 13px/1.2 Pretendard, system-ui, sans-serif; letter-spacing: -0.02em;
+  transition: background .15s ease, color .15s ease;
+}
+.subtab:active { background: rgba(13, 74, 48, .07); }
+.subtab.active {
+  background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%);
+  color: #FFFFFF; border-color: var(--gold);
+  box-shadow: 0 3px 10px rgba(7, 49, 32, .22), inset 0 0 0 1px rgba(212, 175, 55, .55);
+}
 </style>
 </head>
 <body>
@@ -606,7 +627,7 @@ details.art summary::-webkit-details-marker { display: none; }
         <span class="hero-capsule">KHS_LAB · PREMIUM GUIDE</span>
       </div>
     </div>
-    <p class="sub">구장 575 · 대회 47 · 규칙 · 4인 스코어카드</p>
+    <p class="sub">구장 575 · 대회 47 · 스코어카드 · AI 자세분석</p>
   </header>
   <datalist id="courseDatalist"></datalist>
 
@@ -615,27 +636,19 @@ details.art summary::-webkit-details-marker { display: none; }
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
       <span>스코어</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
-    <button class="tab" data-tab="courses" type="button">
+    <button class="tab" data-tab="courses" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
       <span>구장</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
-    <button class="tab" data-tab="comps" type="button">
+    <button class="tab" data-tab="comps" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg>
       <span>대회</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
-    <button class="tab" data-tab="rules" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-      <span>규칙</span><i class="tab-dot" aria-hidden="true"></i>
+    <button class="tab" data-tab="analysis" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.8v3.2M12 19v3.2M1.8 12h3.2M19 12h3.2"/></svg>
+      <span>분석</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
-    <button class="tab" data-tab="strategy" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.2 3.2L17 11.5H6"/><ellipse cx="6" cy="21" rx="2.5" ry="1"/></svg>
-      <span>공략</span><i class="tab-dot" aria-hidden="true"></i>
-    </button>
-    <button class="tab" data-tab="gear" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-      <span>용품</span><i class="tab-dot" aria-hidden="true"></i>
-    </button>
-    <button class="tab" data-tab="info" type="button">
+    <button class="tab" data-tab="info" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></svg>
       <span>소개</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
@@ -671,127 +684,15 @@ details.art summary::-webkit-details-marker { display: none; }
     <p class="source">자료: 대한파크골프협회(kpga7330.com) 2026 공식 일정 44건 + 연말·2027 예정 대회 3건 (2026-12-23 기준)<br>실제 접수 여부·참가 자격·요강은 반드시 주최 측 공식 공지를 확인하세요.</p>
   </section>
 
-  <!-- TAB 2: GEAR & CERTIFIED COMPANIES -->
-  <section id="panel-gear" class="hidden">
-    <div class="card">
-      <h2 class="card-h">1. 파크골프 클럽 (채) · 공 · 용품</h2>
-      <div class="kv"><span>클럽 표준 길이·무게</span><span>83~86cm · 500~550g</span></div>
-      <div class="kv"><span>길이 고르는 기준</span><span>차렷 자세 손목~지면(키의 약 50%)</span></div>
-      <div class="kv"><span>공 지름 · 무게</span><span>6cm · 80~95g (합성수지)</span></div>
-      <div class="kv"><span>고무 티 높이</span><span>2~2.3cm 이하(표준)</span></div>
-      <p class="body-p">입문자는 <b>520g 전후·저중심</b> 채가 방향성이 좋고, 공식 대회는 <b>대한파크골프협회 공인 스티커</b>가 있는 제품만 사용 가능합니다.</p>
-      <p class="bullet"><b>신발</b> 잔디 손상 주는 등산화·구두·부츠 금지(제5조). 평바닥 운동화·파크골프화 착용.</p>
-      <p class="bullet"><b>편의·안전</b> 볼마커·모자 클립·방수 스코어카드·장갑·계절 안전용품 챙기기.</p>
+  <!-- TAB: ANALYSIS (AI 자세 분석 · 코스 공략 라인 · 전략·안전) -->
+  <section id="panel-analysis" class="hidden">
+    <div class="subtabs" id="analysisSubChips" role="tablist" aria-label="분석 메뉴">
+      <button class="subtab active" data-anmode="ai" type="button" role="tab" aria-selected="true">AI 자세 분석</button>
+      <button class="subtab" data-anmode="cg" type="button" role="tab" aria-selected="false">코스 공략 라인</button>
+      <button class="subtab" data-anmode="strategy" type="button" role="tab" aria-selected="false">전략 · 안전</button>
     </div>
 
-    <div class="card">
-      <h2 class="card-h">2. 공인 용품 확인 안내</h2>
-      <p class="body-p">공식 대회나 공인 구장에서는 대한파크골프협회 공인 스티커가 부착된 클럽·공 사용이 권장됩니다. 최신 인증업체 및 공인 제품 목록은 아래 공식 검색 페이지에서 확인해 주세요.</p>
-      <a class="link-btn" href="https://www.kpga7330.com/certification/search" target="_blank" rel="noopener">협회 공인 인증업체 검색하기</a>
-    </div>
-
-    <div class="card">
-      <h2 class="card-h">3. 협회 공인 인증업체 목록 (9곳)</h2>
-      <div class="kv"><span>주식회사 딱</span><span>강원특별자치도 춘천시</span></div>
-      <div class="kv"><span>파만산업 주식회사</span><span>서울특별시 송파구</span></div>
-      <div class="kv"><span>흥림 아이앤씨</span><span>대구광역시 서구</span></div>
-      <div class="kv"><span>주식회사 대한퀸맥스</span><span>대구광역시 달성군</span></div>
-      <div class="kv"><span>파크원 주식회사</span><span>대구광역시 동구</span></div>
-      <div class="kv"><span>수 파크스크린골프</span><span>서울특별시 강북구</span></div>
-      <div class="kv"><span>주식회사 던힐스포츠</span><span>서울특별시 서초구</span></div>
-      <div class="kv"><span>(주) 해림목</span><span>경상남도 창원시</span></div>
-      <div class="kv"><span>해치파크</span><span>서울특별시 구로구</span></div>
-      <a class="link-btn" href="https://www.kpga7330.com/certification/search" target="_blank" rel="noopener">협회 인증업체 검색 페이지 열기</a>
-    </div>
-  </section>
-
-  <!-- TAB 3: OFFICIAL RULES -->
-  <section id="panel-rules" class="hidden">
-    <div class="chips" id="ruleModeChips">
-      <button class="chip active" data-rmode="summary" type="button">벌타 요약표(44)</button>
-      <button class="chip" data-rmode="full" type="button">핵심 조항 요약</button>
-      <button class="chip" data-rmode="glossary" type="button">용어 사전(24)</button>
-      <button class="chip" data-rmode="appendix" type="button">공식 원문 안내</button>
-    </div>
-    <input class="search" id="ruleSearch" type="search" placeholder="조항·상황·벌타 검색 (예: 깃대, 제17조, 헛스윙, OB, 벙커, 실격)">
-    <div id="ruleSummaryBox">
-      <div class="card">
-        <h2 class="card-h">핵심 규정 5줄 요약 (2024.02.05 개정)</h2>
-        <p class="bullet"><b>제8조 벌타</b> 파크골프의 <b>모든 벌타는 2타</b></p>
-        <p class="bullet"><b>제17조 헛스윙·더블히트</b> 공 안 움직인 헛스윙은 <b>0타</b>, 2회 연속 접촉은 <b>1타 + 2벌타</b></p>
-        <p class="bullet"><b>제19조 깃대</b> 홀컵의 <b>깃대는 뽑지 않고 퍼팅</b> (뽑으면 2벌타) · 걸린 공은 10초 내 컵인 인정</p>
-        <p class="bullet"><b>제23조 OB·분실구</b> 분실구 찾기 <b>3분 이내</b> · 후방 2클럽 이내 배치 (+2벌타)</p>
-        <p class="bullet"><b>제12조 스코어카드</b> 실제보다 적게 기록·서명 누락·합의 반칙은 <b>실격</b></p>
-      </div>
-      <div class="list" id="ruleList"></div>
-    </div>
-    <div id="ruleFullBox" class="list hidden"></div>
-    <div id="ruleGlossaryBox" class="list hidden"></div>
-    <div id="ruleAppendixBox" class="card hidden">
-      <h2 class="card-h">공식 규칙 원문 확인 안내</h2>
-      <pre class="art-pre" id="appPre"></pre>
-    </div>
-    <p class="source">본 요약은 (사)대한파크골프협회 공개 경기 규칙(2024.02.05 개정)을 참고해 알기 쉽게 정리한 안내입니다. 본 미니앱은 협회 공식 앱이 아닙니다.</p>
-  </section>
-
-  <!-- TAB 4: STRATEGY -->
-  <section id="panel-strategy" class="hidden">
-    <!-- 📸 코스 공략 라인 가이드 (카메라 + 사진 오버레이 · 100% 기기 내 HTML5 Canvas) -->
-    <div class="card cg-card" id="cgCard">
-      <div class="cg-head">
-        <div class="cg-kicker">COURSE AIM GUIDE</div>
-        <h2 class="cg-title">📸 코스 공략 라인 가이드</h2>
-        <p class="cg-sub">코스 사진 위에 <b>공 · 홀컵 · 경유지</b>를 톡톡 찍으면 <b>추천 공략 라인</b>과 <b>한 줄 캐디 팁</b>을 자동으로 그려 드려요.</p>
-      </div>
-
-      <div class="cg-src-row">
-        <button class="btn primary cg-src-btn" id="cgCamBtn" type="button">📷 카메라 촬영</button>
-        <button class="btn cg-src-btn" id="cgPickBtn" type="button">🖼 사진 선택</button>
-      </div>
-      <button class="more-btn shot-btn cg-demo-btn" id="cgDemoBtn" type="button">⛳ 예시 코스로 미리보기</button>
-      <input type="file" id="cgCamInput" class="hidden" accept="image/*" capture="environment">
-      <input type="file" id="cgPickInput" class="hidden" accept="image/*">
-
-      <div class="cg-stage">
-        <canvas id="cgCanvas" width="1200" height="900" aria-label="코스 공략 라인 캔버스"></canvas>
-      </div>
-
-      <div class="cg-sec-lbl">① 마커 도구 <span>찍을 위치를 고르고 캔버스를 탭하세요</span></div>
-      <div class="cg-tools" id="cgTools" role="toolbar" aria-label="공략 마커 도구">
-        <button class="chip active" data-cg-mode="ball" type="button">⚪ 공 위치</button>
-        <button class="chip" data-cg-mode="hole" type="button">⛳ 홀컵</button>
-        <button class="chip" data-cg-mode="via" type="button">📍 경유지</button>
-        <button class="chip" data-cg-mode="hill" type="button">▲ 언덕</button>
-        <button class="chip" data-cg-mode="bunker" type="button">⚠ 벙커</button>
-        <button class="chip" data-cg-mode="ob" type="button">🚫 OB</button>
-      </div>
-      <div class="cg-tools cg-tools-sub">
-        <button class="chip cg-chip-undo" id="cgUndoBtn" type="button">↩ 되돌리기</button>
-        <button class="chip cg-chip-reset" id="cgResetBtn" type="button">🧹 초기화</button>
-      </div>
-
-      <div class="cg-sec-lbl">② 경사 선택 <span>공·홀컵을 찍으면 자동으로 공략 라인이 그려져요</span></div>
-      <div class="cg-slopes" id="cgSlopes" role="group" aria-label="경사 선택">
-        <button class="chip active" data-cg-slope="flat" type="button">평지</button>
-        <button class="chip" data-cg-slope="left" type="button">좌측 기울기(우로 휘기)</button>
-        <button class="chip" data-cg-slope="right" type="button">우측 기울기(좌로 휘기)</button>
-        <button class="chip" data-cg-slope="up" type="button">오르막</button>
-        <button class="chip" data-cg-slope="down" type="button">내리막</button>
-      </div>
-
-      <div class="cg-tipbox">
-        <div class="cg-warn hidden" id="cgWarn"></div>
-        <div class="cg-tip" id="cgTip">⚪ 공 위치와 ⛳ 홀컵을 찍으면 추천 공략 라인과 한 줄 캐디 팁이 자동으로 나타나요.</div>
-      </div>
-      <p class="cg-note">※ 일반 사진 기반의 <b>시각화·보조 참고용 가이드</b>이며, 실제 지면 경사·거리는 현장에서 확인하세요.</p>
-
-      <div class="shot-actions cg-actions">
-        <button class="btn primary" id="cgSaveBtn" type="button">💾 공략샷 저장 (PNG)</button>
-        <button class="btn gold" id="cgShareBtn" type="button">💬 카톡 공유</button>
-      </div>
-      <p class="cg-msg" id="cgMsg"></p>
-    </div>
-
+    <div id="analysisAiBox">
     <!-- 🤖 AI 스윙 자세 분석 (기기 내 MediaPipe Pose 시도 · 오프라인/실패 시 수동 관절 보정 5포인트) -->
     <div class="card cg-card ai-card" id="aiPoseCard" data-ai-mode="idle">
       <div class="cg-head">
@@ -880,7 +781,67 @@ details.art summary::-webkit-details-marker { display: none; }
         <p class="cg-msg" id="aiMsg"></p>
       </div>
     </div>
+    </div>
 
+    <div id="analysisCgBox" class="hidden">
+    <!-- 📸 코스 공략 라인 가이드 (카메라 + 사진 오버레이 · 100% 기기 내 HTML5 Canvas) -->
+    <div class="card cg-card" id="cgCard">
+      <div class="cg-head">
+        <div class="cg-kicker">COURSE AIM GUIDE</div>
+        <h2 class="cg-title">📸 코스 공략 라인 가이드</h2>
+        <p class="cg-sub">코스 사진 위에 <b>공 · 홀컵 · 경유지</b>를 톡톡 찍으면 <b>추천 공략 라인</b>과 <b>한 줄 캐디 팁</b>을 자동으로 그려 드려요.</p>
+      </div>
+
+      <div class="cg-src-row">
+        <button class="btn primary cg-src-btn" id="cgCamBtn" type="button">📷 카메라 촬영</button>
+        <button class="btn cg-src-btn" id="cgPickBtn" type="button">🖼 사진 선택</button>
+      </div>
+      <button class="more-btn shot-btn cg-demo-btn" id="cgDemoBtn" type="button">⛳ 예시 코스로 미리보기</button>
+      <input type="file" id="cgCamInput" class="hidden" accept="image/*" capture="environment">
+      <input type="file" id="cgPickInput" class="hidden" accept="image/*">
+
+      <div class="cg-stage">
+        <canvas id="cgCanvas" width="1200" height="900" aria-label="코스 공략 라인 캔버스"></canvas>
+      </div>
+
+      <div class="cg-sec-lbl">① 마커 도구 <span>찍을 위치를 고르고 캔버스를 탭하세요</span></div>
+      <div class="cg-tools" id="cgTools" role="toolbar" aria-label="공략 마커 도구">
+        <button class="chip active" data-cg-mode="ball" type="button">⚪ 공 위치</button>
+        <button class="chip" data-cg-mode="hole" type="button">⛳ 홀컵</button>
+        <button class="chip" data-cg-mode="via" type="button">📍 경유지</button>
+        <button class="chip" data-cg-mode="hill" type="button">▲ 언덕</button>
+        <button class="chip" data-cg-mode="bunker" type="button">⚠ 벙커</button>
+        <button class="chip" data-cg-mode="ob" type="button">🚫 OB</button>
+      </div>
+      <div class="cg-tools cg-tools-sub">
+        <button class="chip cg-chip-undo" id="cgUndoBtn" type="button">↩ 되돌리기</button>
+        <button class="chip cg-chip-reset" id="cgResetBtn" type="button">🧹 초기화</button>
+      </div>
+
+      <div class="cg-sec-lbl">② 경사 선택 <span>공·홀컵을 찍으면 자동으로 공략 라인이 그려져요</span></div>
+      <div class="cg-slopes" id="cgSlopes" role="group" aria-label="경사 선택">
+        <button class="chip active" data-cg-slope="flat" type="button">평지</button>
+        <button class="chip" data-cg-slope="left" type="button">좌측 기울기(우로 휘기)</button>
+        <button class="chip" data-cg-slope="right" type="button">우측 기울기(좌로 휘기)</button>
+        <button class="chip" data-cg-slope="up" type="button">오르막</button>
+        <button class="chip" data-cg-slope="down" type="button">내리막</button>
+      </div>
+
+      <div class="cg-tipbox">
+        <div class="cg-warn hidden" id="cgWarn"></div>
+        <div class="cg-tip" id="cgTip">⚪ 공 위치와 ⛳ 홀컵을 찍으면 추천 공략 라인과 한 줄 캐디 팁이 자동으로 나타나요.</div>
+      </div>
+      <p class="cg-note">※ 일반 사진 기반의 <b>시각화·보조 참고용 가이드</b>이며, 실제 지면 경사·거리는 현장에서 확인하세요.</p>
+
+      <div class="shot-actions cg-actions">
+        <button class="btn primary" id="cgSaveBtn" type="button">💾 공략샷 저장 (PNG)</button>
+        <button class="btn gold" id="cgShareBtn" type="button">💬 카톡 공유</button>
+      </div>
+      <p class="cg-msg" id="cgMsg"></p>
+    </div>
+    </div>
+
+    <div id="analysisStrategyBox" class="hidden">
     <div class="card">
       <h2 class="card-h">기본 자세 · 그립 · 스윙 핵심</h2>
       <p class="bullet"><b>그립(잡는 법)</b> 손가락이 아닌 손바닥과 손가락 경계에 자연스럽게 감싸 쥐고(오버래핑/인터로킹/베이스볼 중 편한 것), <b>달걀을 쥐듯 50~60% 힘</b>으로 가볍게 잡습니다.</p>
@@ -916,10 +877,18 @@ details.art summary::-webkit-details-marker { display: none; }
       <div id="safeList"></div>
       <a class="link-btn" style="margin-top:10px;" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨누리에서 오늘 날씨·특보 확인하기</a>
     </div>
+    </div>
   </section>
 
-  <!-- TAB 5: INTRO & CERTIFICATION -->
+  <!-- TAB: INFO (소개·자격증 · 용품 · 규칙·용어) -->
   <section id="panel-info" class="hidden">
+    <div class="subtabs" id="infoSubChips" role="tablist" aria-label="소개 메뉴">
+      <button class="subtab active" data-inmode="intro" type="button" role="tab" aria-selected="true">소개 · 자격증</button>
+      <button class="subtab" data-inmode="gear" type="button" role="tab" aria-selected="false">용품</button>
+      <button class="subtab" data-inmode="rules" type="button" role="tab" aria-selected="false">규칙 · 용어</button>
+    </div>
+
+    <div id="infoIntroBox">
     <div class="card">
       <h2 class="card-h">파크골프란? · 역사</h2>
       <p class="body-p"><b>PARK(공원) + GOLF(골프)</b> — 골프를 축소 재편성해 공원·유휴지 잔디에서 가족·지인과 즐기는 건강한 스포츠입니다.</p>
@@ -947,6 +916,68 @@ details.art summary::-webkit-details-marker { display: none; }
       <a class="link-btn" href="https://www.kpga7330.com/park-golf/certification" target="_blank" rel="noopener">협회 자격증 안내 원문 보기</a>
     </div>
     <p class="source">자료 출처: (사)대한파크골프협회 공식 홈페이지(kpga7330.com) 소개·자격증 안내<br>세부 제출서류·검정일정은 당해 자격검정 시행 공고를 꼭 확인하세요.</p>
+    </div>
+
+    <div id="infoGearBox" class="hidden">
+    <div class="card">
+      <h2 class="card-h">1. 파크골프 클럽 (채) · 공 · 용품</h2>
+      <div class="kv"><span>클럽 표준 길이·무게</span><span>83~86cm · 500~550g</span></div>
+      <div class="kv"><span>길이 고르는 기준</span><span>차렷 자세 손목~지면(키의 약 50%)</span></div>
+      <div class="kv"><span>공 지름 · 무게</span><span>6cm · 80~95g (합성수지)</span></div>
+      <div class="kv"><span>고무 티 높이</span><span>2~2.3cm 이하(표준)</span></div>
+      <p class="body-p">입문자는 <b>520g 전후·저중심</b> 채가 방향성이 좋고, 공식 대회는 <b>대한파크골프협회 공인 스티커</b>가 있는 제품만 사용 가능합니다.</p>
+      <p class="bullet"><b>신발</b> 잔디 손상 주는 등산화·구두·부츠 금지(제5조). 평바닥 운동화·파크골프화 착용.</p>
+      <p class="bullet"><b>편의·안전</b> 볼마커·모자 클립·방수 스코어카드·장갑·계절 안전용품 챙기기.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-h">2. 공인 용품 확인 안내</h2>
+      <p class="body-p">공식 대회나 공인 구장에서는 대한파크골프협회 공인 스티커가 부착된 클럽·공 사용이 권장됩니다. 최신 인증업체 및 공인 제품 목록은 아래 공식 검색 페이지에서 확인해 주세요.</p>
+      <a class="link-btn" href="https://www.kpga7330.com/certification/search" target="_blank" rel="noopener">협회 공인 인증업체 검색하기</a>
+    </div>
+
+    <div class="card">
+      <h2 class="card-h">3. 협회 공인 인증업체 목록 (9곳)</h2>
+      <div class="kv"><span>주식회사 딱</span><span>강원특별자치도 춘천시</span></div>
+      <div class="kv"><span>파만산업 주식회사</span><span>서울특별시 송파구</span></div>
+      <div class="kv"><span>흥림 아이앤씨</span><span>대구광역시 서구</span></div>
+      <div class="kv"><span>주식회사 대한퀸맥스</span><span>대구광역시 달성군</span></div>
+      <div class="kv"><span>파크원 주식회사</span><span>대구광역시 동구</span></div>
+      <div class="kv"><span>수 파크스크린골프</span><span>서울특별시 강북구</span></div>
+      <div class="kv"><span>주식회사 던힐스포츠</span><span>서울특별시 서초구</span></div>
+      <div class="kv"><span>(주) 해림목</span><span>경상남도 창원시</span></div>
+      <div class="kv"><span>해치파크</span><span>서울특별시 구로구</span></div>
+      <a class="link-btn" href="https://www.kpga7330.com/certification/search" target="_blank" rel="noopener">협회 인증업체 검색 페이지 열기</a>
+    </div>
+    </div>
+
+    <div id="infoRulesBox" class="hidden">
+    <div class="chips" id="ruleModeChips">
+      <button class="chip active" data-rmode="summary" type="button">벌타 요약표(44)</button>
+      <button class="chip" data-rmode="full" type="button">핵심 조항 요약</button>
+      <button class="chip" data-rmode="glossary" type="button">용어 사전(24)</button>
+      <button class="chip" data-rmode="appendix" type="button">공식 원문 안내</button>
+    </div>
+    <input class="search" id="ruleSearch" type="search" placeholder="조항·상황·벌타 검색 (예: 깃대, 제17조, 헛스윙, OB, 벙커, 실격)">
+    <div id="ruleSummaryBox">
+      <div class="card">
+        <h2 class="card-h">핵심 규정 5줄 요약 (2024.02.05 개정)</h2>
+        <p class="bullet"><b>제8조 벌타</b> 파크골프의 <b>모든 벌타는 2타</b></p>
+        <p class="bullet"><b>제17조 헛스윙·더블히트</b> 공 안 움직인 헛스윙은 <b>0타</b>, 2회 연속 접촉은 <b>1타 + 2벌타</b></p>
+        <p class="bullet"><b>제19조 깃대</b> 홀컵의 <b>깃대는 뽑지 않고 퍼팅</b> (뽑으면 2벌타) · 걸린 공은 10초 내 컵인 인정</p>
+        <p class="bullet"><b>제23조 OB·분실구</b> 분실구 찾기 <b>3분 이내</b> · 후방 2클럽 이내 배치 (+2벌타)</p>
+        <p class="bullet"><b>제12조 스코어카드</b> 실제보다 적게 기록·서명 누락·합의 반칙은 <b>실격</b></p>
+      </div>
+      <div class="list" id="ruleList"></div>
+    </div>
+    <div id="ruleFullBox" class="list hidden"></div>
+    <div id="ruleGlossaryBox" class="list hidden"></div>
+    <div id="ruleAppendixBox" class="card hidden">
+      <h2 class="card-h">공식 규칙 원문 확인 안내</h2>
+      <pre class="art-pre" id="appPre"></pre>
+    </div>
+    <p class="source">본 요약은 (사)대한파크골프협회 공개 경기 규칙(2024.02.05 개정)을 참고해 알기 쉽게 정리한 안내입니다. 본 미니앱은 협회 공식 앱이 아닙니다.</p>
+    </div>
   </section>
 
   <!-- TAB 1: SCORE (기본 탭) — 4인 동반 스코어카드 · 개인 9홀 일지 -->
@@ -1258,13 +1289,65 @@ document.querySelectorAll("#ruleModeChips .chip").forEach(b => {
     renderRules();
   };
 });
-document.querySelectorAll(".tab").forEach(t => {
-  t.onclick = () => {
-    const k = t.dataset.tab;
-    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
-    ["courses","comps","gear","rules","strategy","info","log"].forEach(p => document.getElementById("panel-" + p).classList.toggle("hidden", p !== k));
-  };
-});
+// --- 하단 5탭(스코어·구장·대회·분석·소개) + 통합 탭 서브탭 전환 ---
+const TAB_PANELS = ["log", "courses", "comps", "analysis", "info"];
+const SUBTAB_GROUPS = {
+  analysis: {
+    chips: "analysisSubChips", attr: "anmode",
+    boxes: { ai: "analysisAiBox", cg: "analysisCgBox", strategy: "analysisStrategyBox" }
+  },
+  info: {
+    chips: "infoSubChips", attr: "inmode",
+    boxes: { intro: "infoIntroBox", gear: "infoGearBox", rules: "infoRulesBox" }
+  }
+};
+function showTab(k) {
+  if (!TAB_PANELS.includes(k)) k = "log";
+  document.querySelectorAll(".tab").forEach(x => {
+    const on = x.dataset.tab === k;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  TAB_PANELS.forEach(p => document.getElementById("panel-" + p).classList.toggle("hidden", p !== k));
+  return k;
+}
+function setSubTab(group, key) {
+  const g = SUBTAB_GROUPS[group];
+  if (!g) return "";
+  const keys = Object.keys(g.boxes);
+  const k = keys.includes(key) ? key : keys[0];
+  document.querySelectorAll("#" + g.chips + " .subtab").forEach(b => {
+    const on = b.dataset[g.attr] === k;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  keys.forEach(m => {
+    const box = document.getElementById(g.boxes[m]);
+    if (box) box.classList.toggle("hidden", m !== k);
+  });
+  return k;
+}
+// 예전 탭 이름(규칙·공략·용품·소개 등)을 새 5탭 + 서브탭으로 자동 매핑
+const LEGACY_TAB_MAP = {
+  log: ["log"], score: ["log"], scorecard: ["log"],
+  courses: ["courses"], course: ["courses"], parks: ["courses"],
+  comps: ["comps"], comp: ["comps"], competitions: ["comps"],
+  analysis: ["analysis", "ai"], ai: ["analysis", "ai"], pose: ["analysis", "ai"],
+  cg: ["analysis", "cg"], aim: ["analysis", "cg"],
+  strategy: ["analysis", "strategy"], safety: ["analysis", "strategy"],
+  info: ["info", "intro"], intro: ["info", "intro"], about: ["info", "intro"],
+  gear: ["info", "gear"], rules: ["info", "rules"], glossary: ["info", "rules"]
+};
+function switchTab(name) {
+  const mapped = LEGACY_TAB_MAP[String(name == null ? "" : name).toLowerCase()] || ["log"];
+  showTab(mapped[0]);
+  if (mapped[1]) setSubTab(mapped[0], mapped[1]);
+  return mapped;
+}
+window.switchTab = switchTab;
+document.querySelectorAll(".tab").forEach(t => { t.onclick = () => showTab(t.dataset.tab); });
+document.querySelectorAll("#analysisSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("analysis", b.dataset.anmode); });
+document.querySelectorAll("#infoSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("info", b.dataset.inmode); });
 
 // --- ROUNDING LOG (per-item localStorage key: pg_log_<shortId>) ---
 (function initLog() {
@@ -3414,14 +3497,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     });
   };
 
-  // 공략 탭이 열리면 캔버스 첫 그림(안내 화면)을 그린다 (숨김 상태에서 getContext 호출 방지)
+  // 분석 탭의 '코스 공략 라인' 서브탭이 열리면 캔버스 첫 그림(안내 화면)을 그린다 (숨김 상태에서 getContext 호출 방지)
   try {
-    const panel = byId("panel-strategy");
-    if (panel && typeof MutationObserver === "function") {
+    const panel = byId("panel-analysis");
+    const box = byId("analysisCgBox");
+    if (panel && box && typeof MutationObserver === "function") {
       const mo = new MutationObserver(() => {
-        if (!panel.classList.contains("hidden")) cgRender();
+        if (!panel.classList.contains("hidden") && !box.classList.contains("hidden")) cgRender();
       });
       mo.observe(panel, { attributes: true, attributeFilter: ["class"] });
+      mo.observe(box, { attributes: true, attributeFilter: ["class"] });
     }
   } catch (e) {}
 
@@ -4388,12 +4473,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     });
   };
 
-  // 공략 탭이 열리면 첫 그림(안내 화면)을 그린다 (숨김 상태에서 getContext 호출 방지)
+  // 분석 탭의 'AI 자세 분석' 서브탭이 열리면 첫 그림(안내 화면)을 그린다 (숨김 상태에서 getContext 호출 방지)
   try {
-    const panel = byId("panel-strategy");
-    if (panel && typeof MutationObserver === "function") {
-      const mo = new MutationObserver(() => { if (!panel.classList.contains("hidden")) aiRender(); });
+    const panel = byId("panel-analysis");
+    const box = byId("analysisAiBox");
+    if (panel && box && typeof MutationObserver === "function") {
+      const mo = new MutationObserver(() => {
+        if (!panel.classList.contains("hidden") && !box.classList.contains("hidden")) aiRender();
+      });
       mo.observe(panel, { attributes: true, attributeFilter: ["class"] });
+      mo.observe(box, { attributes: true, attributeFilter: ["class"] });
     }
   } catch (e) {}
 
