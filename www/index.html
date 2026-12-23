@@ -728,6 +728,113 @@ details.art summary::-webkit-details-marker { display: none; }
 .grp-board { margin-top: 8px; padding: 11px 12px; border-radius: 12px; background: var(--emerald-tint); border: 1px solid var(--emerald-line); }
 .grp-board .field-lbl { color: var(--key); }
 .board-btn { background: var(--emerald-tint) !important; color: var(--key) !important; border-color: var(--emerald-line) !important; font-size: 13px !important; }
+/* ===== 소개 6칸 서브탭 · 협회 현황 · KHS_LAB 쇼츠 · 뉴스 · 이용 가이드 · 대회 로스터 ===== */
+.subtabs.subtabs-6 { grid-template-columns: repeat(3, 1fr); }
+.subtabs.subtabs-6 .subtab { font-size: 12.5px; padding: 6px 2px; min-height: 44px; }
+
+/* 협회 현황 */
+.assoc-intro { margin: 0 2px 8px; font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+.assoc-list { display: grid; gap: 8px; }
+.assoc-card { padding: 12px 13px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.assoc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+.assoc-name { font-size: 17px; font-weight: 900; color: var(--key-deep); letter-spacing: -0.01em; }
+.assoc-badge { font-size: 10.5px; font-weight: 800; color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.assoc-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.55; margin-top: 3px; }
+.assoc-role { flex: 0 0 54px; color: var(--quiet); font-weight: 700; }
+.assoc-val { flex: 1; min-width: 0; font-weight: 700; color: var(--text); word-break: break-all; }
+.assoc-tel { display: inline-flex; align-items: center; gap: 3px; color: var(--key); font-weight: 800; text-decoration: none; border-bottom: 1px dashed var(--emerald-line); }
+.assoc-club-btn {
+  width: 100%; min-height: 50px; margin-top: 12px; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; border: 1px solid var(--gold);
+  font: 900 14.5px/1.25 Pretendard, system-ui, sans-serif; letter-spacing: -0.02em;
+  box-shadow: 0 3px 10px rgba(7, 49, 32, .12);
+}
+.assoc-club-btn:active { transform: scale(.99); }
+
+/* KHS_LAB 파크골프 안전교실 쇼츠 피드 */
+.shorts-card {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F1F9F4 52%, #FBF2D9 100%) !important;
+  border: 1px solid var(--gold-line) !important;
+}
+.shorts-head-kicker { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--gold-ink); margin-bottom: 4px; }
+.shorts-list { display: grid; gap: 8px; margin-top: 10px; }
+.shorts-item { padding: 11px 12px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--emerald-line); box-shadow: var(--shadow-sm); }
+.shorts-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.shorts-ep { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; font-size: 11px; font-weight: 900; border: 1px solid var(--gold); }
+.shorts-new { font-size: 10px; font-weight: 800; color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--gold-line); border-radius: 999px; padding: 2px 6px; }
+.shorts-title { margin: 6px 0 0; font-size: 14px; font-weight: 800; line-height: 1.42; color: var(--key-deep); letter-spacing: -0.01em; }
+.shorts-links { display: flex; gap: 6px; margin-top: 8px; }
+.shorts-links .mini-link { flex: 1 1 0; min-height: 42px; font-size: 12.5px; }
+.mini-link.yt { background: #FEECEC; color: #B42318; border-color: #F3C9C5; }
+.mini-link.ig { background: #FDF0F6; color: #9C2B6B; border-color: #F1C6DC; }
+.shorts-channel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+
+/* 소개 > 뉴스 */
+.news-notice { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--emerald-tint); border: 1px solid var(--emerald-line); font-size: 12.5px; font-weight: 700; color: var(--key); line-height: 1.5; }
+.news-list { display: grid; gap: 8px; }
+.news-item { display: block; padding: 12px 13px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); color: var(--text); text-decoration: none; }
+.news-item:active { background: var(--cream); }
+.news-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.42; color: var(--key-deep); letter-spacing: -0.01em; }
+.news-meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--quiet); flex-wrap: wrap; }
+.news-press { color: var(--gold-ink); font-weight: 800; }
+.news-more { margin-left: auto; color: var(--key); font-weight: 800; }
+.news-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.news-meta-line { font-size: 12px; color: var(--quiet); font-weight: 700; }
+
+/* 소개 > 이용 가이드 (어르신 친절 큰 글씨 · 번호 카드) */
+.guide-sec-t { font-size: 17px; font-weight: 900; color: var(--key-deep); margin: 14px 2px 8px; letter-spacing: -0.01em; }
+.guide-list { display: grid; gap: 9px; }
+.guide-item { display: flex; gap: 11px; padding: 13px 13px; border-radius: 15px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.guide-num { flex: 0 0 36px; height: 36px; border-radius: 999px; background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #F8EBC4; border: 1px solid var(--gold); font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.guide-t { margin: 0 0 4px; font-size: 16.5px; font-weight: 900; color: var(--key-deep); line-height: 1.3; }
+.guide-d { margin: 0; font-size: 15px; line-height: 1.62; color: var(--text); font-weight: 600; }
+.guide-faq { border: 1px solid var(--gold-line); border-radius: 15px; background: var(--gold-tint); }
+.guide-faq + .guide-faq { margin-top: 8px; }
+.guide-faq summary { list-style: none; cursor: pointer; padding: 13px 14px; font-size: 15.5px; font-weight: 900; color: var(--key-deep); line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; }
+.guide-faq summary::-webkit-details-marker { display: none; }
+.guide-faq summary .guide-q { flex: 0 0 auto; color: var(--gold-ink); font-weight: 900; }
+.guide-faq .guide-a { padding: 0 14px 13px 14px; margin: 0; font-size: 15px; line-height: 1.62; font-weight: 600; color: var(--text); }
+.guide-faq[open] summary { border-bottom: 1px dashed var(--gold-line); }
+
+/* 대회 > 실시간 전광판: 참가자 로스터(기본 4명·최대 500명) + 홀별 타수 입력 */
+.tour-mini-info { margin: 2px 2px 8px; padding: 9px 11px; border-radius: 11px; background: var(--emerald-tint); border: 1px solid var(--emerald-line); font-size: 12.5px; font-weight: 800; color: var(--key); line-height: 1.45; }
+.tour-roster { display: grid; gap: 10px; }
+.tour-slot { padding: 10px 11px; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); }
+.tour-slot-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tour-slot-no { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 999px; background: var(--key); color: #FFFFFF; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.tour-slot-name { flex: 1 1 110px; min-height: 42px; font-size: 14px !important; padding: 8px 10px !important; }
+.tour-slot-sel { flex: 0 0 78px; }
+.tour-slot-sel .sel { min-height: 42px; font-size: 12.5px; padding: 8px 22px 8px 8px !important; }
+.tour-slot-toggle { flex: 0 0 auto; min-height: 40px; border-radius: 10px; border: 1px solid var(--emerald-line); background: var(--emerald-tint); color: var(--key); font: 800 11.5px/1 Pretendard, system-ui, sans-serif; padding: 0 9px; cursor: pointer; }
+.tour-slot-del { flex: 0 0 auto; min-height: 40px; border-radius: 10px; border: 1px solid #F3D3CD; background: var(--red-bg); color: var(--red); font: 800 11.5px/1 Pretendard, system-ui, sans-serif; padding: 0 9px; cursor: pointer; }
+.tour-holes-grid { margin-top: 8px; }
+.tour-course-block { margin-top: 7px; }
+.tour-course-lbl { font-size: 11.5px; font-weight: 800; color: var(--gold-ink); margin: 0 0 4px 2px; }
+.tour-hole-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.tour-hole { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 800; color: var(--quiet); }
+.tour-hole small { font-size: 9.5px; font-weight: 700; color: #9AA69E; }
+.tour-hole-inp { width: 100%; min-width: 0; height: 42px; text-align: center; font: 800 15px/1 Pretendard, system-ui, sans-serif; color: var(--text); border: 1px solid var(--line); border-radius: 9px; background: #FFFFFF; padding: 0; }
+.tour-hole-inp:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201, 162, 75, .22); }
+.tour-hole-inp.filled { background: var(--emerald-tint); border-color: var(--emerald-line); color: var(--key-deep); }
+.tour-slot-sum { margin-top: 8px; font-size: 12.5px; font-weight: 800; color: var(--key); line-height: 1.45; }
+.tour-slot-sum.over { color: var(--red); }
+.tour-slot-sum.under { color: #0B5B3B; }
+.tour-roster-tools { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
+.tour-add-btn { width: 100%; min-height: 46px; border-radius: 12px; border: 1px dashed var(--gold); background: var(--gold-tint); color: var(--gold-ink); font: 800 13.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.tour-roster-count { margin: 6px 2px 0; font-size: 11.5px; color: var(--quiet); font-weight: 700; text-align: center; }
+.tour-item { display: block; }
+.tour-row { cursor: pointer; }
+.tour-more-btn { flex: 0 0 auto; min-height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--emerald-line); background: var(--emerald-tint); color: var(--key); font: 800 11px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.tour-detail { margin: -2px 0 2px; padding: 10px 11px 11px; border-radius: 0 0 12px 12px; background: var(--card); border: 1px solid var(--line); border-top: 0; }
+.tour-detail-head { font-size: 11.5px; font-weight: 800; color: var(--key); margin-bottom: 6px; line-height: 1.45; }
+.tour-hole-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.tour-hole-chip { display: inline-flex; align-items: baseline; gap: 3px; padding: 4px 7px; border-radius: 8px; background: var(--cream); border: 1px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--key-deep); }
+.tour-hole-chip small { font-size: 10px; font-weight: 700; color: var(--quiet); }
+.tour-hole-chip.under { background: var(--emerald-tint); border-color: var(--emerald-line); }
+.tour-hole-chip.over { background: var(--red-bg); border-color: #F3D3CD; }
+.tour-hole-chip.even { background: var(--gold-tint); border-color: var(--gold-line); }
+.tour-detail-note { font-size: 11.5px; color: var(--quiet); font-weight: 700; line-height: 1.5; }
+.tour-prog-badge { display: inline-block; margin-left: 4px; font-size: 9.5px; font-weight: 800; color: var(--gold-ink); background: var(--gold-tint); border: 1px solid var(--gold-line); border-radius: 999px; padding: 1px 5px; vertical-align: 1px; }
 </style>
 </head>
 <body>
@@ -870,9 +977,10 @@ details.art summary::-webkit-details-marker { display: none; }
 
   <!-- TAB: COMPETITIONS — 대회 목록 · 실시간 전광판 서브탭 -->
   <section id="panel-comps" class="hidden">
-    <div class="subtabs subtabs-2" id="compsSubChips" role="tablist" aria-label="대회 메뉴">
+    <div class="subtabs subtabs-3" id="compsSubChips" role="tablist" aria-label="대회 메뉴">
       <button class="subtab active" data-cpmode="list" type="button" role="tab" aria-selected="true">대회 목록</button>
       <button class="subtab" data-cpmode="live" type="button" role="tab" aria-selected="false">실시간 전광판</button>
+      <button class="subtab" data-cpmode="assoc" type="button" role="tab" aria-selected="false">협회 현황</button>
     </div>
 
     <div id="compsListBox">
@@ -943,10 +1051,10 @@ details.art summary::-webkit-details-marker { display: none; }
       </div>
     </div>
 
-    <div class="card">
-      <h2 class="card-h">🏌️ 실시간 타수 전송</h2>
-      <p class="body-p" style="margin-top:0;">앱에서 바로 내 타수를 전광판으로 보내요. 같은 이름으로 다시 보내면 최신 기록으로 덮어써요.</p>
-      <div class="form-grid">
+    <div class="card" id="tourEntryCard">
+      <h2 class="card-h">🏌️ 참가자 타수 입력 · 실시간 전송</h2>
+      <p class="body-p" style="margin-top:0;">이름과 <b>홀별 타수</b>를 입력하면 <b>진행 홀수 · 총타수 · 진행 홀 기준파 대비</b>가 저절로 계산돼요. 기본 <b>4명</b>, <b>➕ 선수 추가</b>로 최대 <b>500명</b>까지 한 번에 올릴 수 있어요.</p>
+      <div class="form-grid" style="margin-bottom:8px;">
         <div>
           <label class="field-lbl" for="tourCodeInput">대회방 6자리 코드</label>
           <input class="inp" id="tourCodeInput" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="예: K7M2QX">
@@ -955,39 +1063,13 @@ details.art summary::-webkit-details-marker { display: none; }
           <button class="btn btn-full" id="tourJoinBtn" type="button" style="margin:0;">방 불러오기</button>
         </div>
       </div>
-      <div class="form-grid">
-        <div>
-          <label class="field-lbl" for="tourPlayerName">참가자 이름</label>
-          <input class="inp" id="tourPlayerName" type="text" maxlength="12" placeholder="예: 홍길동">
-        </div>
-        <div>
-          <label class="field-lbl" for="tourGroupSel">조</label>
-          <div class="sel-wrap" style="margin-bottom:0;">
-            <select class="search sel" id="tourGroupSel" aria-label="조 선택">
-              <option value="A조">A조</option>
-              <option value="B조">B조</option>
-              <option value="C조">C조</option>
-              <option value="D조">D조</option>
-            </select>
-            <span class="sel-arrow" aria-hidden="true">▼</span>
-          </div>
-        </div>
+      <div class="tour-mini-info" id="tourRoomMini">대회방을 만들거나 6자리 코드를 불러오면 그 홀수(9/18/27/36홀)에 맞춰 입력 칸이 바뀌어요.</div>
+      <div class="tour-roster" id="tourRosterList"></div>
+      <div class="tour-roster-tools">
+        <button class="tour-add-btn" id="tourAddPlayerBtn" type="button">➕ 선수 추가</button>
       </div>
-      <div class="tour-inputs3">
-        <div>
-          <label class="field-lbl" for="tourStrokes">총타수</label>
-          <input class="inp" id="tourStrokes" type="number" min="1" max="200" inputmode="numeric" placeholder="예: 72">
-        </div>
-        <div>
-          <label class="field-lbl" for="tourPar">기준파</label>
-          <input class="inp" id="tourPar" type="number" min="1" max="200" inputmode="numeric" placeholder="예: 66">
-        </div>
-        <div>
-          <label class="field-lbl" for="tourHolesDone">진행 홀수</label>
-          <input class="inp" id="tourHolesDone" type="number" min="1" max="36" inputmode="numeric" placeholder="예: 18">
-        </div>
-      </div>
-      <button class="btn primary btn-full" id="tourSendBtn" type="button">실시간 전송</button>
+      <div class="tour-roster-count" id="tourRosterCount">기본 4명 · 최대 500명</div>
+      <button class="btn primary btn-full" id="tourSendBtn" type="button">입력한 선수 전원 실시간 전송</button>
       <div id="tourSendMsg" class="live-msg hidden"></div>
     </div>
 
@@ -1005,14 +1087,27 @@ details.art summary::-webkit-details-marker { display: none; }
     </div>
     <p class="source">실시간 전광판은 인터넷이 연결된 기기끼리 5초마다 자동으로 갱신돼요.<br>본부석 대형 TV에서는 전광판 링크를 브라우저에 띄워 두면 돼요.</p>
     </div>
+
+    <div id="compsAssocBox" class="hidden">
+    <div class="card">
+      <h2 class="card-h">🏛️ 대한파크골프협회 시·도 협회 17곳</h2>
+      <p class="body-p" style="margin-top:0;">대한파크골프협회 공식 시·도 협회 목록이에요. 내 지역을 눌러 <b>회장·사무국장·사무실 전화</b>를 확인해 보세요.</p>
+      <div class="chips" id="assocRegionChips" role="tablist" aria-label="지역 필터"></div>
+      <div class="count-row" id="assocCount">불러오는 중…</div>
+      <div class="assoc-list" id="assocList"></div>
+      <a class="link-btn" style="margin-top:10px;" href="https://www.kpga7330.com/association/regional" target="_blank" rel="noopener">대한파크골프협회 시·도 협회 공식 페이지 보기</a>
+      <button class="assoc-club-btn" id="assocClubRegBtn" type="button">🏌️ 우리 동호회·클럽 무료 등록 신청</button>
+      <p class="source">자료: 대한파크골프협회 공식 시·도 협회 목록 (kpga7330.com, 2026-12-23 확인)<br>공식 제공 항목(회장·사무국장·사무국·사무실 전화)만 표시하며, 주소·홈페이지는 확인된 항목이 없어 생략했어요.<br>동호회·클럽 홍보는 [소개 &gt; 소통]의 조인·동반자 게시판에 무료로 올릴 수 있어요.</p>
+    </div>
+    </div>
   </section>
 
-  <!-- TAB: ANALYSIS (AI 자세 분석 · 코스 공략 라인 · 전략·안전) -->
+  <!-- TAB: ANALYSIS (AI 자세 분석 · 코스 공략 라인 · 안전·쇼츠) -->
   <section id="panel-analysis" class="hidden">
     <div class="subtabs" id="analysisSubChips" role="tablist" aria-label="분석 메뉴">
       <button class="subtab active" data-anmode="ai" type="button" role="tab" aria-selected="true">AI 자세 분석</button>
       <button class="subtab" data-anmode="cg" type="button" role="tab" aria-selected="false">코스 공략 라인</button>
-      <button class="subtab" data-anmode="strategy" type="button" role="tab" aria-selected="false">전략 · 안전</button>
+      <button class="subtab" data-anmode="strategy" type="button" role="tab" aria-selected="false">안전 · 쇼츠</button>
     </div>
 
     <div id="analysisAiBox">
@@ -1165,6 +1260,17 @@ details.art summary::-webkit-details-marker { display: none; }
     </div>
 
     <div id="analysisStrategyBox" class="hidden">
+    <div class="card shorts-card" id="khsShortsCard">
+      <div class="shorts-head-kicker">KHS_LAB · PARKGOLF SAFETY CLASS</div>
+      <h2 class="card-h">🎬 KHS_LAB 파크골프 안전교실 쇼츠</h2>
+      <p class="body-p" style="margin-top:0;">국민건강안전연구소가 만든 <b>1분 파크골프 안전교실</b> — 유튜브 쇼츠와 인스타 릴스로 바로 볼 수 있어요. (17편 공개)</p>
+      <div class="shorts-list" id="khsShortsList"></div>
+      <div class="shorts-channel-btns">
+        <a class="mini-link yt" href="https://www.youtube.com/@KHS_lab" target="_blank" rel="noopener">▶ 유튜브 @KHS_lab 채널</a>
+        <a class="mini-link ig" href="https://www.instagram.com/khs_lab/" target="_blank" rel="noopener">📸 인스타 @khs_lab</a>
+      </div>
+      <p class="source">유튜브 국민건강안전연구소(@KHS_lab)에 공개된 1분 파크골프 안전교실 쇼츠 17편 (2026-12-23 확인)</p>
+    </div>
     <div class="card">
       <h2 class="card-h">기본 자세 · 그립 · 스윙 핵심</h2>
       <p class="bullet"><b>그립(잡는 법)</b> 손가락이 아닌 손바닥과 손가락 경계에 자연스럽게 감싸 쥐고(오버래핑/인터로킹/베이스볼 중 편한 것), <b>달걀을 쥐듯 50~60% 힘</b>으로 가볍게 잡습니다.</p>
@@ -1205,11 +1311,13 @@ details.art summary::-webkit-details-marker { display: none; }
 
   <!-- TAB: INFO (소개·자격증 · 용품 · 규칙·용어) -->
   <section id="panel-info" class="hidden">
-    <div class="subtabs subtabs-4" id="infoSubChips" role="tablist" aria-label="소개 메뉴">
+    <div class="subtabs subtabs-6" id="infoSubChips" role="tablist" aria-label="소개 메뉴">
       <button class="subtab active" data-inmode="intro" type="button" role="tab" aria-selected="true">소개 · 자격증</button>
       <button class="subtab" data-inmode="gear" type="button" role="tab" aria-selected="false">용품</button>
       <button class="subtab" data-inmode="rules" type="button" role="tab" aria-selected="false">규칙 · 용어</button>
       <button class="subtab" data-inmode="community" type="button" role="tab" aria-selected="false">소통</button>
+      <button class="subtab" data-inmode="news" type="button" role="tab" aria-selected="false">뉴스</button>
+      <button class="subtab" data-inmode="guide" type="button" role="tab" aria-selected="false">이용 가이드</button>
     </div>
 
     <div id="infoIntroBox">
@@ -1344,7 +1452,7 @@ details.art summary::-webkit-details-marker { display: none; }
         <label class="field-lbl" for="commVideoUrl">영상 URL (유튜브 · 인스타 · 틱톡)</label>
         <input class="inp" id="commVideoUrl" type="url" maxlength="300" placeholder="https://youtube.com/...">
       </div>
-      <div class="live-msg warn" id="commFormHint">스윙 영상은 <b>주연님 확인·승인 후 전체 공개돼요!</b> 자유·조인·용품 글은 등록 즉시 공개돼요.</div>
+      <div class="live-msg warn" id="commFormHint">스윙 영상은 <b>관리자 확인·승인 후 전체 공개돼요!</b> 자유·조인·용품 글은 등록 즉시 공개돼요.</div>
       <button class="btn primary btn-full" id="commSubmitBtn" type="button">등록</button>
       <div id="commSubmitMsg" class="live-msg hidden"></div>
     </div>
@@ -1374,6 +1482,75 @@ details.art summary::-webkit-details-marker { display: none; }
       </div>
     </div>
     <p class="source">소통 게시판은 서로를 존중하는 공간이에요. 광고·비방·개인정보가 담긴 글은 신고해 주세요.<br>스윙 영상은 확인 후 공개돼요.</p>
+    </div>
+
+    <div id="infoNewsBox" class="hidden">
+    <div class="news-toolbar">
+      <div class="news-meta-line" id="newsMeta">내장 뉴스 준비 중…</div>
+      <button class="mini-link tour-btn" id="newsRefreshBtn" type="button">새로고침</button>
+    </div>
+    <div class="news-notice">📰 기사 제목·언론사·링크만 제공하며, 클릭 시 원문으로 이동합니다.</div>
+    <div class="news-list" id="newsList"></div>
+    <p class="source">자료: Google 뉴스 '파크골프' 검색 RSS (2026-12-23 수집)<br>기사 본문은 제공하지 않으며, 기사 내용은 각 언론사 원문에서 확인하세요.</p>
+    </div>
+
+    <div id="infoGuideBox" class="hidden">
+    <div class="card">
+      <h2 class="card-h">📖 10초 사용법 — 하단 5개 탭</h2>
+      <p class="body-p" style="margin-top:0;">어르신도 쉽게 따라 할 수 있게 큰 글씨로 정리했어요. 하나씩 눌러 보세요.</p>
+      <div class="guide-list" id="guideTabList">
+        <div class="guide-item">
+          <span class="guide-num">1</span>
+          <div>
+            <h3 class="guide-t">스코어 — 오늘 타수 적기</h3>
+            <p class="guide-d">「4인 동반 스코어카드」에서 날짜·구장을 고르고, 이름과 홀별 타수를 누르면 합계·순위가 저절로 계산돼요. 내 기록만 남기려면 「개인 9홀 일지 · 통계」를 누르세요.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">2</span>
+          <div>
+            <h3 class="guide-t">구장 — 내 주변 구장 찾기</h3>
+            <p class="guide-d">「구장」 탭에서 지역·종류로 찾거나 「내 주변 가까운 구장 TOP 10」을 눌러 보세요. 카드의 「네이버 지도」·「카카오맵 길찾기」로 바로 이동할 수 있어요.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">3</span>
+          <div>
+            <h3 class="guide-t">대회 — 일정 확인과 실시간 전광판</h3>
+            <p class="guide-d">「대회 목록」에서 전국 대회 일정을 보고, 「실시간 전광판」에서 대회방을 만들면 6자리 코드와 TV 전광판 링크가 생겨요. 「협회 현황」에서 시·도 협회 연락처도 볼 수 있어요.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">4</span>
+          <div>
+            <h3 class="guide-t">분석 — 내 스윙과 안전 쇼츠</h3>
+            <p class="guide-d">「AI 자세 분석」으로 스윙 사진·영상을 체크하고, 「코스 공략 라인」으로 공략선을 그려 보세요. 「안전 · 쇼츠」에서 1분 파크골프 안전교실 쇼츠를 바로 볼 수 있어요.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">5</span>
+          <div>
+            <h3 class="guide-t">소개 — 규칙·용품·뉴스·소통</h3>
+            <p class="guide-d">「규칙 · 용어」에서 경기 규칙을, 「용품」에서 공인 업체를 확인하세요. 「뉴스」에서 최신 파크골프 기사를, 「소통」에서 동호회·클럽과 나눌 수 있어요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-h">🙋 자주 묻는 질문 3가지</h2>
+      <details class="guide-faq">
+        <summary><span class="guide-q">Q.</span> 지도 버튼이 이상해요</summary>
+        <p class="guide-a">구장 카드의 「네이버 지도」나 「카카오맵」 버튼을 누르면 지도 앱이나 브라우저로 열려요. 인터넷이 연결돼 있어야 지도가 열리고, 구장 이름은 괄호 주소를 뺀 깔끔한 이름으로 검색돼요. 잠시 후 다시 눌러도 안 되면 지도 앱을 한 번 완전히 닫았다가 다시 열어 보세요.</p>
+      </details>
+      <details class="guide-faq">
+        <summary><span class="guide-q">Q.</span> 카톡 공유는 어떻게 해요</summary>
+        <p class="guide-a">점수를 다 적은 뒤 「카톡·문자 공유」 버튼을 누르면 휴대폰 공유창이 열려요. 거기서 카카오톡을 골라 보낼 사람을 고르면 돼요. 공유창이 안 뜨면 「복사」 버튼을 눌러 내용을 복사해 카톡에 붙여넣으면 돼요.</p>
+      </details>
+      <details class="guide-faq">
+        <summary><span class="guide-q">Q.</span> 대회 TV 전광판은 어떻게 켜요?</summary>
+        <p class="guide-a">「대회 &gt; 실시간 전광판」에서 대회방을 만들면 6자리 코드와 본부석 TV 전광판 링크가 자동으로 생겨요. 본부석 TV 브라우저에서 그 링크를 열거나 scoreboard.html에 코드를 입력하세요. 참가자가 타수를 올리면 5초마다 순위가 바뀌고, 「카톡 공유」로 링크를 보낼 수도 있어요.</p>
+      </details>
+    </div>
     </div>
   </section>
 
@@ -1844,6 +2021,8 @@ function renderCourses() {
     }
     return true;
   });
+  // 지역 가나다순 → 구장명 ㄱㄴㄷ순 정렬
+  filtered.sort((a, b) => String(a[2] || "").localeCompare(String(b[2] || ""), "ko") || String(a[1] || "").localeCompare(String(b[1] || ""), "ko"));
   document.getElementById("countRow").textContent = `검색 결과 ${filtered.length}곳 / 협회 등록 전체 ${COURSES.length}곳`;
   const list = document.getElementById("courseList");
   list.innerHTML = "";
@@ -1944,6 +2123,8 @@ function renderScreenCourses() {
     }
     return true;
   });
+  // 지역 가나다순 → 매장명 ㄱㄴㄷ순 정렬 (내 주변 가까운 순 활성 시에는 거리순 유지)
+  if (!screenNearActive) filtered.sort((a, b) => String(a[2] || "").localeCompare(String(b[2] || ""), "ko") || String(a[1] || "").localeCompare(String(b[1] || ""), "ko"));
   document.getElementById("screenCountRow").textContent = `검색 결과 ${filtered.length}곳 / 전국 스크린 구장 ${SCREEN_COURSES.length}곳`;
   const list = document.getElementById("screenList");
   list.className = "list grid2";
@@ -2042,7 +2223,7 @@ const SUBTAB_GROUPS = {
   },
   comps: {
     chips: "compsSubChips", attr: "cpmode",
-    boxes: { list: "compsListBox", live: "compsLiveBox" }
+    boxes: { list: "compsListBox", live: "compsLiveBox", assoc: "compsAssocBox" }
   },
   analysis: {
     chips: "analysisSubChips", attr: "anmode",
@@ -2050,7 +2231,7 @@ const SUBTAB_GROUPS = {
   },
   info: {
     chips: "infoSubChips", attr: "inmode",
-    boxes: { intro: "infoIntroBox", gear: "infoGearBox", rules: "infoRulesBox", community: "infoCommunityBox" }
+    boxes: { intro: "infoIntroBox", gear: "infoGearBox", rules: "infoRulesBox", community: "infoCommunityBox", news: "infoNewsBox", guide: "infoGuideBox" }
   }
 };
 function showTab(k) {
@@ -2087,13 +2268,15 @@ const LEGACY_TAB_MAP = {
   courses: ["courses", "out"], course: ["courses", "out"], parks: ["courses", "out"],
   screen: ["courses", "screen"], screencourses: ["courses", "screen"],
   comps: ["comps", "list"], comp: ["comps", "list"], competitions: ["comps", "list"],
+  assoc: ["comps", "assoc"], association: ["comps", "assoc"], regional: ["comps", "assoc"],
   scoreboard: ["comps", "live"], live: ["comps", "live"], tour: ["comps", "live"], tournament: ["comps", "live"],
   reviews: ["courses", "live"], community: ["info", "community"], comm: ["info", "community"], board: ["info", "community"],
   analysis: ["analysis", "ai"], ai: ["analysis", "ai"], pose: ["analysis", "ai"],
   cg: ["analysis", "cg"], aim: ["analysis", "cg"],
   strategy: ["analysis", "strategy"], safety: ["analysis", "strategy"],
   info: ["info", "intro"], intro: ["info", "intro"], about: ["info", "intro"],
-  gear: ["info", "gear"], rules: ["info", "rules"], glossary: ["info", "rules"]
+  gear: ["info", "gear"], rules: ["info", "rules"], glossary: ["info", "rules"],
+  news: ["info", "news"], guide: ["info", "guide"], howto: ["info", "guide"]
 };
 function switchTab(name) {
   const mapped = LEGACY_TAB_MAP[String(name == null ? "" : name).toLowerCase()] || ["log"];
@@ -2109,15 +2292,14 @@ document.querySelectorAll("#infoSubChips .subtab").forEach(b => { b.onclick = ()
 // --- ROUNDING LOG (per-item localStorage key: pg_log_<shortId>) ---
 (function initLog() {
   const dl = document.getElementById("courseDatalist");
-  const seenNames = new Set();
-  COURSES.forEach(c => {
-    if (!seenNames.has(c[1])) {
-      seenNames.add(c[1]);
+  // 구장명 자동완성 ㄱㄴㄷ 순 정렬 (localeCompare ko)
+  Array.from(new Set(COURSES.map(c => c[1]).filter(Boolean)))
+    .sort((a, b) => a.localeCompare(b, "ko"))
+    .forEach(name => {
       const opt = document.createElement("option");
-      opt.value = c[1];
+      opt.value = name;
       dl.appendChild(opt);
-    }
-  });
+    });
   const dateInp = document.getElementById("lDate");
   if (!dateInp.value) {
     const now = new Date();
@@ -3219,7 +3401,30 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const code = String(boardCode.value || "").trim().toUpperCase();
       if (!/^[A-Z0-9]{6}$/.test(code)) { say("대회방 6자리 코드를 입력해 주세요.", "warn"); return; }
       const group = (boardGroup && boardGroup.value) || "A조";
-      const players = ov.ranked.map(x => ({ player_name: x.name, group_name: group, total_strokes: x.sum, total_par: ov.parUsed[x.p], holes_done: x.cnt }));
+      // 입력된 홀별 점수(holes_json)와 진행 홀 기준파를 함께 전송
+      const playedCourses = ov.played.slice();
+      const courseData = {};
+      let fullPar = 0;
+      playedCourses.forEach(ck => {
+        const c = normalizeCourse(state.courses[ck]);
+        courseData[ck] = c;
+        fullPar += c.par.reduce((a, b) => a + b, 0);
+      });
+      const players = ov.ranked.map(x => {
+        const holes = [];
+        playedCourses.forEach((ck, ci) => {
+          const c = courseData[ck];
+          for (let r = 0; r < 9; r++) {
+            const n = parseInt(c.holes[r][x.p], 10);
+            if (!isNaN(n) && n > 0) holes.push({ no: ci * 9 + r + 1, course: ck, hole: r + 1, par: c.par[r], strokes: n });
+          }
+        });
+        const playedPar = holes.reduce((s, h) => s + h.par, 0);
+        return {
+          player_name: x.name, group_name: group, total_strokes: x.sum, total_par: fullPar, holes_done: x.cnt,
+          holes_json: { v: 1, holes: holes, holes_done: holes.length, played_par: playedPar, total_par: fullPar, room_holes: playedCourses.length * 9 }
+        };
+      });
       if (boardSendBtn.disabled) return;
       boardSendBtn.disabled = true;
       say("4명 타수를 전광판으로 보내는 중…");
@@ -5517,14 +5722,342 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
 
   // ================================================================
   // 1) 대회 탭 > 실시간 전광판
+  //    진행 홀 기준파 대비(±) 정확 계산 · 기본 4명/최대 500명 로스터 · 홀별 타수(holes_json) 기록
   // ================================================================
+  const HOLE_PAR_SEQ = [4, 3, 3, 4, 3, 4, 3, 4, 5]; // 파크골프 표준 9홀 33타 구성
+  const ROSTER_DEFAULT = 4;
+  const ROSTER_MAX = 500;
+  const GROUP_NAMES = ["A조", "B조", "C조", "D조"];
+  const SCORE_BASE_COLS = "id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at";
   let tourCode = "";
   let tourRoom = null;
   let tourPoll = null;
   let tourLoading = false;
+  let holesJsonOff = false;   // 서버에 holes_json 컬럼이 없으면 자동으로 기본 컬럼만 전송(무중단 fallback)
+  let tourExpanded = {};      // 홀별 상세 펼친 선수 (player_name)
+  let roster = [];            // [{ id, name, group, holes: [""...] }]
+  let rosterSeq = 1;
+  let rosterHoles = 18;       // 현재 대회방 홀수(9/18/27/36)
+
+  function clampRoomHoles(n) { n = parseInt(n, 10); return [9, 18, 27, 36].indexOf(n) >= 0 ? n : 18; }
+  function fullParForHoles(n) { return Math.round(33 * clampRoomHoles(n) / 9); }
+  function parOfHole(no) { const i = (Math.max(1, parseInt(no, 10) || 1) - 1) % 9; return HOLE_PAR_SEQ[i]; }
+  function courseOfHole(no) { return "ABCD"[Math.floor((Math.max(1, parseInt(no, 10) || 1) - 1) / 9)] || "A"; }
+  function inferHolesFromPar(par) { return ({ 33: 9, 66: 18, 99: 27, 132: 36 })[Number(par) || 0] || 0; }
 
   function saveTourCode(code) {
     try { if (isValidCode(code)) localStorage.setItem("pg_tour_code", code); } catch (e) {}
+  }
+
+  // ---- holes_json 파서: { holes:[{no, par, strokes, course?, hole?}], holes_done, played_par } ----
+  function parseHolesJson(raw) {
+    if (raw == null) return null;
+    let v = raw;
+    if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { return null; } }
+    if (!v || typeof v !== "object") return null;
+    const arr = Array.isArray(v) ? v : (Array.isArray(v.holes) ? v.holes : null);
+    if (!arr || !arr.length) return null;
+    const holes = [];
+    arr.forEach((h, i) => {
+      if (h == null) return;
+      if (typeof h === "number") { if (h > 0) holes.push({ no: i + 1, par: parOfHole(i + 1), strokes: h }); return; }
+      if (typeof h !== "object") return;
+      const strokes = Number(h.strokes != null ? h.strokes : (h.s != null ? h.s : h.score));
+      if (!(strokes > 0)) return;
+      const noRaw = h.no != null ? h.no : (h.hole != null ? h.hole : (h.h != null ? h.h : i + 1));
+      const no = Number(noRaw) || (i + 1);
+      const par = Number(h.par) > 0 ? Number(h.par) : parOfHole(no);
+      const item = { no: no, par: par, strokes: strokes };
+      if (h.course) item.course = String(h.course);
+      if (h.hole != null && !isNaN(Number(h.hole))) item.hole = Number(h.hole);
+      holes.push(item);
+    });
+    if (!holes.length) return null;
+    return { holes: holes };
+  }
+
+  // ---- 한 선수 기록의 진행 홀 기준파 대비(±) 계산 ----
+  //  · holes_json 이 있으면 → 입력된 홀들의 실제 파 합(played_par) = 정확
+  //  · 총타수만 있으면 → Math.round(total_par * holes_done / room_holes) 추정 + (진행 중) 표기
+  //    (예: 2/18홀 4타, total_par 66 → played_par 7 → -3; 예전처럼 4-66=-62 가 나오지 않는다)
+  function entryStats(row, roomHoles) {
+    row = row || {};
+    const strokes = Number(row.total_strokes) || 0;
+    const totalPar = Number(row.total_par) || 0;
+    let holesDone = Number(row.holes_done) || 0;
+    const hj = parseHolesJson(row.holes_json);
+    let roomN = Number(roomHoles) || 0;
+    if (!roomN) roomN = inferHolesFromPar(totalPar) || 18;
+    let playedPar = 0, exact = false, approx = false, holes = [];
+    if (hj) {
+      holes = hj.holes.slice();
+      holesDone = holes.length;
+      playedPar = holes.reduce((s, h) => s + (Number(h.par) || 0), 0);
+      exact = true;
+      const maxNo = holes.reduce((m, h) => Math.max(m, Number(h.no) || 0), 0);
+      if (maxNo > roomN) roomN = maxNo;
+      const withCourse = holes.filter(h => h.course).length;
+      if (withCourse === holes.length) {
+        const courses = {};
+        holes.forEach(h => { courses[h.course] = 1; });
+        roomN = Math.max(roomN, Object.keys(courses).length * 9);
+      }
+    } else {
+      const fullPar = fullParForHoles(roomN);
+      if (totalPar > 0 && Math.abs(totalPar - fullPar) < 0.5) {
+        playedPar = holesDone > 0 ? Math.round(totalPar * (holesDone / roomN)) : totalPar;
+        approx = holesDone > 0 && holesDone < roomN;
+      } else {
+        playedPar = totalPar; // 예전 스코어카드 일괄전송처럼 이미 진행 홀 기준파가 들어온 경우
+      }
+    }
+    return {
+      strokes: strokes, totalPar: totalPar, holesDone: holesDone, roomN: roomN,
+      playedPar: playedPar, diff: strokes - playedPar,
+      inProgress: holesDone > 0 && holesDone < roomN, exact: exact, approx: approx, holes: holes
+    };
+  }
+
+  // ---- 리더보드/전광판 공용 순위 계산 (진행 홀 기준파 대비 → 홀 많은 순 → 총타수 순) ----
+  function rankRows(rows, roomHoles) {
+    const roomN = roomHoles === undefined || roomHoles === null ? rosterHoles : roomHoles;
+    const items = (rows || []).map(r => {
+      const st = entryStats(r, roomN);
+      return { raw: r, strokes: st.strokes, par: st.totalPar, holes: st.holesDone, playedPar: st.playedPar, diff: st.diff, stats: st };
+    });
+    items.sort((a, b) => (a.diff - b.diff) || (b.holes - a.holes) || (a.strokes - b.strokes) || String(a.raw.player_name || "").localeCompare(String(b.raw.player_name || ""), "ko"));
+    items.forEach(x => {
+      x.rank = 1 + items.filter(y => ((y.diff - x.diff) || (x.holes - y.holes) || (x.strokes - y.strokes)) < 0).length;
+    });
+    return items;
+  }
+
+  // ---- holes_json 컬럼 미생성(PGRST204/42703) 대비 무중단 fallback ----
+  function isHolesJsonMissingErr(err) {
+    if (!err) return false;
+    const d = err.detail && typeof err.detail === "object" ? err.detail : {};
+    const code = String(err.code || d.code || "");
+    const msg = String(err.message || d.message || "");
+    if (code === "PGRST204" || code === "42703") return true;
+    return /holes_json/i.test(msg) && /(does not exist|not exist|could not find|schema cache|column|컬럼)/i.test(msg);
+  }
+  function stripHolesJson(rows) {
+    return rows.map(r => { const c = Object.assign({}, r); delete c.holes_json; return c; });
+  }
+  async function upsertTourScores(rows) {
+    if (holesJsonOff) return sbUpsert("tournament_scores", stripHolesJson(rows), "room_code,player_name");
+    try {
+      return await sbUpsert("tournament_scores", rows, "room_code,player_name");
+    } catch (err) {
+      if (isHolesJsonMissingErr(err)) {
+        holesJsonOff = true;
+        return await sbUpsert("tournament_scores", stripHolesJson(rows), "room_code,player_name");
+      }
+      throw err;
+    }
+  }
+  async function fetchTourScores() {
+    const base = { room_code: "eq." + tourCode, order: "total_strokes.asc", limit: 500 };
+    if (!holesJsonOff) {
+      try {
+        return await sbSelect("tournament_scores", Object.assign({ select: SCORE_BASE_COLS + ",holes_json" }, base));
+      } catch (err) {
+        if (!isHolesJsonMissingErr(err)) throw err;
+        holesJsonOff = true;
+      }
+    }
+    return await sbSelect("tournament_scores", Object.assign({ select: SCORE_BASE_COLS }, base));
+  }
+
+  // ---- 참가자 로스터(기본 4명 · 최대 500명) + 홀별 타수 입력 ----
+  function rosterSlot(id) { for (let i = 0; i < roster.length; i++) if (roster[i].id === id) return roster[i]; return null; }
+  function rosterIndexOf(id) { for (let i = 0; i < roster.length; i++) if (roster[i].id === id) return i; return -1; }
+  function newRosterSlot() {
+    return { id: rosterSeq++, name: "", group: "A조", holes: Array.from({ length: rosterHoles }, () => ""), open: true };
+  }
+  function rosterSummary(slot) {
+    let strokes = 0, playedPar = 0, count = 0;
+    for (let i = 0; i < rosterHoles; i++) {
+      const v = parseInt(slot.holes[i], 10);
+      if (!isNaN(v) && v > 0) { strokes += v; playedPar += parOfHole(i + 1); count++; }
+    }
+    return { strokes: strokes, playedPar: playedPar, count: count, diff: strokes - playedPar, inProgress: count > 0 && count < rosterHoles };
+  }
+  function slotHolesList(slot) {
+    const holes = [];
+    for (let i = 0; i < rosterHoles; i++) {
+      const v = parseInt(slot.holes[i], 10);
+      if (!isNaN(v) && v > 0) holes.push({ no: i + 1, par: parOfHole(i + 1), strokes: v });
+    }
+    return holes;
+  }
+  function slotSummaryText(slot) {
+    const s = rosterSummary(slot);
+    if (!s.count) return "홀별 점수를 입력하면 진행 홀수 · 총타수 · 기준파 대비가 자동으로 계산돼요.";
+    return `진행 ${s.count}/${rosterHoles}홀 · 총 ${s.strokes}타 · 기준파 ${s.playedPar} 대비 ${diffLabel(s.diff)}${s.inProgress ? " (진행 중)" : ""}`;
+  }
+  function slotCourseBlocksHtml(slot) {
+    const blocks = [];
+    const perCourse = Math.max(1, rosterHoles / 9);
+    for (let c = 0; c < perCourse; c++) {
+      let holesHtml = "";
+      for (let r = 0; r < 9; r++) {
+        const no = c * 9 + r + 1;
+        const val = slot.holes[no - 1] != null ? String(slot.holes[no - 1]) : "";
+        holesHtml += `<label class="tour-hole"><span>${no}H</span><small>파${parOfHole(no)}</small><input class="tour-hole-inp${val !== "" ? " filled" : ""}" type="number" min="1" max="15" inputmode="numeric" placeholder="-" data-hole-slot="${slot.id}" data-hole="${no}" aria-label="${no}홀 타수" value="${esc(val)}"></label>`;
+      }
+      blocks.push(`<div class="tour-course-block"><div class="tour-course-lbl">${"ABCD"[c]}코스 · ${c * 9 + 1}~${c * 9 + 9}홀 (기준파 33)</div><div class="tour-hole-row">${holesHtml}</div></div>`);
+    }
+    return blocks.join("");
+  }
+  function rosterSlotHtml(slot) {
+    const idx = rosterIndexOf(slot.id);
+    const s = rosterSummary(slot);
+    const sumCls = s.count ? (s.diff < 0 ? " under" : (s.diff > 0 ? " over" : "")) : "";
+    const groupOpts = GROUP_NAMES.map(g => `<option value="${g}"${slot.group === g ? " selected" : ""}>${g}</option>`).join("");
+    // 접힌 슬롯은 홀별 입력칸을 미리 만들지 않는다(500명까지 가볍게 유지 · 필요할 때 펼쳐서 입력)
+    const holesHtml = slot.open ? `<div class="tour-holes-grid">${slotCourseBlocksHtml(slot)}</div>` : `<div class="tour-holes-grid hidden"></div>`;
+    return `<div class="tour-slot" data-slot-card="${slot.id}">
+      <div class="tour-slot-head">
+        <span class="tour-slot-no" data-slot-no="${slot.id}">${idx + 1}</span>
+        <input class="inp tour-slot-name" type="text" maxlength="12" placeholder="참가자 이름" data-slot-name="${slot.id}" value="${esc(slot.name)}" aria-label="참가자 이름">
+        <div class="sel-wrap tour-slot-sel" style="margin-bottom:0;">
+          <select class="search sel" data-slot-group="${slot.id}" aria-label="조 선택">${groupOpts}</select>
+          <span class="sel-arrow" aria-hidden="true">▼</span>
+        </div>
+        <button class="tour-slot-toggle" type="button" data-slot-toggle="${slot.id}" aria-expanded="${slot.open ? "true" : "false"}">${slot.open ? "접기 ▴" : "홀별 입력 ▾"}</button>
+        <button class="tour-slot-del" type="button" data-slot-del="${slot.id}" aria-label="이 선수 삭제">삭제</button>
+      </div>
+      ${holesHtml}
+      <div class="tour-slot-sum${sumCls}" data-slot-sum="${slot.id}">${esc(slotSummaryText(slot))}</div>
+    </div>`;
+  }
+  function toggleRosterSlot(slotId) {
+    const slot = rosterSlot(slotId);
+    const box = $("tourRosterList");
+    if (!slot || !box) return;
+    const card = box.querySelector(`[data-slot-card="${slotId}"]`);
+    if (!card) return;
+    const grid = card.querySelector(".tour-holes-grid");
+    const btn = card.querySelector("[data-slot-toggle]");
+    slot.open = !slot.open;
+    if (grid) {
+      if (slot.open && !String(grid.innerHTML || "").trim()) grid.innerHTML = slotCourseBlocksHtml(slot);
+      grid.classList.toggle("hidden", !slot.open);
+    }
+    if (btn) { btn.textContent = slot.open ? "접기 ▴" : "홀별 입력 ▾"; btn.setAttribute("aria-expanded", slot.open ? "true" : "false"); }
+  }
+  function updateRosterInfo() {
+    const el = $("tourRoomMini");
+    if (!el) return;
+    const blocks = "ABCD".slice(0, Math.max(1, rosterHoles / 9)).split("").join("·");
+    if (tourRoom) el.textContent = `대회방 ${tourRoom.code || tourCode} · ${tourRoom.title || "대회"} · ${rosterHoles}홀(${blocks}코스) · 전체 기준파 ${fullParForHoles(rosterHoles)}`;
+    else el.textContent = `대회방을 만들거나 6자리 코드를 불러오면 그 홀수(9/18/27/36홀)에 맞춰 입력 칸이 바뀌어요. (지금은 ${rosterHoles}홀 · ${blocks}코스 기준)`;
+  }
+  function refreshRosterCount() {
+    const el = $("tourRosterCount");
+    if (el) el.textContent = `현재 ${roster.length}명 · 기본 ${ROSTER_DEFAULT}명 · 최대 ${ROSTER_MAX}명`;
+    const addBtn = $("tourAddPlayerBtn");
+    if (addBtn) addBtn.disabled = roster.length >= ROSTER_MAX;
+  }
+  function renderRoster() {
+    const box = $("tourRosterList");
+    if (!box) return;
+    box.innerHTML = roster.map(rosterSlotHtml).join("");
+    refreshRosterCount();
+    updateRosterInfo();
+  }
+  function updateSlotSum(slotId) {
+    const slot = rosterSlot(slotId);
+    const box = $("tourRosterList");
+    if (!slot || !box) return;
+    const sum = box.querySelector(`[data-slot-sum="${slotId}"]`);
+    if (sum) {
+      const s = rosterSummary(slot);
+      sum.textContent = slotSummaryText(slot);
+      sum.className = "tour-slot-sum" + (s.count ? (s.diff < 0 ? " under" : (s.diff > 0 ? " over" : "")) : "");
+    }
+  }
+  function applyRosterHoles(n) {
+    n = clampRoomHoles(n);
+    if (!roster.length) { rosterHoles = n; return; }
+    if (n === rosterHoles) { updateRosterInfo(); return; }
+    rosterHoles = n;
+    roster.forEach(slot => {
+      const next = [];
+      for (let i = 0; i < n; i++) next.push(slot.holes[i] != null ? slot.holes[i] : "");
+      slot.holes = next;
+    });
+    renderRoster();
+  }
+  function addRosterPlayer() {
+    if (roster.length >= ROSTER_MAX) {
+      showMsg($("tourSendMsg"), `선수는 최대 ${ROSTER_MAX}명까지 추가할 수 있어요.`, "warn");
+      return false;
+    }
+    const slot = newRosterSlot();
+    slot.open = roster.length < 8; // 8명까지는 바로 펼침 · 그 이상은 '홀별 입력' 버튼으로 펼쳐서 입력
+    roster.push(slot);
+    const box = $("tourRosterList");
+    if (box) box.insertAdjacentHTML("beforeend", rosterSlotHtml(slot));
+    refreshRosterCount();
+    showMsg($("tourSendMsg"), `${roster.length}번 선수 칸을 추가했어요. 이름과 홀별 타수를 입력해 주세요.`, null);
+    return true;
+  }
+  function removeRosterPlayer(slotId) {
+    if (roster.length <= 1) { showMsg($("tourSendMsg"), "선수 칸은 최소 1개는 남아 있어야 해요.", "warn"); return false; }
+    const idx = rosterIndexOf(slotId);
+    if (idx < 0) return false;
+    roster.splice(idx, 1);
+    const box = $("tourRosterList");
+    if (box) {
+      const card = box.querySelector(`[data-slot-card="${slotId}"]`);
+      if (card) card.remove();
+      box.querySelectorAll("[data-slot-no]").forEach((el, i) => { el.textContent = String(i + 1); });
+    }
+    refreshRosterCount();
+    return true;
+  }
+  function initTourRoster() {
+    roster = [];
+    rosterSeq = 1;
+    for (let i = 0; i < ROSTER_DEFAULT; i++) roster.push(newRosterSlot());
+    renderRoster();
+    const box = $("tourRosterList");
+    if (box) {
+      box.addEventListener("input", e => {
+        const t = e.target;
+        if (!t || !t.dataset) return;
+        if (t.dataset.slotName) {
+          const slot = rosterSlot(Number(t.dataset.slotName));
+          if (slot) slot.name = t.value;
+        } else if (t.dataset.holeSlot) {
+          const slot = rosterSlot(Number(t.dataset.holeSlot));
+          if (!slot) return;
+          const h = parseInt(t.dataset.hole, 10);
+          const clean = String(t.value == null ? "" : t.value).replace(/[^0-9]/g, "").slice(0, 2);
+          if (t.value !== clean) t.value = clean;
+          slot.holes[h - 1] = clean;
+          t.classList.toggle("filled", clean !== "" && parseInt(clean, 10) > 0);
+          updateSlotSum(slot.id);
+        }
+      });
+      box.addEventListener("change", e => {
+        const t = e.target;
+        if (t && t.dataset && t.dataset.slotGroup) {
+          const slot = rosterSlot(Number(t.dataset.slotGroup));
+          if (slot) slot.group = t.value;
+        }
+      });
+      box.addEventListener("click", e => {
+        const t = e.target && e.target.closest ? e.target.closest("[data-slot-del],[data-slot-toggle]") : null;
+        if (!t) return;
+        if (t.dataset.slotDel) { removeRosterPlayer(Number(t.dataset.slotDel)); return; }
+        if (t.dataset.slotToggle) toggleRosterSlot(Number(t.dataset.slotToggle));
+      });
+    }
+    const addBtn = $("tourAddPlayerBtn");
+    if (addBtn) addBtn.onclick = () => addRosterPlayer();
   }
 
   function setTourRoomUI(room) {
@@ -5537,6 +6070,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     $("tourLinkBox").value = link;
     $("tourOpenLinkBtn").href = link;
     box.classList.remove("hidden");
+    applyRosterHoles(clampRoomHoles(room.holes));
   }
 
   async function createTourRoom() {
@@ -5615,20 +6149,6 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
   }
 
-  function rankRows(rows) {
-    const items = (rows || []).map(r => {
-      const strokes = Number(r.total_strokes) || 0;
-      const par = Number(r.total_par) || 0;
-      const holes = Number(r.holes_done) || 0;
-      return { raw: r, strokes: strokes, par: par, holes: holes, diff: strokes - par };
-    });
-    items.sort((a, b) => (a.diff - b.diff) || (b.holes - a.holes) || (a.strokes - b.strokes) || String(a.raw.player_name || "").localeCompare(String(b.raw.player_name || ""), "ko"));
-    items.forEach(x => {
-      x.rank = 1 + items.filter(y => ((y.diff - x.diff) || (x.holes - y.holes) || (x.strokes - y.strokes)) < 0).length;
-    });
-    return items;
-  }
-
   function latestTime(rows) {
     let best = 0;
     (rows || []).forEach(r => { const d = parseTime(r.updated_at); if (d && d.getTime() > best) best = d.getTime(); });
@@ -5645,31 +6165,81 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     meta.textContent = `${base} · 참가자 ${(rows || []).length}명` + (lt ? ` · 최근 업데이트 ${pad2(lt.getHours())}:${pad2(lt.getMinutes())}:${pad2(lt.getSeconds())}` : "");
   }
 
+  function holeChipHtml(h) {
+    const no = Number(h.no) || 0;
+    const par = Number(h.par) || 0;
+    const st = Number(h.strokes) || 0;
+    const d = st - par;
+    const cls = d < 0 ? " under" : (d > 0 ? " over" : " even");
+    const label = h.course ? `${esc(h.course)} ${h.hole != null ? h.hole : no}H` : `${no}H`;
+    return `<span class="tour-hole-chip${cls}"><b>${label}</b> ${st}타 <small>파${par}</small></span>`;
+  }
+
+  function tourDetailHtml(x, open) {
+    const st = x.stats;
+    const cls = "tour-detail" + (open ? "" : " hidden");
+    if (st.holes && st.holes.length) {
+      const head = `홀별 타수 · 진행 ${st.holesDone}/${st.roomN}홀 · 기준파 ${st.playedPar} 대비 ${diffLabel(st.diff)}${st.inProgress ? " (진행 중)" : ""}`;
+      return `<div class="${cls}" data-tour-detail="1"><div class="tour-detail-head">${esc(head)}</div><div class="tour-hole-chips">${st.holes.map(holeChipHtml).join("")}</div></div>`;
+    }
+    const note = `홀별 기록은 아직 없어요. 총 ${st.strokes}타 · 진행 ${st.holesDone}/${st.roomN}홀 · 기준파 ${st.playedPar}${st.approx ? "(추정)" : ""} 대비 ${diffLabel(st.diff)}${st.inProgress ? " (진행 중)" : ""}`;
+    return `<div class="${cls}" data-tour-detail="1"><div class="tour-detail-note">${esc(note)}</div></div>`;
+  }
+
   function renderTourBoard(rows) {
     const list = $("tourBoardList");
     if (!list) return;
     if (!rows || !rows.length) {
-      list.innerHTML = `<p class="tour-empty">아직 등록된 타수가 없어요. 위 '실시간 타수 전송'에서 첫 기록을 올려 보세요!</p>`;
+      list.innerHTML = `<p class="tour-empty">아직 등록된 타수가 없어요. 위 '참가자 타수 입력'에서 첫 기록을 올려 보세요!</p>`;
       updateTourMeta(rows);
       return;
     }
-    const ranked = rankRows(rows);
-    const holesTotal = tourRoom && tourRoom.holes ? Number(tourRoom.holes) : 0;
+    const ranked = rankRows(rows, rosterHoles);
+    const holesTotal = rosterHoles;
     list.innerHTML = ranked.map(x => {
       const r = x.raw;
       const cls = x.rank === 1 ? " r1" : (x.rank === 2 ? " r2" : (x.rank === 3 ? " r3" : ""));
       const grp = r.group_name ? `<span class="tour-group-badge">${esc(r.group_name)}</span>` : "";
-      const holesTxt = holesTotal ? `${x.holes}/${holesTotal}홀` : `${x.holes}홀`;
-      return `<div class="tour-row${cls}" data-rank="${x.rank}">
-        <span class="tour-rank">${x.rank}</span>
-        <div class="tour-who">
-          <span class="tour-name">${x.rank === 1 ? "👑 " : ""}${esc(r.player_name)}${grp}</span>
-          <span class="tour-sub">${holesTxt} · 기준파 ${x.par} · ${esc(fmtClock(r.updated_at))}</span>
+      const holesTxt = `${x.holes}/${holesTotal}홀`;
+      const prog = x.stats.inProgress ? `<span class="tour-prog-badge">진행 중</span>` : "";
+      const parTxt = `기준파 ${x.playedPar}${x.stats.approx ? "(추정)" : ""}`;
+      const key = String(r.player_name || "");
+      const open = !!tourExpanded[key];
+      return `<div class="tour-item" data-tour-item="1">
+        <div class="tour-row${cls}" data-rank="${x.rank}" data-tour-row="${esc(key)}">
+          <span class="tour-rank">${x.rank}</span>
+          <div class="tour-who">
+            <span class="tour-name">${x.rank === 1 ? "👑 " : ""}${esc(r.player_name)}${grp}${prog}</span>
+            <span class="tour-sub">${holesTxt} · ${parTxt} · ${esc(fmtClock(r.updated_at))}</span>
+          </div>
+          <div class="tour-score"><b>${x.strokes}</b><span>타</span><em class="${diffClassOf(x.diff)}">${diffLabel(x.diff)}</em></div>
+          <button class="tour-more-btn" type="button" data-tour-toggle="1" aria-expanded="${open ? "true" : "false"}">${open ? "접기 ▴" : "홀별 ▾"}</button>
         </div>
-        <div class="tour-score"><b>${x.strokes}</b><span>타</span><em class="${diffClassOf(x.diff)}">${diffLabel(x.diff)}</em></div>
+        ${tourDetailHtml(x, open)}
       </div>`;
     }).join("");
     updateTourMeta(rows);
+  }
+
+  function bindTourBoardClicks() {
+    const list = $("tourBoardList");
+    if (!list || list.__tourBound) return;
+    list.__tourBound = true;
+    list.addEventListener("click", e => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const row = t.closest(".tour-row");
+      if (!row) return;
+      const item = row.closest(".tour-item");
+      if (!item) return;
+      const key = row.dataset.tourRow || "";
+      const detail = item.querySelector(".tour-detail");
+      const btn = row.querySelector(".tour-more-btn");
+      const wasOpen = !!tourExpanded[key];
+      if (wasOpen) delete tourExpanded[key]; else tourExpanded[key] = true;
+      if (detail) detail.classList.toggle("hidden", wasOpen);
+      if (btn) { btn.textContent = wasOpen ? "홀별 ▾" : "접기 ▴"; btn.setAttribute("aria-expanded", wasOpen ? "false" : "true"); }
+    });
   }
 
   async function refreshTourBoard(opts) {
@@ -5687,7 +6257,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
           if (rooms && rooms.length) { tourRoom = rooms[0]; setTourRoomUI(tourRoom); }
         } catch (e) { /* 방 정보 조회 실패는 아래 순위 조회에서 안내 */ }
       }
-      const scores = await sbSelect("tournament_scores", { select: "id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at", room_code: "eq." + tourCode, order: "total_strokes.asc", limit: 100 });
+      const scores = await fetchTourScores();
       renderTourBoard(Array.isArray(scores) ? scores : []);
       showMsg($("tourBoardMsg"), opts.manual ? "리더보드를 새로고침했어요." : "", null);
     } catch (err) {
@@ -5698,29 +6268,36 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
   }
 
+  // 입력한 선수 전원을 실시간 전송 (홀별 기록 holes_json 포함 · 미생성 컬럼이면 자동 fallback)
   async function sendTourScore() {
     const code = normalizeCode($("tourCodeInput").value);
-    const name = $("tourPlayerName").value.trim();
-    const group = $("tourGroupSel").value || "A조";
-    const strokes = parseInt($("tourStrokes").value, 10);
-    const par = parseInt($("tourPar").value, 10);
-    const holesDone = parseInt($("tourHolesDone").value, 10);
     if (!isValidCode(code)) { showMsg($("tourSendMsg"), "대회방 6자리 코드를 입력해 주세요.", "warn"); return; }
-    if (!name) { showMsg($("tourSendMsg"), "참가자 이름을 입력해 주세요.", "warn"); return; }
-    if (!(strokes > 0)) { showMsg($("tourSendMsg"), "총타수를 입력해 주세요.", "warn"); return; }
-    if (!(par > 0)) { showMsg($("tourSendMsg"), "기준파를 입력해 주세요.", "warn"); return; }
-    if (!(holesDone > 0)) { showMsg($("tourSendMsg"), "진행 홀수를 입력해 주세요.", "warn"); return; }
+    const filled = roster.filter(s => String(s.name || "").trim() !== "" || s.holes.some(v => parseInt(v, 10) > 0));
+    if (!filled.length) { showMsg($("tourSendMsg"), "참가자 이름을 입력해 주세요.", "warn"); return; }
+    for (let i = 0; i < filled.length; i++) {
+      const s = filled[i];
+      const nm = String(s.name || "").trim();
+      if (!nm) { showMsg($("tourSendMsg"), `${rosterIndexOf(s.id) + 1}번 선수 이름을 입력해 주세요.`, "warn"); return; }
+      if (!(rosterSummary(s).count > 0)) { showMsg($("tourSendMsg"), `${nm}님의 홀별 타수를 1개 이상 입력해 주세요.`, "warn"); return; }
+    }
     const btn = $("tourSendBtn");
-    if (btn.disabled) return;
-    btn.disabled = true;
+    if (btn && btn.disabled) return;
+    if (btn) btn.disabled = true;
     showMsg($("tourSendMsg"), "전광판으로 전송하는 중…");
     try {
-      const payload = {
-        room_code: code, player_name: name, group_name: group,
-        total_strokes: strokes, total_par: par, holes_done: holesDone,
-        updated_at: new Date().toISOString()
-      };
-      await sbUpsert("tournament_scores", payload, "room_code,player_name");
+      const now = new Date().toISOString();
+      const fullPar = fullParForHoles(rosterHoles);
+      const rows = filled.map(s => {
+        const sum = rosterSummary(s);
+        const holes = slotHolesList(s);
+        return {
+          room_code: code, player_name: String(s.name).trim(), group_name: s.group || "A조",
+          total_strokes: sum.strokes, total_par: fullPar, holes_done: sum.count,
+          holes_json: { v: 1, holes: holes, holes_done: sum.count, played_par: sum.playedPar, total_par: fullPar, room_holes: rosterHoles },
+          updated_at: now
+        };
+      });
+      await upsertTourScores(rows);
       tourCode = code;
       saveTourCode(code);
       if (!tourRoom || tourRoom.code !== code) {
@@ -5729,7 +6306,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
           if (rooms && rooms.length) { tourRoom = rooms[0]; setTourRoomUI(tourRoom); }
         } catch (e) {}
       }
-      showMsg($("tourSendMsg"), `${name}님의 ${strokes}타(${diffLabel(strokes - par)})를 전광판에 올렸어요!`, null);
+      const f = filled[0], fsum = rosterSummary(f);
+      const firstMsg = `${String(f.name).trim()}님의 ${fsum.strokes}타(${diffLabel(fsum.diff)}${fsum.inProgress ? " 진행 중" : ""})`;
+      showMsg($("tourSendMsg"), rows.length === 1 ? `${firstMsg}를 전광판에 올렸어요!` : `${firstMsg} 외 ${rows.length - 1}명을 전광판에 올렸어요!`, null);
       await refreshTourBoard();
       startTourPoll();
     } catch (err) {
@@ -5737,11 +6316,11 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       if (err && err.code === "23503") m = "그 코드의 대회방이 아직 없어요. 대회방을 먼저 만들거나 코드를 확인해 주세요.";
       showMsg($("tourSendMsg"), m, "err");
     } finally {
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
     }
   }
 
-  // 스코어카드의 4인 점수를 한 번에 전송 (스코어 탭 연동 버튼에서 호출)
+  // 스코어카드의 4인 점수를 한 번에 전송 (스코어 탭 연동 버튼에서 호출) — 홀별 점수(holes_json) 포함
   async function sendGroupScores(code, players) {
     code = normalizeCode(code);
     if (!isValidCode(code)) return { ok: false, message: "대회방 6자리 코드를 입력해 주세요." };
@@ -5753,12 +6332,14 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const par = Number(p && p.total_par);
       const holes = Number(p && p.holes_done);
       if (!nm || !(strokes > 0) || !(par > 0) || !(holes > 0)) return;
-      byName[nm] = { room_code: code, player_name: nm, group_name: String((p && p.group_name) || "A조"), total_strokes: strokes, total_par: par, holes_done: holes, updated_at: now };
+      const row = { room_code: code, player_name: nm, group_name: String((p && p.group_name) || "A조"), total_strokes: strokes, total_par: par, holes_done: holes, updated_at: now };
+      if (p && p.holes_json) row.holes_json = p.holes_json;
+      byName[nm] = row;
     });
     const rows = Object.keys(byName).map(k => byName[k]);
     if (!rows.length) return { ok: false, message: "전송할 점수가 없어요. 스코어를 먼저 입력해 주세요." };
     try {
-      await sbUpsert("tournament_scores", rows, "room_code,player_name");
+      await upsertTourScores(rows);
       tourCode = code;
       saveTourCode(code);
       const ci = $("tourCodeInput");
@@ -5822,6 +6403,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     try { ok = await nativeShareText(title, text); } catch (e) { ok = false; }
     showMsg($("tourLinkMsg"), ok ? "공유 창을 열었어요. 카톡으로 보내 보세요!" : "공유가 안 되면 링크를 복사해서 보내 주세요.", ok ? null : "warn");
   }
+
+  initTourRoster();
+  bindTourBoardClicks();
 
   // ================================================================
   // 2) 구장 탭 > 실시간 한줄평
@@ -5915,6 +6499,10 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   let commAdminUnlocked = false;
 
   function commBoardLabel(b) { return BOARD_LABELS[b] || b || "자유"; }
+  function setCommBoardState(b) {
+    commBoard = BOARD_LABELS[b] ? b : "all";
+    document.querySelectorAll("#commBoardChips .chip").forEach(x => x.classList.toggle("active", x.dataset.board === commBoard));
+  }
 
   async function refreshCommunity() {
     if (commLoading) return;
@@ -6012,7 +6600,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
         showMsg($("commSubmitMsg"), "글이 등록됐어요! 바로 공개돼요.", null);
         if (commBoard === "all" || commBoard === board) await refreshCommunity();
       } else {
-        showMsg($("commSubmitMsg"), "스윙 영상이 접수됐어요! 주연님 확인·승인 후 전체 공개돼요!", "warn");
+        showMsg($("commSubmitMsg"), "스윙 영상이 접수됐어요! 관리자 확인·승인 후 전체 공개돼요!", "warn");
         if (commAdminUnlocked) refreshPending();
       }
     } catch (err) {
@@ -6090,9 +6678,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const hint = $("commFormHint");
     if (!hint) return;
     if (b === "video") {
-      hint.innerHTML = "<b>스윙 영상</b>은 <b>주연님 확인·승인 후 전체 공개돼요!</b> 영상 URL(유튜브·인스타·틱톡)을 꼭 넣어 주세요.";
+      hint.innerHTML = "<b>스윙 영상</b>은 <b>관리자 확인·승인 후 전체 공개돼요!</b> 영상 URL(유튜브·인스타·틱톡)을 꼭 넣어 주세요.";
     } else {
-      hint.innerHTML = "자유·조인·용품 글은 등록 즉시 공개돼요. <b>스윙 영상</b>은 주연님 확인·승인 후 전체 공개돼요!";
+      hint.innerHTML = "자유·조인·용품 글은 등록 즉시 공개돼요. <b>스윙 영상</b>은 관리자 확인·승인 후 전체 공개돼요!";
     }
     hint.className = "live-msg warn";
   }
@@ -6103,6 +6691,12 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   window.__pgOnSubTab = function (group, key) {
     if (group === "comps" && key === "live") {
       if (isValidCode(tourCode)) { refreshTourBoard(); startTourPoll(); }
+    }
+    if (group === "comps" && key === "assoc") {
+      try { if (window.__pgExtras && window.__pgExtras.onShowAssoc) window.__pgExtras.onShowAssoc(); } catch (e) {}
+    }
+    if (group === "info" && key === "news") {
+      try { if (window.__pgExtras && window.__pgExtras.onShowNews) window.__pgExtras.onShowNews(); } catch (e) {}
     }
     if (group === "courses" && key === "live") {
       refreshLiveFeed();
@@ -6133,16 +6727,15 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   try {
     const dl = $("liveCourseDatalist");
     if (dl) {
-      const seen = new Set();
-      const add = name => {
-        if (!name || seen.has(name)) return;
-        seen.add(name);
-        const opt = document.createElement("option");
-        opt.value = name;
-        dl.appendChild(opt);
-      };
-      COURSES.forEach(c => add(c[1]));
-      if (Array.isArray(SCREEN_COURSES)) SCREEN_COURSES.forEach(c => add(c[1]));
+      // 한줄평 구장명 자동완성 ㄱㄴㄷ 순 정렬 (야외+스크린 · localeCompare ko)
+      const allNames = COURSES.map(c => c[1]).concat(Array.isArray(SCREEN_COURSES) ? SCREEN_COURSES.map(c => c[1]) : []);
+      Array.from(new Set(allNames.filter(Boolean)))
+        .sort((a, b) => a.localeCompare(b, "ko"))
+        .forEach(name => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          dl.appendChild(opt);
+        });
     }
   } catch (e) {}
 
@@ -6231,10 +6824,243 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       genRoomCode: genRoomCode, normalizeCode: normalizeCode, isValidCode: isValidCode, scoreboardUrl: scoreboardUrl,
       rankRows: rankRows, diffLabel: diffLabel, errText: errText, fmtAgo: fmtAgo, fmtClock: fmtClock,
       createTourRoom: createTourRoom, enterTourRoom: enterTourRoom, refreshTourBoard: refreshTourBoard, sendTourScore: sendTourScore, sendGroupScores: sendGroupScores,
+      entryStats: entryStats, parseHolesJson: parseHolesJson, fullParForHoles: fullParForHoles, parOfHole: parOfHole,
+      isHolesJsonMissingErr: isHolesJsonMissingErr, fetchTourScores: fetchTourScores, upsertTourScores: upsertTourScores,
+      initTourRoster: initTourRoster, addRosterPlayer: addRosterPlayer, removeRosterPlayer: removeRosterPlayer,
+      rosterSummary: rosterSummary, slotSummaryText: slotSummaryText, applyRosterHoles: applyRosterHoles,
+      getRoster: () => roster.map(s => ({ id: s.id, name: s.name, group: s.group, holes: s.holes.slice() })),
+      setCommBoardState: setCommBoardState,
       refreshLiveFeed: refreshLiveFeed, submitLiveReport: submitLiveReport,
       refreshCommunity: refreshCommunity, submitCommunityPost: submitCommunityPost, reportCommunityPost: reportCommunityPost, approveCommunityPost: approveCommunityPost, refreshPending: refreshPending,
       showMsg: showMsg, stopTimers: stopTimers,
-      getState: () => ({ tourCode: tourCode, tourRoom: tourRoom, liveStatus: liveStatus, commBoard: commBoard, commAdminUnlocked: commAdminUnlocked, tourPoll: !!tourPoll, livePoll: !!livePoll })
+      getState: () => ({ tourCode: tourCode, tourRoom: tourRoom, liveStatus: liveStatus, commBoard: commBoard, commAdminUnlocked: commAdminUnlocked, tourPoll: !!tourPoll, livePoll: !!livePoll, rosterHoles: rosterHoles, rosterCount: roster.length, holesJsonOff: holesJsonOff, tourExpanded: Object.keys(tourExpanded) })
+    };
+  } catch (e) {}
+})();
+
+// ===== 협회 현황 · KHS_LAB 파크골프 안전교실 쇼츠 · 뉴스(정적 시드) · 이용 가이드 =====
+(function initParkgolfExtras() {
+// 대한파크골프협회 공식 시·도 협회 17곳 (https://www.kpga7330.com/association/regional · 2026-12-23 확인)
+// 확인된 항목(회장·사무국장·사무국·사무실 전화)만 수록. 주소·홈페이지는 공식 제공 항목이 없어 생략.
+const SIDO_ASSOC = [{"region": "서울", "chair": "이영우", "secretary": "신계수", "secretaryPhone": "", "staff": [{"name": "이강식", "title": "지원실장", "phone": ""}], "officePhone": "070-4334-7505/6"}, {"region": "부산", "chair": "김성호", "secretary": "김경수", "secretaryPhone": "", "staff": [{"name": "한선미", "title": "대리", "phone": ""}], "officePhone": "051-312-7330"}, {"region": "대구", "chair": "이성수", "secretary": "금석진", "secretaryPhone": "", "staff": [{"name": "최금연", "title": "간사", "phone": ""}], "officePhone": "053-354-7330"}, {"region": "인천", "chair": "황정오", "secretary": "정천수", "secretaryPhone": "010-5496-3220", "staff": [], "officePhone": ""}, {"region": "광주", "chair": "이용범", "secretary": "신영용", "secretaryPhone": "", "staff": [{"name": "정희정", "title": "사무장", "phone": ""}], "officePhone": "062-971-7330"}, {"region": "대전", "chair": "연규양", "secretary": "박종권", "secretaryPhone": "010-5409-5703", "staff": [], "officePhone": ""}, {"region": "울산", "chair": "김익성", "secretary": "김태석", "secretaryPhone": "", "staff": [], "officePhone": "010-7209-8272"}, {"region": "세종", "chair": "강용수", "secretary": "고명근", "secretaryPhone": "010-8694-8245", "staff": [], "officePhone": ""}, {"region": "경기", "chair": "용수영", "secretary": "", "secretaryPhone": "", "staff": [{"name": "양정실", "title": "실장", "phone": ""}, {"name": "김예림", "title": "차장(회원)", "phone": "010-7578-5213"}], "officePhone": ""}, {"region": "강원", "chair": "곽기송", "secretary": "박경균", "secretaryPhone": "", "staff": [], "officePhone": "033-655-0898 / 010-5702-7330"}, {"region": "충북", "chair": "서승우", "secretary": "박서영", "secretaryPhone": "", "staff": [{"name": "신지원", "title": "사무원", "phone": ""}], "officePhone": "043-254-0099"}, {"region": "충남", "chair": "권영욱", "secretary": "이규찬", "secretaryPhone": "010-5338-9247", "staff": [{"name": "권영숙", "title": "차장", "phone": "010-8839-7632"}], "officePhone": ""}, {"region": "전북", "chair": "정한수", "secretary": "윤종삼", "secretaryPhone": "010-5622-0559", "staff": [{"name": "서요석", "title": "실장", "phone": "010-3412-1100"}], "officePhone": ""}, {"region": "전남", "chair": "박경래", "secretary": "이계춘", "secretaryPhone": "", "staff": [{"name": "강성완", "title": "차장", "phone": ""}], "officePhone": "061-277-9929"}, {"region": "경북", "chair": "이현준", "secretary": "권명하", "secretaryPhone": "", "staff": [{"name": "주언정", "title": "차장", "phone": ""}], "officePhone": "054-652-2999"}, {"region": "경남", "chair": "김태환", "secretary": "박성욱", "secretaryPhone": "", "staff": [{"name": "신영창", "title": "차장", "phone": ""}], "officePhone": "055-353-3057"}, {"region": "제주", "chair": "송양화", "secretary": "이명자", "secretaryPhone": "", "staff": [], "officePhone": "064-759-8496"}];
+// 국민건강안전연구소(KHS_LAB) 유튜브 @KHS_lab 공식 업로드 목록에서 확인한 "1분 파크골프 안전교실" 쇼츠 17편
+// (https://www.youtube.com/channel/UCDlwkOtPOF_94JIfacCnDjA · 2026-12-23 oEmbed 17/17 확인)
+const KHS_PARKGOLF_SHORTS = [{"ep": 17, "title": "일사병과 열사병, 다릅니다! 40°C 넘으면 즉시 119", "videoId": "D_cX_1cACXI", "url": "https://www.youtube.com/shorts/D_cX_1cACXI"}, {"ep": 16, "title": "동상과 동창, 다릅니다! 겨울 라운딩 필수 대처법", "videoId": "YzyKwT0LuyE", "url": "https://www.youtube.com/shorts/YzyKwT0LuyE"}, {"ep": 15, "title": "응급상황 3단계 원칙! 현장조사·신고·처치 순서", "videoId": "pu3G9Du4Drc", "url": "https://www.youtube.com/shorts/pu3G9Du4Drc"}, {"ep": 14, "title": "사고 나면 지도자에게 가장 먼저 알려야 합니다!", "videoId": "z2J55EybK04", "url": "https://www.youtube.com/shorts/z2J55EybK04"}, {"ep": 13, "title": "지도자의 의무 전·중·후! 이것만 챙기면 사고 예방", "videoId": "ZiCXH3cFNec", "url": "https://www.youtube.com/shorts/ZiCXH3cFNec"}, {"ep": 12, "title": "파크골프 위험요인 10가지 — 내적·외적 요인 한 번에!", "videoId": "BAhGhXN5cnM", "url": "https://www.youtube.com/shorts/BAhGhXN5cnM"}, {"ep": 11, "title": "강습 중 사고 나면 지도자도 형사책임까지 집니다!", "videoId": "kslf45HvMjg", "url": "https://www.youtube.com/shorts/kslf45HvMjg"}, {"ep": 10, "title": "천둥·번개 칠 땐 채 내려놓고 바로 대피하세요!", "videoId": "hurwNJfMN44", "url": "https://www.youtube.com/shorts/hurwNJfMN44"}, {"ep": 9, "title": "라운딩 끝나고 바로 앉지 마세요! 어지럼증·실신 막는 수칙", "videoId": "SJ2K6jM9sp4", "url": "https://www.youtube.com/shorts/SJ2K6jM9sp4"}, {"ep": 8, "title": "삐끗했을 때 파스·온찜질부터 하면 더 붓습니다!", "videoId": "fbuTsdW8QiU", "url": "https://www.youtube.com/shorts/fbuTsdW8QiU"}, {"ep": 7, "title": "공만 조심했는데 동반자 채에 맞으면 큰일 난다?", "videoId": "N879sZEKq1o", "url": "https://www.youtube.com/shorts/N879sZEKq1o"}, {"ep": 6, "title": "파크골프장에서 발 헛디뎠다가 큰 골절?", "videoId": "JqzCxWaLjAM", "url": "https://www.youtube.com/shorts/JqzCxWaLjAM"}, {"ep": 5, "title": "겨울철 파크골프, 무심코 쳤다가 큰 부상?", "videoId": "ygGO_6mKgGc", "url": "https://www.youtube.com/shorts/ygGO_6mKgGc"}, {"ep": 4, "title": "파크골프 안 치던 산책객도 공에 맞을 수 있다?", "videoId": "F6ebIGfhSZs", "url": "https://www.youtube.com/shorts/F6ebIGfhSZs"}, {"ep": 3, "title": "파크골프 공에 얼굴을 맞으면? 실명 위기까지 갈 수 있다", "videoId": "LeUlRnYQ3Pk", "url": "https://www.youtube.com/shorts/LeUlRnYQ3Pk"}, {"ep": 2, "title": "파크골프에서 가장 흔한 부상 원인은? 10명 중 9명꼴이 이 행동", "videoId": "UxsVrY9p8gQ", "url": "https://www.youtube.com/shorts/UxsVrY9p8gQ"}, {"ep": 1, "title": "파크골프에서 가장 많이 다치는 신체 부위는?", "videoId": "wyFOmpeXR5Y", "url": "https://www.youtube.com/shorts/wyFOmpeXR5Y"}];
+// 뉴스 내장 fallback 10건 (docs/news.json 최신 기사 중 10건 · 제목·언론사·날짜·원문 링크만)
+const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 교육협력 체계 구축", "press": "화성신문", "date": "2026-12-23T19:31:00+09:00", "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE81R25sNUVhdlMwRUhIMC1xdlZPSU92Vm1kcG5PU0JmU0tnTkFaZUMxblVyaWhldGJENHNmQkRFMF95dw?oc=5"}, {"title": "전주 ‘우아 파크골프장’ 개장 생활체육 참여 확대", "press": "전북중앙", "date": "2026-12-23T19:14:23+09:00", "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VUGU5azFlNzkweGJhUEk5UERkNmNSQlZSMjlDeDgxU00wbTFKR3BsMXkyZXlMZS1SYUJaV1Q5MVVsMnVPTjVZZ2Exc2lSTlFRSFV5V1Q2aXk4RkhXeXdxcXZrdGU5RlFn0gFrQVVfeXFMTWhDb0lkVng4MENub1ZEdlp2Uk1hQmw4bUdoVlhLZHpscC1KOHpsam5lN3BCZnVxSzFhazNudldjcG5TME5MMnlOX0hHakkwajM4TndPZGFJQTZ2QVhGNUVUbGNVVXlKeUhoeEU?oc=5"}, {"title": "체육교사 출신 이찬 대표, 세종 ‘85파크골프 아카데미’로 올바른 파크골프 문화 이끈다", "press": "정안뉴스", "date": "2026-12-23T19:00:46+09:00", "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBOdzVtUnYxQWxEeXd1ZmpFdGFPYllaUmlUZTN3V3QyUWliRHBOTmZUUUpvWWV0S0xaeXlzRnpxWGRiZUVLb2U3RGNwTjRJajJFSEttd29SYUtTOEtKNmZuRWN6NzM?oc=5"}, {"title": "전주 동부권 첫 파크골프장 금상동에 문 열어", "press": "SK브로드밴드 회사소개", "date": "2026-12-23T18:51:30+09:00", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE85V25obzN2dlU1YUpBcXFOZUFycklTbEwtMl9PZlVPVkFfV0gzaTZEUVBpbkdyXzR4OFJsX29iT3lVYThjNE1nQWEwV1lHSXZ6WE5qY1NkUHpRWGpLQkZXUEptQlAxSXhhUVpQb3lUTW0?oc=5"}, {"title": "“내일 파크골프 치러 갈 생각에 잠을 설쳐요”… 구미 오드리의 새로운 도전", "press": "정안뉴스", "date": "2026-12-23T18:42:58+09:00", "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0wRXZTeHczWnVGSnZwWWFFQWJZMDdVQVhxX01vb2pvaXo2Mk4wdkZlY2hCZlBucGN0Y0k5YjMxdUdzaVdzV1UzXzhDaVA1MFA3aGt0UVp2enZjR3dmeUd0Y2V6dlk?oc=5"}, {"title": "아미동 오늘도 굿샷! 파크골프(2기) 종강", "press": "국제신문", "date": "2026-12-23T17:51:00+09:00", "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQVBjS3JaSWxWTEEzNDRabkVCNGZlbFZJVi02VVVJLW1HS0J0b2tUdjZnZmRMaXNzYUZUQnIzenlWay1XRFd0WkFaSHlPeUUyYjhBOTZSb1lpa3NzWVlZUEZCNHBaQmlIZWdsakdpM09ac0NFOE9aVjh2bGQyc0JRaGNZdDVldlFNRmgzdkln?oc=5"}, {"title": "[화제] 고성, 스크린파크골프 6곳 조성…필드 144홀도 추진", "press": "파크골프투데이", "date": "2026-12-23T17:33:56+09:00", "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5mMkpWQk9TSkV1OVNIdHpXSGRzZW8yX1o2VG9nMmIxMy1rbDBoT0t1M1hJTHJWSjd1aHFhQ2FwNC1wRkxhRzZiTXZtZDJ2SUxXMW1YQXYyMmdMS2xWQkhIN25qa21xa2IwWXFzTi02aw?oc=5"}, {"title": "전주 동부권 우아 파크골프장 개장…9홀 규모 조성", "press": "전민일보", "date": "2026-12-23T17:26:24+09:00", "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CMXVtdEhldkEzZjBFR0J4Z09mcm90ZHZMdHMxa2VmcTAtV0NERUpPTUhwYUppSEpVRTVzZnkyZ2ZWNjhwTS1YMWdscDlQQWZEaU1USjZmXzdkQ1V5NDFSd1dmM2xtUQ?oc=5"}, {"title": "전주시 `우아 파크골프장` 개장", "press": "브레이크뉴스 전북", "date": "2026-12-23T17:24:00+09:00", "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE1yUThWdnhWV3U4TERWLTVJRnNGNF9CTWtVNDNINHVTam1fZkxUZWc2TmlEMldzNmt0QXByaDAyeGNMaDQ?oc=5"}, {"title": "합천 초계 파크골프클럽 정기총회 개최", "press": "경남도민신문", "date": "2026-12-23T16:48:43+09:00", "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5JRHA4Z3pMdzdHT0FVNm9YQklkQkxTYU1JX0NNbUdqdmV5VEExS2d5cHFDeERqcktrUTR0XzgweldSQk03RWx4OWhSS2FxRzVwWXNOWi1fTWs1Vm1RaW5ESy16aktVMFpE?oc=5"}];
+
+  const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ASSOC_SOURCE_URL = "https://www.kpga7330.com/association/regional";
+  const KHS_CHANNEL_URL = "https://www.youtube.com/@KHS_lab";
+  const KHS_CHANNEL_ID_URL = "https://www.youtube.com/channel/UCDlwkOtPOF_94JIfacCnDjA";
+  const KHS_INSTA_URL = "https://www.instagram.com/khs_lab/";
+  const NEWS_SEED_URLS = ["https://mangrove2079.github.io/parkgolf-all-in-one/news.json", "docs/news.json"];
+  let assocRegion = "all";
+  let newsSource = "fallback";   // fallback | seed
+  let newsItems = [];
+  let newsLoading = false;
+
+  // ---------------- 1) 대회 > 협회 현황 (대한파크골프협회 공식 시·도 협회 17곳) ----------------
+  function parsePhones(text) {
+    const raw = String(text == null ? "" : text).trim();
+    if (!raw) return [];
+    const out = [];
+    raw.split(/\/|,/).forEach(part => {
+      const p = part.trim();
+      if (!p) return;
+      if (/^\d{1,4}$/.test(p) && out.length) {
+        const prev = out[out.length - 1];
+        const cut = prev.lastIndexOf("-");
+        if (cut > 0) {
+          const head = prev.slice(0, cut + 1);
+          const tail = prev.slice(cut + 1);
+          out.push(head + tail.slice(0, Math.max(0, tail.length - p.length)) + p);
+        }
+        return;
+      }
+      if (/^[0-9+\-() ]{7,}$/.test(p)) out.push(p.replace(/\s+/g, ""));
+    });
+    return out;
+  }
+  function telLinksHtml(text) {
+    const phones = parsePhones(text);
+    if (!phones.length) return esc(text);
+    return phones.map(p => `<a class="assoc-tel" href="tel:${esc(p.replace(/[^0-9+]/g, ""))}">📞 ${esc(p)}</a>`).join(" ");
+  }
+  function assocCardHtml(a) {
+    const rows = [];
+    if (a.chair) rows.push(`<div class="assoc-row"><span class="assoc-role">회장</span><span class="assoc-val">${esc(a.chair)}</span></div>`);
+    if (a.secretary || a.secretaryPhone) {
+      rows.push(`<div class="assoc-row"><span class="assoc-role">사무국장</span><span class="assoc-val">${esc(a.secretary || "-")}${a.secretaryPhone ? " " + telLinksHtml(a.secretaryPhone) : ""}</span></div>`);
+    }
+    if (a.staff && a.staff.length) {
+      const staffTxt = a.staff.map(s => esc(s.name) + (s.title ? " " + esc(s.title) : "") + (s.phone ? " " + telLinksHtml(s.phone) : "")).join("<br>");
+      rows.push(`<div class="assoc-row"><span class="assoc-role">사무국</span><span class="assoc-val">${staffTxt}</span></div>`);
+    }
+    if (a.officePhone) rows.push(`<div class="assoc-row"><span class="assoc-role">사무실</span><span class="assoc-val">${telLinksHtml(a.officePhone)}</span></div>`);
+    return `<div class="assoc-card" data-assoc-region="${esc(a.region)}">
+      <div class="assoc-head"><span class="assoc-name">${esc(a.region)}</span><span class="assoc-badge">시·도협회</span></div>
+      ${rows.join("")}
+    </div>`;
+  }
+  function renderAssocChips() {
+    const box = $("assocRegionChips");
+    if (!box) return;
+    const opts = [{ key: "all", label: "전체 " + SIDO_ASSOC.length }].concat(SIDO_ASSOC.map(a => ({ key: a.region, label: a.region })));
+    box.innerHTML = opts.map(o => `<button class="chip${o.key === assocRegion ? " active" : ""}" type="button" data-assoc-region="${esc(o.key)}">${esc(o.label)}</button>`).join("");
+  }
+  function renderAssoc() {
+    const list = $("assocList");
+    if (!list) return;
+    const rows = SIDO_ASSOC.filter(a => assocRegion === "all" || a.region === assocRegion);
+    list.innerHTML = rows.map(assocCardHtml).join("");
+    const cnt = $("assocCount");
+    if (cnt) cnt.textContent = `대한파크골프협회 시·도 협회 ${rows.length}곳` + (assocRegion === "all" ? "" : ` · ${assocRegion}`);
+  }
+  function goClubRegister() {
+    const L = window.__pgLive;
+    if (L && typeof L.setCommBoardState === "function") L.setCommBoardState("join");
+    if (typeof window.switchTab === "function") window.switchTab("community");
+    if (!(L && typeof L.setCommBoardState === "function")) {
+      const chip = document.querySelector('#commBoardChips .chip[data-board="join"]');
+      if (chip && typeof chip.click === "function") chip.click();
+    }
+    const sel = $("commBoardSel");
+    if (sel) { sel.value = "join"; if (typeof sel.dispatchEvent === "function") sel.dispatchEvent(new Event("change", { bubbles: true })); }
+    const msg = $("commSubmitMsg");
+    if (msg) {
+      msg.textContent = "동호회·클럽 게시판이 '조인·동반자'로 선택됐어요. 클럽명·활동 지역·연락처를 적어 등록해 주세요.";
+      msg.classList.remove("hidden", "err");
+      msg.classList.add("warn");
+    }
+    try { const box = $("infoCommunityBox"); if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    return true;
+  }
+
+  // ---------------- 2) 분석 > 안전 · 쇼츠 (KHS_LAB 1분 파크골프 안전교실) ----------------
+  function shortsItemHtml(s) {
+    const isLatest = s.ep === KHS_PARKGOLF_SHORTS[0].ep;
+    return `<div class="shorts-item" data-shorts-ep="${s.ep}">
+      <div class="shorts-top"><span class="shorts-ep">${s.ep}편</span>${isLatest ? '<span class="shorts-new">최신</span>' : ""}</div>
+      <p class="shorts-title">${esc(s.title)}</p>
+      <div class="shorts-links">
+        <a class="mini-link yt" href="${esc(s.url)}" target="_blank" rel="noopener">▶ 유튜브 쇼츠 보기</a>
+        <a class="mini-link ig" href="${KHS_INSTA_URL}" target="_blank" rel="noopener">📸 인스타 @khs_lab</a>
+      </div>
+    </div>`;
+  }
+  function renderShorts() {
+    const box = $("khsShortsList");
+    if (!box) return;
+    box.innerHTML = KHS_PARKGOLF_SHORTS.map(shortsItemHtml).join("");
+  }
+
+  // ---------------- 3) 소개 > 뉴스 (정적 시드 docs/news.json + 내장 fallback 10건) ----------------
+  function newsDateText(d) {
+    const dt = new Date(d);
+    if (isNaN(dt.getTime())) return "";
+    return `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, "0")}.${String(dt.getDate()).padStart(2, "0")} ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
+  }
+  function newsItemHtml(a) {
+    const link = /^https?:\/\//i.test(String(a && a.link || "")) ? a.link : "#";
+    return `<a class="news-item" href="${esc(link)}" target="_blank" rel="noopener">
+      <p class="news-title">${esc(a.title)}</p>
+      <div class="news-meta"><span class="news-press">${esc(a.press || "언론사")}</span><span>${esc(newsDateText(a.date))}</span><span class="news-more">원문 보기 →</span></div>
+    </a>`;
+  }
+  function renderNews(items) {
+    const list = $("newsList");
+    if (!list) return;
+    list.innerHTML = (items || []).map(newsItemHtml).join("") || `<p class="tour-empty">표시할 뉴스가 없어요.</p>`;
+  }
+  function setNewsMeta(text) { const el = $("newsMeta"); if (el) el.textContent = text; }
+  function showFallbackNews() {
+    newsSource = "fallback";
+    newsItems = NEWS_FALLBACK.slice();
+    renderNews(newsItems);
+    setNewsMeta(`내장 뉴스 ${newsItems.length}건 · 최신 뉴스는 인터넷 연결 시 자동으로 불러와요`);
+  }
+  async function loadNews() {
+    if (newsLoading) return { ok: false, source: newsSource, count: newsItems.length };
+    if (typeof fetch !== "function") {
+      if (!newsItems.length) showFallbackNews();
+      setNewsMeta(`내장 뉴스 ${newsItems.length}건 (오프라인)`);
+      return { ok: false, source: "fallback", count: newsItems.length };
+    }
+    newsLoading = true;
+    setNewsMeta("최신 뉴스를 불러오는 중…");
+    let data = null, used = "";
+    const isFilePage = (typeof location !== "undefined" && location && location.protocol === "file:");
+    const urls = NEWS_SEED_URLS.filter(u => /^https?:\/\//i.test(u) || !isFilePage);
+    for (let i = 0; i < urls.length; i++) {
+      const url = urls[i];
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res || !res.ok) continue;
+        const json = await res.json();
+        if (json && Array.isArray(json.articles) && json.articles.length) { data = json; used = url; break; }
+      } catch (e) { /* 다음 주소 시도 */ }
+    }
+    newsLoading = false;
+    if (!data) {
+      if (!newsItems.length) showFallbackNews();
+      if (newsSource !== "seed") setNewsMeta(`내장 뉴스 ${newsItems.length}건 · 최신 뉴스를 불러오지 못했어요`);
+      return { ok: false, source: "fallback", count: newsItems.length };
+    }
+    newsSource = "seed";
+    newsItems = data.articles.slice(0, 30);
+    renderNews(newsItems);
+    setNewsMeta(`최신 뉴스 ${newsItems.length}건 · ${newsDateText(data.generated_at)} 기준`);
+    return { ok: true, source: "seed", count: newsItems.length, url: used };
+  }
+  function onShowNews() {
+    if (newsSource !== "seed" && !newsLoading) loadNews();
+  }
+  function onShowAssoc() { renderAssocChips(); renderAssoc(); }
+
+  // ---------------- 이벤트 연결 · 초기 렌더 ----------------
+  const chips = $("assocRegionChips");
+  if (chips) {
+    chips.addEventListener("click", e => {
+      const t = e.target && e.target.closest ? e.target.closest("[data-assoc-region]") : null;
+      if (!t) return;
+      assocRegion = t.dataset.assocRegion || "all";
+      renderAssocChips();
+      renderAssoc();
+    });
+  }
+  const clubBtn = $("assocClubRegBtn");
+  if (clubBtn) clubBtn.onclick = goClubRegister;
+  const newsBtn = $("newsRefreshBtn");
+  if (newsBtn) newsBtn.onclick = () => { loadNews(); };
+
+  renderAssocChips();
+  renderAssoc();
+  renderShorts();
+  showFallbackNews();
+
+  try {
+    window.__pgExtras = {
+      ASSOC_SOURCE_URL: ASSOC_SOURCE_URL,
+      KHS_CHANNEL_URL: KHS_CHANNEL_URL,
+      KHS_CHANNEL_ID_URL: KHS_CHANNEL_ID_URL,
+      KHS_INSTA_URL: KHS_INSTA_URL,
+      NEWS_SEED_URLS: NEWS_SEED_URLS,
+      SIDO_ASSOC: SIDO_ASSOC,
+      KHS_PARKGOLF_SHORTS: KHS_PARKGOLF_SHORTS,
+      NEWS_FALLBACK: NEWS_FALLBACK,
+      parsePhones: parsePhones,
+      renderAssoc: renderAssoc,
+      renderAssocChips: renderAssocChips,
+      renderShorts: renderShorts,
+      renderNews: renderNews,
+      showFallbackNews: showFallbackNews,
+      loadNews: loadNews,
+      onShowNews: onShowNews,
+      onShowAssoc: onShowAssoc,
+      goClubRegister: goClubRegister,
+      getState: () => ({ assocRegion: assocRegion, newsSource: newsSource, newsCount: newsItems.length })
     };
   } catch (e) {}
 })();

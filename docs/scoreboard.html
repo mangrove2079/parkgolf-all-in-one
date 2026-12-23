@@ -118,6 +118,19 @@
   .footer { margin-top: auto; padding-top: clamp(12px, 1.1vw, 22px); border-top: 1px solid rgba(212, 175, 55, .18); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: clamp(11px, .82vw, 17px); color: var(--quiet); font-weight: 600; }
   .footer b { color: var(--gold); letter-spacing: .12em; }
   .link-btn { border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--gold-l); border-radius: 12px; padding: 8px 14px; font: 800 clamp(11px, .82vw, 17px)/1 Pretendard, system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+  .item { display: block; }
+  .row { cursor: pointer; }
+  .row .holes .more { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, .45); background: rgba(212, 175, 55, .12); color: var(--gold-l); font: 800 clamp(10px, .7vw, 15px)/1.6 Pretendard, system-ui, sans-serif; vertical-align: middle; }
+  .detail { margin-top: -4px; padding: clamp(10px, 1vw, 20px) clamp(14px, 1.3vw, 28px); border-radius: 0 0 clamp(14px, 1.1vw, 22px) clamp(14px, 1.1vw, 22px); background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); border-top: 0; }
+  .detail-head { font-size: clamp(12px, .95vw, 20px); font-weight: 800; color: var(--gold-l); margin-bottom: 8px; }
+  .detail-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hchip { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 9px; border-radius: 10px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); font-size: clamp(12px, .95vw, 20px); font-weight: 800; color: #FFF6D8; }
+  .hchip small { font-size: .68em; color: var(--quiet); font-weight: 700; }
+  .hchip.under { border-color: rgba(79, 192, 138, .6); color: #B9F5D5; }
+  .hchip.over { border-color: rgba(240, 138, 122, .6); color: #FFD3CB; }
+  .hchip.even { border-color: rgba(212, 175, 55, .6); }
+  .detail-note { font-size: clamp(12px, .95vw, 20px); color: var(--quiet); font-weight: 700; }
+  .prog { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .42em; vertical-align: middle; font-weight: 800; background: rgba(212, 175, 55, .18); color: var(--gold-l); border: 1px solid rgba(212, 175, 55, .45); }
 </style>
 </head>
 <body>
@@ -227,12 +240,83 @@
     });
   }
 
-  function rankRows(rows) {
+  // ---- 진행 홀 기준파 대비(±) 정확 계산 · holes_json 해석 ----
+  var HOLE_PAR_SEQ = [4, 3, 3, 4, 3, 4, 3, 4, 5]; // 파크골프 표준 9홀 33타 구성
+  function clampRoomHoles(n) { n = parseInt(n, 10); return [9, 18, 27, 36].indexOf(n) >= 0 ? n : 18; }
+  function fullParForHoles(n) { return Math.round(33 * clampRoomHoles(n) / 9); }
+  function parOfHole(no) { return HOLE_PAR_SEQ[(Math.max(1, parseInt(no, 10) || 1) - 1) % 9]; }
+  function inferHolesFromPar(par) { return ({ 33: 9, 66: 18, 99: 27, 132: 36 })[Number(par) || 0] || 0; }
+
+  function parseHolesJson(raw) {
+    if (raw == null) return null;
+    var v = raw;
+    if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { return null; } }
+    if (!v || typeof v !== "object") return null;
+    var arr = Array.isArray(v) ? v : (Array.isArray(v.holes) ? v.holes : null);
+    if (!arr || !arr.length) return null;
+    var holes = [];
+    arr.forEach(function (h, i) {
+      if (h == null) return;
+      if (typeof h === "number") { if (h > 0) holes.push({ no: i + 1, par: parOfHole(i + 1), strokes: h }); return; }
+      if (typeof h !== "object") return;
+      var strokes = Number(h.strokes != null ? h.strokes : (h.s != null ? h.s : h.score));
+      if (!(strokes > 0)) return;
+      var noRaw = h.no != null ? h.no : (h.hole != null ? h.hole : (h.h != null ? h.h : i + 1));
+      var no = Number(noRaw) || (i + 1);
+      var par = Number(h.par) > 0 ? Number(h.par) : parOfHole(no);
+      var item = { no: no, par: par, strokes: strokes };
+      if (h.course) item.course = String(h.course);
+      if (h.hole != null && !isNaN(Number(h.hole))) item.hole = Number(h.hole);
+      holes.push(item);
+    });
+    if (!holes.length) return null;
+    return { holes: holes };
+  }
+
+  //  · holes_json 이 있으면 → 입력된 홀들의 실제 파 합(played_par) = 정확
+  //  · 총타수만 있으면 → Math.round(total_par * holes_done / room_holes) 추정 + (진행 중) 표기
+  function entryStats(row, roomHoles) {
+    row = row || {};
+    var strokes = Number(row.total_strokes) || 0;
+    var totalPar = Number(row.total_par) || 0;
+    var holesDone = Number(row.holes_done) || 0;
+    var hj = parseHolesJson(row.holes_json);
+    var roomN = Number(roomHoles) || 0;
+    if (!roomN) roomN = inferHolesFromPar(totalPar) || 18;
+    var playedPar = 0, exact = false, approx = false, holes = [];
+    if (hj) {
+      holes = hj.holes.slice();
+      holesDone = holes.length;
+      playedPar = holes.reduce(function (s, h) { return s + (Number(h.par) || 0); }, 0);
+      exact = true;
+      var maxNo = holes.reduce(function (m, h) { return Math.max(m, Number(h.no) || 0); }, 0);
+      if (maxNo > roomN) roomN = maxNo;
+      var withCourse = holes.filter(function (h) { return h.course; }).length;
+      if (withCourse === holes.length) {
+        var courses = {};
+        holes.forEach(function (h) { courses[h.course] = 1; });
+        roomN = Math.max(roomN, Object.keys(courses).length * 9);
+      }
+    } else {
+      var fullPar = fullParForHoles(roomN);
+      if (totalPar > 0 && Math.abs(totalPar - fullPar) < 0.5) {
+        playedPar = holesDone > 0 ? Math.round(totalPar * (holesDone / roomN)) : totalPar;
+        approx = holesDone > 0 && holesDone < roomN;
+      } else {
+        playedPar = totalPar;
+      }
+    }
+    return {
+      strokes: strokes, totalPar: totalPar, holesDone: holesDone, roomN: roomN,
+      playedPar: playedPar, diff: strokes - playedPar,
+      inProgress: holesDone > 0 && holesDone < roomN, exact: exact, approx: approx, holes: holes
+    };
+  }
+
+  function rankRows(rows, roomHoles) {
     var items = (rows || []).map(function (r) {
-      var strokes = Number(r.total_strokes) || 0;
-      var par = Number(r.total_par) || 0;
-      var holes = Number(r.holes_done) || 0;
-      return { raw: r, strokes: strokes, par: par, holes: holes, diff: strokes - par };
+      var st = entryStats(r, roomHoles);
+      return { raw: r, strokes: st.strokes, par: st.totalPar, holes: st.holesDone, playedPar: st.playedPar, diff: st.diff, stats: st };
     });
     items.sort(function (a, b) {
       return (a.diff - b.diff) || (b.holes - a.holes) || (a.strokes - b.strokes) ||
@@ -248,12 +332,41 @@
   function diffLabel(d) { return d === 0 ? "±0" : (d > 0 ? "+" + d : String(d)); }
   function diffClassOf(d) { return d < 0 ? "under" : (d > 0 ? "over" : "even"); }
 
+  function isHolesJsonMissingErr(err) {
+    if (!err) return false;
+    var code = String(err.code || "");
+    var msg = String(err.message || "");
+    if (code === "PGRST204" || code === "42703") return true;
+    return /holes_json/i.test(msg) && /(does not exist|not exist|could not find|schema cache|column)/i.test(msg);
+  }
+  function holeChipHtml(h) {
+    var no = Number(h.no) || 0;
+    var par = Number(h.par) || 0;
+    var st = Number(h.strokes) || 0;
+    var d = st - par;
+    var cls = d < 0 ? " under" : (d > 0 ? " over" : " even");
+    var label = h.course ? (esc(h.course) + " " + (h.hole != null ? h.hole : no) + "H") : (no + "H");
+    return '<span class="hchip' + cls + '"><b>' + label + '</b> ' + st + '타 <small>파' + par + '</small></span>';
+  }
+  function detailHtml(x, open) {
+    var st = x.stats;
+    var cls = "detail" + (open ? "" : " hidden");
+    if (st.holes && st.holes.length) {
+      var head = "홀별 타수 · 진행 " + st.holesDone + "/" + st.roomN + "홀 · 기준파 " + st.playedPar + " 대비 " + diffLabel(st.diff) + (st.inProgress ? " (진행 중)" : "");
+      return '<div class="' + cls + '" data-tv-detail="1"><div class="detail-head">' + esc(head) + '</div><div class="detail-chips">' + st.holes.map(holeChipHtml).join("") + '</div></div>';
+    }
+    var note = "홀별 기록은 아직 없어요. 총 " + st.strokes + "타 · 진행 " + st.holesDone + "/" + st.roomN + "홀 · 기준파 " + st.playedPar + (st.approx ? "(추정)" : "") + " 대비 " + diffLabel(st.diff) + (st.inProgress ? " (진행 중)" : "");
+    return '<div class="' + cls + '" data-tv-detail="1"><div class="detail-note">' + esc(note) + '</div></div>';
+  }
+
   var code = normalizeCode(new URLSearchParams(location.search).get("code") || "");
   var room = null;
   var loading = false;
   var pollTimer = null;
   var clockTimer = null;
   var lastOk = 0;
+  var expanded = {};        // 홀별 상세 펼친 선수
+  var holesJsonOff = false; // holes_json 컬럼이 없으면 자동으로 기본 컬럼만 조회
 
   function showCodeScreen() {
     $("codeScreen").classList.remove("hidden");
@@ -296,7 +409,7 @@
     }
     wrap.classList.remove("hidden");
     empty.classList.add("hidden");
-    var ranked = rankRows(rows);
+    var ranked = rankRows(rows, room && room.holes);
     var holesTotal = room && room.holes ? Number(room.holes) : 0;
     list.innerHTML = ranked.map(function (x) {
       var r = x.raw;
@@ -305,15 +418,35 @@
       var grp = r.group_name ? '<span class="group">' + esc(r.group_name) + "</span>" : "";
       var holesTxt = holesTotal ? (x.holes + '<small>/' + holesTotal + "홀</small>") : (x.holes + "<small>홀</small>");
       var upd = r.updated_at ? hhmmss(new Date(r.updated_at)) : "--:--:--";
-      return '<div class="row' + cls + '" data-rank="' + x.rank + '">' +
+      var prog = x.stats.inProgress ? '<span class="prog">진행 중</span>' : "";
+      var key = String(r.player_name || "");
+      var open = !!expanded[key];
+      var more = '<span class="more">' + (open ? "접기 ▴" : "홀별 ▾") + "</span>";
+      return '<div class="item" data-tv-item="1">' +
+        '<div class="row' + cls + '" data-rank="' + x.rank + '" data-tv-row="' + esc(key) + '">' +
         '<div class="rank">' + (crown ? '<span class="crown">' + crown + "</span>" : "") + '<span class="num">' + x.rank + "</span></div>" +
-        '<div class="who"><span class="name">' + esc(r.player_name || "이름 없음") + grp + "</span>" +
-        '<span class="subline">기준파 ' + x.par + " · 업데이트 " + esc(upd) + "</span></div>" +
+        '<div class="who"><span class="name">' + esc(r.player_name || "이름 없음") + grp + prog + "</span>" +
+        '<span class="subline">기준파 ' + x.playedPar + (x.stats.approx ? "(추정)" : "") + " · 업데이트 " + esc(upd) + "</span></div>" +
         '<div class="total"><b>' + x.strokes + "</b><small>타</small></div>" +
         '<div class="diff ' + diffClassOf(x.diff) + '">' + diffLabel(x.diff) + "</div>" +
-        '<div class="holes">' + holesTxt + "</div>" +
+        '<div class="holes">' + holesTxt + more + "</div>" +
+        "</div>" +
+        detailHtml(x, open) +
         "</div>";
     }).join("");
+  }
+
+  function fetchScores() {
+    var base = { room_code: "eq." + code, order: "total_strokes.asc", limit: 500 };
+    var cols = "id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at";
+    var plain = { select: cols, room_code: base.room_code, order: base.order, limit: base.limit };
+    if (holesJsonOff) return sbGet("tournament_scores", plain);
+    var withHj = { select: cols + ",holes_json", room_code: base.room_code, order: base.order, limit: base.limit };
+    return sbGet("tournament_scores", withHj).catch(function (err) {
+      if (!isHolesJsonMissingErr(err)) throw err;
+      holesJsonOff = true;
+      return sbGet("tournament_scores", plain);
+    });
   }
 
   function fetchAll() {
@@ -335,12 +468,7 @@
         room = rooms[0];
         $("sbTitle").textContent = room.title || "파크골프 실시간 전광판";
         $("sbMeta").innerHTML = esc(room.course_name || "구장 미정") + " · " + (Number(room.holes) || 18) + "홀 · 대회방 코드 <b id=\"sbCodeMeta\">" + esc(code) + "</b>";
-        return sbGet("tournament_scores", {
-          select: "id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at",
-          room_code: "eq." + code,
-          order: "total_strokes.asc",
-          limit: 100
-        }).then(function (scores) {
+        return fetchScores().then(function (scores) {
           setBanner("", "", false);
           renderScores(Array.isArray(scores) ? scores : []);
           lastOk = Date.now();
@@ -382,6 +510,19 @@
   }
 
   // ---- 이벤트 연결 ----
+  $("sbList").addEventListener("click", function (e) {
+    var row = e.target && e.target.closest ? e.target.closest(".row") : null;
+    if (!row) return;
+    var item = row.closest(".item");
+    if (!item) return;
+    var key = row.getAttribute("data-tv-row") || "";
+    var wasOpen = !!expanded[key];
+    if (wasOpen) delete expanded[key]; else expanded[key] = true;
+    var dt = item.querySelector(".detail");
+    if (dt) dt.classList.toggle("hidden", wasOpen);
+    var m = row.querySelector(".more");
+    if (m) m.textContent = wasOpen ? "홀별 ▾" : "접기 ▴";
+  });
   var inp = $("sbCodeInput");
   inp.addEventListener("input", function () {
     var v = normalizeCode(inp.value);
@@ -413,8 +554,10 @@
   window.__sb = {
     SB_URL: SB_URL, SB_KEY: SB_KEY, POLL_MS: POLL_MS,
     normalizeCode: normalizeCode, isValidCode: isValidCode, rankRows: rankRows, diffLabel: diffLabel,
+    entryStats: entryStats, parseHolesJson: parseHolesJson, fullParForHoles: fullParForHoles,
+    isHolesJsonMissingErr: isHolesJsonMissingErr, fetchScores: fetchScores,
     openCode: openCode, fetchAll: fetchAll,
-    getState: function () { return { code: code, room: room, loading: loading, lastOk: lastOk }; }
+    getState: function () { return { code: code, room: room, loading: loading, lastOk: lastOk, holesJsonOff: holesJsonOff, expanded: Object.keys(expanded) }; }
   };
 })();
 </script>
