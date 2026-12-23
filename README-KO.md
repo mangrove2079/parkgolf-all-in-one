@@ -1,0 +1,361 @@
+# 📱 파크골프의 모든 것 — 안드로이드(Capacitor) 패키지 · 비개발자용 가이드
+
+전국 파크골프장 575곳을 검색하고, 내 주변 가까운 구장 거리·7일 안전 체크리스트·스코어 일지까지 담은 미니앱(`www/index.html`)을 **Google Play 스토어에 등록할 수 있는 안드로이드 앱 프로젝트**로 포장한 패키지입니다.
+
+- **앱 이름**: 파크골프의 모든 것
+- **패키지명(appId)**: `com.khslab.parkgolf`
+- **운영자**: 국민건강안전연구소 (KHS_LAB)
+- **버전**: 1.0.0 (`versionCode 1`)
+- **만든 날짜**: 2026-12-23
+
+---
+
+## 0. 패키지 구성
+
+```
+parkgolf-android-capacitor/
+├── README-KO.md                  ← 지금 이 문서 (따라 하기 가이드)
+├── PRIVACY-POLICY-TEMPLATE.md    ← Play Console 제출용 개인정보처리방침 초안
+├── package.json                  ← Capacitor 의존성·명령어
+├── package-lock.json             ← 실제 설치된 버전 고정 (Capacitor 6.2.4 등)
+├── capacitor.config.json         ← 앱 ID·이름·웹 폴더 설정
+├── .gitignore                    ← 서명키(keystore)·android/ 등 제외 설정
+├── .github/
+│   └── workflows/
+│       └── android-build.yml     ← GitHub Actions 자동 빌드 (Android Studio 없이 APK!)
+├── www/                          ← 실제 앱 화면 (웹 자산)
+│   ├── index.html                ← 「파크골프의 모든 것」 완전체 (prompt: 링크 0개)
+│   ├── manifest.json             ← PWA 매니페스트
+│   ├── sw.js                     ← 오프라인 캐시 서비스워커
+│   ├── icon-512.png
+│   ├── icon-192.png
+│   └── icon-maskable-512.png
+├── resources/
+│   ├── icon.png                  ← 1024×1024 앱 아이콘 원본 (딥그린+골드 깃발+화이트 공)
+│   ├── icon-foreground.png       ← 적응형 아이콘 전경 (투명 배경, 엠블럼만)
+│   └── icon-background.png       ← 적응형 아이콘 배경 (딥그린 그라데이션)
+└── scripts/
+    ├── patch-android-manifest.py ← 위치·인터넷 권한 자동 반영 스크립트
+    ├── make-icons.py             ← 아이콘 다시 만들 때 쓰는 스크립트 (선택)
+    └── verify-package.py         ← 패키지 자동 점검 스크립트 (선택)
+```
+
+> **아직 없는 것 (직접 하셔야 하는 일)**
+> 1. GitHub 저장소 업로드 → Actions 실행 → APK 설치 테스트
+> 2. (릴리스용) 서명 키스토어 생성 + 서명된 `.aab` 빌드
+> 3. 개인정보처리방침을 공개 URL에 올리기
+> 4. Google Play Console 개발자 계정 가입($25 1회) 및 앱 등록·심사
+
+---
+
+## ① 3분 만에 GitHub Actions로 테스트용 APK 뽑기 (Android Studio 없이!)
+
+컴퓨터에 개발 프로그램을 설치하지 않아도, GitHub가 대신 빌드해서 **설치용 APK 파일**을 만들어 줍니다. 전부 무료입니다.
+
+### 준비물
+- GitHub 계정 (무료)
+- 안드로이드 스마트폰 (APK를 설치해 볼 기기)
+
+### 단계별 따라 하기
+
+**1) 새 저장소 만들기**
+1. https://github.com 로그인 → 오른쪽 위 **+** → **New repository**
+2. Repository name: `parkgolf-android` (아무 이름이나 가능)
+3. **Private**(비공개) 선택 → **Create repository**
+
+**2) 이 폴더의 내용을 저장소에 올리기**
+
+> ⚠️ **중요:** GitHub 웹사이트의 「Add file → Upload files」로 끌어다 놓으면 **숨김 폴더 `.github` 가 빠질 수 있습니다.** `.github/workflows/android-build.yml` 이 없으면 자동 빌드 버튼이 안 보여요.
+
+가장 쉬운 방법 두 가지 중 하나를 고르세요.
+
+- **방법 A — GitHub Desktop 프로그램 사용 (추천)**
+  1. https://desktop.github.com 에서 설치 → GitHub 계정으로 로그인
+  2. **File → Clone repository** → 방금 만든 `parkgolf-android` 선택 → 로컬 폴더 지정
+  3. 압축을 푼 이 폴더의 **모든 파일·폴더**(`.github` 포함)를 클론된 폴더에 그대로 복사·덮어쓰기
+  4. GitHub Desktop 아래 칸에 요약 `first commit` 입력 → **Commit to main** → **Push origin**
+- **방법 B — GitHub 웹사이트에서 직접**
+  1. 저장소 → **Add file → Upload files** 로 나머지 파일을 모두 올려 커밋
+  2. **Add file → Create new file** → 파일 이름 칸에 `.github/workflows/android-build.yml` 입력 → 이 패키지의 `.github/workflows/android-build.yml` 내용을 전체 복사해 붙여넣기 → **Commit changes**
+
+**3) 자동 빌드 실행하기**
+1. 저장소 상단 **Actions** 탭 클릭
+2. 왼쪽 목록에서 **Android Debug APK Build** 클릭
+3. 오른쪽 **Run workflow** 버튼 → Branch: `main` → 초록색 **Run workflow**
+   - (main 브랜치에 push만 해도 자동으로 실행됩니다.)
+4. 노란 점이 돌다가 **초록 체크(✓)** 로 바뀔 때까지 **3~5분** 기다리세요. (처음엔 7~10분 정도 걸릴 수 있어요.)
+   - 빨간 X가 뜨면 로그를 펼쳐 어느 단계에서 멈췄는지 확인하고, 아래 **「⑥ 자주 겪는 문제」** 를 봐 주세요.
+
+**4) APK 내려받기**
+1. 완료된 실행 결과 화면 아래 **Artifacts** 칸 → **`parkgolf-all-in-one-debug-apk`** 클릭 → zip 다운로드
+2. zip을 풀면 **`app-debug.apk`** 파일이 들어 있어요.
+
+**5) 스마트폰에 설치해 보기**
+1. `app-debug.apk` 를 카카오톡 «나에게 보내기» · 이메일 · USB 케이블 등으로 스마트폰에 옮깁니다.
+2. 스마트폰에서 파일을 눌러 설치 → **「출처를 알 수 없는 앱 설치 허용」** 이 뜨면 파일 관리자(또는 카카오톡)에 허용을 켜 주고 **설치**.
+3. 앱을 열고 확인해 보세요:
+   - 구장 탭에서 구장이 보이고 검색·필터가 되는지
+   - **내 주변 가까운 구장 TOP 10** → 위치 권한 허용 창이 뜨고 거리순 10곳이 나오는지
+   - 구장을 눌렀을 때 **지도 열기 / 운영시간·예약·날씨 검색하기** 버튼이 브라우저로 열리는지
+   - **7일 안전 체크리스트** → **기상청 날씨누리** 링크가 열리는지
+   - 스코어 일지 저장 → 앱을 껐다 켜도 남아 있는지
+
+> ℹ️ 이 APK는 **테스트용(디버그)** 이고 Play 스토어에 올릴 수 없습니다. 스토어 제출용은 ②의 **서명된 릴리스 `.aab`** 이 필요합니다.
+
+---
+
+## ② 로컬에서 아이콘 적용 + 서명된 릴리스 `.aab` 만들기
+
+Play 스토어에 올리려면 **내 키로 서명한 Android App Bundle(.aab)** 이 필요합니다. 아래는 PC에서 하는 작업입니다.
+
+### 준비물 (PC)
+| 프로그램 | 버전 | 설치 주소 |
+|---|---|---|
+| Node.js | **20 LTS** | https://nodejs.org (LTS 선택) |
+| JDK | **17** (Temurin 등) | https://adoptium.net |
+| Android Studio | 최신 (Ladybug 이상 권장) | https://developer.android.com/studio |
+
+> 💡 **왜 Capacitor 6.2.4인가요?**
+> 2026-12 기준 Capacitor 최신은 9.x인데, 9.x는 Node 24+ / Java 21+ 가 필요해요. GitHub Actions의 Node 20 + Java 17 구성에서 가장 안정적으로 동작하는 버전이 **Capacitor 6.2.4**(`@capacitor/core`·`cli`·`android` 6.2.4, `@capacitor/geolocation` 6.1.1)입니다. `package.json`에 이 버전으로 고정해 두었어요. 나중에 최신 버전으로 옮기려면 `npm i @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9 @capacitor/geolocation@9` 후 GitHub Actions의 Node를 24, Java를 21로 바꾸면 됩니다.
+
+### 1) 프로젝트 준비 (터미널/명령 프롬프트, 이 폴더에서)
+
+```bash
+npm install
+npx cap add android        # android/ 폴더 생성 (처음 한 번만)
+python3 scripts/patch-android-manifest.py   # 위치·인터넷 권한 자동 추가 (Windows는 python 사용)
+npx cap sync android       # www/ 최신 파일 복사
+```
+
+`patch-android-manifest.py` 가 `android/app/src/main/AndroidManifest.xml` 에 아래 3줄을 넣어 줍니다.
+- `android.permission.INTERNET`
+- `android.permission.ACCESS_FINE_LOCATION`
+- `android.permission.ACCESS_COARSE_LOCATION`
+(그리고 GPS 없는 기기도 설치할 수 있게 `uses-feature ... android:required="false"` 도 함께)
+
+### 2) 앱 아이콘·스플래시 적용
+
+이미 만든 `resources/icon.png`(1024×1024, 딥그린+골드 깃발+화이트 골프공)와 적응형 아이콘용 `resources/icon-foreground.png`(투명 배경 엠블럼)·`resources/icon-background.png`(딥그린 그라데이션)를 한 줄 명령으로 Android 아이콘 전체(mipmap)와 스플래시로 바꿔 줍니다.
+
+```bash
+npm run assets
+# = npx @capacitor/assets generate --android --iconBackgroundColor '#1e6b4a' --iconBackgroundColorDark '#123a29' --splashBackgroundColor '#1e6b4a' --splashBackgroundColorDark '#0c2419'
+```
+
+→ 마지막 줄에 `android: 110 generated` 처럼 나오면 성공입니다. 둥근·스쿼클·원형 마스크(적응형 아이콘)에서도 배경 이음새 없이 깔끔하게 나옵니다.
+
+또는 Android Studio에서: `android/` 폴더를 열고 → 왼쪽 `app` 우클릭 → **New → Image Asset** → Source Asset에 `resources/icon.png` 선택 → Next → Finish.
+
+아이콘을 새로 디자인하고 싶으면 `scripts/make-icons.py` 의 그림 부분을 고친 뒤 `python3 scripts/make-icons.py` 를 다시 실행하면 `resources/icon.png` 와 `www/icon-*.png` 가 한 번에 다시 만들어집니다.
+
+### 3) 서명 키스토어 만들기 (딱 한 번만, 절대 분실 금지!)
+
+```bash
+keytool -genkey -v -keystore parkgolf-release.keystore -alias parkgolf -keyalg RSA -keysize 2048 -validity 10000
+```
+- 비밀번호 2개(스토어 비밀번호, 키 비밀번호)를 묻습니다. **기억할 수 있는 강한 비밀번호**로 정하고 안전한 곳에 메모해 두세요.
+- 이름·조직 등은 아무거나 입력해도 되지만, Play Console 개발자 정보와 조직명을 비슷하게 넣으면 좋습니다. (예: `KHS_LAB`, `국민건강안전연구소`)
+- **이 `.keystore` 파일과 비밀번호를 잃어버리면 같은 앱을 다시 업데이트할 수 없습니다.** (Play App Signing을 쓰면 키 변경 신청은 가능하지만 번거롭습니다.) 클라우드 개인 보관함에 백업하고, GitHub에는 **절대 올리지 마세요** — `.gitignore`에 이미 막아 두었습니다.
+
+### 4) 서명 설정 파일 두 개 만들기
+
+**`android/key.properties`** (새 파일)
+```properties
+storePassword=키스토어에서_정한_스토어_비밀번호
+keyPassword=키_비밀번호
+keyAlias=parkgolf
+storeFile=../parkgolf-release.keystore
+```
+> `storeFile` 은 `android/app/build.gradle` 기준 경로입니다. 키스토어를 `android/` 폴더 바로 위(프로젝트 루트)에 두었다면 `../parkgolf-release.keystore` 그대로 두시면 됩니다.
+
+**`android/app/build.gradle`** — 아래 3군데를 수정합니다. (기존 파일 내용은 지우지 말고 해당 위치에 추가/교체만 하세요.)
+
+① 파일 맨 위 `apply plugin: 'com.android.application'` 아래에 추가:
+```groovy
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+```
+
+② `android { ... }` 안에 `defaultConfig { ... }` 다음으로 `signingConfigs` 와 `buildTypes` 의 `release` 를 아래처럼 맞춥니다:
+```groovy
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+```
+
+③ `defaultConfig` 안의 버전을 확인/올립니다. 앱을 업데이트할 때마다 `versionCode` 를 반드시 1 이상 올려야 합니다.
+```groovy
+        versionCode 1
+        versionName "1.0"      // 원하면 "1.0.0" 으로 바꿔도 됩니다.
+```
+
+### 5) `.aab` 빌드하기
+
+**명령어로:**
+```bash
+cd android
+./gradlew bundleRelease      # Windows는 gradlew.bat bundleRelease
+```
+완료되면 아래 위치에 파일이 생깁니다.
+```
+android/app/build/outputs/bundle/release/app-release.aab
+```
+
+**Android Studio로:** `android/` 폴더 열기 → 메뉴 **Build → Generate Signed App Bundle / APK… → Android App Bundle → release → Finish** → 위와 같은 `app-release.aab` 생성.
+
+> 참고: `./gradlew assembleRelease` 는 스토어 제출용이 아닌 `.apk` 를 만듭니다. Play Console에는 **`.aab`** 를 올리세요. (내부 테스트·프로덕션 모두 `.aab` 지원)
+
+### 6) 웹 파일을 고쳤을 때
+`www/index.html` 등을 수정했다면 빌드 전에 항상:
+```bash
+npx cap sync android
+```
+을 실행해 안드로이드 프로젝트에 복사한 뒤 다시 빌드하세요. (GitHub Actions는 자동으로 해 줍니다.)
+
+---
+
+## ③ Google Play Console 등록 체크리스트
+
+### A. 계정 준비
+- [ ] **Google Play Console 개발자 계정** 가입 — **$25(약 3만 5천 원) 1회 결제, 평생** 사용 (https://play.google.com/console)
+- [ ] 개인 개발자 신원 확인 (신분증·주소 확인 등 요청 시 진행)
+- [ ] Play Console → 설정 → **개발자 프로필**의 개발자 이름·이메일 주소 확인 (스토어에 공개될 연락처)
+
+### B. 앱 만들기 (Console → **앱 만들기**)
+- [ ] **앱 이름**: `파크골프의 모든 것`
+- [ ] **기본 언어**: 한국어
+- [ ] **앱 또는 게임**: 앱 / **무료** (무료 앱도 광고·앱 내 결제가 없으면 「무료」)
+- [ ] 기본 앱 설정에는 패키지명 `com.khslab.parkgolf` 가 `.aab` 에서 자동 인식됩니다.
+
+### C. 스토어 등록정보 (Console → **앱 페이지 → 스토어 등록정보 → 기본 스토어 등록정보**)
+바로 복사해 쓸 수 있게 초안을 준비해 두었습니다.
+
+- **앱 이름 (30자 이내)**: `파크골프의 모든 것`
+
+- **간단한 설명 (80자 이내)**:
+  > 전국 파크골프장 575곳 검색, 내 주변 구장 거리, 규칙·용품·인증·스코어 일지까지 한 번에!
+
+- **자세한 설명 (4000자 이내)**:
+  > 「파크골프의 모든 것」은 전국 575곳의 파크골프장 정보를 한 손에 담은 앱입니다.
+  >
+  > 📍 **전국 파크골프장 575곳**
+  > - 시·도별, 규모(홀 수)별로 찾아보고 이름·주소로 바로 검색
+  > - 구장별 주소·홀 수·KPGA 공인 여부·좌표 확인
+  > - 네이버 지도로 바로 연결되어 길찾기까지 한 번에
+  >
+  > 🚶 **내 주변 가까운 구장 TOP 10**
+  > - 「내 주변 가까운 구장」 버튼을 한 번 누르면 현재 위치에서 직선거리 기준 가까운 구장 10곳을 보여 줍니다. (위치는 기기 안에서만 계산되며 서버로 전송되지 않습니다.)
+  >
+  > 📅 **7일 안전 체크리스트**
+  > - 출발 전·현장에서 꼭 확인해야 할 라운딩 안전 수칙 체크리스트
+  > - 기상청 날씨누리로 오늘 날씨·특보 바로 확인
+  >
+  > 🏌️ **용품 · 인증 · 규칙 · 공략 · 자격증**
+  > - 대한파크골프협회 공인 인증업체·자격증 안내
+  > - 파크골프 경기 규칙과 PAR 3·4·5 공략, 상황별 실전 기술
+  >
+  > 📝 **스코어 일지 · 4인 동반 스코어카드**
+  > - 날짜·장소·참가자·타수를 기록으로 남기고 언제든 다시 확인
+  > - 4인 스코어카드: 티샷 순서 뽑기, 결과 복사, CSV 저장
+  >
+  > 회원가입도 로그인도 없습니다. 입력한 기록은 내 휴대폰에만 저장되고, 필요한 정보는 기상청 날씨누리와 네이버 검색으로 바로 이어집니다.
+  >
+  > ※ 구장 정보는 참고용이며, 실제 운영시간·요금·예약은 지자체와 협회 공지를 확인해 주세요.
+
+- **앱 아이콘**: 512×512 PNG → `www/icon-512.png` 업로드
+- **상단 그래픽 이미지(Feature graphic)**: 1024×500 PNG — 필요한 경우 `www/icon-512.png` 를 왼쪽에 두고 딥그린(`#1e6b4a`) 배경에 `파크골프의 모든 것` 문구를 넣어 간단히 만들 수 있습니다.
+- **휴대전화 스크린샷**: 2장 이상 (실제 폰에서 앱을 열어 「구장」 탭 · 「내 주변 구장」 · 「스코어 일지」 화면을 캡처해서 올리세요. 16:9 또는 9:16, 최소 320px, 최대 3840px)
+- **카테고리**: 스포츠 / **태그**: 스포츠, 정보
+- **연락처 이메일**: `ojykk00@gmail.com`
+
+### D. 앱 콘텐츠 (Console → **앱 콘텐츠**)
+- [ ] **개인정보처리방침**: `PRIVACY-POLICY-TEMPLATE.md` 를 공개 URL(GitHub Pages 등)에 올린 뒤 그 주소 입력
+  - 올리는 방법은 `PRIVACY-POLICY-TEMPLATE.md` 맨 아래 **부록 B** 를 보세요.
+  - 시행일·문의처를 확인해 실제 날짜·이메일로 맞춘 뒤 올리세요.
+- [ ] **데이터 보안**: 「앱이 사용자 데이터를 수집하거나 공유합니까?」 → **아니요** (위치는 기기 내에서만 계산, 서버 전송 없음). 자세한 답변 표는 `PRIVACY-POLICY-TEMPLATE.md` **부록 A** 참고.
+- [ ] **광고**: 「이 앱에 광고가 포함되어 있습니까?」 → **아니요**
+- [ ] **콘텐츠 등급 설문**: 설문 진행 (스포츠 정보 앱, 폭력·성·도박·약물 등 해당 없음 → 보통 **전체 이용가 / 만 3세 이상**)
+- [ ] **대상 연령**: 만 13세 이상 또는 전체(아동 대상 아님). 「만 14세 미만 아동에게 부적합」 선택 시 아동 대상 정책 질문은 모두 아니요.
+- [ ] **앱 액세스**: 「모든 기능이 제한 없이 액세스 가능합니까?」 → **예** (로그인 없음)
+- [ ] **민감한 권한 선언서**: 해당 없음 (위치 권한은 이 선언서 대상이 아닙니다. 위치는 개인정보처리방침·데이터 보안에 명시)
+
+### E. 테스트 → 출시
+- [ ] **내부 테스트** (Console → 출시 → 테스트 → **내부 테스트** → 새 버전 만들기): `app-release.aab` 업로드 → 테스트어 목록에 본인 Google 이메일 추가 → 저장 → **출시 시작** → 이메일의 링크로 설치해 최종 확인
+- [ ] ⚠️ **신규 개인 개발자 계정은 프로덕션 출시 전 "비공개 테스트" 요건**이 있을 수 있습니다: **테스터 12명 이상 · 14일 이상** 비공개 테스트를 유지해야 프로덕션 출시 신청이 가능해요(2023-11 이후 개인 계정 대상 정책, Console에 요건이 표시됨). 테스터 모집이 필요하면 지인·협회 등에 테스트 링크를 공유하세요.
+- [ ] **프로덕션** → 새 버전 만들기 → `app-release.aab` 업로드 → 출시 노트 작성 → **검토 요청**
+- [ ] 심사는 보통 **1~7일** 걸립니다. 승인되면 스토어에 공개됩니다.
+
+### F. 나중에 앱을 업데이트할 때
+1. `www/index.html` 또는 `www/` 파일 수정 → `npx cap sync android` (GitHub Actions로 빌드하면 자동)
+2. `android/app/build.gradle` 의 **`versionCode` 숫자 +1** (필수), `versionName` 도 올리기(예: 1.0.1)
+3. 다시 `bundleRelease` → Play Console에 새 `.aab` 업로드 → 검토 요청
+
+---
+
+## ④ 이 패키지에서 바꾼 것 (기술 메모)
+
+| 항목 | 내용 |
+|---|---|
+| 원본 미니앱 | `miniapps/parkgolf-map/index.html` (146,667 bytes, 구장 575곳·safeList 포함 최종본)을 그대로 기반으로 사용 |
+| `prompt:` 링크 정리 | **총 2곳 모두 교체 (잔존 0건)** — ① 안전 체크리스트 카드의 버튼 → **기상청 날씨누리**(`https://www.weather.go.kr/w/index.do`) 새 창 링크, ② 구장 상세 시트의 「운영시간·예약·날씨 검색하기」 버튼 → 구장 이름을 검색어로 하는 **네이버 검색**(`https://search.naver.com/search.naver?query=…`) 새 창 링크. 피클 앱 전용 스킴이 남아 있지 않아 일반 Android WebView(브라우저)에서도 모든 버튼이 동작합니다. |
+| `<head>` 추가 | `manifest.json` 연결, `theme-color #1e6b4a`, `icon-192.png`/`apple-touch-icon`, 설명 메타, 모바일 웹앱 메타 |
+| 서비스워커 | `www/sw.js` 추가, `index.html` 하단에서 `https://` 이면서 `localhost`(Capacitor WebView의 `https://localhost`)·`127.0.0.1`·`file://` 가 **아닐 때만** 조용히 등록(`try/catch` + `.catch()`) → Capacitor에서는 에러 없이 비활성, 웹(PWA)에서는 오프라인 캐시 동작 |
+| 외부 링크 | 모두 `target="_blank" rel="noopener"` → Capacitor Android 에서는 기본 브라우저(외부 앱)로 열립니다 |
+| 아이콘 | `resources/icon.png`(1024), `resources/icon-foreground.png`·`resources/icon-background.png`(적응형), `www/icon-512.png`, `www/icon-192.png`, `www/icon-maskable-512.png` — 딥그린 그라데이션 바탕에 골드 깃발·화이트 골프공·그린 언덕. 48px까지 뭉개짐 없이 식별 확인, `@capacitor/assets` 생성 결과(적응형 원형·스쿼클)도 직접 미리보기로 확인 |
+| Capacitor | `@capacitor/core`·`@capacitor/cli`·`@capacitor/android` **^6.2.4**, `@capacitor/geolocation` **^6.1.1** (Node 20 / Java 17 호환 안정 버전, 2026-12 기준 최신은 9.2.1 · Node 24/Java 21 필요) |
+| 위치 | 기존 `navigator.geolocation` 그대로 사용 + 매니페스트에 `ACCESS_FINE_LOCATION`·`ACCESS_COARSE_LOCATION` 추가 → Android WebView가 시스템 위치 권한 창을 띄움 |
+| GitHub Actions | `.github/workflows/android-build.yml` — `workflow_dispatch`·`main` push 트리거, Node 20 + Java 17(Temurin) + Android SDK 34, `npm install` → `npx cap add android` → 권한 패치 → `npx cap sync android` → `./gradlew assembleDebug` → APK 아티팩트(`parkgolf-all-in-one-debug-apk`, 30일 보관) |
+
+### 검증 결과 (이 패키지 만들 때 자동 점검)
+- `scripts/verify-package.py` 실행 결과 **74건 통과 / 0건 실패**
+- `www/index.html` 내 `prompt:` 잔존 **0건**, `피클` 문구 잔존 **0건**
+- `document.getElementById()` 로 찾는 모든 ID가 HTML에 존재 (동적 생성되는 `grpCopyArea` 1개만 예외, 원본과 동일) · HTML 중복 `id` 없음
+- 인라인 `<script>` 2개 + `sw.js` 를 Node 20 `node --check` 로 문법 검사 통과 (미이스케이프 문자열·중복 선언 없음)
+- `manifest.json`·`capacitor.config.json`·`package.json` JSON 파싱 정상, `android-build.yml` YAML 파싱 정상
+- 아이콘 1024×1024 / 512×512 / 192×192 / 512×512(maskable) 해상도 확인
+- **실제 동작 확인(Node 20.20.2, 이 작업 환경 샌드박스):** `npm install` → `npx cap add android` (Capacitor CLI 6.2.4 — Android 플랫폼 생성, `@capacitor/geolocation@6.1.1` 플러그인 인식) → `python3 scripts/patch-android-manifest.py` (위치 2종·GPS feature 추가, 재실행 시 변경 없음 확인) → `npx cap sync android` (www 자산 복사 확인) → `npm run assets` (110개 리소스 생성) 모두 **성공**
+- ⚠️ 이 작업 환경에는 Java(JDK)·Android SDK 가 없어 **`./gradlew assembleDebug` 와 실제 APK 빌드는 실행하지 못했습니다.** GitHub Actions(①) 또는 Android Studio(②)에서 처음 실행할 때 결과를 확인해 주세요.
+
+---
+
+## ⑤ 자주 겪는 문제 & 해결
+
+| 증상 | 해결 |
+|---|---|
+| Actions 탭에 **Android Debug APK Build** 가 안 보임 | `.github/workflows/android-build.yml` 이 저장소에 없는 경우입니다. GitHub 웹 업로드는 숨김 폴더 `.github` 를 빼먹기 쉬워요 → GitHub Desktop으로 push 하거나, 웹에서 **Add file → Create new file** 로 경로 `.github/workflows/android-build.yml` 을 직접 만드세요. |
+| Actions가 **빨간 X** (Step 5 npm install) | 저장소에 `package.json` 이 루트에 있는지 확인. zip을 풀었을 때 `parkgolf-android-capacitor/` 폴더째 올려서 그 안에 `package.json` 이 있는 구조가 아닌지 확인하세요. |
+| Step 7 에서 `cap add android` 실패 | 이미 `android/` 폴더가 커밋되어 있는 경우입니다. `.gitignore` 에 `android/` 를 넣어 두었으니 로컬에서 만든 `android/` 폴더는 push 되지 않습니다. 혹시 이미 올라갔다면 저장소에서 `android/` 폴더를 삭제하고 다시 실행하세요. |
+| Step 9 Gradle 빌드 실패: `Unsupported class file major version` | JDK 버전 문제입니다. 워크플로가 Java 17(Temurin)을 쓰는지 확인하세요. |
+| Step 9: `SDK location not found` / `platforms;android-34` | Step 4 의 sdkmanager 명령이 실행됐는지 로그 확인. GitHub 호스팅 러너는 Android SDK 가 기본 설치되어 있습니다. |
+| 앱에서 「내 주변 구장」 눌러도 위치 창이 안 뜸 | 앱 설정 → 권한 → 위치가 허용인지 확인. `AndroidManifest.xml` 에 위치 권한 2개가 있는지 확인(`python3 scripts/patch-android-manifest.py`). 실내에서는 `timeout: 8000` 때문에 실패할 수 있으니 밖에서 다시 시도. |
+| 링크(지도·날씨·검색)를 눌러도 이동 안 함 | Capacitor WebView는 `target="_blank"` 또는 허용 목록 외 URL을 **기본 브라우저로** 엽니다. 폰에 브라우저(Chrome/삼성 인터넷)가 설치되어 있는지 확인하세요. |
+| 앱 아이콘이 기본 Capacitor 아이콘 그대로 | `npm run assets`(또는 `npx @capacitor/assets generate --android …`) 실행 후 `npx cap sync android` → 다시 빌드. 또는 Android Studio Image Asset Studio 사용. |
+| 서명 `.aab` 업로드 시 "이 패키지는 이미 다른 키로 서명됨" | 키스토어를 잘못 만들었거나 다른 키로 서명한 경우입니다. Play Console의 「App Signing」 설정과 사용한 키를 확인하세요. 한 번 등록한 업로드 키는 잃어버리지 마세요. |
+| 비공개 테스트 없이 프로덕션 출시가 막힘 | 신규 개인 개발자 계정은 12명 테스터·14일 비공개 테스트 요건이 있습니다(Console 안내 문구 확인). 요건을 채운 뒤 프로덕션 출시 신청하면 됩니다. |
+
+---
+
+## 참고 링크
+- Capacitor 문서: https://capacitorjs.com/docs
+- @capacitor/geolocation: https://capacitorjs.com/docs/apis/geolocation
+- @capacitor/assets: https://www.npmjs.com/package/@capacitor/assets
+- Google Play Console: https://play.google.com/console
+- Play 개인정보처리방침 가이드: https://support.google.com/googleplay/android-developer/answer/9859350
+- 기상청 날씨누리: https://www.weather.go.kr/w/index.do

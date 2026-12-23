@@ -1,0 +1,23 @@
+{
+  "name": "parkgolf-all-in-one",
+  "version": "1.0.0",
+  "private": true,
+  "description": "파크골프의 모든 것 — 전국 파크골프장 575곳 검색·내 주변 구장·스코어 일지 (Capacitor Android)",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "open:android": "cap open android",
+    "assets": "capacitor-assets generate --android --iconBackgroundColor '#1e6b4a' --iconBackgroundColorDark '#123a29' --splashBackgroundColor '#1e6b4a' --splashBackgroundColorDark '#0c2419'",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/geolocation": "^6.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^6.2.4"
+  }
+}

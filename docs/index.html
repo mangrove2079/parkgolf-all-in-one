@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e6b4a">
+<meta name="description" content="「파크골프의 모든 것」(com.khslab.parkgolf) 개인정보처리방침 — 국민건강안전연구소(KHS_LAB)">
+<title>개인정보처리방침 · 파크골프의 모든 것</title>
+<style>
+:root {
+  --bg: #F4F7F4; --card: #FFFFFF; --text: #141A16; --muted: #5D6B62;
+  --key: #1E6B4A; --key-soft: #E7F1EB; --line: #DCE5DF;
+  --amber-bg: #FFF4E0; --amber: #8A5200;
+  --shadow: 0 1px 2px rgba(16, 30, 22, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1310; --card: #161D18; --text: #EEF4F0; --muted: #A5B5AA;
+    --key: #7AD9A6; --key-soft: rgba(110, 224, 162, .12); --line: rgba(255, 255, 255, .10);
+    --amber-bg: rgba(255, 196, 102, .14); --amber: #FFC466;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+  font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--key); text-underline-offset: 3px; }
+
+/* Header */
+.hero {
+  background: linear-gradient(160deg, #1E6B4A 0%, #144A33 100%);
+  color: #FFFFFF; padding: 40px 0 34px;
+  border-radius: 0 0 22px 22px;
+}
+.hero .eyebrow { margin: 0 0 6px; font-size: 13px; letter-spacing: .04em; opacity: .85; }
+.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; letter-spacing: -.01em; }
+.hero .app { margin: 0; font-size: 16px; font-weight: 600; }
+.hero .app code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; font-weight: 500; opacity: .85;
+}
+.hero .dates { margin: 10px 0 0; font-size: 14px; opacity: .9; }
+
+main { padding: 20px 0 40px; }
+
+.summary {
+  background: var(--key-soft); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 18px; margin: 0 0 18px;
+}
+.summary strong { color: var(--key); }
+.summary ul { margin: 8px 0 0; padding-left: 18px; }
+.summary li { margin: 2px 0; }
+
+nav.toc {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 18px; margin: 0 0 22px; box-shadow: var(--shadow);
+}
+nav.toc .t { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+nav.toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+nav.toc a { display: block; padding: 5px 0; text-decoration: none; font-size: 15px; }
+nav.toc a:hover { text-decoration: underline; }
+
+section {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 20px 18px; margin: 0 0 14px; box-shadow: var(--shadow);
+  scroll-margin-top: 14px;
+}
+section h2 {
+  margin: 0 0 10px; font-size: 19px; line-height: 1.4; letter-spacing: -.01em;
+  color: var(--key); display: flex; gap: 8px; align-items: baseline;
+}
+section h2 .num {
+  flex: none; font-size: 13px; font-weight: 700; color: var(--key);
+  background: var(--key-soft); border-radius: 999px; padding: 1px 9px;
+  position: relative; top: -1px;
+}
+section p { margin: 0 0 10px; }
+section p:last-child, section ul:last-child { margin-bottom: 0; }
+section ul { margin: 0 0 10px; padding-left: 18px; }
+section li { margin: 4px 0; }
+section li strong { color: var(--text); }
+
+.callout {
+  background: var(--amber-bg); color: var(--amber); border-radius: 10px;
+  padding: 11px 14px; margin: 10px 0 0; font-size: 14.5px; font-weight: 600;
+}
+.callout strong { color: inherit; }
+
+table { width: 100%; border-collapse: collapse; margin: 10px 0 0; font-size: 15px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { width: 34%; color: var(--muted); font-weight: 600; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+.contact {
+  display: grid; grid-template-columns: 1fr; gap: 4px 14px; margin: 0;
+}
+.contact div { display: flex; gap: 10px; flex-wrap: wrap; }
+.contact dt { color: var(--muted); min-width: 88px; font-size: 14px; }
+.contact dd { margin: 0; }
+
+footer {
+  border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted);
+  font-size: 13.5px; line-height: 1.7;
+}
+footer p { margin: 0 0 4px; }
+
+@media (min-width: 640px) {
+  .hero { padding: 52px 0 44px; }
+  .hero h1 { font-size: 36px; }
+  section { padding: 24px 26px 22px; }
+  main { padding: 26px 0 48px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">국민건강안전연구소 · KHS_LAB</p>
+    <h1>개인정보처리방침</h1>
+    <p class="app">「파크골프의 모든 것」 <code>com.khslab.parkgolf</code></p>
+    <p class="dates">시행일 2026년 12월 23일</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="summary">
+    <strong>한눈에 보기</strong>
+    <ul>
+      <li>회원가입·로그인이 없고, <strong>개인정보를 서버로 수집·전송하지 않습니다.</strong></li>
+      <li>광고·추적·분석 도구를 사용하지 않습니다.</li>
+      <li>위치 정보는 「내 주변 구장」을 직접 눌렀을 때 <strong>기기 안에서만</strong> 거리 계산에 쓰고 서버로 보내지 않습니다.</li>
+      <li>입력한 기록은 기기의 <code>localStorage</code>에만 저장되며, 앱을 삭제하면 함께 사라집니다.</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <p class="t">목차</p>
+    <ol>
+      <li><a href="#s1">1. 수집·전송하는 개인정보</a></li>
+      <li><a href="#s2">2. 기기 위치 정보 (선택 권한)</a></li>
+      <li><a href="#s3">3. 기기 안에만 저장되는 정보</a></li>
+      <li><a href="#s4">4. 외부 링크로 이동하는 경우</a></li>
+      <li><a href="#s5">5. 만 14세 미만 아동의 개인정보</a></li>
+      <li><a href="#s6">6. 이용자의 권리 및 삭제 방법</a></li>
+      <li><a href="#s7">7. 정보의 안전성 확보</a></li>
+      <li><a href="#s8">8. 안내 정보의 성격 (비공식 앱 · 면책)</a></li>
+      <li><a href="#s9">9. 개인정보처리방침의 변경</a></li>
+      <li><a href="#s10">10. 문의처</a></li>
+    </ol>
+  </nav>
+
+  <section id="intro">
+    <p><strong>국민건강안전연구소</strong>(이하 "개발자")는 모바일 애플리케이션 <strong>「파크골프의 모든 것」</strong>(패키지명: <code>com.khslab.parkgolf</code>, 이하 "앱")을 운영하며, 이용자의 개인정보를 중요하게 생각합니다. 본 개인정보처리방침은 앱이 어떤 정보를 사용하고 어떻게 보호하는지 안내합니다.</p>
+  </section>
+
+  <section id="s1">
+    <h2><span class="num">1</span>수집·전송하는 개인정보</h2>
+    <p>앱은 <strong>회원가입·로그인 절차가 없으며, 개인정보를 서버로 수집하거나 전송하지 않습니다.</strong></p>
+    <ul>
+      <li>이름, 전화번호, 이메일 주소, 계정 정보 등을 수집하지 않습니다.</li>
+      <li>광고 식별자, 기기 식별자, 쿠키, 분석 도구(제3자 SDK)를 사용하지 않습니다.</li>
+      <li>광고를 게재하지 않습니다.</li>
+      <li>구장 검색·규칙·용품·인증·안전 체크리스트·스코어 일지 등 앱의 기본 기능은 인터넷 연결 없이도 이용할 수 있으며, 입력한 내용은 기기 안에만 저장됩니다. (지도·날씨·검색 등 외부 링크를 누를 때만 인터넷을 사용합니다.)</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">2</span>기기 위치 정보 (선택 권한)</h2>
+    <p>앱은 <strong>「내 주변 구장」</strong> 기능을 위해 기기의 위치 정보 권한을 요청합니다.</p>
+    <ul>
+      <li><strong>이용 목적:</strong> 이용자가 <strong>「내 주변 구장」</strong> 탭(「내 주변 가까운 구장」 버튼)을 <strong>직접 눌렀을 때에만</strong> 현재 위치(위도·경도)를 일시적으로 확인하여, 앱에 내장된 전국 파크골프장 좌표와의 직선거리를 계산하고 가까운 10곳을 보여 주는 데 사용합니다.</li>
+      <li><strong>서버로 전송하지 않습니다:</strong> 위치 정보는 기기(앱) 안에서만 계산에 사용되며, 개발자나 제3자의 서버로 전송·저장·공유되지 않습니다.</li>
+      <li><strong>보관하지 않습니다:</strong> 계산 후 위치 정보를 별도로 저장하지 않으며, 앱을 종료하면 사라집니다.</li>
+      <li><strong>동의는 선택입니다:</strong> 위치 권한을 허용하지 않아도 구장 검색·규칙·용품·스코어 일지 등 다른 기능은 모두 정상적으로 이용할 수 있습니다.</li>
+      <li><strong>철회 방법:</strong> 기기 설정 → 애플리케이션 → <strong>파크골프의 모든 것</strong> → 권한 → 위치 → 「허용 안 함」.</li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">3</span>기기 안에만 저장되는 정보</h2>
+    <p>이용자가 앱 안에서 직접 입력하거나 선택한 아래 정보는 기기의 앱 저장 공간(WebStorage, <code>localStorage</code>)에만 저장되며, 외부로 전송되지 않습니다. 앱을 삭제하면 함께 삭제됩니다.</p>
+    <ul>
+      <li>찜한 구장 목록</li>
+      <li>선택한 지역·구장 유형 필터</li>
+      <li>「7일 안전 체크리스트」 체크 상태</li>
+      <li>스코어 일지(날짜, 장소, 구장, 참가자 이름, 홀별 타수, 메모)</li>
+      <li>4인 동반 스코어카드 입력값</li>
+    </ul>
+    <p>이용자가 <strong>「CSV 저장」</strong> 버튼을 직접 눌렀을 때에만 기기의 다운로드 폴더에 스코어 파일(CSV)이 저장됩니다. 이 파일 역시 서버로 전송되지 않으며 이용자가 직접 관리·삭제할 수 있습니다.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">4</span>외부 링크로 이동하는 경우</h2>
+    <p>앱에는 아래와 같은 <strong>외부 웹사이트·지도로 이동하는 링크</strong>가 포함되어 있습니다. 링크를 누르면 기기의 기본 브라우저(또는 해당 앱)로 열리며, 이때 해당 서비스의 개인정보처리방침이 적용됩니다. 앱 자체가 이들 사이트에 이용자의 개인정보를 전달하지는 않습니다. (다만 브라우저의 기본 동작에 따라 IP 주소 등이 해당 사이트에 전달될 수 있습니다.)</p>
+    <ul>
+      <li>네이버 지도 (<code>map.naver.com</code>)</li>
+      <li>네이버 검색 (<code>search.naver.com</code>) — 구장 운영시간·예약·날씨 검색</li>
+      <li>기상청 날씨누리 (<code>weather.go.kr</code>) — 오늘 날씨·특보 확인</li>
+      <li>대한파크골프협회 (<code>kpga7330.com</code>) — 대회 일정·인증업체·자격증 안내</li>
+    </ul>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">5</span>만 14세 미만 아동의 개인정보</h2>
+    <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 앱은 개인정보를 서버로 수집하지 않으므로 아동이 사용하더라도 개인정보가 수집·전송되지 않습니다.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">6</span>이용자의 권리 및 삭제 방법</h2>
+    <ul>
+      <li>앱에 저장된 정보는 이용자가 직접 앱 안에서 수정·초기화(예: 「새 라운드 초기화」, 찜 해제, 체크 해제)할 수 있습니다.</li>
+      <li>저장된 모든 정보는 <strong>앱을 삭제(제거)하면 즉시 함께 삭제</strong>됩니다.</li>
+      <li>위치 권한은 기기 설정에서 언제든지 철회할 수 있습니다.</li>
+      <li>그 밖에 열람·삭제 요청은 아래 문의처로 연락해 주세요.</li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">7</span>정보의 안전성 확보</h2>
+    <p>앱은 개인정보를 서버에 보관하지 않으며, 기기 내 저장 정보는 다른 앱이나 외부로 전송되지 않습니다. 외부 링크로 이동하는 경우에도 앱은 이용자의 정보를 전달하지 않습니다.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">8</span>안내 정보의 성격 (비공식 앱 · 면책)</h2>
+    <p>본 앱은 <strong>국민건강안전연구소(KHS_LAB)가 운영하는 비공식 정보 제공 앱</strong>으로, 대한파크골프협회·지방자치단체·구장 운영기관과 제휴하거나 공식 승인을 받은 앱이 아닙니다.</p>
+    <p>앱에 포함된 전국 파크골프장 정보(주소·홀 수·공인 여부·좌표), 규칙, 용품·인증 정보, 안전 정보는 <strong>참고용</strong>입니다. 실제 운영시간, 휴장일, 이용 요금, 예약 방법, 최신 규정은 지자체 및 대한파크골프협회의 공지·현장 안내를 확인해 주세요. 앱은 구장 정보의 최신성을 보장하지 않으며, 이를 근거로 한 방문·이용 결과에 대해 책임지지 않습니다.</p>
+    <p class="callout">구장 정보는 참고용이며, 방문 전 구장·지자체 공지를 꼭 확인해 주세요.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">9</span>개인정보처리방침의 변경</h2>
+    <p>본 방침이 변경되는 경우 앱 내 공지 또는 이 페이지를 통해 시행일 7일 전까지 알리고, 중요한 변경이 있는 경우에는 그 내용을 명확히 안내합니다. 변경된 방침은 시행일부터 적용됩니다.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>문의처</h2>
+    <dl class="contact">
+      <div><dt>운영자</dt><dd>국민건강안전연구소 (KHS_LAB)</dd></div>
+      <div><dt>앱 이름</dt><dd>파크골프의 모든 것 (<code>com.khslab.parkgolf</code>)</dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:ojykk00@gmail.com">ojykk00@gmail.com</a></dd></div>
+      <div><dt>소재지</dt><dd>운영자 소재지: 추후 업데이트 예정</dd></div>
+      <div><dt>시행일</dt><dd>2026년 12월 23일</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 국민건강안전연구소 (KHS_LAB) · 「파크골프의 모든 것」 개인정보처리방침</p>
+    <p>이 페이지의 고정 주소: <a href="privacy.html">privacy.html</a> · <a href="index.html">index.html</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

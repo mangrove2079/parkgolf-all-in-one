@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e6b4a">
+<meta name="description" content="전국 파크골프장 575곳 검색·내 주변 구장 거리·용품·인증·규칙·공략·자격증·스코어 일지">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="파크골프">
+<title>파크골프의 모든 것 · 구장575·용품·인증·규칙·공략·자격증</title>
+<style>
+:root {
+  --ground: #F5F7F5; --card: #FFFFFF; --fill: #EEF2EE;
+  --text: #101613; --quiet: #5B6860; --key: #1B5E3C; --on-key: #FFFFFF;
+  --amber-bg: #FFF4E0; --amber: #9A5B00; --red-bg: #FDECEA; --red: #B42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0E1310; --card: #171E19; --fill: rgb(255 255 255 / .08);
+    --text: #F0F5F2; --quiet: #A5B5AA; --key: #6EE0A2; --on-key: #0D1F15;
+    --amber-bg: rgb(255 196 102 / .14); --amber: #FFC466; --red-bg: rgb(249 112 102 / .16); --red: #F97066;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--ground); color: var(--text); }
+body {
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+}
+.wrap { max-width: 780px; margin: 0 auto; }
+header { margin: 4px 0 12px; }
+h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; }
+.sub { font-size: 13px; color: var(--quiet); margin: 0; }
+.tabs {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+  background: var(--fill); padding: 4px; border-radius: 14px; margin-bottom: 12px;
+}
+.tab {
+  min-height: 44px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--quiet);
+  font: 700 11px/1.15 Pretendard, system-ui, sans-serif; cursor: pointer; padding: 4px 1px;
+}
+.tab.active { background: var(--card); color: var(--text); }
+.search {
+  width: 100%; min-height: 44px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--text); padding: 0 14px;
+  font: 500 14px/1 Pretendard, system-ui, sans-serif; margin-bottom: 10px; outline: none;
+}
+.search:focus { box-shadow: 0 0 0 2px var(--key); }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 38px; padding: 0 13px; border: 0; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  font: 600 13px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
+}
+.chip.active { background: var(--key); color: var(--on-key); }
+.count-row { font-size: 13px; color: var(--quiet); margin: 4px 2px 10px; font-weight: 600; }
+.list { display: grid; gap: 10px; }
+@media (min-width: 640px) { .list.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.item, .card {
+  background: var(--card); border-radius: 18px; padding: 15px 16px; border: 0; width: 100%;
+  text-align: left; color: var(--text); font-family: inherit;
+}
+.item { cursor: pointer; }
+.item:active { transform: scale(.985); }
+.card { margin-bottom: 10px; }
+.item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.item-name { font-size: 15px; font-weight: 700; margin: 0; line-height: 1.3; }
+.badges { display: flex; gap: 4px; flex: 0 0 auto; }
+.badge { font-size: 11px; font-weight: 700; color: var(--key); background: var(--fill); padding: 4px 8px; border-radius: 999px; }
+.badge.cert { background: var(--amber-bg); color: var(--amber); }
+.badge.red { background: var(--red-bg); color: var(--red); }
+.addr { font-size: 13px; color: var(--quiet); margin: 2px 0 0; line-height: 1.4; }
+.body-p { font-size: 14px; color: var(--quiet); margin: 6px 0 0; line-height: 1.5; }
+.card-h { font-size: 16px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.01em; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; }
+.kv span:first-child { color: var(--quiet); flex: 0 0 auto; }
+.kv span:last-child { font-weight: 600; text-align: right; }
+.bullet { font-size: 14px; line-height: 1.55; margin: 6px 0; color: var(--text); }
+.bullet b { color: var(--key); }
+.rule-row {
+  background: var(--card); border-radius: 14px; padding: 13px 14px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.rule-cat { font-size: 11px; font-weight: 700; color: var(--quiet); margin-bottom: 3px; }
+.rule-txt { font-size: 14px; font-weight: 600; line-height: 1.35; margin: 0; }
+.art-pre {
+  white-space: pre-wrap; font-size: 13px; line-height: 1.65; color: var(--text);
+  margin: 6px 0 0; font-family: inherit;
+}
+details.art { background: var(--card); border-radius: 14px; padding: 12px 14px; }
+details.art summary {
+  font-size: 14px; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+details.art summary::-webkit-details-marker { display: none; }
+.more-btn {
+  width: 100%; min-height: 46px; border: 0; border-radius: 12px;
+  background: var(--fill); color: var(--text); margin-top: 12px;
+  font: 700 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
+}
+.link-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 44px; border-radius: 12px; background: var(--fill); color: var(--key);
+  font: 700 13px/1 Pretendard, system-ui, sans-serif; text-decoration: none; margin-top: 10px;
+}
+.source { font-size: 12px; color: var(--quiet); text-align: center; margin-top: 14px; line-height: 1.5; }
+.grid-feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.feat-box { background: var(--fill); border-radius: 12px; padding: 11px; }
+.feat-t { font-size: 13px; font-weight: 700; margin: 0 0 3px; color: var(--key); }
+.feat-d { font-size: 12px; color: var(--quiet); margin: 0; line-height: 1.4; }
+
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.field-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--quiet); margin: 0 0 4px 2px; }
+.inp, .ta {
+  width: 100%; border: 0; border-radius: 10px; background: var(--fill); color: var(--text);
+  font: 500 14px/1.3 Pretendard, system-ui, sans-serif; padding: 10px 12px; outline: none;
+}
+.inp:focus, .ta:focus { box-shadow: 0 0 0 2px var(--key); }
+.ta { min-height: 68px; resize: vertical; }
+.score-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 6px 0 8px; }
+.hole-box { text-align: center; }
+.hole-lbl { font-size: 10px; font-weight: 700; color: var(--quiet); margin-bottom: 3px; }
+.hole-inp {
+  width: 100%; height: 38px; border: 0; border-radius: 8px; background: var(--fill); color: var(--text);
+  text-align: center; font: 700 14px/1 Pretendard, system-ui, sans-serif; padding: 0; outline: none;
+}
+.hole-inp:focus { box-shadow: 0 0 0 2px var(--key); }
+.sum-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--fill); border-radius: 10px; padding: 9px 12px; margin-bottom: 10px;
+  font-size: 13px; font-weight: 700;
+}
+.log-card { background: var(--card); border-radius: 16px; padding: 14px 15px; }
+.log-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.log-title { font-size: 15px; font-weight: 800; margin: 0; }
+.log-meta { font-size: 12px; color: var(--quiet); margin: 3px 0 6px; }
+.log-scores { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin: 6px 0; text-align: center; font-size: 12px; }
+.log-cell { background: var(--fill); border-radius: 6px; padding: 4px 0; font-weight: 700; }
+.del-btn {
+  border: 0; background: var(--red-bg); color: var(--red); border-radius: 8px;
+  padding: 5px 9px; font: 700 11px/1 Pretendard, system-ui, sans-serif; cursor: pointer; flex: 0 0 auto;
+}
+/* Detail Sheet */
+.backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / .45);
+  display: none; align-items: flex-end; justify-content: center; z-index: 50;
+}
+.backdrop.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 620px; max-height: 86vh; overflow-y: auto;
+  background: var(--card); border-radius: 24px 24px 0 0;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.sheet-title { font-size: 19px; font-weight: 800; margin: 0; line-height: 1.3; }
+.close-btn {
+  min-width: 44px; min-height: 44px; border: 0; border-radius: 999px;
+  background: var(--fill); color: var(--text); font: 700 16px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
+}
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.fact { background: var(--fill); border-radius: 12px; padding: 11px; }
+.fact-k { font-size: 11px; color: var(--quiet); margin-bottom: 3px; }
+.fact-v { font-size: 14px; font-weight: 700; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.btn-full { width: 100%; margin-top: 8px; }
+.btn {
+  min-height: 46px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text);
+  font: 700 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.btn.primary { background: var(--key); color: var(--on-key); }
+.hidden { display: none !important; }
+
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+.stat-box { background:var(--fill); border-radius:12px; padding:10px 6px; text-align:center; }
+.stat-val { font-size:18px; font-weight:800; color:var(--text); }
+.stat-lbl { font-size:11px; color:var(--quiet); margin-top:2px; font-weight:600; }
+.grp-tbl { width:100%; border-collapse:collapse; font-size:12px; }
+.grp-tbl th, .grp-tbl td { border-bottom:1px solid var(--line); padding:4px 2px; text-align:center; }
+.grp-tbl input[type=text] { width:100%; min-width:52px; border:0; background:var(--fill); color:var(--text); border-radius:6px; padding:5px 4px; font-size:12px; font-weight:700; text-align:center; }
+.grp-tbl input[type=number] { width:44px; min-height:34px; border:0; background:var(--fill); color:var(--text); border-radius:6px; text-align:center; font-size:13px; font-weight:600; }
+.safe-row { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; cursor:pointer; }
+.safe-row:last-child { border-bottom:0; }
+.safe-row input { width:20px; height:20px; margin-top:1px; accent-color:var(--key); flex:0 0 auto; }
+.safe-row.done span { text-decoration:line-through; color:var(--quiet); }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>파크골프의 모든 것</h1>
+    <p class="sub">구장 575곳 · 대회 47건 · 용품 · 규칙 요약 · 공략 · 자격증 · 9홀 일지</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="courses" type="button">구장</button>
+    <button class="tab" data-tab="comps" type="button">대회</button>
+    <button class="tab" data-tab="gear" type="button">용품</button>
+    <button class="tab" data-tab="rules" type="button">규칙</button>
+    <button class="tab" data-tab="strategy" type="button">공략</button>
+    <button class="tab" data-tab="info" type="button">소개</button>
+    <button class="tab" data-tab="log" type="button">일지</button>
+  </nav>
+
+  <!-- TAB 1: COURSES -->
+  <section id="panel-courses">
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <button class="more-btn" id="nearBtn" type="button" style="flex:1;margin:0;min-height:42px;font-size:13px;">내 주변 가까운 구장 TOP 10</button>
+      <button class="more-btn hidden" id="nearClearBtn" type="button" style="margin:0;min-height:42px;padding:0 14px;font-size:13px;">해제</button>
+    </div>
+    <div id="nearStatus" class="hidden" style="font-size:12px;color:var(--quiet);margin:-2px 2px 8px;"></div>
+    <input class="search" id="searchBox" type="search" placeholder="구장명·시군구·주소 검색 (예: 목포, 화천, 대산, 송도)">
+    <div class="chips" id="regionChips"></div>
+    <div class="chips" id="typeChips"></div>
+    <div class="count-row" id="countRow"></div>
+    <div class="list grid2" id="courseList"></div>
+    <button class="more-btn hidden" id="moreBtn" type="button"></button>
+    <p class="source">자료 출처: 대한파크골프협회(kpga7330.com) 전국 파크골프장 공개 목록 (575곳 · 공인 구장 10곳)<br>운영시간·휴장일·예약 방식은 각 지자체 및 구장 안내를 꼭 확인하세요.</p>
+  </section>
+
+  <!-- TAB: COMPETITIONS -->
+  <section id="panel-comps" class="hidden">
+    <input class="search" id="compSearch" type="search" placeholder="대회명·지역·구장 검색 (예: 밀양, 화천, 대통령기, 협회장기)">
+    <div class="chips" id="compChips">
+      <button class="chip active" data-cmode="all" type="button">전체</button>
+      <button class="chip" data-cmode="open" type="button">예정 · 진행</button>
+      <button class="chip" data-cmode="closed" type="button">2026 종료</button>
+    </div>
+    <div class="count-row" id="compCount"></div>
+    <div class="list" id="compList"></div>
+    <a class="link-btn" href="https://www.kpga7330.com/competitions" target="_blank" rel="noopener" style="margin-top:10px;">대한파크골프협회 공식 대회일정 보기</a>
+    <p class="source">자료: 대한파크골프협회(kpga7330.com) 2026 공식 일정 44건 + 연말·2027 예정 대회 3건 (2026-12-23 기준)<br>실제 접수 여부·참가 자격·요강은 반드시 주최 측 공식 공지를 확인하세요.</p>
+  </section>
+
+  <!-- TAB 2: GEAR & CERTIFIED COMPANIES -->
+  <section id="panel-gear" class="hidden">
+    <div class="card">
+      <h2 class="card-h">1. 파크골프 클럽 (채) · 공 · 용품</h2>
+      <div class="kv"><span>클럽 표준 길이·무게</span><span>83~86cm · 500~550g</span></div>
+      <div class="kv"><span>길이 고르는 기준</span><span>차렷 자세 손목~지면(키의 약 50%)</span></div>
+      <div class="kv"><span>공 지름 · 무게</span><span>6cm · 80~95g (합성수지)</span></div>
+      <div class="kv"><span>고무 티 높이</span><span>2~2.3cm 이하(표준)</span></div>
+      <p class="body-p">입문자는 <b>520g 전후·저중심</b> 채가 방향성이 좋고, 공식 대회는 <b>대한파크골프협회 공인 스티커</b>가 있는 제품만 사용 가능합니다.</p>
+      <p class="bullet"><b>신발</b> 잔디 손상 주는 등산화·구두·부츠 금지(제5조). 평바닥 운동화·파크골프화 착용.</p>
+      <p class="bullet"><b>편의·안전</b> 볼마커·모자 클립·방수 스코어카드·장갑·계절 안전용품 챙기기.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-h">2. 공인 용품 확인 안내</h2>
+      <p class="body-p">공식 대회나 공인 구장에서는 대한파크골프협회 공인 스티커가 부착된 클럽·공 사용이 권장됩니다. 최신 인증업체 및 공인 제품 목록은 아래 공식 검색 페이지에서 확인해 주세요.</p>
+      <a class="link-btn" href="https://www.kpga7330.com/certification/search" target="_blank" rel="noopener">협회 공인 인증업체 검색하기</a>
+    </div>
+      <div class="kv"><span>주식회사 딱</span><span>강원특별자치도 춘천시</span></div>
+      <div class="kv"><span>파만산업 주식회사</span><span>서울특별시 송파구</span></div>
+      <div class="kv"><span>흥림 아이앤씨</span><span>대구광역시 서구</span></div>
+      <div class="kv"><span>주식회사 대한퀸맥스</span><span>대구광역시 달성군</span></div>
+      <div class="kv"><span>파크원 주식회사</span><span>대구광역시 동구</span></div>
+      <div class="kv"><span>수 파크스크린골프</span><span>서울특별시 강북구</span></div>
+      <div class="kv"><span>주식회사 던힐스포츠</span><span>서울특별시 서초구</span></div>
+      <div class="kv"><span>(주) 해림목</span><span>경상남도 창원시</span></div>
+      <div class="kv"><span>해치파크</span><span>서울특별시 구로구</span></div>
+      <a class="link-btn" href="https://www.kpga7330.com/certification/search" target="_blank" rel="noopener">협회 인증업체 검색 페이지 열기</a>
+    </div>
+  </section>
+
+  <!-- TAB 3: OFFICIAL RULES -->
+  <section id="panel-rules" class="hidden">
+    <div class="chips" id="ruleModeChips">
+      <button class="chip active" data-rmode="summary" type="button">벌타 요약표(44)</button>
+      <button class="chip" data-rmode="full" type="button">핵심 조항 요약</button>
+      <button class="chip" data-rmode="glossary" type="button">용어 사전(24)</button>
+      <button class="chip" data-rmode="appendix" type="button">공식 원문 안내</button>
+    </div>
+    <input class="search" id="ruleSearch" type="search" placeholder="조항·상황·벌타 검색 (예: 깃대, 제17조, 헛스윙, OB, 벙커, 실격)">
+    <div id="ruleSummaryBox">
+      <div class="card">
+        <h2 class="card-h">핵심 규정 5줄 요약 (2024.02.05 개정)</h2>
+        <p class="bullet"><b>제8조 벌타</b> 파크골프의 <b>모든 벌타는 2타</b></p>
+        <p class="bullet"><b>제17조 헛스윙·더블히트</b> 공 안 움직인 헛스윙은 <b>0타</b>, 2회 연속 접촉은 <b>1타 + 2벌타</b></p>
+        <p class="bullet"><b>제19조 깃대</b> 홀컵의 <b>깃대는 뽑지 않고 퍼팅</b> (뽑으면 2벌타) · 걸린 공은 10초 내 컵인 인정</p>
+        <p class="bullet"><b>제23조 OB·분실구</b> 분실구 찾기 <b>3분 이내</b> · 후방 2클럽 이내 배치 (+2벌타)</p>
+        <p class="bullet"><b>제12조 스코어카드</b> 실제보다 적게 기록·서명 누락·합의 반칙은 <b>실격</b></p>
+      </div>
+      <div class="list" id="ruleList"></div>
+    </div>
+    <div id="ruleFullBox" class="list hidden"></div>
+    <div id="ruleGlossaryBox" class="list hidden"></div>
+    <div id="ruleAppendixBox" class="card hidden">
+      <h2 class="card-h">공식 규칙 원문 확인 안내</h2>
+      <pre class="art-pre" id="appPre"></pre>
+    </div>
+    <p class="source">본 요약은 (사)대한파크골프협회 공개 경기 규칙(2024.02.05 개정)을 참고해 알기 쉽게 정리한 안내입니다. 본 미니앱은 협회 공식 앱이 아닙니다.</p>
+  </section>
+
+  <!-- TAB 4: STRATEGY -->
+  <section id="panel-strategy" class="hidden">
+    <div class="card">
+      <h2 class="card-h">기본 자세 · 그립 · 스윙 핵심</h2>
+      <p class="bullet"><b>그립(잡는 법)</b> 손가락이 아닌 손바닥과 손가락 경계에 자연스럽게 감싸 쥐고(오버래핑/인터로킹/베이스볼 중 편한 것), <b>달걀을 쥐듯 50~60% 힘</b>으로 가볍게 잡습니다.</p>
+      <p class="bullet"><b>어드레스(준비 자세)</b> 발은 어깨너비, 무릎은 살짝 굽히고 허리는 <b>등을 편 채 약 15~20°</b> 앞으로 숙여 시선을 공 뒤에 둡니다.</p>
+      <p class="bullet"><b>공 위치</b> 티샷·롱샷은 중앙~약간 왼발 쪽, 퍼팅은 눈 바로 아래(중앙)에 두면 직진성이 좋아집니다.</p>
+      <p class="bullet"><b>스윙(시계추 리듬)</b> 손목 코킹을 최소화하고 <b>어깨·몸통 회전</b>으로 '백스윙 1 : 팔로스루 1'의 부드러운 진자 리듬을 유지하세요. 끝까지 <b>헤드업 금지!</b></p>
+      <p class="bullet"><b>자주 하는 실수 3가지</b> ① 공 치기 전에 고개 먼저 들기 ② 어깨·손목에 힘 잔뜩 주기 ③ 백스윙을 너무 크게 해 방향이 틀어지기.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-h">PAR 3 공략 (60m 이내 · 숏홀)</h2>
+      <p class="bullet"><b>목표</b> 티샷으로 그린 주변·온그린 → 2~3타 마무리(파·버디 노리기).</p>
+      <p class="bullet"><b>팁</b> 힘 빼고 <b>진자(시계추) 스윙</b>으로 방향만 잡으세요. 핀보다 살짝 앞쪽에 떨어뜨려 굴러가게 하면 안전합니다.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-h">PAR 4 공략 (60~100m · 미들홀)</h2>
+      <p class="bullet"><b>목표</b> 1타로 페어웨이 중앙 안착 → 2타 어프로치 → 3~4타 홀아웃.</p>
+      <p class="bullet"><b>팁</b> 무리한 풀스윙은 OB 위험! 70~80% 힘으로 <b>페어웨이 가운데 안전 구역</b>을 보내고 세컨드 샷으로 승부하세요.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-h">PAR 5 공략 (100~150m · 롱홀)</h2>
+      <p class="bullet"><b>목표</b> 3타 안에 그린 진입(3온) → 4~5타 마무리.</p>
+      <p class="bullet"><b>팁</b> 도그레그(굽은 홀)는 안쪽 OB를 피하고 <b>꺾이는 지점 넓은 쪽</b>을 겨냥하는 '끊어치기'가 타수를 확 줄여줍니다.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-h">상황별 실전 기술</h2>
+      <p class="bullet"><b>러프(긴 잔디)</b> 공이 잠겨 저항이 크므로 채를 <b>짧게 잡고</b> 가파르게 끊어 치세요.</p>
+      <p class="bullet"><b>벙커 탈출</b> 백스윙 없이 밀어내면 2벌타! <b>손목 고정하고 부드러운 스윙</b>으로 한 번에 탈출하세요.</p>
+      <p class="bullet"><b>오르막·내리막</b> 오르막은 스윙 크기를 1.3배, 내리막은 백스윙을 작게 줄이고 천천히 굴리세요.</p>
+      <p class="bullet"><b>강풍·빗길</b> 젖은 잔디는 공이 덜 구르니 평소보다 15~20% 길게 보고, 맞바람엔 낮은 구질로 치세요.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-h">라운딩 안전 체크리스트 (출발 전·현장)</h2>
+      <div id="safeList"></div>
+      <a class="link-btn" style="margin-top:10px;" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨누리에서 오늘 날씨·특보 확인하기</a>
+    </div>
+  </section>
+
+  <!-- TAB 5: INTRO & CERTIFICATION -->
+  <section id="panel-info" class="hidden">
+    <div class="card">
+      <h2 class="card-h">파크골프란? · 역사</h2>
+      <p class="body-p"><b>PARK(공원) + GOLF(골프)</b> — 골프를 축소 재편성해 공원·유휴지 잔디에서 가족·지인과 즐기는 건강한 스포츠입니다.</p>
+      <p class="bullet"><b>1983년</b> 일본 홋카이도 마쿠베츠 공원 7홀 간이 파크골프장에서 시작.</p>
+      <p class="bullet"><b>2000년</b> 진주시 판문동 상락원 복지시설 파크골프장(국내 시초).</p>
+      <p class="bullet"><b>2004년 5월</b> 서울 여의도 한강파크골프장 9홀 조성(공식 보급 시작).</p>
+      <p class="bullet"><b>2008~2016년</b> 전국파크골프연합회 창립(2008) → 대한체육회 정가맹(2015) → <b>(사)대한파크골프협회 창립(2016.03)</b>.</p>
+      <div class="grid-feat">
+        <div class="feat-box"><p class="feat-t">쉬운 스포츠</p><p class="feat-d">기본기 이해가 쉽고 경기 방법이 간단해요.</p></div>
+        <div class="feat-box"><p class="feat-t">안전한 스포츠</p><p class="feat-d">간결한 스윙으로 신체 무리가 적어요.</p></div>
+        <div class="feat-box"><p class="feat-t">낮은 비용</p><p class="feat-d">이용료 부담이 적고 장비가 단출해요.</p></div>
+        <div class="feat-box"><p class="feat-t">쉬운 접근성</p><p class="feat-d">공원·체육시설 내에 있어 편리해요.</p></div>
+        <div class="feat-box"><p class="feat-t">건강 증진</p><p class="feat-d">많이 걷게 되어 유산소 효과가 커요.</p></div>
+        <div class="feat-box"><p class="feat-t">가족형 운동</p><p class="feat-d">3세대 가족이 함께 즐길 수 있어요.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-h">지도자 · 심판 자격증 안내</h2>
+      <p class="bullet"><b>공통 응시자격</b> 당해연도 대한파크골프협회 회원 + <b>회원등록 이력 1년 이상</b> 경과.</p>
+      <p class="bullet"><b>2급 지도자</b> 공통 응시자격 충족자.</p>
+      <p class="bullet"><b>1급 지도자</b> 공통 자격 + ① 2급 지도자 취득 후 1년+ ② 스포츠지도사(모든 종목) 취득 후 1년+ ③ 체육계열 전문학사 이상 졸업(예정) ④ 대학 파크골프 2학점+ 이수·추천 ⑤ 대학 파크골프 지도교수 ⑥ 이사회 인정.</p>
+      <p class="bullet"><b>3급 심판</b> 공통 자격 + ① 1급 지도자 취득 후 2년+(보수교육 이수) ② 파크골프 종목 스포츠지도사 취득 후 2년+.</p>
+      <p class="bullet"><b>2급 심판</b> 공통 자격 + ① 3급 심판 취득 후 3년+ ② 전국대회·자격검정 등 인정 심판 활동 <b>총 4회 이상</b>.</p>
+      <a class="link-btn" href="https://www.kpga7330.com/park-golf/certification" target="_blank" rel="noopener">협회 자격증 안내 원문 보기</a>
+    </div>
+    <p class="source">자료 출처: (사)대한파크골프협회 공식 홈페이지(kpga7330.com) 소개·자격증 안내<br>세부 제출서류·검정일정은 당해 자격검정 시행 공고를 꼭 확인하세요.</p>
+  </section>
+
+  <!-- TAB 6: ROUNDING LOG -->
+  <section id="panel-log" class="hidden">
+    <div class="chips" id="logModeChips">
+      <button class="chip active" data-lmode="solo" type="button">개인 9홀 일지</button>
+      <button class="chip" data-lmode="group" type="button">4인 동반 스코어카드</button>
+    </div>
+    <div id="logSoloBox">
+      <div class="card" id="logStatsCard">
+        <h2 class="card-h">내 라운딩 통계</h2>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-val" id="stCount">0</div><div class="stat-lbl">총 라운딩</div></div>
+          <div class="stat-box"><div class="stat-val" id="stAvg">-</div><div class="stat-lbl">9홀 평균</div></div>
+          <div class="stat-box"><div class="stat-val" id="stBest">-</div><div class="stat-lbl">베스트</div></div>
+        </div>
+        <div class="kv"><span>최다 방문 구장</span><span id="stTopPlace">-</span></div>
+      </div>
+    <div class="card">
+      <h2 class="card-h">라운딩 일지 기록하기</h2>
+      <div class="form-grid">
+        <div>
+          <label class="field-lbl" for="lDate">날짜</label>
+          <input class="inp" id="lDate" type="date">
+        </div>
+        <div>
+          <label class="field-lbl" for="lCourse">코스 (예: A코스)</label>
+          <input class="inp" id="lCourse" type="text" placeholder="예: A코스 · 오전">
+        </div>
+      </div>
+      <div style="margin-bottom:8px">
+        <label class="field-lbl" for="lPlace">파크골프장 (575곳 자동완성)</label>
+        <input class="inp" id="lPlace" type="text" list="courseDatalist" placeholder="구장명 입력 또는 선택">
+        <datalist id="courseDatalist"></datalist>
+      </div>
+      <div style="margin-bottom:8px">
+        <label class="field-lbl" for="lPlayers">동반자 · 날씨 (선택)</label>
+        <input class="inp" id="lPlayers" type="text" placeholder="예: 3명 라운딩 · 맑음, 약풍">
+      </div>
+      <label class="field-lbl">1~9홀 스코어카드 (타수 입력 시 자동 합산)</label>
+      <div class="score-grid" id="holeInputs"></div>
+      <div class="sum-bar">
+        <span id="lSumText">입력 홀: 0 / 9홀</span>
+        <span id="lTotalText" style="color:var(--key)">총 0타</span>
+      </div>
+      <div style="margin-bottom:10px">
+        <label class="field-lbl" for="lMemo">라운딩 메모 · 후기</label>
+        <textarea class="ta" id="lMemo" placeholder="잘된 샷, 조심할 홀, 코스 컨디션 등을 적어두세요."></textarea>
+      </div>
+      <button class="btn primary btn-full" id="lSaveBtn" type="button">일지 저장하기</button>
+    </div>
+    <div class="count-row" id="logCountRow">저장된 일지 0건</div>
+    <div class="list" id="logList"></div>
+  
+    </div><!-- /logSoloBox -->
+    <div id="logGroupBox" class="hidden">
+      <div class="card">
+        <h2 class="card-h">4인 동반 9홀 스코어카드</h2>
+        <p class="body-p" style="margin-bottom:8px;font-size:12px;color:var(--quiet);">종이 대신 바로 입력해 보세요! 숫자를 넣는 즉시 저장되고 합계·순위가 자동 계산돼요.</p>
+        <div style="overflow-x:auto;">
+          <table class="grp-tbl" id="grpTable"></table>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="more-btn" id="grpOrderBtn" type="button" style="flex:1;margin:0;font-size:13px;">티샷 순서 뽑기</button>
+          <button class="more-btn" id="grpCopyBtn" type="button" style="flex:1;margin:0;font-size:13px;">결과 복사</button>
+          <button class="more-btn" id="grpCsvBtn" type="button" style="flex:1;margin:0;font-size:13px;">CSV 저장</button>
+        </div>
+        <div id="grpOrderBox" class="hidden" style="margin-top:8px;padding:10px 12px;background:var(--fill);border-radius:10px;font-size:13px;font-weight:700;text-align:center;"></div>
+        <div id="grpCopyMsg" class="hidden" style="margin-top:6px;font-size:12px;color:var(--key);font-weight:600;text-align:center;"></div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="more-btn" id="grpResetBtn" type="button" style="flex:1;margin:0;font-size:13px;">새 라운드 초기화</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COURSE DETAIL SHEET -->
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="dName"></h2>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="fact-k">규모 · 홀 수</div><div class="fact-v" id="dHoles"></div></div>
+      <div class="fact"><div class="fact-k">협회 공인 여부</div><div class="fact-v" id="dCert"></div></div>
+      <div class="fact"><div class="fact-k">시·도</div><div class="fact-v" id="dRegion"></div></div>
+      <div class="fact"><div class="fact-k">좌표</div><div class="fact-v" id="dCoord"></div></div>
+    </div>
+    <p class="body-p" id="dAddr"></p>
+    <div class="btn-row">
+      <button class="btn" id="btnSave" type="button">찜하기</button>
+      <a class="btn" id="btnMap" target="_blank" rel="noopener">지도 열기</a>
+    </div>
+    <a class="btn primary btn-full" id="btnAsk" href="https://search.naver.com/search.naver?query=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EC%9E%A5%20%EC%9A%B4%EC%98%81%EC%8B%9C%EA%B0%84%20%EC%98%88%EC%95%BD%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener">운영시간·예약·날씨 검색하기</a>
+  </div>
+</div>
+
+<script>
+const COURSES = [["c1","춘천 소양강파크골프장","강원",18,"강원특별자치도 춘천시 장학리 459-11",1,37.90749,127.75678],["c2","양양남대천파크골프장","강원",54,"강원특별자치도 양양군 양양읍 송암리 540",0,38.09026,128.63773],["c3","철원군파크골프장","강원",36,"강원특별자치도 철원군 갈말읍 군탄리 869",0,38.15671,127.30348],["c4","동해망상파크골프장","강원",27,"강원특별자치도 동해시 동해대로 6314 (망상컨벤션센터 옆)",0,37.59594,129.08469],["c5","동해무릉파크골프장","강원",27,"강원특별자치도 동해시 삼화동 34-27",0,37.47901,129.0582],["c6","인제군파크골프장","강원",27,"강원특별자치도 인제군 인제읍 살구미길 27-5",0,0,0],["c7","한반도섬 파크골프장","강원",27,"강원특별자치도 양구군 양구읍 동수리 315",0,38.12195,127.96539],["c8","간현파크골프장","강원",18,"강원특별자치도 원주시 지정면 간현리 1116-36번지",0,37.34876,127.83604],["c9","강릉사천파크골프장","강원",18,"강원특별자치도 강릉시 사천면 석교리 1028-1",0,37.826,128.84708],["c10","강릉파크골프장","강원",18,"강원특별자치도 강릉시 입암동 606-3",0,37.76244,128.91153],["c11","고성군파크골프장","강원",18,"강원특별자치도 고성군 토성면 도원리 115-27",0,38.27541,128.50598],["c12","기린국민체육센터 파크골프장","강원",18,"강원특별자치도 인제군 기린면 대내로 34-18",0,37.96492,128.31913],["c13","녹송파크골프장","강원",18,"강원특별자치도 정선군 정선읍 봉양리 37-3",0,37.38393,128.66878],["c14","대화 파크골프장","강원",18,"강원특별자치도 평창군 대화면 하원동길 25",0,37.48392,128.45992],["c15","문막파크골프장","강원",18,"강원특별자치도 원주시 문막읍 문막리 1071-17",0,0,0],["c16","봉평 파크골프장","강원",18,"강원특별자치도 평창군 봉평면 기운동길 12",0,37.63696,128.39502],["c17","북평파크골프장","강원",18,"강원특별자치도 정선군 북평면 북평리 149-1",0,37.44951,128.67527],["c18","사내 파크골프장","강원",18,"강원특별자치도 화천군 사내면 사창리 377번지",0,38.06667,127.52315],["c19","삼척시 도계파크골프장","강원",18,"강원특별자치도 삼척시 도계읍 강원남부로 1691-58",0,37.25288,129.05286],["c20","삼척시 미로파크골프장","강원",18,"강원특별자치도 삼척시 미로면 무사리 산62-10",0,37.42139,129.11725],["c21","속초시파크골프장","강원",18,"강원특별자치도 속초시 관광로 363번길92",0,38.19276,128.53467],["c22","영월파크골프장","강원",18,"강원특별자치도 영월군 영월읍 팔괴로7-15",0,37.17319,128.46053],["c23","영월파크골프장 1구장","강원",18,"강원특별자치도 영월군 영월읍 하송리 81~74번지 및 73번지 일원",0,37.17278,128.4587],["c24","청일파크골프장","강원",18,"강원특별자치도 횡성군 청일면 유평리 613-7",0,37.56549,128.1434],["c25","춘천 서면파크골프장","강원",18,"강원특별자치도 춘천시 서면 박서로800",0,37.8987,127.69283],["c26","취병파크골프장","강원",18,"강원특별자치도 원주시 문막읍 취병리 438-37번지",0,37.30576,127.80768],["c27","태백파크골프장","강원",18,"강원특별자치도 태백시 백두대간로 179 태백스포츠파크 내",0,37.20111,128.97403],["c28","태장파크골프장","강원",18,"강원특별자치도 원주시 태장동1346-16 둔치",0,37.363,127.95138],["c29","평창 파크골프장","강원",18,"강원특별자치도 평창군 평창읍 제방길 101",0,37.35894,128.38324],["c30","학성파크골프장","강원",18,"강원특별자치도 원주시 학성동 36번지",0,37.36044,127.95027],["c31","홍천강변파크골프장","강원",18,"강원특별자치도 홍천군 홍천읍 갈마곡리 266-1",0,37.69826,127.89573],["c32","홍천내면파크골프장","강원",18,"강원특별자치도 홍천군 내면 광원리 1656번지",0,37.83273,128.41662],["c33","화천 산천어파크골프장(1구장)","강원",18,"강원특별자치도 화천군 하남면 춘화로 3061-17",0,38.09093,127.69703],["c34","화천 산천어파크골프장(2구장)","강원",18,"강원특별자치도 화천군 하남면 춘화로 3061-17",0,38.09093,127.69703],["c35","화천 생활체육공원파크골프장","강원",18,"강원특별자치도 화천군 하남면 춘화로 3225-56",0,38.09403,127.69865],["c36","횡성명품구장","강원",18,"강원특별자치도 횡성군 횡성읍 정암리 514-16",0,37.46976,128.01953],["c37","횡성파크골프장","강원",18,"강원특별자치도 횡성군 횡성읍 앞들동2로 45-19",0,37.48327,127.98465],["c38","횡성파크골프장","강원",18,"강원특별자치도 횡성군 횡성읍 앞들동2로 45-19",0,37.4832,127.9878],["c39","동해전천파크골프장","강원",9,"강원특별자치도 동해시 동해대로 4898-5",0,37.48358,129.11614],["c40","둔내우용파크골프장","강원",9,"강원특별자치도 횡성군 둔내면 우용리 395-1",0,37.50036,128.21058],["c41","둔내파크골프장","강원",9,"강원특별자치도 횡성군 둔내면 둔방내리 563-3",0,37.50651,128.21073],["c42","벽산파크골프장","강원",9,"강원특별자치도 태백시 연화산길 410",0,37.1442,129.03295],["c43","삼척시 원덕파크골프장","강원",9,"강원특별자치도 원덕읍 월천리 587번지",0,37.16318,129.34112],["c44","삼척시미로파크골프장","강원",9,"강원특별자치도 삼척시 미로면 사둔리 20번지",0,37.42225,129.11472],["c45","삼척시생활체육공원파크골프장","강원",9,"강원특별자치도 강릉시 교동 262-4",0,37.76737,128.89664],["c46","속초 경동대 파크골프장","강원",9,"강원특별자치도 속초시 도리원길 5",0,38.19281,128.55231],["c47","용평 파크골프장","강원",9,"강원특별자치도 평창군 용평면 갈정지길 55-35",0,37.59375,128.41136],["c48","주문진파크골프장","강원",9,"강원특별자치도 강릉시 교항리 103-9",0,37.88276,128.82652],["c49","행구수변공원파크골프장","강원",9,"강원특별자치도 원주시 행구동 1029번지",0,37.34188,127.99619],["c50","현리근린공원파크골프장","강원",9,"강원특별자치도 인제군 기린면 현리 785 근린공원",0,37.94926,128.31343],["c51","가평파크골프장","경기",36,"경기도 가평군 청평면 대성리 388-13",1,37.69203,127.38399],["c52","연천재인폭포오토캠핑장파크골프장","경기",18,"경기도 연천군 연천읍 고문리130-1",1,38.06457,127.12947],["c53","양평파크골프장","경기",81,"경기도 양평군 강상면 교평리419",0,37.48558,127.48502],["c54","여주파크골프장","경기",36,"경기도 여주시 현암동 616-3",0,37.31326,127.63121],["c55","연천파크골프장","경기",36,"경기 연천군 군남면 진상리 610",0,0,0],["c56","포천시파크골프장","경기",36,"경기도 포천시 일동면 사직리 913-4",0,38.00102,127.32801],["c57","광주시파크골프장","경기",18,"경기도 광주시 청석로 245",0,37.41056,127.26523],["c58","나리공원파크골프장","경기",18,"경기도 양주시 광사로 131-66",0,0,0],["c59","남양주파크골프장","경기",18,"경기도 남양주시 다산동739 다산근린공원 앞 왕숙천",0,37.59701,127.16108],["c60","동두천파크골프장","경기",18,"경기도 동두천시 송내동 696",0,37.88468,127.05235],["c61","동탄제2신도시파크골프장","경기",18,"경기도 화성시 동탄면 방교동789",0,0,0],["c62","성저파크골프장","경기",18,"경기도 고양시 일산서구 대화동2325",0,37.68145,126.74185],["c63","심학산파크골프장","경기",18,"경기도 파주시 양지안길 1 동패동 2112",0,0,0],["c64","안산신길파크골프장","경기",18,"경기도 안산시 단원구 신길동1748",0,37.33057,126.75562],["c65","양평장애인파크골프장","경기",18,"경기도 양평군 강상면 교평리419",0,37.48558,127.48502],["c66","이천시파크골프장","경기",18,"경기도 이천시 안흥동 33번지",0,37.27131,127.46367],["c67","일동파크골프장","경기",18,"경기도 포천시 일동면 새낭로267",0,37.99991,127.3291],["c68","장암파크골프장","경기",18,"경기도 의정부시 장암동 299-11",0,37.70697,127.06172],["c69","장호원파크골프장","경기",18,"경기도 이천시 장호원읍 오남리 304-5(청미천 둔치)",0,37.10182,127.6326],["c70","구리시파크골프장","경기",9,"경기 구리시 검배로 200",0,37.59342,127.15665],["c71","군포시파크골프장","경기",9,"경기도 군포시 수변공원내",0,37.36152,126.93534],["c72","동두천파크골프장","경기",9,"경기도 동두천시 동두천로27 송내주공5단지",0,37.88412,127.05344],["c73","미사리파크골프장","경기",9,"경기도 하남시 미사동608 하남나무고아원",0,37.58211,127.19615],["c74","별내동파크골프장","경기",9,"경기도 남양주시 별내3로 244",0,37.67173,127.11424],["c75","서종파크골프장","경기",9,"경기도 양평군 서종면 문호리922-4 서종문화체육공원 내",0,37.59285,127.34874],["c76","성남시파크골프장","경기",9,"경기 성남시 분당구 수내동 47",0,0,0],["c77","수원시파크골프장","경기",9,"경기도 수원시 권선구 서수원로577번길 171(서수원칠보체육관)",0,37.2763,126.94832],["c78","시흥시청파크골프장","경기",9,"경기 시흥시 장현동 702-1",0,0,0],["c79","시흥파크골프장","경기",9,"경기 시흥시 마산로 43",0,37.37582,126.85647],["c80","아양근린공원파크골프장","경기",9,"경기도 안성시 옥산동 568-1",0,0,0],["c81","양지파인리조트파크골프장","경기",9,"경기도 용인시 처인구 양지면 남평로112 양지파인리조트",0,37.21264,127.29521],["c82","양촌파크골프장","경기",9,"경기도 김포시 양촌읍 학운리 3084-4",0,37.60965,126.62482],["c83","운정호수공원파크골프장","경기",9,"경기도 파주시 소리천로91",0,37.72022,126.76381],["c84","장애인파크골프장","경기",9,"경기도 남양주시 진건읍 송능2리(광해군묘)",0,37.65454,127.17775],["c85","정발파크골프장","경기",9,"경기도 고양시 일산동구 마두동819 정발산배수지",0,37.66242,126.77986],["c86","죽전파크골프장","경기",9,"경기도 용인시 수지구 죽전동555-4 죽전체육공원(하수처리장)",0,37.33018,127.11347],["c87","중산파크골프장","경기",9,"경기도 고양시 일산동구 중산로217 중산공원",0,37.69138,126.77998],["c88","청심빌리지파크골프장","경기",9,"경기도 가평군 설악면 송산리711 청심빌리지",0,37.68859,127.51374],["c89","파주금강산랜드파크골프장","경기",9,"경기도 파주시 월롱면 위전리89",0,37.79132,126.79994],["c90","평택파크골프장","경기",9,"경기도 평택시 비전동 1005-1",0,37.00089,127.10078],["c91","포곡파크골프장","경기",9,"경기도 용인시 처인구 포곡읍 경안천자전거길 1388",0,0,0],["c92","대산파크골프장","경남",90,"경상남도 창원시 의창구 대산면 북부리 195-3",1,35.35258,128.72069],["c93","칠서강나루파크골프장","경남",45,"경상남도 함안군 칠서면 이룡리 998",1,35.39245,128.50889],["c94","술뫼파크골프장","경남",72,"경상남도 김해시 한림면 시산리 495-2",0,35.33845,128.77601],["c95","밀양파크골프장","경남",45,"경상남도 밀양시 삼문동 631번지",0,35.48266,128.74255],["c96","가산수변공원 파크골프장","경남",36,"경상남도 양산시 동면 가산리807",0,35.29636,129.01863],["c97","거창군 파크골프장","경남",36,"경상남도 거창군 거창읍 심소정길 39-36",0,35.69364,127.92844],["c98","군북파크골프장","경남",36,"경상남도 함안군 군북면 함안산단7길70",0,35.29622,128.31976],["c99","송백지구 파크골프장","경남",36,"경상남도 진주시 금산면 송백리 663",0,35.20647,128.1312],["c100","와룡파크골프장","경남",36,"경상남도 진주시 금산면 장사리 1769",0,35.23359,128.13659],["c101","창녕낙동강파크골프장","경남",36,"경상남도 창녕군 남지읍 남지리 39",0,35.39949,128.49233],["c102","하동군파크골프장","경남",36,"경상남도 하동군 진교면 구 고속도로 934",0,35.01836,127.91372],["c103","합천군파크골프장","경남",36,"경상남도 합천군 합천읍 합천리 20-2",0,35.57212,128.1699],["c104","황산공원 파크골프장","경남",36,"경상남도 양산시 물금읍 증산리967-1",0,35.29638,128.99994],["c105","카멜리아파크골프장","경남",28,"경상남도 통영시 광도면 안정로 754",0,34.9433,128.41576],["c106","거제파크골프장","경남",27,"경상남도 거제시 거제면 스포츠파크 내",0,0,0],["c107","모충파크골프장","경남",27,"경상남도 사천시 송포동 산165-1",0,34.96701,128.04752],["c108","가곡파크골프장","경남",18,"경상남도 밀양시 가곡동 743-2",0,35.47361,128.7801],["c109","각북파크골프장","경남",18,"경상북도 청도군 각북면 낙산1길 산들팬션앞",0,0,0],["c110","고전파크골프장","경남",18,"경상남도 하동군 고전면 전도리 882-3",0,34.99727,127.78455],["c111","교암파크골프장","경남",18,"경상남도 의령군 용덕면 교암리 62-1",0,35.32413,128.29818],["c112","남해스포츠 파크골프장","경남",18,"경상남도 남해군 서면 스포츠파크길 15 남해스포츠파크 내",0,34.80596,127.83777],["c113","단성(묵곡) 파크골프장","경남",18,"경상남도 산청군 단성면 성철로 93번길(겁외사 옆)",0,35.28125,127.9661],["c114","도천파크골프장","경남",18,"경상남도 창녕군 도천면 도천리 770",0,35.42359,128.51353],["c115","동부5개면파크골프장","경남",18,"경상남도 진주시 사봉면 사군로 583",0,35.20379,128.3114],["c116","동부권파크골프장","경남",18,"경상남도 적중면 상부리242",0,35.54248,128.27936],["c117","마전비치파크골프장","경남",18,"경상남도 창원시 마산합포구 구산면 해양관광로 722-69",0,35.0961,128.55278],["c118","마전비치파크골프장","경남",18,"경상남도 창원시 마산합포구 구산면 해양관광로 722-69",0,35.0961,128.55278],["c119","부림파크골프장","경남",18,"경상남도 의령군 부림면 감암리 1256",0,35.47198,128.3212],["c120","북면 장애인 파크골프장","경남",18,"경상남도 창원시 의창구 북면 외산리 42-2",0,35.37552,128.61362],["c121","북부권파크골프장","경남",18,"경상남도 합천군 야로면 월광리388-1",0,35.73426,128.1544],["c122","삼장파크골프장","경남",18,"경상남도 산청군 삼장면 대하리 338-6",0,35.29417,127.83516],["c123","상평지구 파크골프장","경남",18,"경상남도 진주시 상평동 1067-200",0,35.17254,128.12736],["c124","소사파크골프장","경남",18,"경상남도 창원시 진해구 소사동 55-35",0,35.13128,128.78004],["c125","시천(덕산)파크골프장","경남",18,"경상남도 산청군 시천면 사리 900-48",0,35.29712,127.8493],["c126","신안파크골프장","경남",18,"경상남도 산청군 신안면 중촌갈전로 228-35",0,35.32212,127.97546],["c127","용원동 파크골프장","경남",18,"경상남도 창원시 용원동 1347-7",0,35.09136,128.81668],["c128","용주파크골프장","경남",18,"경상남도 합천군 용주면 성산리 1085-1",0,35.56354,128.14302],["c129","웅상파크골프장","경남",18,"경상남도 양산시 웅상읍 소주동 소남교 둔치",0,0,0],["c130","유어파크골프장","경남",18,"경상남도 창녕군 유어면 미구리 588",0,35.50765,128.40076],["c131","율곡파크골프장","경남",18,"경상남도 합천군 율곡면 영전리786-1",0,35.57376,128.21002],["c132","자혜파크골프장","경남",18,"경상남도 사천시 서포면 자혜리 356-2",0,35.00403,128.01557],["c133","장천파크골프장","경남",18,"경상남도 창원시 진해구 진해대로1099번길 149 생태숲가는길중간지점",0,35.13311,128.72287],["c134","정암파크골프장","경남",18,"경상남도 의령군 의령읍 정암리 14",0,35.32204,128.30332],["c135","조만강 장애인 파크골프장","경남",18,"경상남도 김해시 장유면 칠산로 127-25",0,0,0],["c136","조만강파크골프장","경남",18,"경상남도 김해시 장유면 칠산로 127-25",0,0,0],["c137","창선파크골프장","경남",18,"경상남도 남해군 창선면 동부대로 2308 (상죽리 10-9)",0,34.8622,128.01604],["c138","청량산파크골프장","경남",18,"경상남도 창원시 마산합포구 가포로 374-172",0,35.16133,128.56813],["c139","평거지구 파크골프장","경남",18,"경상남도 진주시 평거동",0,35.17503,128.06188],["c140","함안샛담파크골프장","경남",18,"경상남도 함안군 함안면 샛담길 35-15",0,35.2151,128.43726],["c141","함안파크골프장","경남",18,"경상남도 함안군 법수면 법정로 200-39",0,35.33256,128.36947],["c142","함양파크골프장","경남",18,"경상남도 함양군 함양읍 하림강변길 131 하림공원 내",0,35.51111,127.74004],["c143","호계리 파크골프장","경남",18,"경상남도 창원시 마산회원구 내서읍 호계 본동로 59-1",0,35.26457,128.51946],["c144","횡천파크골프장","경남",18,"경상남도 하동군 횡천면 횡천리 639-3",0,35.11116,127.81092],["c145","횡천파크골프장","경남",18,"경상남도 하동군 횡천면 횡천리 639-3",0,35.11568,127.8136],["c146","이방파크골프장","경남",15,"경상남도 창녕군 이방면 장천리 950",0,35.60167,128.3564],["c147","죽봉(정촌)파크골프장","경남",13,"경상남도 진주시 정촌면 화개리 553-8",0,35.13826,128.11719],["c148","대곡 파크골프장","경남",12,"경상남도 대곡면 광석리 330",0,35.26354,128.16692],["c149","가조파크골프장","경남",9,"경상남도 거창군 가조면 일부리 1121-1",0,35.71662,128.02614],["c150","가포체육공원 파크골프장","경남",9,"경상남도 창원시 마산합포구 가포신항남로 37",0,35.1633,128.57807],["c151","강변파크골프장","경남",9,"경상남도 거창군 거창읍 대평리 강변",0,35.6841,127.90748],["c152","거창파크골프장(제4구장)","경남",9,"경상남도 거창군 거창읍 심소정길 강변",0,0,0],["c153","궁류파크골프장","경남",9,"경상남도 의령군 궁류면 청정로 1209-32",0,35.43873,128.24339],["c154","금서파크골프장","경남",9,"경상남도 산청군 금서면 동의보감로 645",0,35.45626,127.80836],["c155","낙서파크골프장","경남",9,"경상남도 의령군 낙서면 낙서로 509-5",0,35.48384,128.37736],["c156","내동유수파크골프장","경남",9,"경상남도 진주시 내동 유수 935-11",0,0,0],["c157","대원레포츠공원 파크골프장","경남",9,"경상남도 창원시 의창구 두대로 46 (대상공원내)",0,0,0],["c158","대의파크골프장","경남",9,"경상남도 의령군 대의면 마쌍리 733-7",0,35.37126,128.10158],["c159","무안파크골프장","경남",9,"경상남도 밀양시 무안면 신법리 262-2",0,35.47842,128.65732],["c160","백전파크골프장","경남",9,"경상남도 함양군 백전면 평정리 343",0,35.54952,127.63746],["c161","봉산파크골프장","경남",9,"경상남도 합천군 봉산면 서부로4344-11",0,35.62771,128.04435],["c162","산외파크골프장","경남",9,"경상남도 밀양시 산외면 다죽리 1199-78",0,35.49121,128.80929],["c163","산청(모고)파크골프장","경남",9,"경상남도 산청군 산청읍 모고리",0,35.4372,127.8968],["c164","삼량진파크골프장","경남",9,"경상남도 밀양시 삼량진읍 송지리 456-6",0,0,0],["c165","삼신교통부지 파크골프장","경남",9,"경상남도 양산시 삼신교통부지",0,35.33505,129.03734],["c166","생비량파크골프장","경남",9,"경상남도 산청군 생비량면 가계리 939-2 생활체육공원내",0,35.36424,128.06432],["c167","송정파크골프장","경남",9,"경상남도 산청군 생초면 어서리",0,35.4951,127.8332],["c168","수동파크골프장","경남",9,"경상남도 함양군 수동면 화신리 1181-41",0,0,0],["c169","신등파크골프장","경남",9,"경상남도 산청군 신등면 단계리 859",0,35.38411,128.00428],["c170","쌍백파크골프장","경남",9,"경상남도 합천군 쌍백면 중앙로63",0,35.44163,128.14548],["c171","안의파크골프장","경남",9,"경상남도 함양군 안의면 봉산리 750",0,35.63379,127.81978],["c172","오부파크골프장","경남",9,"경상남도 산청군 오부면 오잔리",0,35.45871,127.86195],["c173","우주항공파크골프장","경남",9,"경상남도 사천시 정동면 예수리 420",0,35.06925,128.08567],["c174","원동 가야진사 파크골프장","경남",9,"경상남도 양산시 원동면 용당들길 43-62",0,35.36753,128.90236],["c175","유림파크골프장","경남",9,"경상남도 함양군 유림면 화촌장항호 17-1",0,0,0],["c176","의령파크골프장","경남",9,"경상남도 의령군 의령읍 정암리 193-3",0,35.32211,128.29389],["c177","정곡파크골프장","경남",9,"경상남도 의령군 정곡면 법정로 851-8",0,35.37683,128.33205],["c178","정촌파크골프장","경남",9,"경상남도 진주시 정촌면",0,35.12398,128.11082],["c179","지정파크골프장","경남",9,"경상남도 의령군 지정면 봉곡리 515",0,35.37997,128.39365],["c180","진주종합경기장파크골프장","경남",9,"경상남도 진주시 동진로 415 진주종합경기장내",0,35.18289,128.13582],["c181","차황파크골프장","경남",9,"경상남도 산청군 차황면 친환경로 3581",0,35.46356,127.92784],["c182","초전지구 파크골프장","경남",9,"경상남도 진주시 초전동 1583-1",0,35.20559,128.12751],["c183","칠곡파크골프장","경남",9,"경상남도 의령군 칠곡면 칠곡로 40-7",0,35.33946,128.19375],["c184","칠암파크골프장","경남",9,"경상남도 진주시 칠암동 남강둔치",0,35.18291,128.09339],["c185","풍호공원 파크골프장","경남",9,"경상남도 창원시 진해구 풍호동 26-1",0,35.13372,128.71554],["c186","하남파크골프장","경남",9,"경상남도 밀양시 하남읍 수산리 418-5",0,35.36885,128.71941],["c187","하대지구 파크골프장","경남",9,"경상남도 진주시 하대동",0,35.19136,128.11726],["c188","휴천파크골프장","경남",9,"경상남도 함양군 휴천면 휴천로 460-1",0,35.47847,127.74602],["c189","광석골파크골프장","경남",6,"경상남도 창원시 진해구 장천동 765번지",0,35.12983,128.71105],["c190","지수면 파크골프장","경남",6,"경상남도 진주시 지수면",0,35.23353,128.27205],["c191","오수파크골프장","경북",36,"경상북도 영천시 오수5길 75",1,35.95528,128.91947],["c192","구미파크골프장","경북",54,"경상북도 구미시 낙동제방길 200 낙동강체육공원 내",0,36.13113,128.368],["c193","서의성파크골프장","경북",54,"경상북도 의성군 안계면 소보안계로 1907",0,36.37007,128.43165],["c194","문경파크골프장","경북",45,"경상북도 문경시 창리강길45",0,36.58652,128.18679],["c195","솔숲파크골프장","경북",45,"경상북도 영천시 고경면 용담로 1379-56",0,35.92128,129.11653],["c196","강남파크골프장","경북",36,"경상북도 안동시 정상동 779",0,36.55241,128.74809],["c197","고아파크골프장","경북",36,"경상북도 구미시 고아읍 예강리 695-1",0,36.20302,128.35718],["c198","곡강천파크골프장","경북",36,"경상북도 포항시 남구 효곡동",0,36.01026,129.32926],["c199","남울진파크골프장","경북",36,"경상북도 울진군 평해읍 월송리 11-2",0,36.73061,129.46904],["c200","대가야파크골프장","경북",36,"경상북도 고령군 대가야읍 장기리 320-1",0,35.72068,128.27692],["c201","도개파크골프장","경북",36,"경상북도 구미시 도개면 궁기리 829-1",0,36.29571,128.33091],["c202","동락파크골프장","경북",36,"경상북도 구미시 진평동 880",0,36.09871,128.41633],["c203","병곡파크골프장","경북",36,"경상북도 영덕군 병곡면 송천리 434-1",0,36.55376,129.41711],["c204","산동파크골프장","경북",36,"경상북도 청도군 금천면 동곡1길 97 새들보옆",0,35.68569,128.89791],["c205","상주파크골프장","경북",36,"경상북도 상주시 병성천2길44",0,36.42298,128.1918],["c206","석적파크골프장","경북",36,"경상북도 칠곡군 석적읍 남율리 403",0,36.06357,128.4017],["c207","선산파크골프장","경북",36,"경상북도 구미시 선산읍 원리1057-26",0,36.22251,128.34914],["c208","성주참외파크골프장","경북",36,"경상북도 성주군 선남면 소학리 4-1",0,35.89284,128.39465],["c209","영주파크골프장(1구장)","경북",36,"경상북도 영주시 가흥동 1382 영주교 밑",0,36.82133,128.61408],["c210","영천조교파크골프장","경북",36,"경상북도 영천시 조교동 51-1",0,35.96833,128.96706],["c211","예천파크골프장","경북",36,"경상북도 예천군 예천읍 왕신길 84-9",0,36.64256,128.44643],["c212","왕피천파크골프장","경북",36,"경상북도 울진군 근남면 수산리 364-3",0,36.96715,129.39924],["c213","울진파크골프장","경북",36,"경상북도 울진군 근남면 수산리 369-1번지",0,36.9665,129.39635],["c214","의성군파크골프장","경북",36,"경상북도 의성군 비안면 동부리 162-1",0,36.33436,128.49916],["c215","피닉스산내파크골프장","경북",36,"경상북도 경주시 산내면 문복로 1280-8",0,35.74013,129.06223],["c216","형산파크골프장","경북",36,"경상북도 포항시 남구 해도동 119-1 형산둔치 형산강변체육공원 내",0,36.01692,129.37374],["c217","계평파크골프장","경북",27,"경상북도 안동시 계평리 717",0,36.55058,128.66291],["c218","김천파크골프장","경북",27,"경상북도 김천시 지좌동157-1",0,36.12689,128.13517],["c219","다산파크골프장","경북",27,"경상북도 고령군 다산면 사문나루1길 30",0,35.8205,128.46754],["c220","물빛파크골프장","경북",27,"경상북도 경산시 하양읍 대조리921-51",0,35.89229,128.79202],["c221","영양군 파크골프장","경북",27,"경상북도 영양군 영양읍 삼지리 200 삼지수변공원 내",0,36.66313,129.12977],["c222","오케이그린파크골프장","경북",27,"경상북도 경주시 산내면 내일리 165",0,35.77136,129.08551],["c223","일월파크골프장","경북",27,"경상북도 경산시 화랑로8길 34",0,35.82024,128.77104],["c224","청도파크골프장","경북",27,"경상북도 청도군 청도읍 사기점길 24",0,35.61154,128.77033],["c225","해뜨고달뜨고파크골프장","경북",27,"경상북도 칠곡군 지천면 용산로 170-72",0,35.89091,128.50337],["c226","경산파크골프장","경북",18,"경상북도 경산시 강변동로 369",0,35.82304,128.73091],["c227","경주쉐르빌파크골프장","경북",18,"경상북도 경주시 천북면 새터흥림길 51",0,35.91575,129.29218],["c228","경주파크골프장","경북",18,"경상북도 경주시 석장동1169-1",0,35.85236,129.19867],["c229","금소파크골프장","경북",18,"경상북도 안동시 임하면 금소리 생태공원",0,36.5059,128.855],["c230","금천파크골프장","경북",18,"경상북도 청도군 금천면 동곡리 새들보옆",0,35.70061,128.88424],["c231","금호숲파크골프장","경북",18,"경상북도 영천시 어은길 23",0,35.92079,128.88538],["c232","기산파크골프장","경북",18,"경상북도 칠곡군 기산면 죽전리621-1",0,35.98735,128.39032],["c233","다인문암파크골프장","경북",18,"경상북도 의성군 다인면 문암길 117-48",0,0,0],["c234","달맞이파크골프장","경북",18,"경상북도 청도군 대전철엽신길 69",0,0,0],["c235","매전파크골프장","경북",18,"경상북도 청도군 매전면 온장길 123 장연생태공원",0,35.63924,128.85089],["c236","무릉도원파크골프장","경북",18,"경상북도 성주군 선남면 선노로 188-17",0,35.89444,128.38378],["c237","미명명","경북",18,"경상북도 울릉군 북면 현포1길 38",0,37.52418,130.82144],["c238","봉화파크골프장","경북",18,"경상북도 봉화군 봉화읍 내성리 내성천 둔치",0,0,0],["c239","북삼파크골프장","경북",18,"경상북도 칠곡군 북삼읍 어로리 743=1",0,36.04061,128.32928],["c240","비안파크골프장","경북",18,"경상북도 의성군 비안면 이두리 이두교",0,36.33677,128.4979],["c241","산남파크골프장","경북",18,"경상북도 청송군 안덕면 청송로 1845",0,36.28793,128.94692],["c242","선남면파크골프장","경북",18,"경상북도 성주군 선남면 관화리 714 체육공원 내",0,35.90185,128.3474],["c243","수륜면파크골프장","경북",18,"경상북도 성주군 수륜면 신정리657-1",0,35.84869,128.19668],["c244","알천파크골프장","경북",18,"경상북도 경주시 구황동 883-1",0,35.84152,129.23829],["c245","양포파크구미교육원","경북",18,"경상북도 구미시 거양길 280(양호동 607-2)",0,36.13092,128.38817],["c246","어울림파크골프장","경북",18,"경상북도 구미시 신평동 구미시산업로193-105",0,36.12091,128.35927],["c247","영덕파크골프장","경북",18,"경상북도 영덕군 천전길364-5",0,36.41503,129.36527],["c248","영주파크골프장(2구장)","경북",18,"경상북도 영주시 가흥동 46 가흥제1교 밑",0,36.81653,128.61548],["c249","옥동파크골프장","경북",18,"경상북도 안동시 옥동 1381-15",0,36.55807,128.68278],["c250","옥성파크골프장","경북",18,"경상북도 구미시 옥성면 옥관리 30-16",0,36.32255,128.27852],["c251","왜관파크골프장","경북",18,"경상북도 칠곡군 왜관읍 왜관리 1282",0,35.98192,128.40393],["c252","울릉파크골프장","경북",18,"경상북도 울릉군울릉읍 중령길 129-128",0,37.46518,130.86898],["c253","월항면파크골프장","경북",18,"경상북도 성주군 월항면 보암리 890-2",0,35.96319,128.28358],["c254","지곡파크골프장","경북",18,"경상북도 포항시 남구 효곡동",0,36.01026,129.32926],["c255","청송파크골프장","경북",18,"경상북도 청송군 청송읍 송생리 784-1",0,36.38602,129.08613],["c256","풍기파크골프장","경북",18,"경상북도 영주시 풍기읍 창락리 303-1 남원천변",0,36.88287,128.47639],["c257","하구산농원파크골프장","경북",18,"경상북도 성주군 선남면 관용로 695-8",0,35.93213,128.38609],["c258","하양파크골프장","경북",18,"경상북도 경산시 하양읍 동서리172-4",0,35.91041,128.83454],["c259","해평파크골프장","경북",18,"경상북도 구미시 해평면 낙산리1095-34",0,36.24189,128.34552],["c260","형산장애인전용파크골프장","경북",18,"경상북도 포항시 남구 형산강북로 371",0,36.01184,129.37096],["c261","가산파크골프장","경북",9,"경상북도 칠곡군 가산면 송학리 268",0,36.1032,128.51893],["c262","가천면파크골프장","경북",9,"경상북도 성주군 가천면 금봉리812-11",0,35.88451,128.15106],["c263","건천파크골프장","경북",9,"경상북도 경주시 건천읍 천포리 1112번지",0,35.84165,129.0927],["c264","금성파크골프장","경북",9,"경상북도 의성군 금성면 탑운길 99",0,36.26133,128.68645],["c265","기성파크골프장","경북",9,"경상북도 울진군 기성면 척산리 8-4",0,36.79494,129.45647],["c266","남경주파크골프장","경북",9,"경상북도 경주시 외동읍 외남로 1773-129",0,35.71992,129.33791],["c267","남대천파크골프장","경북",9,"경상북도 울진군 평해읍 평해리 538-4",0,36.72283,129.44496],["c268","단북파크골프장","경북",9,"경상북도 의성군 단북면 단북다인로 168",0,36.3875,128.40476],["c269","대정파크골프장","경북",9,"경상북도 문경시 농암면 청화로 1128-6",0,36.59386,128.00458],["c270","덕산파크골프장","경북",9,"경상북도 칠곡군 약목면 덕산리 348-7",0,36.03352,128.39538],["c271","벽진면파크골프장","경북",9,"경상북도 성주군 벽진면 체육공원",0,35.94852,128.21646],["c272","별고을파크골프장","경북",9,"경상북도 성주군 대가면 참별로 2530-1",0,35.9132,128.2552],["c273","북경주파크골프장","경북",9,"경상북도 경주시 안강읍 갑산리 931외",0,35.97134,129.23513],["c274","사곡파크골프장","경북",9,"경상북도 의성군 사곡면 의성사곡로 995-9",0,36.31743,128.76262],["c275","성주읍파크골프장","경북",9,"경상북도 성주군 성주읍 경산리 경산교 일대 (성밖숲 건너편)",0,0,0],["c276","성주피닉스파크골프장","경북",9,"경상북도 성주군 성주읍 금산리 27-19",0,35.94941,128.28481],["c277","성주호파크골프장","경북",9,"경상북도 성주군 금수강산면 후평리 873",0,35.92756,128.14663],["c278","영해파크골프장","경북",9,"경상북도 영덕군 영해면 영덕로1582 영해생활체육공원 내",0,36.52378,129.40733],["c279","옥빛파크골프장","경북",9,"경상북도 경산시 백천서로8",0,35.80822,128.73587],["c280","용상파크골프장","경북",9,"경상북도 안동시 용상동 구 안동병원앞",0,0,0],["c281","용암면파크골프장","경북",9,"경상북도 성주군 용암면 상언리 907-1",0,35.83658,128.33751],["c282","점곡사촌문화골프장","경북",9,"경상북도 의성군 점곡면 점곡길 53",0,36.42536,128.76539],["c283","철우파크골프장","경북",9,"경상북도 안동시 운흥동 구 안동역내",0,0,0],["c284","청솔파크골프장","경북",9,"경상북도 문경시 가은읍 성저리 231",0,36.61528,128.03984],["c285","초전면파크골프장","경북",9,"경상북도 성주군 초전면 문덕리 775-2",0,35.96141,128.24839],["c286","패밀리파크골프장","경북",9,"경상북도 예천군 호명읍 산합리 84-3번지",0,36.57124,128.49069],["c287","황장산파크골프장","경북",9,"경상북도 문경시 동로면 벌개장터길 20-1",0,0,0],["c288","광산구 서봉파크골프장","광주",36,"광주광역시 광산구 서봉동 205-6",0,35.15537,126.75268],["c289","승촌파크골프장","광주",36,"광주광역시 남구 승촌동 588-47번지 일원(승촌공원 내)",0,35.06737,126.75852],["c290","대상파크골프장","광주",18,"광주광역시 북구 월출동 968",0,35.24144,126.86882],["c291","북구파크골프장","광주",18,"광주광역시 북구 연제동 730번지(북구종합운동장내)",0,35.20025,126.856],["c292","덕흥파크골프장","광주",9,"광주광역시 서구 덕흥동 157",0,35.16628,126.83696],["c293","무등산파크골프장","광주",9,"광주광역시 동구 남문로 418-13",0,35.08047,126.95259],["c294","염주파크골프장","광주",9,"광주광역시 서구 금화로 278",0,35.13534,126.87885],["c295","임곡파크골프장","광주",9,"광주광역시 광산구 내기길 42",0,0,0],["c296","첨단체육공원 파크골프장","광주",9,"광주광역시 광산구 쌍암동 695-3 첨단생활체육공원 내",0,35.21297,126.85225],["c297","패밀리파크골프장","광주",9,"광주광역시 북구 우치로 649",0,35.22153,126.90197],["c298","효령파크골프장","광주",9,"광주광역시 북구 하서로 950",0,35.198,126.87651],["c299","효령파크골프장","광주",9,"광주광역시 북구 하서로 950",0,35.2407,126.91234],["c300","강변파크골프장","대구",45,"대구광역시 북구 서변동 1506 강변축구장 옆",0,35.90794,128.58787],["c301","군위파크골프장","대구",36,"대구광역시 군위군 군위읍 내량길 28-60",0,36.24989,128.55763],["c302","논공 위천파크골프장","대구",36,"대구광역시 달성군 논공읍 위천리 646",0,35.75127,128.39464],["c303","다사파크골프장","대구",36,"대구광역시 달성군 다사읍 매곡리 354-1 금호강변 세천교 밑",0,35.86691,128.46602],["c304","동구 봉무동 파크골프장","대구",36,"대구광역시 동구 봉무동 1097-5 빗물펌프장(금호강변) 인근",0,35.92713,128.63251],["c305","북구 금호파크골프장","대구",36,"대구광역시 북구 금호동 393-2",0,35.89275,128.52038],["c306","달서 강창파크골프장","대구",27,"대구광역시 달서구 파호동 401-2",0,35.84601,128.47322],["c307","북구 검단파크골프장","대구",27,"대구광역시 북구 검단동 276",0,35.91382,128.62097],["c308","불로파크골프장","대구",27,"대구광역시 동구 불로동 866-2",0,35.90405,128.63388],["c309","수성파크골프장","대구",27,"대구광역시 수성구 고모동 6-2",0,35.86287,128.66911],["c310","수성팔현파크골프장","대구",27,"대구광역시 수성구 고모동 20-3 수성패미리파크",0,35.87004,128.67431],["c311","옥포파크골프장","대구",27,"대구광역시 달성군 옥포읍 간경리 966-1",0,35.80803,128.46978],["c312","하빈파크골프장","대구",27,"대구광역시 달성군 하빈면 봉촌리 1200-3",0,35.86232,128.38802],["c313","가창파크골프장","대구",18,"대구광역시 달성군 가창면 옥분리 788-1",0,35.74941,128.65349],["c314","강창파크골프장","대구",18,"대구광역시 달성군 다사읍 매곡리 91",0,35.8575,128.47158],["c315","고로파크골프장","대구",18,"대구광역시 군위군 삼국유사면 석산리 560",0,36.17407,128.85336],["c316","구지1호근린공원 파크골프장","대구",18,"대구광역시 달성군 구지면 내리 840 산업단지1호근린공원",0,35.64136,128.41873],["c317","구지평촌파크골프장","대구",18,"대구광역시 달성군 구지면 평촌리 1-10",0,35.64516,128.45729],["c318","달성보파크골프장","대구",18,"대구광역시 달성군 논공읍 남리 6-5 (달성보 하류)",0,35.73427,128.42313],["c319","무태파크골프장","대구",18,"대구광역시 북구 서변동 산격대교 밑",0,0,0],["c320","부계파크골프장","대구",18,"대구광역시 군위군 부계면 춘산리 976-18",0,36.07891,128.65729],["c321","비산파크골프장A-E","대구",18,"대구광역시 서구 비산동 2127(매천대교 밑)",0,35.89388,128.5461],["c322","비산파크골프장C-D","대구",18,"대구광역시 서구 비산동 2127(매천대교 밑)",0,35.89388,128.5461],["c323","서재파크골프장","대구",18,"대구광역시 달성군 다사읍 다사로 822(방천리 환경자원사업소)",0,35.87852,128.50932],["c324","소보파크골프장","대구",18,"대구광역시 군위군 봉황리",0,36.2647,128.4963],["c325","수림지파크골프장","대구",18,"대구광역시 달서구 대천동699",0,35.81763,128.50157],["c326","원오교파크골프장","대구",18,"대구광역시 달성군 현풍면 원교리 889-2 원오교",0,35.69208,128.41868],["c327","위천수변공원파크골프장","대구",18,"대구광역시 군위군 효령면 간동유원지길 8",0,36.1758,128.58647],["c328","유가한정파크골프장","대구",18,"대구광역시 달성군 유가읍 한정리 596-1 (차천변)",0,35.64318,128.45967],["c329","진천파크골프장","대구",18,"대구광역시 달성군 화원읍 구라리 1400",0,35.81743,128.5],["c330","화원 진천파크골프장","대구",18,"대구광역시 화원읍 구라리 1400번지 일원",0,35.81743,128.5],["c331","테크노폴리스파크골프장","대구",13,"대구광역시 달성군 유가읍 봉리624",0,35.69051,128.45949],["c332","과학관공원 파크골프장","대구",9,"대구광역시 달성군 유가읍 상리 916-1",0,35.6758,128.45151],["c333","남구파크골프장","대구",9,"대구광역시 남구 봉덕동 산128-1",0,35.83115,128.59689],["c334","동구도평파크골프장","대구",9,"대구광역시 동구 도동",0,35.92533,128.66264],["c335","성서5차산업단지파크골프장","대구",9,"대구광역시 달성군 다사읍 세천리 1691",0,35.87062,128.47324],["c336","우보파크골프장","대구",9,"대구광역시 군위군 미성리",0,36.1728,128.6687],["c337","의흥파크골프장","대구",9,"대구광역시 군위군 의흥면 수서리",0,36.1832,128.6948],["c338","효령파크골프장","대구",9,"대구광역시 군위군 효령면 장기리 116",0,36.14013,128.59285],["c339","효령파크골프장","대구",9,"대구광역시 군위군 효령면 장기리 116",0,36.14013,128.59285],["c340","유성구 갑천파크골프장","대전",36,"대전광역시 유성구 탑립동 211-2",0,36.41623,127.41118],["c341","유등파크골프장","대전",27,"대전광역시 서구 만년동 424",0,36.36823,127.383],["c342","을미기파크골프장","대전",18,"대전광역시 대덕구 대덕대로1448번길 120 을미기공원 내",0,36.44273,127.41132],["c343","태평-버드내파크골프장","대전",18,"대전광역시 중구 태평동515-2(가장교-태평교)",0,36.32632,127.38964],["c344","대저생태공원파크골프장","부산",54,"부산광역시 강서구 대저1동 1-5 대저생태공원",0,35.21074,128.98894],["c345","화명파크골프장","부산",54,"부산광역시 북구 화명동 1718-14 화명생태공원",0,35.2336,129.00452],["c346","화명생태공원 파크골프장","부산",45,"부산 북구 화명동 1718-14",0,35.2336,129.00452],["c347","삼락다이나믹파크골프장","부산",36,"부산광역시 사상구 삼락동 29-42",0,35.18378,128.97919],["c348","삼락생태공원 파크골프장","부산",36,"부산광역시 사상구 삼락동 29-18번지",0,35.17737,128.9701],["c349","범밤파크골프장","부산",18,"부산광역시 강서구 범방동 1998",0,35.1536,128.88189],["c350","사암파크골프장","부산",18,"부산광역시 강서구 신호공단",0,35.21222,128.98045],["c351","삼락18파크골프장","부산",18,"부산광역시 사상구 삼락동 658-2",0,35.18378,128.97919],["c352","삼락9&9파크골프장","부산",18,"부산광역시 사상구 삼락동 658-1",0,35.18378,128.97919],["c353","해운대수목원 파크골프장","부산",18,"부산광역시 해운대구 석대동 266 (2026. 01 개장)",0,35.22201,129.1296],["c354","강변파크골프장","부산",9,"부산광역시 사하구 을숙도대로 466",0,35.08253,128.95407],["c355","남항체육공원 파크골프장","부산",9,"부산광역시 서구 암남동 123-6 (인조잔디)",0,35.08132,129.02547],["c356","반여파크골프장","부산",9,"부산광역시 해운대구 삼어로 94-141",0,35.21058,129.12036],["c357","스포원 파크골프장","부산",9,"부산광역시 금정구 체육공원로399번길 324",0,35.29183,129.10517],["c358","신호파크골프장","부산",9,"부산광역시 강서구 신호산단로 72번길 46",0,0,0],["c359","영도파크골프장","부산",9,"부산광역시 영도구 동삼동 175-2",0,35.08507,129.07792],["c360","오륜파크골프장","부산",9,"부산광역시 금정구 오륜동 657-2",0,35.24592,129.12094],["c361","태종대파크골프장","부산",9,"부산광역시 영도구 동삼동 산 14-21",0,35.06067,129.08006],["c362","기장파크골프장","부산",6,"부산광역시 기장군 정관읍 모전리677 물빛공원",0,35.34108,129.167],["c363","전포파크곺프장","부산",6,"부산광역시 부산진구 진남로 42",0,0,0],["c364","좌동파크골프장","부산",6,"부산광역시 해운대구 좌동 1391",0,35.18144,129.16908],["c365","좌천파크골프장","부산",6,"부산광역시 동구 증산서로 18 (구, 좌천초)",0,35.13614,129.04861],["c366","탄천 파크골프장","서울",27,"서울특별시 강남구 세곡동 1-3",0,37.46546,127.12156],["c367","안양천 파크골프장","서울",18,"서울특별시 양천구 목동411일대",0,37.53738,126.88768],["c368","안양천 파크골프장","서울",18,"서울특별시 구로구 고척동60-1번지 일대",0,37.50362,126.87111],["c369","안양천 파크골프장","서울",18,"서울특별시 영등포구 양화동4-1일대",0,37.54503,126.88576],["c370","양평누리 파크골프장","서울",18,"서울특별시 영등포구 양평동25-1일대",0,37.54078,126.88812],["c371","여의도한강공원","서울",18,"서울특별시 영등포구 여의도동 70-1",0,37.5191,126.94229],["c372","월드컵공원 파크골프장","서울",18,"서울특별시 마포구 상암동478-1번지 일대",0,37.57503,126.87426],["c373","한내천 파크골프장","서울",18,"서울특별시 금천구 가산동557-3",0,37.47237,126.87973],["c374","관악 파크골프장","서울",9,"서울 관악구 신림동 산108-10",0,37.46729,126.9179],["c375","다락원 파크골프장","서울",9,"서울특별시 도봉구 마들로 932",0,37.68491,127.05007],["c376","동작 파크골프장","서울",9,"서울 동작구 동작동 327",0,37.50289,126.97753],["c377","망원유수지 파크골프장","서울",9,"서울 마포구 망원동 450-3",0,37.55586,126.90087],["c378","서남물재생센터 파크골프장","서울",9,"서울특별시 강서구 양천로201",0,37.57877,126.83164],["c379","안양천 우안 파크골프장","서울",9,"서울특별시 구로구 신도림동271-64번지 일대",0,37.51481,126.87913],["c380","안양천 파크골프장","서울",9,"서울특별시 양천구 목동411 일대",0,37.53738,126.88768],["c381","잠실운동장 파크골프장","서울",9,"서울특별시 송파구 올림픽로25번지",0,37.5148,127.07363],["c382","잠실파크골프장","서울",9,"서울특별시 잠실동 306(잠실 유수지)",0,37.5031,127.07889],["c383","중랑구립파크골프장","서울",9,"서울특별시 중랑구 묵동 361-5 일대",0,37.60885,127.07201],["c384","중랑물재생센터 파크골프장","서울",9,"서울특별시 성동구 자동차시장3길 64",0,37.55659,127.05558],["c385","중랑천 파크골프장","서울",9,"서울특별시 광진구 중곡동455-9번지 일대",0,37.56422,127.07499],["c386","중랑천 파크골프장","서울",9,"서울특별시 노원구 월계동230-10",0,37.63736,127.05828],["c387","중랑천 파크골프장","서울",9,"서울특별시 동대문구 장안동204번지 일대",0,37.56389,127.07381],["c388","중랑천파크골프장","서울",9,"서울특별시 노원구 상계동 754-14",0,37.63783,127.0587],["c389","난지천공원 파크골프장연습장","서울",6,"서울 마포구 상암동 1538",0,37.57157,126.87281],["c390","녹천교 파크골프장","서울",6,"서울 도봉구 창동 796",0,37.64643,127.04326],["c391","살곶이공원 파크골프장","서울",2,"서울특별시 성동구 사근동 104",0,37.5539,127.04863],["c392","금강파크골프장","세종",36,"세종특별자치시 세종동 747-321",0,36.47409,127.2704],["c393","부강파크골프장","세종",16,"세종특별자치시 부강면 금호리 82 부강생활체육공원내",0,36.51253,127.36964],["c394","대평파크골프장","세종",9,"세종특별자치시 대평동 578-12",0,36.47074,127.27884],["c395","오가낭파크골프장","세종",9,"세종특별자치시 한누리대로651",0,36.52223,127.25875],["c396","조천파크골프장","세종",9,"세종특별자치시 조치원읍 새내22길(서창천교 옆)",0,0,0],["c397","중앙공원파크골프장","세종",9,"세종특별자치시 연기면 세종동 1204",0,0,0],["c398","한솔파크골프장","세종",9,"세종특별자치시 가람동 765",0,36.46905,127.24609],["c399","남구 태화강 파크골프장","울산",36,"울산광역시 남구 신정동 391",0,35.53487,129.31199],["c400","동천 파크골프장","울산",27,"울산광역시 중구 남외동 508-1",0,35.5686,129.34695],["c401","진장 파크골프장","울산",27,"울산광역시 북구 진장동 400",0,35.56914,129.36195],["c402","남구 대공원 파크골프장","울산",18,"울산광역시 남구 대공원로 94",0,35.53372,129.28841],["c403","쇠평파크골프장","울산",18,"울산광역시 동구 남목3동 산153",0,35.55259,129.42824],["c404","울주군 범서 파크골프장","울산",18,"울산광역시 울주군 범서읍 천상리 1041-77번지",0,35.56386,129.23936],["c405","울주군 청량 파크골프장","울산",18,"울산광역시 울주군 청량읍 덕하리 979-63",0,35.48435,129.30175],["c406","송도파크골프장","인천",18,"인천광역시 연수구 송도동 1번지 달빛공원 내",1,37.39529,126.65975],["c407","아시아드파크골프장","인천",36,"인천광역시 서구 봉수대로806",0,37.54762,126.66662],["c408","계양파크골프장","인천",18,"인천광역시 계양구 봉오대로 855",0,37.53231,126.7495],["c409","공촌유수지파크골프장","인천",18,"인천광역시 서구 첨단서로 130 공촌유수지체육시설",0,37.54321,126.61991],["c410","송도달빛공원파크골프장","인천",18,"인천광역시 연수구 컨벤시아대로 43",0,37.39802,126.65364],["c411","영종미단시티파크골프장","인천",18,"인천광역시 중구 운북동 1279",0,37.51818,126.53582],["c412","남동파크골프장","인천",9,"인천광역시 남동구 소래로 540",0,37.42632,126.73494],["c413","선학파크골프장","인천",9,"인천광역시 연수구 경원대로 526",0,37.4387,126.69527],["c414","승기천파크골프장","인천",9,"인천광역시 남동구 고잔동 744",0,37.39418,126.69669],["c415","영종파크골프장","인천",9,"인천광역시 중구 중산동 1878-2",0,37.48977,126.55435],["c416","화순파크골프장","전남",87,"전라남도 화순군 청풍면 풍암리 93-9번지 일원",0,34.92685,126.98352],["c417","담양제1파크골프장","전남",36,"전라남도 담양군 담양읍 양각샛길 207",0,0,0],["c418","삼호대불파크골프장","전남",36,"전라남도 영암군 삼호읍 종합공원길 11",0,34.75975,126.45636],["c419","한빛원자력파크골프장","전남",36,"전라남도 영광군 홍농읍 성산리 494",0,35.41915,126.43131],["c420","함평군파크골프장","전남",36,"전라남도 함평군 함평읍 곤재로 83",0,35.05698,126.51946],["c421","부주산국제파크골프장","전남",27,"전라남도 목포시 부주로 159",0,34.81323,126.43039],["c422","장흥 탐진강파크골프장","전남",27,"전라남도 장흥군 장흥읍 신기1길",0,34.67977,126.90265],["c423","곡성동악파크골프장","전남",18,"전라남도 곡성군 죽동리 체육공원내",0,35.2786,127.2757],["c424","광양시파크골프장","전남",18,"전라남도 광양시 강변동길 216",0,34.96381,127.59876],["c425","남악파크골프장","전남",18,"전라남도 무안군 심향읍 남악리 2597",0,0,0],["c426","담양제2파크골프장","전남",18,"전라남도 담양군 담양읍 양각리 348",0,35.31909,126.97863],["c427","묘량파크골프장","전남",18,"전라남도 영광군 묘량면 신천리",0,35.2365,126.5387],["c428","무안파크골프장","전남",18,"전라남도 무안군 무안읍 성동리 1086-3",0,34.99206,126.48974],["c429","보성파크골프장","전남",18,"전라남도 보성군 보성읍 봉산리",0,34.7335,127.0929],["c430","복내파크골프장","전남",18,"전라남도 보성군 복내리 536-16",0,34.89399,127.13343],["c431","불갑파크골프장","전남",18,"전라남도 영광군 불갑면 방마리",0,35.21689,126.52197],["c432","비금이세돌파크골프장","전남",18,"전라남도 신안군 비금면 지당리 1007-1",0,34.77371,125.94651],["c433","산이파크골프장","전남",18,"전라남도 해남군 산이면 초두길 10-14",0,34.65016,126.44911],["c434","시종마한파크골프장","전남",18,"전라남도 영암군 시종면 남해당로 65",0,34.8954,126.5827],["c435","영산포체육공원파크골프장","전남",18,"전라남도 나주시 삼영동 131-1",0,35.00665,126.70399],["c436","영암파크골프장","전남",18,"전라남도 영암군 영암읍 영운재로 272",0,0,0],["c437","운림삼별초파크골프장","전남",18,"전라남도 진도군 의신면 사천길 15-21",0,0,0],["c438","율촌장도공원파크골프장","전남",18,"전라남도 여수시 율촌면 여동리 390",0,34.89066,127.60092],["c439","팔금면파크골프장","전남",18,"전라남도 신안군 팔금면 읍리 502-1",0,34.78486,126.14469],["c440","해남파크골프장","전남",18,"전라남도 해남군 삼산면 봉학리 154-7",0,34.52575,126.552],["c441","해룡파크골프장","전남",18,"전라남도 순천시 해룡면 선월리 893-2",0,34.90225,127.57226],["c442","화순능주파크골프장","전남",18,"전라남도 화순군 능주면 관영리 148",0,34.99216,126.96406],["c443","장성군 A파크골프장","전남",14,"전라남도 장성군 황룡면 월평리 590-1",0,35.28823,126.7732],["c444","상사파크골프장","전남",13,"전라남도 순천시 상사면 응령리 678-7",0,34.93827,127.45361],["c445","강진군 배드리파크골프장","전남",9,"전라남도 강진군 강진읍 지전로 586",0,0,0],["c446","강진군 석교파크골프장","전남",9,"전라남도 강진군 군동면 석교리",0,34.6372,126.8122],["c447","고금파크골프장","전남",9,"전라남도 완도군 고금면 농산리 759-1",0,0,0],["c448","구례군파크골프장","전남",9,"전라남도 구례군 서시천로 106",0,35.21263,127.47009],["c449","남해파크골프장","전남",9,"전라남도 목포시 연산동 864",0,34.81886,126.38348],["c450","보성미니파크골프장","전남",9,"전라남도 보성군 보성읍 용문길 36-16",0,34.77434,127.0928],["c451","북항파크골프장","전남",9,"전라남도 목포시 북항 하수종말처리장",0,0,0],["c452","삼학도파크골프장","전남",9,"전라남도 목포시 산정동 삼하도",0,34.80917,126.38657],["c453","상동파크골프장","전남",9,"전라남도 목포시 상동 연동건널목 석현동 산거리",0,0,0],["c454","서면파크골프장","전남",9,"전라남도 순천시 서면 강청리 828",0,0,0],["c455","서해파크골프장","전남",9,"전라남도 목포시 연산동",0,34.81886,126.38348],["c456","송월동파크골프장","전남",9,"전라남도 나주시 성북동 100",0,35.03604,126.71976],["c457","실내체육관파크골프장","전남",9,"전라남도 목포시 상동 349-1",0,34.80808,126.41896],["c458","오곡파크골프장","전남",9,"전라남도 곡성군 오곡천변내",0,35.28202,127.29198],["c459","장성 청솔파크골프장","전남",9,"전라남도 장성군 남면 황토로 220",0,35.24538,126.79688],["c460","장성군 B파크골프장","전남",9,"전라남도 장성군 황룡면 신호리 53-1",0,35.28823,126.7732],["c461","장흥파크골프장","전남",9,"전라남도 장흥군 관산읍 옥당리 535-16",0,34.56607,126.93489],["c462","혁신도시파크골프장","전남",9,"전라남도 나주시 빛가람동 4-346",0,35.01999,126.78947],["c463","생강골파크골프장","전북",36,"전북특별자치도 완주군 봉동읍 낙평리 795",0,35.93118,127.15915],["c464","신태인파크골프장","전북",36,"전북특별자치도 정읍시 신태인읍 신용리 881",0,35.67792,126.88487],["c465","익산이리로파크골프장","전북",36,"전북특별자치도 익산시 오산면 목천리 655",0,35.91378,126.92274],["c466","이서파크골프장","전북",27,"전북특별자치도 완주군 이서면 용서리 777-2 지사울공원",0,35.82939,127.01996],["c467","임실파크골프장","전북",27,"전북특별자치도 임실군 오수면 오수리 3",0,35.54847,127.33224],["c468","고산파크골프장","전북",18,"전북특별자치도 완주군 고산면 읍내리 902 고산체육공원 내",0,35.97447,127.20265],["c469","고창파크골프장","전북",18,"전북특별자치도 고창군 고창읍 월암리 407-2 (고창스포츠타운내)",0,35.42945,126.72568],["c470","군산파크골프장","전북",18,"전북특별자치도 군산시 수송동로 58",0,35.96481,126.72018],["c471","그린파크골프장","전북",18,"전북특별자치도 남원시 주생면 중동리 1009-43",0,35.38427,127.34471],["c472","남원파크골프장","전북",18,"전북특별자치도 남원시 춘향골 체육공원내",0,0,0],["c473","논개골파크골프장","전북",18,"전북특별자치도 장수군 장계면 장무로 352-90",0,35.74193,127.59452],["c474","둔산파크골프장","전북",18,"전북특별자치도 완주군 봉동읍 둔산리 881",0,35.96245,127.12867],["c475","마전교파크골프장","전북",18,"전북특별자치도 전주시 완산구 서신동 738-7",0,35.83387,127.11504],["c476","부귀파크골프장","전북",18,"전북특별자치도 진안군 부귀면 귀상로 652-41",0,35.83782,127.39197],["c477","북부권어울림파크골프장","전북",18,"전북특별자치도 익산시 용안면 칠목리 152-2",0,36.08848,126.96875],["c478","비봉파크골프장","전북",18,"전북특별자치도 완주군 비봉면 소농리454 비봉면체육공원 내",0,35.99282,127.13988],["c479","비비정파크골프장","전북",18,"전북특별자치도 완주군 삼례읍 후정리142-1 비비정공원 내",0,35.90111,127.06446],["c480","상관파크골프장","전북",18,"전북특별자치도 완주군 상관면 신리 916",0,35.7688,127.20626],["c481","순창군파크골프장","전북",18,"전북특별자치도 순창군 유등면 왜이리 555-2",0,0,0],["c482","순창섬진강파크골프장","전북",18,"전북특별자치도 순창군 유등면 오교리 524-88",0,35.37139,127.19582],["c483","어울림파크골프장","전북",18,"전북특별자치도 익산시 함영읍 칠복리 북부권",0,0,0],["c484","온고을파크골프장","전북",18,"전북특별자치도 전주시 덕진구 화전동 969-6 만경강하천",0,35.89392,127.07505],["c485","익산파크골프장","전북",18,"전북특별자치도 익산시 오산면 목천리 967-1",0,35.93105,126.91033],["c486","장계파크골프장","전북",18,"전북특별자치도 장수군 장계면 체육공원길 40",0,35.72797,127.59033],["c487","줄포노을파크골프장","전북",18,"전북특별자치도 부안군 줄포면 생태공원로 170",0,35.57912,126.66699],["c488","줄포파크골프장","전북",18,"전북특별자치도 부안군 줄포면 생태공원로 170 부안자연생태공원 내",0,35.57912,126.66699],["c489","진안파크골프장","전북",18,"전북특별자치도 진안군 진안읍 운산리 76",0,35.81584,127.46257],["c490","청하파크골프장","전북",18,"전북특별자치도 김제시 청하면 강변로151 근처",0,35.90431,126.85471],["c491","유등힐링파크골프장","전북",9,"전북특별자치도 순창군 유등면 외이리 555-2",0,35.36088,127.1854],["c492","무주파크골프장","전북",6,"전북특별자치도 무주군 설천면 상평지길 20 무주복지공원 내",0,36.00904,127.79062],["c493","강창학파크골프장","제주",18,"제주특별자치도 서귀포시 강정동 1353",0,33.24695,126.48927],["c494","구좌읍 상도리","제주",18,"제주특별자치도 제주시 구좌읍 상도리 202번지 일원",0,33.50843,126.86958],["c495","남원파크골프장","제주",18,"제주특별자치도 서귀포시 남원읍 수망리 산 158-1",0,33.34851,126.68456],["c496","렛츠런파크골프장","제주",18,"제주특별자치도 제주시 애월읍 유수암리 1206",0,33.43092,126.40305],["c497","아라파크골프장","제주",18,"제주특별자치도 제주시 오등동 1834-94",0,33.44719,126.52261],["c498","종합운동장간이파크골프장","제주",18,"제주특별자치도 제주시 오라일동 1181-1번지",0,33.49863,126.51214],["c499","칠십리파크골프장","제주",18,"제주특별자치도 서귀포시 서홍동 663-2",0,33.25965,126.55175],["c500","회천파크골프장","제주",18,"제주특별자치도 제주시 와흘전1길 32 제주시생활체육공원 내",0,33.47238,126.63651],["c501","월라봉파크골프장","제주",9,"제주특별자치도 서귀포시 신효동 1188-5",0,33.26471,126.60973],["c502","서산시파크골프장","충남",36,"충청남도 서산시 양대동 753-4",1,36.73412,126.4497],["c503","부여파크골프장","충남",54,"충청남도 부여군 부여읍 군수리 268-3",0,36.27402,126.89846],["c504","계룡시파크골프장","충남",36,"충청남도 계룡시 신도안면 정장리 6",0,36.2896,127.24369],["c505","곰나루파크골프장","충남",36,"충청남도 공주시 웅진동 722",0,36.46014,127.10651],["c506","금산군파크골프장","충남",36,"충청남도 금산군 제원면 수당리 986-1",0,36.10335,127.53204],["c507","논산시(신규)파크골프장","충남",36,"충청남도 논산시 성동면 원봉리 718-7",0,36.20323,127.07103],["c508","당진해나루파크골프장","충남",36,"충청남도 당진시 석문면 통정리 1349",0,36.99379,126.59069],["c509","무한천파크골프장","충남",36,"충청남도 예산군 예산읍 주교리 460",0,36.6821,126.82234],["c510","백세파크골프장","충남",36,"충청남도 청양군 청양읍 은천동길 16-6 백세공원 내",0,36.44318,126.79958],["c511","이순신파크골프장","충남",36,"충청남도 아산시 염치읍 석정리 536-16",0,36.79961,126.98307],["c512","천안백석골프장","충남",36,"충청남도 천안시 서북구 유봉로",0,36.87847,127.15465],["c513","천안유관순파크골프장","충남",36,"충청남도 천안시 서북구 백석동 571-2",0,36.83122,127.10463],["c514","청양왕진나루파크골프장","충남",36,"충청남도 청양군 청남면 왕진리 367",0,36.32517,126.94477],["c515","태안파크골프장","충남",36,"충청남도 태안군 태안읍 기업도시로 443",0,36.73759,126.32557],["c516","강경파크골프장","충남",27,"충청남도 논산시 강경읍 금백로 45",0,36.15634,127.00905],["c517","논산시파크골프장","충남",27,"충청남도 논산시 대교동 319-39번지",0,36.21195,127.08662],["c518","곡교천파크골프장","충남",18,"충청남도 아산시 권곡동 331-1",0,36.78638,127.01362],["c519","당진장애인파크골프장","충남",18,"충청남도 당진시 석문면 통정리 1350",0,36.99668,126.5926],["c520","보령파크골프구장","충남",18,"충청남도 보령시 웅천읍 오천리 534-1",0,0,0],["c521","삽교천파크골프장","충남",18,"충청남도 예산군 삽교읍 삽교체육공원내",0,36.68804,126.73939],["c522","상록파크골프구장","충남",18,"충청남도 당진시 송악읍 두곡공단로",0,36.90319,126.69016],["c523","서산나이스파크골프장","충남",18,"충청남도 서산시 음암면 바위백이길 12",0,36.79125,126.524],["c524","서천군노인복지관파크골프장","충남",18,"청남도 서천군 종천면 충서로302번길 88-26",0,0,0],["c525","전원파크골프장","충남",18,"충청남도 서산시 대산읍 운산리",0,36.9574,126.4635],["c526","천안도솔파크골프장","충남",18,"충청남도 천안시 동남구 천안대로 844 도솔광장 내",0,36.82418,127.16179],["c527","천안풍세천파크골프장","충남",18,"충청남도 천안시 풍세면 풍서천",0,36.72216,127.11854],["c528","천안풍세파크골프장","충남",18,"충청남도 천안시 동남구 풍세면 용정리 971 풍세산단 내 공원",0,36.73321,127.10566],["c529","천안한들파크골프장","충남",18,"충청남도 천안시 서북구 음봉로 861-50",0,36.82811,127.10449],["c530","탑정파크골프장","충남",18,"충청남도 논산시 부적면 탑정리 475-79",0,36.17966,127.14615],["c531","태안군 중부권파크골프장","충남",18,"충청남도 태안군 근흥면 마금리117-3",0,36.7539,126.2288],["c532","홍성군광천파크골프장","충남",18,"충청남도 홍성군 광천읍 옹암리 652",0,36.48972,126.61632],["c533","홍성군파크골프장","충남",18,"충청남도 홍성군 홍성읍 충서로1707번길 150",0,36.60716,126.68265],["c534","가야곡파크골프장","충남",9,"충청남도 논산시 가야곡면 덕은로 365",0,36.15253,127.17854],["c535","도고파크골프장","충남",9,"충청남도 아산시 도고면 신언리 826",0,36.75674,126.87124],["c536","둔포파크골프장","충남",9,"충청남도 아산시 둔포면 석곡리 1480",0,36.92298,127.06248],["c537","삽교파크골프구장","충남",9,"충청남도 당진시 신평면 삽교호 호수공원내",0,0,0],["c538","수암파크골프장","충남",9,"충청남도 예산군 삽교읍 내포신도시 수암체육공원내",0,0,0],["c539","신암파크골프장","충남",9,"충청남도 예산군 신암면 무한천체육공원내",0,36.7345,126.82624],["c540","역천파크골프장","충남",9,"충청남도 서산시 운산면 용장리 416-4",0,36.80907,126.58507],["c541","연산파크골프장","충남",9,"충청남도 논산시 연산면 표정리 249-2",0,36.21444,127.18357],["c542","한진파크골프구장","충남",9,"충청남도 당진시 송악읍 신복운로 5",0,36.9443,126.78372],["c543","청주 미호강 파크골프장","충북",36,"충청북도 청주시 흥덕구 미호로 99",1,36.66798,127.39354],["c544","제천 청풍호파크골프장","충북",18,"충청북도 제천시 금성면 신담길 213",1,37.05668,128.17924],["c545","충주호 파크골프장","충북",54,"충청북도 충주시 목행동 749-3",0,37.01093,127.92629],["c546","충청북도 도립파크골프장","충북",45,"충청북도 청주시 청원구 내수읍",0,36.72393,127.53541],["c547","보은덕동파크골프장","충북",36,"충청북도 보은군 보은읍 성지리(덕동교옆)",0,36.48359,127.71701],["c548","보은파크골프골프장","충북",36,"충청북도 보은군 탄부면 삼승탄부로 518",0,36.42186,127.77579],["c549","오송KTX파크골프장","충북",36,"충청북도 청주시 흥덕구 오송읍 오송리 358-3",0,36.61058,127.32894],["c550","진천 제2파크골프장","충북",36,"충청북도 진천읍 성석리 726-1",0,36.85846,127.45075],["c551","수안보온천 파크골프장","충북",27,"충북 충주시 수안보면 안보리 425-4",0,36.83964,128.00627],["c552","괴산파크골프장","충북",18,"충청북도 괴산군 괴산읍 임꺽정로 222",0,36.81491,127.78459],["c553","단양 파크골프장","충북",18,"충북 단양군 단양읍 별곡리 93",0,36.99179,128.36307],["c554","단양단성파크골프장","충북",18,"충청북도 단양군 단성면 하방리 162-2(단성생활체육공원내)",0,36.93848,128.31999],["c555","대소원 파크골프장","충북",18,"충청북도 충주시 대소원면 새터2길 29-15",0,36.97721,127.81724],["c556","문백파크골프장","충북",18,"충청북도 진천군 문백면 봉죽리",0,36.78542,127.4262],["c557","양산파크골프장","충북",18,"충청북도 영동군 양산면 송호리 293-1",0,36.132,127.67251],["c558","음성 금왕파크골프장","충북",18,"충청북도 음성군 금왕읍 오산리 산 2-4",0,0,0],["c559","음성 생극 파크골프장","충북",18,"충청북도 음성군 생극면 신양리 793-2",0,37.04163,127.59996],["c560","음성읍파크골프장","충북",18,"충청북도 음성군 음성읍 평곡리 1022-38",0,36.92452,127.69539],["c561","진천파크골프장","충북",18,"충청북도 진천군 진천읍 장관리",0,36.8717,127.4253],["c562","청주 장애인 파크골프장","충북",18,"충청북도 청주시 흥덕구 미호로 99",0,36.66798,127.39354],["c563","충주 단월 파크골프장","충북",18,"충청북도 충주시 단월동 635-4",0,36.94667,127.90656],["c564","영동송호파크골프장","충북",9,"충청북도 영동군 양산면 송호리 282(관광지내)",0,36.13106,127.67591],["c565","유원대학교파크골프장","충북",9,"충청북도 영동군 설계리 대힉로 310",0,0,0],["c566","음성 맹동파크골프장","충북",9,"충청북도 음성군 맹동면 동성리 6",0,36.92041,127.54434],["c567","증평 파크골프장","충북",9,"충청북도 증평군 증평읍 환경개선사업소 내",0,0,0],["c568","증평 파크골프장(B코스)","충북",9,"충청북도 증평군 증평읍 연탄리 반탄교 아래",0,0,0],["c569","청주 오송 파크골프장","충북",9,"충청북도 청주시 흥덕구 오송읍 생명과학단지 공원 내",0,0,0],["c570","청주 호미골 파크골프장","충북",9,"충청북도 청주시 상당구 용정동 25",0,36.65621,127.53101],["c571","추풍령파크골프장","충북",9,"충청북도 영동군 추풍령면 추풍령리 494-1",0,36.2135,127.99363],["c572","충주 목계파크골프장","충북",9,"충청북도 충주시 중앙탑면",0,37.02898,127.85696],["c573","충주 신니 파크골프장","충북",9,"충청북도 충주시 용원2길 9",0,36.99777,127.73372],["c574","충주 앙성 파크골프장","충북",9,"충청북도 충주시 앙성면 용포리 479-25",0,37.10831,127.7578],["c575","충주 장애인 파크골프장","충북",9,"충청북도 충주시 창현로 1400 (용관동)",0,36.958,127.88499]];
+const RULES = [["티업하기 전","경기 당일 코스 내 연습 스트로크 / 경기 시작 후 도착","실격"],["티업하기 전","경기 중 동반자에게 조언 (포섬 팀원 제외)","에티켓 위반"],["샷 동작","헛스윙 (공이 움직이지 않은 경우)","1타 가산 안 함"],["샷 동작","샤프트·그립 끝으로 공 치기 / 밀어내기·퍼올리기·당기기","1타 + 2벌타"],["샷 동작","클럽에 공이 2회 이상 연속 접촉 (더블 히트)","1타 + 2벌타"],["티잉 그라운드","발 일부가 벗어나 티샷 / 티 없이 티샷 / 방향 표시물 설치","2벌타"],["티잉 그라운드","연습스윙 중 클럽헤드에 맞아 공이 티에서 떨어짐","1타 가산"],["티잉 그라운드","티샷 시 클럽헤드에 살짝 맞거나 바람 영향으로 떨어짐","1타 가산"],["티잉 그라운드","티샷한 공이 장애물 맞고 티잉 그라운드 후면 정지 (OB)","2벌타"],["티잉 그라운드","티샷 전 연습스윙 2회 이상 실시","매너위반"],["정지된 공","공 주변 잔디·모래를 고르거나 생장물·나뭇가지 꺾기","2벌타"],["정지된 공","공에 접근하며 무심결에 밟은 경우","무벌타"],["정지된 공","공 앞쪽 목표 방향에 표시물 놓기 / 클럽헤드 지면 접촉","2벌타"],["움직이는 공","내 공이 굴러가는 중 다음 사람 샷과 충돌","동반자 2벌타"],["움직이는 공","어드레스 이후 백스윙 중 공이 움직여 스윙 중지","무벌타"],["움직이는 공","내 공을 클럽·발로 고의/실수로 막음","2벌타"],["움직이는 공","움직이는 내 공이 동반자 클럽·발에 우연히 맞음","무벌타"],["공 교체·손상","1개 코스 내 임의로 공 교체 (다음 코스 1번 홀만 가능)","2벌타"],["공 교체·손상","금이 간 공(동반자 확인) / 2개로 분리된 공 교체","무벌타"],["뒤바뀐 공","세컨드 샷 이후 동반자 공으로 샷","2벌타"],["뒤바뀐 공","1번 홀 거치대의 다른 경기자 공으로 티샷","무벌타"],["마크","마크 요구 없이 임의로 집어 올림 / 먼저 집어 올리고 마크","2벌타"],["마크","홀컵 가까이 공 앞·옆에 마크 / 좌우 이동 후 원위치 안 함","2벌타"],["마크","마크 도중 공을 건드림","무벌타"],["마크","티샷 전 또는 20m 이상 떨어진 공에 마크 요구","요구 불가"],["장애물","낙엽·돌·비닐 등 움직일 수 있는 장애물 제거 (건드려도)","무벌타"],["장애물","수리지·캐주얼 워터·배수구·스프링클러·예비 홀컵 구제","무벌타 구제"],["장애물","안전망을 걷어 올리거나 망을 먼저 가격하며 샷","2벌타"],["장애물","백스윙 도중 안전망을 살짝 건드림","무벌타"],["OB · 분실구","OB 경계선 밖 / 공 분실 (찾는 시간 3분 이내)","2벌타"],["OB · 분실구","OB 처치 시 홀컵에 가깝게 또는 2클럽 초과 이동","2벌타"],["OB · 분실구","OB 확인 없이 임의로 샷 (경계 밖 판명 시)","2벌타 추가"],["OB · 분실구","OB선이 떠 있어 지장이 있어 밟고 샷","무벌타"],["언플레이어블","칠 수 없어 선언 → 2클럽 이내 후방 반원 배치","2벌타"],["그린","깃대를 뽑고 퍼팅 (파크골프는 깃대 꽂고 퍼팅!)","2벌타"],["그린","홀컵에 걸린 공 10초 이내 들어가면","컵인 인정"],["그린","홀컵 주변 10초 초과 대기 / 한 손 퍼팅","매너위반"],["그린","컵인 안 하고 다음 홀 이동하여 티샷","실격"],["그린","홀컵에서 2클럽 이상 떨어진 공 임의 마크 / 라이 개선","2벌타"],["벙커","모래 누르거나 고르기 / 밀어내기·퍼올리기","2벌타"],["워터·수리지","워터 해저드 샷 불가 / 수리지 2클럽 초과 이동","2벌타"],["홀 오진입","다른 홀 진입해 1개 홀 경기 / 2개 홀 경기","2벌타/4벌타(전원)"],["스코어·합의","실제 타수보다 적게 기록 제출 / 서명 누락 / 미제출","실격"],["스코어·합의","규칙 배제·벌타 면제를 서로 합의","실격(전원)"]];
+const ARTICLES = [["기본","제1조 기본정신","동반자를 배려하고 스스로 규칙을 지키는 성실한 태도와 공정한 매너를 핵심 원칙으로 합니다."],["안전","제2~3조 안전 · 배려","스윙 전 주변 안전거리를 확보하고, 동반자가 모두 칠 때까지 앞서 나가지 않습니다. 퍼팅 라인을 밟지 않고 홀아웃 후 신속히 이동해 스코어를 기록합니다."],["매너","제4~6조 경기속도 · 코스보호","한 조는 보통 3~4명으로 구성하며 앞 조와의 간격을 유지합니다. 잔디를 상하게 하는 등산화·구두 대신 평바닥 운동화·파크골프화를 착용하고, 금연·음식물 금지 등 코스를 보호합니다."],["총칙","제7~8조 스트로크 · 벌타","1개의 클럽과 1개의 공으로 경기하며, 파크골프의 모든 벌타는 기본 2타입니다. 구제 시에는 홀컵과 가깝지 않게 2클럽 이내 후방에 공을 놓습니다."],["기록","제12조 스코어카드 책임","홀마다 동반자와 타수를 확인하고 종료 후 전원 서명해 제출합니다. 실제보다 적게 적거나 서명을 빠뜨리거나 벌타 면제를 합의하면 실격 처리됩니다."],["티샷","제14~15조 순서 · 티잉 그라운드","첫 홀은 뽑기·가위바위보로, 이후는 전 홀 최저타 순으로 티샷합니다. 지정된 티잉 구역 안에서 티 위에 공을 올리고 쳐야 하며, 헛스윙은 공이 움직이지 않으면 0타입니다."],["타격","제16~17조 정상 스트로크","공은 있는 그대로 치며, 백스윙 없는 밀기·퍼올리기·당기기나 2회 연속 접촉(더블히트)은 1타 가산 + 2벌타입니다."],["그린","제19조 깃대 · 컵인","홀컵의 깃대는 뽑지 않고 퍼팅합니다(뽑으면 2벌타). 홀컵 가장자리에 걸린 공은 10초 안에 떨어지면 컵인으로 인정됩니다."],["구제","제22~24조 장애물 · OB · 분실구","임시 물웅덩이·수리지·배수구는 무벌타 구제가 가능하며, OB·분실구(찾기 3분 이내)·언플레이어블은 2벌타 후 후방 2클럽 이내에 배치합니다."],["운영","제25조 로컬룰 · 공식 기준","각 구장 특성에 따른 로컬룰이 우선 적용될 수 있습니다. 대회 출전 전 반드시 당해 대회 요강과 협회 최신 공지를 확인하세요."]];
+const APPENDIX_TXT = "본 미니앱은 저작권 보호와 정확한 안내를 위해 협회 규정 전문 및 부칙 원문을 그대로 수록하지 않습니다.\n\n• 핵심 벌타와 상황별 기준은 ‘벌타 요약표(44)’와 ‘핵심 조항 요약’ 탭에서 간편하게 검색해 보세요.\n• 공식 대회 판정·세부 조문·최신 개정 사항은 대한파크골프협회 공식 홈페이지(https://www.kpga7330.com)에서 원문을 직접 확인해 주시기 바랍니다.\n\n※ 본 미니앱은 대한파크골프협회의 공식 앱이 아닌 개인 제작 참고용 가이드입니다.";
+const REGIONS = ["전체","전남","광주","전북","서울","경기","인천","강원","충북","충남","세종","대전","대구","경북","경남","부산","울산","제주"];
+const TYPES = ["전체","KPGA 공인","36홀+","18~27홀","9홀 이하","찜함"];
+const PAGE = 40;
+
+let activeRegion = localStorage.getItem("pg_region") || "전체";
+let activeType = localStorage.getItem("pg_type") || "전체";
+let ruleMode = "summary";
+let query = "";
+let ruleQuery = "";
+let shown = PAGE;
+
+function isSaved(id) { return localStorage.getItem("pg_save_" + id) === "1"; }
+function toggleSave(id) {
+  if (isSaved(id)) localStorage.removeItem("pg_save_" + id);
+  else localStorage.setItem("pg_save_" + id, "1");
+}
+
+function renderCourses() {
+  const rc = document.getElementById("regionChips");
+  rc.innerHTML = "";
+  REGIONS.forEach(rg => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (activeRegion === rg ? " active" : ""); b.textContent = rg;
+    b.onclick = () => { activeRegion = rg; shown = PAGE; localStorage.setItem("pg_region", rg); renderCourses(); };
+    rc.appendChild(b);
+  });
+  const tc = document.getElementById("typeChips");
+  tc.innerHTML = "";
+  TYPES.forEach(tp => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (activeType === tp ? " active" : ""); b.textContent = tp;
+    b.onclick = () => { activeType = tp; shown = PAGE; localStorage.setItem("pg_type", tp); renderCourses(); };
+    tc.appendChild(b);
+  });
+  const q = query.trim().toLowerCase();
+  const filtered = COURSES.filter(c => {
+    const [id, name, reg, holes, addr, cert] = c;
+    if (activeRegion !== "전체" && reg !== activeRegion) return false;
+    if (activeType === "찜함" && !isSaved(id)) return false;
+    if (activeType === "KPGA 공인" && !cert) return false;
+    if (activeType === "36홀+" && holes < 36) return false;
+    if (activeType === "18~27홀" && (holes < 18 || holes > 27)) return false;
+    if (activeType === "9홀 이하" && holes > 9) return false;
+    if (q) {
+      const hay = `${name} ${reg} ${addr} ${holes}홀 ${cert ? "공인" : ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById("countRow").textContent = `검색 결과 ${filtered.length}곳 / 협회 등록 전체 ${COURSES.length}곳`;
+  const list = document.getElementById("courseList");
+  list.innerHTML = "";
+  const slice = filtered.slice(0, shown);
+  slice.forEach(c => {
+    const [id, name, reg, holes, addr, cert] = c;
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "item";
+    el.innerHTML = `
+      <div class="item-top">
+        <h3 class="item-name">${name}</h3>
+        <div class="badges">
+          ${cert ? '<span class="badge cert">공인</span>' : ''}
+          <span class="badge">${holes ? holes + '홀' : '확인필요'}</span>
+        </div>
+      </div>
+      <p class="addr">${isSaved(id) ? '★ ' : ''}${reg} · ${addr || '주소 미기재'}</p>
+    `;
+    el.onclick = () => openSheet(c);
+    list.appendChild(el);
+  });
+  const moreBtn = document.getElementById("moreBtn");
+  const rem = filtered.length - slice.length;
+  if (rem > 0) {
+    moreBtn.classList.remove("hidden");
+    moreBtn.textContent = `더 보기 (${rem}곳 남음)`;
+    moreBtn.onclick = () => { shown += PAGE; renderCourses(); };
+  } else {
+    moreBtn.classList.add("hidden");
+  }
+}
+
+function renderRules() {
+  const q = ruleQuery.trim().toLowerCase();
+  document.getElementById("ruleSummaryBox").classList.toggle("hidden", ruleMode !== "summary");
+  document.getElementById("ruleFullBox").classList.toggle("hidden", ruleMode !== "full");
+  document.getElementById("ruleAppendixBox").classList.toggle("hidden", ruleMode !== "appendix");
+  document.getElementById("ruleGlossaryBox").classList.toggle("hidden", ruleMode !== "glossary");
+  if (ruleMode === "glossary") renderGlossary();
+
+  if (ruleMode === "summary") {
+    const list = document.getElementById("ruleList");
+    list.innerHTML = "";
+    RULES.filter(([cat, txt, pen]) => !q || `${cat} ${txt} ${pen}`.toLowerCase().includes(q)).forEach(([cat, txt, pen]) => {
+      const row = document.createElement("div");
+      row.className = "rule-row";
+      const cls = pen.includes("실격") ? "red" : (pen.includes("벌타") ? "cert" : "");
+      row.innerHTML = `<div><div class="rule-cat">${cat}</div><p class="rule-txt">${txt}</p></div><span class="badge ${cls}" style="flex:0 0 auto">${pen}</span>`;
+      list.appendChild(row);
+    });
+  } else if (ruleMode === "full") {
+    const box = document.getElementById("ruleFullBox");
+    box.innerHTML = "";
+    ARTICLES.filter(([, title, body]) => !q || `${title} ${body}`.toLowerCase().includes(q)).forEach(([kind, title, body]) => {
+      const d = document.createElement("details");
+      d.className = "art";
+      if (q) d.open = true;
+      const sum = document.createElement("summary");
+      sum.textContent = title;
+      const pre = document.createElement("pre");
+      pre.className = "art-pre";
+      pre.textContent = body;
+      d.appendChild(sum);
+      d.appendChild(pre);
+      box.appendChild(d);
+    });
+  } else {
+    document.getElementById("appPre").textContent = APPENDIX_TXT;
+  }
+}
+
+function openSheet(c) {
+  const [id, name, reg, holes, addr, cert, lat, lng] = c;
+  document.getElementById("dName").textContent = name;
+  document.getElementById("dHoles").textContent = holes ? holes + "홀" : "정보 없음";
+  document.getElementById("dCert").textContent = cert ? "KPGA 공인 구장" : "일반 등록 구장";
+  document.getElementById("dRegion").textContent = reg;
+  document.getElementById("dCoord").textContent = (lat && lng) ? `${lat.toFixed(4)}, ${lng.toFixed(4)}` : "없음";
+  document.getElementById("dAddr").textContent = `주소: ${addr || '미기재'}`;
+  document.getElementById("btnMap").href = `https://map.naver.com/p/search/${encodeURIComponent(name + " " + (addr || reg))}`;
+  document.getElementById("btnAsk").href = `https://search.naver.com/search.naver?query=${encodeURIComponent(name + " 운영시간 예약 날씨")}`;
+  const btn = document.getElementById("btnSave");
+  const sync = () => { btn.textContent = isSaved(id) ? "찜 해제" : "찜하기"; };
+  sync();
+  btn.onclick = () => { toggleSave(id); sync(); renderCourses(); };
+  document.getElementById("backdrop").classList.add("open");
+}
+
+document.getElementById("closeBtn").onclick = () => document.getElementById("backdrop").classList.remove("open");
+document.getElementById("backdrop").onclick = e => { if (e.target.id === "backdrop") e.target.classList.remove("open"); };
+document.getElementById("searchBox").oninput = e => { query = e.target.value; shown = PAGE; renderCourses(); };
+document.getElementById("ruleSearch").oninput = e => { ruleQuery = e.target.value; renderRules(); };
+document.querySelectorAll("#ruleModeChips .chip").forEach(b => {
+  b.onclick = () => {
+    ruleMode = b.dataset.rmode;
+    document.querySelectorAll("#ruleModeChips .chip").forEach(x => x.classList.toggle("active", x === b));
+    renderRules();
+  };
+});
+document.querySelectorAll(".tab").forEach(t => {
+  t.onclick = () => {
+    const k = t.dataset.tab;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+    ["courses","comps","gear","rules","strategy","info","log"].forEach(p => document.getElementById("panel-" + p).classList.toggle("hidden", p !== k));
+  };
+});
+
+// --- ROUNDING LOG (per-item localStorage key: pg_log_<shortId>) ---
+(function initLog() {
+  const dl = document.getElementById("courseDatalist");
+  const seenNames = new Set();
+  COURSES.forEach(c => {
+    if (!seenNames.has(c[1])) {
+      seenNames.add(c[1]);
+      const opt = document.createElement("option");
+      opt.value = c[1];
+      dl.appendChild(opt);
+    }
+  });
+  const dateInp = document.getElementById("lDate");
+  if (!dateInp.value) {
+    const now = new Date();
+    const mm = String(now.getMonth()+1).padStart(2,"0");
+    const dd = String(now.getDate()).padStart(2,"0");
+    dateInp.value = `${now.getFullYear()}-${mm}-${dd}`;
+  }
+  const holeBox = document.getElementById("holeInputs");
+  const holeEls = [];
+  for (let i = 1; i <= 9; i++) {
+    const w = document.createElement("div");
+    w.className = "hole-box";
+    w.innerHTML = `<div class="hole-lbl">${i}H</div><input class="hole-inp" type="number" min="1" max="15" inputmode="numeric" placeholder="-">`;
+    const inp = w.querySelector("input");
+    inp.oninput = updateSum;
+    holeBox.appendChild(w);
+    holeEls.push(inp);
+  }
+  function updateSum() {
+    let sum = 0, cnt = 0;
+    holeEls.forEach(el => {
+      const v = parseInt(el.value, 10);
+      if (!isNaN(v) && v > 0) { sum += v; cnt++; }
+    });
+    document.getElementById("lSumText").textContent = `입력 홀: ${cnt} / 9홀`;
+    const diff = cnt === 9 ? (sum - 33) : 0;
+    const dStr = cnt === 9 ? (diff === 0 ? " (이븐)" : (diff > 0 ? ` (+${diff})` : ` (${diff})`)) : "";
+    document.getElementById("lTotalText").textContent = `총 ${sum}타${dStr}`;
+  }
+  function getLogs() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("pg_log_")) {
+        try {
+          const obj = JSON.parse(localStorage.getItem(k));
+          if (obj && obj.date) items.push({ key: k, ...obj });
+        } catch(e) {}
+      }
+    }
+    items.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.key || "").localeCompare(a.key || ""));
+    return items;
+  }
+  function renderLogs() {
+    const items = getLogs();
+    document.getElementById("logCountRow").textContent = `저장된 일지 ${items.length}건`;
+    // Update stats
+    const stCount = document.getElementById("stCount");
+    const stAvg = document.getElementById("stAvg");
+    const stBest = document.getElementById("stBest");
+    const stTopPlace = document.getElementById("stTopPlace");
+    if (stCount) {
+      stCount.textContent = items.length + "회";
+      const full9 = items.map(it => {
+        const sc = Array.isArray(it.scores) ? it.scores.slice(0, 9) : [];
+        const cnt = sc.filter(x => parseInt(x, 10) > 0).length;
+        return cnt === 9 ? sc.reduce((a, b) => a + (parseInt(b, 10) || 0), 0) : null;
+      }).filter(v => v !== null);
+      stAvg.textContent = full9.length ? (full9.reduce((a,b)=>a+b,0)/full9.length).toFixed(1) + "타" : "-";
+      stBest.textContent = full9.length ? Math.min(...full9) + "타" : "-";
+      const freq = {};
+      items.forEach(it => { if (it.place) freq[it.place] = (freq[it.place] || 0) + 1; });
+      const top = Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];
+      stTopPlace.textContent = top ? `${top[0]} (${top[1]}회)` : "-";
+    }
+    const box = document.getElementById("logList");
+    box.innerHTML = "";
+    items.forEach(it => {
+      const card = document.createElement("div");
+      card.className = "log-card";
+      const scores = Array.isArray(it.scores) ? it.scores : [];
+      const sum = scores.reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
+      const cnt = scores.filter(x => parseInt(x, 10) > 0).length;
+      const cells = scores.slice(0, 9).map((v, idx) => `<div class="log-cell">${idx+1}:${v || '-'}</div>`).join("");
+      card.innerHTML = `
+        <div class="log-head">
+          <div>
+            <h3 class="log-title">${it.place || '구장 미입력'}${it.course ? ' · ' + it.course : ''}</h3>
+            <p class="log-meta">${it.date}${it.players ? ' · ' + it.players : ''} · <b>총 ${sum}타</b> (${cnt}홀)</p>
+          </div>
+          <button class="del-btn" type="button">삭제</button>
+        </div>
+        ${cells ? `<div class="log-scores">${cells}</div>` : ''}
+        ${it.memo ? `<p class="body-p">${it.memo}</p>` : ''}
+      `;
+      card.querySelector(".del-btn").onclick = () => {
+        localStorage.removeItem(it.key);
+        renderLogs();
+      };
+      box.appendChild(card);
+    });
+  }
+  document.getElementById("lSaveBtn").onclick = () => {
+    const place = document.getElementById("lPlace").value.trim();
+    const date = dateInp.value || "날짜 미입력";
+    const course = document.getElementById("lCourse").value.trim();
+    const players = document.getElementById("lPlayers").value.trim();
+    const memo = document.getElementById("lMemo").value.trim();
+    const scores = holeEls.map(el => el.value ? parseInt(el.value, 10) : 0);
+    if (!place && !memo && scores.every(v => !v)) {
+      document.getElementById("lPlace").focus();
+      return;
+    }
+    const shortId = "r" + Math.random().toString(36).slice(2, 9);
+    const key = "pg_log_" + date.replace(/-/g, "") + "_" + shortId;
+    localStorage.setItem(key, JSON.stringify({ date, place, course, players, scores, memo }));
+    document.getElementById("lCourse").value = "";
+    document.getElementById("lPlayers").value = "";
+    document.getElementById("lMemo").value = "";
+    holeEls.forEach(el => { el.value = ""; });
+    updateSum();
+    renderLogs();
+  };
+  window._renderLogs = renderLogs;
+  renderLogs();
+})();
+
+renderCourses();
+renderRules();
+
+const COMPS = [["2027 밀양아리랑배 전국 포섬대회(혼성팀)","2027-01-08","2027-01-22","경남 밀양아리랑파크골프장","open","접수 ~12/25 · 예선 1/8·15 · 결승 1/22 · 1위 300만 원"],["제2회 GTS 플레이 파크골프 챔피언십","2026-12-09","2027-01-30","전국 GTS 참여 매장(스크린)","open","온라인 예선 ~1/8 · 결선 1/30 · 총상금·경품 1억 원 규모"],["2027년 제1회 PGK 파타야 파크골프대회","2027-01-26","2027-02-01","태국 파타야 타이시암 파크골프장","open","해외 원정 · 본경기 1/29~30 · 총상금 1,420만 원"],["2026 화천 왕중왕전 전국 파크골프대회","2026-11-24","2026-11-25","화천산천어파크골프장 제1, 2구장","closed","대한파크골프협회 2026 공식 일정"],["제1회 순창 고추장배 전국파크골프대회","2026-11-14","2026-11-15","순창군 섬진강파크골프장(전북 순창군 유등면 오교리 524-1번지)","closed","대한파크골프협회 2026 공식 일정"],["제16회 대한파크골프협회장기 전국 파크골프대회","2026-11-12","2026-11-13","군위 삼국유사파크골프장(대구광역시 군위군 의흥면 이지리 산117번지 일원)","closed","대한파크골프협회 2026 공식 일정"],["제12회 경상남도지사배 전국 파크골프대회","2026-11-10","2026-11-11","황산파크골프장 1구장(경상남도 양산시 물금읍 황산공원1길 101)","closed","대한파크골프협회 2026 공식 일정"],["제3회 예천 회룡포 & 판테온배 전국 파크골프대회","2026-11-08","2026-11-10","예천 한천파크골프장(경북 예천군 예천읍 왕신길 84-9)","closed","대한파크골프협회 2026 공식 일정"],["2026 수성그린 전국파크골프선수권대회","2026-11-06","2026-11-07","수성파크골프장(대구광역시 수성구 고모동 6-2번지)","closed","대한파크골프협회 2026 공식 일정"],["제2회 울진군수배 전국 파크골프대회","2026-11-06","2026-11-07","울진파크골프장(경북 울진군 근남면 수산리 337-4)","closed","대한파크골프협회 2026 공식 일정"],["2026 여주시장배 전국 파크골프 대회","2026-11-04","2026-11-05","오학파크골프장 오곡구장(1구장)(경기 여주시 강변북로 241 오학파크골프장)","closed","대한파크골프협회 2026 공식 일정"],["제3회 고령 대가야배 전국 파크골프대회","2026-11-04","2026-11-05","대가야파크골프장(경북 고령군 대가야읍 일량로 107-16)","closed","대한파크골프협회 2026 공식 일정"],["2026년 전남광주통합특별자시장배 전국 파크골프대회","2026-10-29","2026-10-30","함평파크골프장(전남광주통합특별 함평군 함평읍 곤재로 83)","closed","대한파크골프협회 2026 공식 일정"],["제3회 신한 쏠메이트·서울경제 파크골프 마스터즈 전국 대회","2026-10-29","2026-10-30","양평파크골프장 1구장(경기도 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 전국 건강(암, 기저질환) 파크골프대회","2026-10-28","2026-10-29","화천산천어파크골프장 제1, 2구장","closed","대한파크골프협회 2026 공식 일정"],["제2회 합천군수배 전국파크골프대회","2026-10-26","2026-10-27","합천파크골프장(경남 합천군 합천읍 합천리 17-1)","closed","대한파크골프협회 2026 공식 일정"],["제3회 남원춘향배 전국 파크골프대회","2026-10-24","2026-10-25","남원시 그린파크골프장","closed","대한파크골프협회 2026 공식 일정"],["제2회 청풍호반배 전국파크골프대회","2026-10-24","2026-10-24","청풍호파크골프장(충북 제천시 금성면 중전리)","closed","대한파크골프협회 2026 공식 일정"],["제9회 물맑은 양평 전국 파크골프대회","2026-10-24","2026-10-24","양평파크골프장(경기 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["제4회 문화체육관광부장관기 전국 파크골프대회","2026-10-20","2026-10-21","창원 대산면파크골프장(경상남도 창원시 의창구 대산면 북부리 195-3)","closed","대한파크골프협회 2026 공식 일정"],["2026 볼빅 전국 파크골프 챔피언십 (예선 일정 등 자세한 사항 요강 참조)","2026-10-19","2026-10-19","인천 아시아드파크골프장","closed","대한파크골프협회 2026 공식 일정"],["제5회 정읍시장배 전국파크골프대회","2026-10-17","2026-10-17","신태인파크골프장(전북특별자치도 정읍시 신태인읍 신룡리 881번지 일원)","closed","대한파크골프협회 2026 공식 일정"],["제2회 달성군·MBN 전국파크골프대회","2026-10-17","2026-10-19","다사세천파크골프장(대구 달성군 다사읍 매곡리 354-1)","closed","대한파크골프협회 2026 공식 일정"],["제1회 진주남강유등축제배 전국파크골프대회","2026-10-13","2026-10-14","송백파크골프장(경상남도 진주시 금산면 송백리 660-1번지)","closed","대한파크골프협회 2026 공식 일정"],["2026 파크골프투데이 코리아 오픈 양평","2026-10-09","2026-10-10","양평파크골프장(경기 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["제4회 임실N치즈배 전국 파크골프대회","2026-10-09","2026-10-10","임실군 오수의견파크골프장(전북 임실군 오수면 충효로 2132)","closed","대한파크골프협회 2026 공식 일정"],["제2회 브라마배 전국 파크골프대회","2026-10-05","2026-10-05","대저생태공원 파크골프장(부산광역시 강서구 대저1동 1-5)","closed","대한파크골프협회 2026 공식 일정"],["2026 전남·광주통합특별시장배 전국 파크골프대회","2026-09-28","2026-09-29","서봉파크골프장(광주광역시 광산구 서봉동 205-6 호남대학교 축구장 건너편)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 산천어 전국 파크골프 페스티벌","2026-09-15","2026-09-18","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"],["전주 하계올림픽 전북 유치 기원 전국 파크골프대회","2026-09-15","2026-09-16","전주시 온고을파크골프장 1, 2구장(전북 전주시 덕진구 화전신정길 20-24)","closed","대한파크골프협회 2026 공식 일정"],["제2회 농협중앙회장배 농업인 파크골프대회","2026-09-01","2026-10-29","모집요강 참조","closed","대한파크골프협회 2026 공식 일정"],["-서울신문과 함께하는-2026 연천구석기축제기념 전국 파크골프대회","2026-06-21","2026-06-22","연천파크골프대회(경기도 연천군 군남면 진상리 610)","closed","대한파크골프협회 2026 공식 일정"],["제3회 대통령기 전국 파크골프대회","2026-06-19","2026-06-20","구미 동락파크골프장(경상북도 구미시 진평동 880)","closed","대한파크골프협회 2026 공식 일정"],["제5회 문경새재배 전국파크골프대회","2026-06-16","2026-06-17","영강천변파크골프장(경상북도 문경시 창리강변길 40)","closed","대한파크골프협회 2026 공식 일정"],["제7회 충주시장배 전국 파크골프대회","2026-06-11","2026-06-12","충주호파크골프장(충북 충주시 충원대로 1005)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 부부(가족) 전국 파크골프대회","2026-06-09","2026-06-10","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"],["제4회 스타영천배 전국파크골프대회","2026-06-05","2026-06-06","조교파크골프장(경북 영천시 조교동 51-1)","closed","대한파크골프협회 2026 공식 일정"],["제2회 함안군수배 전국파크골프대회","2026-05-30","2026-05-31","강나루파크골프장(경남 함안군 칠서면 이룡리 208번지)","closed","대한파크골프협회 2026 공식 일정"],["제12회 진안홍삼배 전국 파크골프대회","2026-05-23","2026-05-24","진안군파크골프장(전북특별자치도 진안군 진안읍 진무로 1514)","closed","대한파크골프협회 2026 공식 일정"],["2026 MTN 전국파크골프대회 시리즈-화순대회","2026-05-16","2026-05-16","화순파크골프장(전남 화순군 청풍면 풍암리 93-9)","closed","대한파크골프협회 2026 공식 일정"],["제14회 대한체육회장기 생활체육 전국 파크골프대회","2026-04-29","2026-04-30","계룡파크골프장(충청남도 계룡시 신도안면 정장리 6)","closed","대한파크골프협회 2026 공식 일정"],["제3회 충무공 이순신배 전국 파크골프대회","2026-04-27","2026-04-28","이순신파크골프장(충남 아산시 염치읍 석정리 535-16)","closed","대한파크골프협회 2026 공식 일정"],["2026 전국생활체육대축전 파크골프대회","2026-04-23","2026-04-24","밀양파크골프장(경남 밀양시 삼문동 631번지)","closed","대한파크골프협회 2026 공식 일정"],["제20회 밀양시장배 전국파크골프대회","2026-04-04","2026-04-05","밀양파크골프장(경남 밀양시 삼문동 631번지)","closed","대한파크골프협회 2026 공식 일정"],["제8회 양산시장배 황산 전국파크골프대회","2026-03-27","2026-03-28","황산파크골프장(경남 양산시 물금읍 물금리 819-12)","closed","대한파크골프협회 2026 공식 일정"],["제2회 화순적벽배 황산 전국파크골프대회","2026-03-21","2026-03-21","화순파크골프장(전남 화순군 청풍면 풍암리 93-9)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 시즌 오픈 전국 파크골프 대회","2026-03-10","2026-03-11","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"]];
+let compMode = "all";
+let compQuery = "";
+
+function renderComps() {
+  const q = compQuery.trim().toLowerCase();
+  const rows = COMPS.filter(c => {
+    if (compMode !== "all" && c[4] !== compMode) return false;
+    if (q && !(c[0] + " " + c[3] + " " + c[5]).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("compCount").textContent = `총 ${rows.length}개 대회`;
+  const box = document.getElementById("compList");
+  if (!rows.length) {
+    box.innerHTML = `<div class="card"><p class="body-p">조건에 맞는 대회가 없어요.</p></div>`;
+    return;
+  }
+  box.innerHTML = rows.map(c => {
+    const badge = c[4] === "open"
+      ? `<span class="badge ok">예정 · 진행</span>`
+      : `<span class="badge">종료</span>`;
+    const dateStr = c[1] === c[2] ? c[1] : `${c[1]} ~ ${c[2]}`;
+    const mapHref = `https://map.naver.com/p/search/${encodeURIComponent(c[3] || c[0])}`;
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <h2 class="card-h" style="margin:0;font-size:15px;">${c[0]}</h2>
+        ${badge}
+      </div>
+      <div class="kv"><span>일정</span><span>${dateStr}</span></div>
+      <div class="kv"><span>장소</span><span>${c[3] || "요강 확인"}</span></div>
+      ${c[5] ? `<p class="body-p" style="margin:6px 0 0;font-size:12px;color:var(--quiet);">${c[5]}</p>` : ""}
+      ${c[3] && !c[3].includes("스크린") ? `<a class="link-btn" style="margin-top:8px;" href="${mapHref}" target="_blank" rel="noopener">구장 지도 검색</a>` : ""}
+    </div>`;
+  }).join("");
+}
+document.getElementById("compSearch").oninput = e => { compQuery = e.target.value; renderComps(); };
+document.querySelectorAll("#compChips .chip").forEach(ch => {
+  ch.onclick = () => {
+    compMode = ch.dataset.cmode;
+    document.querySelectorAll("#compChips .chip").forEach(x => x.classList.toggle("active", x === ch));
+    renderComps();
+  };
+});
+renderComps();
+
+
+// --- GLOSSARY ---
+const GLOSSARY = [["오너 (Honor)","전 홀에서 가장 적은 타수로 끝내 다음 홀에서 제일 먼저 티샷할 권리를 가진 선수."],["티잉 그라운드","각 홀의 시작 구역. 반드시 지정된 구역 안쪽에서 티 위에 공을 올리고 쳐야 해요."],["파 (Par)","그 홀의 기준 타수(파크골프 9홀 합계 보통 33타: 파3 4개 · 파4 4개 · 파5 1개)."],["버디 / 이글 / 알바트로스","기준 타수보다 1타 적으면 버디(-1), 2타 적으면 이글(-2), 3타 적으면 알바트로스(-3)."],["홀인원 (Hole in One)","티샷 한 번에 공이 바로 홀컵에 들어가는 것(1타 기록)."],["보기 / 더블보기","기준 타수보다 1타 많으면 보기(+1), 2타 많으면 더블보기(+2)."],["더블파 (Double Par)","기준 타수의 2배(파3=6타, 파4=8타, 파5=10타). 구장 로컬룰로 최대 타수 제한에 쓰기도 해요."],["컵인 / 홀아웃","공이 홀컵 안에 완전히 들어가 한 홀 경기를 마치는 것."],["컨시드 (Concede)","친선 경기에서 짧은 퍼팅을 OK로 인정하는 것(공식 대회에서는 보통 미적용)."],["OB (Out of Bounds)","경기 구역 밖으로 나간 공. 2벌타 후 OB 경계에서 후방 2클럽 이내 배치."],["분실구 (Lost Ball)","3분 이내 찾지 못한 공. 2벌타 후 추정 지점 2클럽 이내에 예비공으로 진행."],["언플레이어블","나무 밑 등 칠 수 없는 상태 선언. 2벌타 후 후방 2클럽 이내 배치."],["캐주얼 워터","비가 와 일시적으로 고인 물웅덩이. 동반자 확인 후 무벌타 구제 가능."],["수리지 (GUR)","잔디 보호·공사 중인 구역. 무벌타로 경계선 2클럽 이내 구제."],["벙커 (Bunker)","모래 장애물. 모래를 누르거나 고르지 말고 정상 스윙으로 탈출해요."],["헛스윙","공을 못 맞혀 공이 전혀 움직이지 않았다면 스트로크로 보지 않아 0타."],["더블히트","한 번의 스윙에 클럽과 공이 2회 이상 연속 접촉. 1타 + 2벌타."],["마크 / 리플레이스","공을 집어 올리기 전 볼마커로 위치를 표시하는 것(마크)과 다시 놓는 것(리플레이스)."],["포섬 (Foursome)","2인 1팀이 공 1개를 번갈아 치는 팀 경기 방식."],["베스트볼 (Best Ball)","팀원 각자 치고 더 좋은 위치의 공을 골라 다음 샷을 이어 가는 방식."],["스트로크 플레이","각 홀의 타수를 모두 합산해 총 타수가 적은 순으로 순위를 정하는 방식."],["샷건 (Shotgun)","모든 조가 서로 다른 홀에서 동시에 출발하는 대회 진행 방식."],["로컬룰 (Local Rule)","각 구장의 지형·안전 사정에 따라 별도로 공지하는 구장 자체 규칙."],["에티켓 · 매너","스윙 전 안전 확인, 퍼팅 라인 보호, 동반자 배려 등 파크골프 기본 예절."]];
+function renderGlossary() {
+  const q = (ruleQuery || "").trim().toLowerCase();
+  const rows = GLOSSARY.filter(g => !q || (g[0] + " " + g[1]).toLowerCase().includes(q));
+  const box = document.getElementById("ruleGlossaryBox");
+  if (!rows.length) {
+    box.innerHTML = `<div class="card"><p class="body-p">검색 결과가 없어요.</p></div>`;
+    return;
+  }
+  box.innerHTML = rows.map(g => `<div class="card"><h2 class="card-h" style="font-size:15px;margin-bottom:4px;">${g[0]}</h2><p class="body-p" style="margin:0;">${g[1]}</p></div>`).join("");
+}
+
+// --- LOG MODE SWITCH & 4-PLAYER SCORECARD ---
+document.querySelectorAll("#logModeChips .chip").forEach(ch => {
+  ch.onclick = () => {
+    const m = ch.dataset.lmode;
+    document.querySelectorAll("#logModeChips .chip").forEach(x => x.classList.toggle("active", x === ch));
+    document.getElementById("logSoloBox").classList.toggle("hidden", m !== "solo");
+    document.getElementById("logGroupBox").classList.toggle("hidden", m !== "group");
+  };
+});
+
+(function initGroup() {
+  const KEY = "pg_grp_live";
+  const def = () => ({ names: ["선수1","선수2","선수3","선수4"], holes: Array.from({length:9}, ()=>["","","",""]) });
+  let state = def();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && Array.isArray(saved.names) && Array.isArray(saved.holes)) state = saved;
+  } catch(e) {}
+  const tbl = document.getElementById("grpTable");
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  function calcTotals() {
+    const tots = [0,0,0,0], cnts = [0,0,0,0];
+    state.holes.forEach(row => row.forEach((v, p) => {
+      const n = parseInt(v, 10);
+      if (!isNaN(n) && n > 0) { tots[p] += n; cnts[p]++; }
+    }));
+    const ranks = tots.map((t, i) => cnts[i] > 0 ? 1 + tots.filter((x, j) => cnts[j] > 0 && x < t).length : 0);
+    for (let p = 0; p < 4; p++) {
+      const el = document.getElementById("grpTot" + p);
+      const rk = document.getElementById("grpRank" + p);
+      if (el) el.textContent = cnts[p] ? tots[p] + "타" : "-";
+      if (rk) rk.textContent = ranks[p] ? ranks[p] + "위" : "-";
+    }
+  }
+  function render() {
+    let h = `<thead><tr><th style="width:32px;">홀</th>`;
+    for (let p = 0; p < 4; p++) {
+      h += `<th><input type="text" data-name="${p}" value="${state.names[p]}" maxlength="8"></th>`;
+    }
+    h += `</tr></thead><tbody>`;
+    for (let r = 0; r < 9; r++) {
+      h += `<tr><td><b>${r+1}H</b></td>`;
+      for (let p = 0; p < 4; p++) {
+        h += `<td><input type="number" min="1" max="15" inputmode="numeric" data-r="${r}" data-p="${p}" value="${state.holes[r][p]}"></td>`;
+      }
+      h += `</tr>`;
+    }
+    h += `<tr><td><b>합계</b></td>` + [0,1,2,3].map(p=>`<td id="grpTot${p}" style="font-weight:800;">-</td>`).join("") + `</tr>`;
+    h += `<tr><td><b>순위</b></td>` + [0,1,2,3].map(p=>`<td id="grpRank${p}" style="font-weight:700;color:var(--key);">-</td>`).join("") + `</tr></tbody>`;
+    tbl.innerHTML = h;
+    tbl.querySelectorAll("input[data-name]").forEach(inp => {
+      inp.oninput = () => { state.names[+inp.dataset.name] = inp.value; save(); };
+    });
+    tbl.querySelectorAll("input[data-r]").forEach(inp => {
+      inp.oninput = () => { state.holes[+inp.dataset.r][+inp.dataset.p] = inp.value; save(); calcTotals(); };
+    });
+    calcTotals();
+  }
+  document.getElementById("grpResetBtn").onclick = () => {
+    state = def(); save(); render();
+  };
+  render();
+})();
+
+// --- SAFETY CHECKLIST ---
+(function initSafety() {
+  const SAFE_ITEMS = ["라운딩 전 목·어깨·허리·무릎 5분 동적 스트레칭하기","스윙 전 뒤·옆 동반자 안전거리 확인 (볼 날아갈 땐 큰 소리로 경고!)","물·이온음료 챙기고 30분마다 수분 보충하기","잔디 손상 없는 평바닥 운동화·파크골프화 착용","겨울철: 핫팩·방풍 겉옷·빙판 미끄럼 주의 (손·발 저리면 바로 휴식)","여름철: 모자·선크림·그늘 휴식 (어지럼·식은땀 시 즉시 중단)","천둥·번개·돌풍 예보 시 즉시 라운딩 중단하고 실내 대피"];
+  const box = document.getElementById("safeList");
+  box.innerHTML = SAFE_ITEMS.map((txt, i) => {
+    const checked = localStorage.getItem("pg_safe_" + i) === "1";
+    return `<label class="safe-row ${checked ? "done" : ""}"><input type="checkbox" data-si="${i}" ${checked ? "checked" : ""}><span>${txt}</span></label>`;
+  }).join("");
+  box.querySelectorAll("input[data-si]").forEach(inp => {
+    inp.onchange = () => {
+      const i = inp.dataset.si;
+      if (inp.checked) localStorage.setItem("pg_safe_" + i, "1");
+      else localStorage.removeItem("pg_safe_" + i);
+      inp.closest(".safe-row").classList.toggle("done", inp.checked);
+    };
+  });
+})();
+
+
+// --- NEARBY COURSES (tap-only geolocation + Haversine) ---
+(function initNearby() {
+  const nearBtn = document.getElementById("nearBtn");
+  const clearBtn = document.getElementById("nearClearBtn");
+  const statusEl = document.getElementById("nearStatus");
+  const listEl = document.getElementById("courseList");
+  const moreBtn = document.getElementById("moreBtn");
+  const countRow = document.getElementById("countRow");
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const toR = d => d * Math.PI / 180;
+    const dLat = toR(lat2 - lat1), dLon = toR(lon2 - lon1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toR(lat1))*Math.cos(toR(lat2))*Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  clearBtn.onclick = () => {
+    clearBtn.classList.add("hidden");
+    statusEl.classList.add("hidden");
+    renderCourses();
+  };
+
+  nearBtn.onclick = () => {
+    if (!navigator.geolocation) {
+      statusEl.textContent = "이 기기에서는 위치 확인을 지원하지 않아요.";
+      statusEl.classList.remove("hidden");
+      return;
+    }
+    statusEl.textContent = "현재 위치를 확인하고 있어요...";
+    statusEl.classList.remove("hidden");
+    navigator.geolocation.getCurrentPosition(pos => {
+      const { latitude: lat, longitude: lon } = pos.coords;
+      const withDist = COURSES
+        .filter(c => c[6] && c[7])
+        .map(c => ({ c, d: haversineKm(lat, lon, c[6], c[7]) }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 10);
+      statusEl.textContent = "직선거리 기준 가장 가까운 구장 TOP 10 (실제 도로 거리는 지도에서 확인)";
+      clearBtn.classList.remove("hidden");
+      countRow.textContent = "내 주변 가까운 구장 10곳";
+      moreBtn.classList.add("hidden");
+      listEl.innerHTML = withDist.map(({c, d}, i) => {
+        const km = d < 1 ? `${Math.round(d*1000)}m` : `${d.toFixed(1)}km`;
+        const mapHref = `https://map.naver.com/p/search/${encodeURIComponent(c[1] + " " + (c[4] || c[2]))}`;
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+            <h2 class="card-h" style="margin:0;font-size:15px;">${i+1}. ${c[1]}</h2>
+            <span class="badge ok">${km}</span>
+          </div>
+          <div class="kv"><span>지역 · 규모</span><span>${c[2]} · ${c[3]}홀${c[5] ? " · KPGA 공인" : ""}</span></div>
+          <div class="kv"><span>주소</span><span>${c[4] || "-"}</span></div>
+          <a class="link-btn" style="margin-top:8px;" href="${mapHref}" target="_blank" rel="noopener">지도에서 길찾기</a>
+        </div>`;
+      }).join("");
+    }, () => {
+      statusEl.textContent = "위치 권한이 꺼져 있어요. 권한을 허용한 뒤 다시 눌러 주세요.";
+      statusEl.classList.remove("hidden");
+    }, { timeout: 8000, maximumAge: 60000 });
+  };
+})();
+
+// --- GROUP SCORECARD: TEE ORDER DRAW, COPY TEXT, CSV EXPORT ---
+(function initGroupExtras() {
+  const KEY = "pg_grp_live";
+  const orderBtn = document.getElementById("grpOrderBtn");
+  const orderBox = document.getElementById("grpOrderBox");
+  const copyBtn = document.getElementById("grpCopyBtn");
+  const copyMsg = document.getElementById("grpCopyMsg");
+  const csvBtn = document.getElementById("grpCsvBtn");
+
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && Array.isArray(s.names) && Array.isArray(s.holes)) return s;
+    } catch(e) {}
+    return { names: ["선수1","선수2","선수3","선수4"], holes: Array.from({length:9}, ()=>["","","",""]) };
+  }
+
+  function showMsg(txt) {
+    copyMsg.textContent = txt;
+    copyMsg.classList.remove("hidden");
+    setTimeout(() => copyMsg.classList.add("hidden"), 2500);
+  }
+
+  orderBtn.onclick = () => {
+    const s = load();
+    const arr = s.names.map(n => (n || "").trim()).filter(Boolean);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    orderBox.textContent = "티샷 순서: " + arr.map((n, i) => `${i+1}번${i===0?"(오너)":""} ${n}`).join(" → ");
+    orderBox.classList.remove("hidden");
+  };
+
+  copyBtn.onclick = () => {
+    const s = load();
+    const tots = [0,0,0,0], cnts = [0,0,0,0];
+    s.holes.forEach(row => row.forEach((v, p) => {
+      const n = parseInt(v, 10);
+      if (!isNaN(n) && n > 0) { tots[p] += n; cnts[p]++; }
+    }));
+    const ranked = [0,1,2,3].map(p => ({ name: s.names[p] || `선수${p+1}`, tot: tots[p], cnt: cnts[p] }))
+      .filter(x => x.cnt > 0)
+      .sort((a, b) => a.tot - b.tot);
+    if (!ranked.length) {
+      copyMsg.textContent = "입력된 점수가 아직 없어요.";
+      copyMsg.classList.remove("hidden");
+      return;
+    }
+    const lines = ["[파크골프 9홀 결과]"];
+    ranked.forEach((x, idx) => lines.push(`${idx+1}위 ${x.name}: ${x.tot}타 (${x.cnt}홀)`));
+    const txt = lines.join("\n");
+    let ta = document.getElementById("grpCopyArea");
+    if (!ta) {
+      ta = document.createElement("textarea");
+      ta.id = "grpCopyArea";
+      ta.readOnly = true;
+      ta.rows = 5;
+      ta.style.cssText = "width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:var(--fill);color:var(--text);font:500 13px/1.5 Pretendard,system-ui,sans-serif;user-select:text;";
+      copyMsg.parentNode.insertBefore(ta, copyMsg.nextSibling);
+    }
+    ta.value = txt;
+    ta.classList.remove("hidden");
+    copyMsg.textContent = "아래 결과 박스를 길게 눌러 복사하세요!";
+    copyMsg.classList.remove("hidden");
+  };
+
+  csvBtn.onclick = () => {
+    const s = load();
+    const rows = [["홀", ...s.names]];
+    for (let r = 0; r < 9; r++) rows.push([`${r+1}H`, ...s.holes[r]]);
+    const tots = [0,1,2,3].map(p => s.holes.reduce((a, row) => a + (parseInt(row[p], 10) || 0), 0));
+    rows.push(["합계", ...tots]);
+    const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const today = new Date().toISOString().slice(0, 10);
+    a.href = url; a.download = `parkgolf-score-${today}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showMsg("CSV 파일로 저장했어요!");
+  };
+})();
+
+</script>
+<script>
+  // PWA 오프라인 캐시: 일반 https 웹에서만 등록 (Capacitor WebView의 https://localhost 및 file:// 제외)
+  (function () {
+    try {
+      if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

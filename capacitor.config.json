@@ -1,0 +1,8 @@
+{
+  "appId": "com.khslab.parkgolf",
+  "appName": "파크골프의 모든 것",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
