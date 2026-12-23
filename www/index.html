@@ -65,7 +65,7 @@ body {
 header {
   position: relative; overflow: hidden;
   margin: 0 -16px 14px;
-  padding: calc(env(safe-area-inset-top, 0px) + 28px) 20px 22px;
+  padding: calc(env(safe-area-inset-top, 0px) + 26px) 14px 20px;
   border-radius: 0 0 26px 26px;
   background:
     radial-gradient(95% 85% at 100% 0%, rgba(212, 175, 55, .18) 0%, rgba(212, 175, 55, 0) 58%),
@@ -86,22 +86,23 @@ header::after {
   right: -38px; top: -40px; width: 150px; height: 150px;
   border: 1px solid rgba(212, 175, 55, .16);
 }
-.hero-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+.hero-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; }
 .hero-badge {
-  width: 44px; height: 44px; flex: 0 0 auto; border-radius: 13px; overflow: hidden;
+  width: 36px; height: 36px; flex: 0 0 auto; border-radius: 11px; overflow: hidden;
   border: 2px solid var(--gold-bright); background: #0A3A26;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .12);
 }
 .hero-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-titles { min-width: 0; }
+.hero-titles { min-width: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
 h1 {
-  font-size: 21px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; margin: 0;
+  font-size: 14px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0;
+  white-space: nowrap; flex: 0 0 auto;
   color: #F8EBC4; text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
 }
 .hero-capsule {
-  display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 999px;
+  display: inline-block; margin-top: 0; padding: 2px 5px; border-radius: 999px; flex: 0 0 auto; white-space: nowrap;
   border: 1px solid rgba(212, 175, 55, .62); background: rgba(212, 175, 55, .15);
-  color: #ECD58C; font-size: 9.5px; font-weight: 800; letter-spacing: .09em; line-height: 1.25;
+  color: #ECD58C; font-size: 6.6px; font-weight: 800; letter-spacing: .02em; line-height: 1.25;
 }
 header .sub {
   position: relative; z-index: 1;
@@ -1121,12 +1122,43 @@ details.art summary::-webkit-details-marker { display: none; }
 .g3-power-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0B3D2E 0%, #14543D 45%, #D4AF37 100%); }
 .g3-power-marker { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #C2452D; box-shadow: 0 0 0 1.5px #F8F4E8; left: 100%; }
 .g3-power-marker-lbl { position: absolute; right: 2px; top: -19px; font-size: 10px; font-weight: 800; color: #A84A2E; white-space: nowrap; }
-.g3-btn-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 7px; align-items: stretch; }
-.g3-aim-btn { min-height: 58px; border-radius: 14px; border: 1.5px solid var(--gold); background: #fff; color: #0B3D2E; font: 900 18px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
-.g3-aim-btn:active { background: #F1E9D2; }
-.g3-shot-btn { min-height: 58px; border-radius: 16px; border: 2px solid var(--gold); background: linear-gradient(160deg, #14543D 0%, #0B3D2E 62%, #072A1F 100%); color: #F8F4E8; font: 900 16px/1.05 Pretendard, system-ui, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: 0 4px 12px rgba(7, 49, 32, .25); touch-action: none; }
-.g3-shot-btn small { font-size: 10px; font-weight: 700; color: #E8CE7A; letter-spacing: -0.01em; }
-.g3-shot-btn:active { transform: scale(0.98); background: linear-gradient(160deg, #0B3D2E 0%, #072A1F 100%); }
+.g3-aimbar { margin-bottom: 6px; padding: 8px 10px 5px; border-radius: 12px; background: rgba(11, 61, 46, .06); border: 1px solid var(--gold-line); }
+.g3-aimbar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.g3-aimbar-lbl { font-size: 10.5px; font-weight: 800; color: var(--gold-ink); white-space: nowrap; }
+.g3-aim-val { font-size: 12.5px; font-weight: 900; color: var(--key-deep); white-space: nowrap; }
+.g3-aimbar-row { display: flex; align-items: center; gap: 6px; }
+.g3-aim-tick { font-size: 9.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.g3-aim-range { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 30px; margin: 0; background: transparent; touch-action: pan-x; }
+.g3-aim-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #C9643F 0%, #14543D 50%, #C9643F 100%); border: 1px solid var(--gold); }
+.g3-aim-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FBF2D9 0%, #D4AF37 70%, #8A6A16 100%); border: 2px solid #0B3D2E; box-shadow: 0 2px 6px rgba(7, 49, 32, .35); }
+.g3-aim-range::-moz-range-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #C9643F 0%, #14543D 50%, #C9643F 100%); border: 1px solid var(--gold); }
+.g3-aim-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #D4AF37; border: 2px solid #0B3D2E; }
+.g3-aim-compass { display: flex; align-items: center; justify-content: space-between; font-size: 9px; font-weight: 800; color: var(--quiet); margin-top: -3px; }
+.g3-aim-compass .g3-aim-center { width: 2px; height: 10px; border-radius: 2px; background: var(--gold); }
+.g3-arc-wrap { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0 0 2px; }
+.g3-arc { position: relative; width: 100%; max-width: 330px; margin: 0 auto 4px; padding-bottom: 14px; }
+.g3-arc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.g3-arc-track { fill: none; stroke: #E4DCC2; stroke-width: 22; stroke-linecap: round; }
+.g3-arc-power { fill: none; stroke: url(#g3ArcGrad); stroke-width: 22; stroke-linecap: round; }
+.g3-arc-zone { fill: none; stroke: rgba(212, 175, 55, .95); stroke-width: 30; stroke-linecap: butt; }
+.g3-arc-needle { stroke: #0B3D2E; stroke-width: 6; stroke-linecap: round; }
+.g3-arc-acc { stroke: #E8CE7A; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(212, 175, 55, .9)); }
+.g3-arc-hub { fill: #0B3D2E; stroke: #D4AF37; stroke-width: 3; }
+.g3-arc-read { position: absolute; left: 50%; top: 31%; transform: translateX(-50%); text-align: center; pointer-events: none; width: 78%; }
+.g3-arc-big { display: block; font: 900 25px/1 Pretendard, system-ui, sans-serif; color: #0B3D2E; letter-spacing: -0.02em; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.g3-arc-sub { display: block; margin-top: 3px; font: 800 10.5px/1.2 Pretendard, system-ui, sans-serif; color: var(--gold-ink); white-space: nowrap; }
+.g3-arc[data-stage="accuracy"] .g3-arc-sub { color: #A84A2E; }
+.g3-tap-btn { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); width: 98px; height: 98px; border-radius: 50%; border: 3px solid #D4AF37; background: linear-gradient(160deg, #14543D 0%, #0B3D2E 62%, #072A1F 100%); color: #F8F4E8; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 16px rgba(7, 49, 32, .3), inset 0 0 0 3px rgba(212, 175, 55, .25); touch-action: manipulation; z-index: 2; }
+.g3-tap-btn b { font: 900 21px/1 Pretendard, system-ui, sans-serif; letter-spacing: .05em; color: #F3DD96; }
+.g3-tap-btn small { font: 800 10.5px/1 Pretendard, system-ui, sans-serif; color: #F8F4E8; }
+.g3-tap-btn:active { transform: translateX(-50%) scale(.96); background: linear-gradient(160deg, #0B3D2E 0%, #072A1F 100%); }
+.g3-arc-msg { margin: 10px 0 8px; padding: 7px 9px; border-radius: 10px; background: rgba(11, 61, 46, .07); border: 1px dashed var(--gold-line); font-size: 11px; font-weight: 700; color: var(--key-deep); line-height: 1.45; text-align: center; }
+.g3-arc-msg b { color: var(--gold-ink); }
+.g3-term-card { position: absolute; left: 10px; right: 10px; bottom: 56px; z-index: 6; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 8px 10px; border-radius: 13px; background: rgba(11, 61, 46, .93); border: 1.5px solid var(--gold); box-shadow: 0 6px 18px rgba(7, 49, 32, .35); color: #F8F4E8; pointer-events: none; }
+.g3-term-card.hidden { display: none; }
+.g3-term-tag { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; font: 800 9.5px/1.2 Pretendard, system-ui, sans-serif; white-space: nowrap; }
+.g3-term-title { font-size: 12px; font-weight: 900; color: #F3DD96; white-space: nowrap; }
+.g3-term-text { flex: 1 1 100%; font-size: 11px; font-weight: 700; line-height: 1.42; color: #F8F4E8; }
 .g3-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .g3-toggle-btn { min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--gold); background: #fff; color: #0B3D2E; font: 800 12px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .g3-toggle-btn.active { background: linear-gradient(155deg, #0B3D2E 0%, #14543D 70%); color: #F8F4E8; }
@@ -1141,7 +1173,7 @@ details.art summary::-webkit-details-marker { display: none; }
 .game-stage.mode3d .game-mute { top: auto; bottom: 10px; right: 10px; width: 36px; height: 36px; font-size: 15px; }
 .g3-power-lbl { gap: 5px; }
 .g3-power-lbl .g3-marker-lbl { margin-left: auto; color: #A84A2E; font-weight: 800; white-space: nowrap; }
-.g3-power-lbl #g3PowerTxt { min-width: 32px; text-align: right; }
+.g3-power-lbl #g3PowerPct { min-width: 32px; text-align: right; }
 .g3-hud-btn { font: 800 10px/1 Pretendard, system-ui, sans-serif; min-height: 30px; padding: 0 8px; }
 
 /* =====================================================================
@@ -1155,7 +1187,10 @@ details.art summary::-webkit-details-marker { display: none; }
 body.big-font .wrap { zoom: 1.16; }
 body.big-font .tabs .tab { font-size: 13.5px; min-height: 58px; }
 body.big-font .tabs .tab svg { width: 25px; height: 25px; }
-body.big-font h1 { font-size: 24px; }
+body.big-font h1 { font-size: 12.8px; letter-spacing: -0.04em; }
+body.big-font .hero-titles { gap: 4px; }
+body.big-font .hero-capsule { font-size: 6px; padding: 2px 4px; letter-spacing: 0; }
+body.big-font .hero-font-btn { font-size: 9.5px; padding: 0 5px; min-height: 30px; }
 body.big-font .card-h, body.big-font .cg-title { font-size: 19px; }
 body.big-font .body-p, body.big-font .bullet, body.big-font .kv, body.big-font .addr, body.big-font .log-meta { font-size: 15.5px; }
 body.big-font .subtab { font-size: 14.5px; }
@@ -1167,9 +1202,9 @@ body.big-font .home-index-title { font-size: 19px; }
 
 .hero-font-btn {
   position: relative; z-index: 2; margin-left: auto; flex: 0 0 auto;
-  min-height: 36px; padding: 0 11px; border-radius: 999px;
+  min-height: 32px; padding: 0 7px; border-radius: 999px;
   border: 1.5px solid rgba(212, 175, 55, .82); background: rgba(7, 49, 32, .38);
-  color: #F8EBC4; font: 800 12px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
+  color: #F8EBC4; font: 800 10.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
   white-space: nowrap;
 }
 .hero-font-btn[aria-pressed="true"] { background: linear-gradient(160deg, #FBF2D9 0%, #E7CE86 100%); color: #3E2E00; border-color: var(--gold-bright); }
@@ -1199,6 +1234,7 @@ body.big-font .home-index-title { font-size: 19px; }
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .home-quick-grid::-webkit-scrollbar { display: none; }
+.home-quick-spacer { display: block; width: 68px; flex: 0 0 68px; pointer-events: none; }
 .home-quick-item {
   position: relative; width: 68px; border: 0; background: transparent; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 2px 0;
@@ -1272,6 +1308,11 @@ body.big-font .home-index-title { font-size: 19px; }
 .home-index-side { min-width: 0; flex: 1 1 auto; }
 .home-index-grade { font-size: 16px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
 .home-index-loc { margin-top: 4px; font-size: 11.5px; font-weight: 600; color: rgba(248, 244, 232, .82); }
+.home-index-stamp { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 3px 8px; border-radius: 999px; background: rgba(7, 49, 32, .5); border: 1px solid rgba(212, 175, 55, .55); font-size: 10px; font-weight: 800; color: #F3DD96; white-space: nowrap; line-height: 1.25; }
+.home-index-stamp .home-index-dot { width: 6px; height: 6px; border-radius: 50%; background: #7BE39A; box-shadow: 0 0 0 2px rgba(123, 227, 154, .25); animation: pgPulse 1.8s ease-in-out infinite; }
+.home-index-stamp.offline { color: rgba(248, 244, 232, .78); border-color: rgba(248, 244, 232, .35); }
+.home-index-stamp.offline .home-index-dot { background: #C9643F; box-shadow: none; animation: none; }
+@keyframes pgPulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .home-index-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 .home-index-chip {
   display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px;
@@ -1379,8 +1420,9 @@ body.big-font .home-index-title { font-size: 19px; }
 .home-list-empty { flex: 1 1 auto; padding: 14px; border-radius: 14px; background: var(--card); border: 1px dashed var(--line); font-size: 12px; color: var(--quiet); font-weight: 600; }
 
 /* ===== 더보기 탭 (야놀자 스타일 2열 디렉토리) ===== */
-.subtabs.subtabs-more { grid-template-columns: repeat(4, 1fr); }
-.subtabs.subtabs-more .subtab { min-height: 44px; font-size: 11.5px; padding: 5px 2px; }
+.subtabs.subtabs-more { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.subtabs.subtabs-more::-webkit-scrollbar { display: none; }
+.subtabs.subtabs-more .subtab { flex: 0 0 auto; min-height: 42px; font-size: 12px; padding: 5px 12px; white-space: nowrap; }
 .more-search-wrap { position: relative; margin-bottom: 4px; }
 .more-search { margin-bottom: 10px; }
 .more-search-results { margin: -4px 0 12px; display: grid; gap: 6px; }
@@ -1443,6 +1485,43 @@ body.big-font .home-index-title { font-size: 19px; }
 
 /* ===== 대회 상세 보기 ===== */
 .comps-detail { margin-top: 8px; padding: 9px 10px; border-radius: 12px; background: var(--cream); border: 1px dashed var(--gold-line); }
+.notice-card { margin: 0 0 10px; border-radius: 16px; border: 1.5px solid var(--gold); background: linear-gradient(180deg, #FFFDF6 0%, var(--gold-tint) 100%); box-shadow: var(--shadow-sm); overflow: hidden; }
+.notice-head { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 10px 12px; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
+.notice-ico { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: linear-gradient(155deg, #115E3D 0%, #0B3D2E 100%); border: 1px solid var(--gold); font-size: 15px; }
+.notice-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.notice-t b { font-size: 14px; font-weight: 900; color: var(--key-deep); }
+.notice-t small { font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+.notice-arrow { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--gold-ink); white-space: nowrap; }
+.notice-body { padding: 0 12px 10px; display: grid; gap: 6px; }
+.notice-body.hidden { display: none; }
+.notice-item { padding: 8px 10px; border-radius: 11px; background: #FFFFFF; border: 1px solid var(--line); }
+.notice-item b { display: block; font-size: 12.5px; font-weight: 900; color: var(--key-deep); line-height: 1.35; }
+.notice-item p { margin: 3px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.notice-item.live { border-color: var(--gold); background: #FFFBF0; }
+.notice-live-cap { font-size: 10.5px; font-weight: 800; color: var(--key); margin-bottom: 2px; }
+.notice-live-badge { display: inline-block; margin-right: 5px; padding: 1px 6px; border-radius: 999px; background: var(--emerald-tint); color: var(--key); border: 1px solid var(--emerald-line); font-size: 9px; font-weight: 800; vertical-align: 1px; }
+.notice-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; font-size: 10.5px; font-weight: 600; color: var(--quiet); }
+.notice-meta .comm-del-btn { min-height: 30px; }
+.notice-admin { margin-top: 4px; padding: 9px 10px; border-radius: 11px; background: #FFFFFF; border: 1.5px dashed var(--gold); display: grid; gap: 6px; }
+.notice-admin.hidden { display: none; }
+.notice-admin-t { font-size: 11.5px; font-weight: 900; color: var(--gold-ink); }
+.notice-admin .ta { min-height: 48px; margin: 0; }
+.notice-admin .btn { min-height: 40px; }
+.backup-card { margin-top: 10px; }
+.backup-actions { display: grid; gap: 6px; margin-bottom: 8px; }
+.backup-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.backup-row .mini-link { flex: 1 1 120px; min-height: 40px; cursor: pointer; }
+.backup-ta { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 92px; }
+.bulk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.bulk-btn { cursor: pointer; min-height: 38px; font-size: 12px; }
+.bulk-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+.bulk-paste-row { display: flex; gap: 6px; align-items: stretch; margin: 0 0 8px; }
+.bulk-paste-row .bulk-paste { flex: 1 1 auto; min-height: 52px; margin: 0; font-size: 12px; }
+.bulk-paste-row .bulk-btn { flex: 0 0 auto; min-height: 52px; }
+.tour-slot-club { flex: 0 0 auto; display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 999px; background: var(--emerald-tint); border: 1px solid var(--emerald-line); color: var(--key); font: 800 10px/1.1 Pretendard, system-ui, sans-serif; white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.comp-feed-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: -2px 2px 8px; }
+.comp-feed-meta { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; }
+.comp-refresh-btn { min-height: 32px; padding: 0 9px; font-size: 11px; flex: 0 0 auto; }
 .comps-detail .kv { padding: 4px 0; font-size: 12.5px; }
 .comps-detail .link-btn { margin-top: 6px; }
 .comps-detail-btn { min-height: 36px; width: 100%; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); background: #FFFEFA; color: var(--key); font: 700 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
@@ -1524,13 +1603,13 @@ body.big-font .home-index-title { font-size: 19px; }
           <div class="home-kicker">TODAY'S PARKGOLF INDEX</div>
           <h2 class="home-index-title">☀️ 오늘의 파크골프 지수</h2>
         </div>
-        <button class="home-index-bigfont-btn" id="homeIndexBigFontBtn" type="button" aria-pressed="false" aria-label="큰 글씨 모드">가+ 큰 글씨</button>
       </div>
       <div class="home-index-main">
         <div class="home-index-badge" id="indexBadge"><b id="indexScore">--</b><small>점</small></div>
         <div class="home-index-side">
           <div class="home-index-grade" id="indexGrade">날씨를 불러오는 중…</div>
           <div class="home-index-loc" id="indexLocTxt">📍 위치 확인 중…</div>
+          <div class="home-index-stamp" id="indexStamp"><i class="home-index-dot" aria-hidden="true"></i><span id="indexStampTxt">실시간 기준 확인 중…</span></div>
         </div>
       </div>
       <div class="home-index-chips" id="indexChips"></div>
@@ -1562,16 +1641,17 @@ body.big-font .home-index-title { font-size: 19px; }
     <button class="home-notice-strip" id="homeNoticeComp" type="button"></button>
 
     <div class="home-quick-grid" id="homeQuickGrid" role="navigation" aria-label="빠른 이동">
-      <button class="home-quick-item" type="button" data-quick="game"><span class="home-quick-ico">🎮<i class="home-quick-badge">NEW</i></span><span>3D게임</span></button>
-      <button class="home-quick-item" type="button" data-quick="live"><span class="home-quick-ico">🏆<i class="home-quick-badge live">LIVE</i></span><span>전광판</span></button>
-      <button class="home-quick-item" type="button" data-quick="cert"><span class="home-quick-ico">📚<i class="home-quick-badge gold">900</i></span><span>900문제</span></button>
-      <button class="home-quick-item" type="button" data-quick="teamdraw"><span class="home-quick-ico">🎲</span><span>조편성</span></button>
-      <button class="home-quick-item" type="button" data-quick="score"><span class="home-quick-ico">📝</span><span>스코어</span></button>
-      <button class="home-quick-item" type="button" data-quick="passport"><span class="home-quick-ico">🏅</span><span>여권</span></button>
       <button class="home-quick-item" type="button" data-quick="out"><span class="home-quick-ico">📍</span><span>야외구장</span></button>
-      <button class="home-quick-item" type="button" data-quick="health"><span class="home-quick-ico">🛡️<i class="home-quick-badge">17</i></span><span>안전쇼츠</span></button>
+      <button class="home-quick-item" type="button" data-quick="cert"><span class="home-quick-ico">📚<i class="home-quick-badge gold">900</i></span><span>자격증</span></button>
       <button class="home-quick-item" type="button" data-quick="screen"><span class="home-quick-ico">🖥️</span><span>스크린</span></button>
+      <button class="home-quick-item" type="button" data-quick="game"><span class="home-quick-ico">🎮<i class="home-quick-badge">NEW</i></span><span>3D게임</span></button>
+      <button class="home-quick-item" type="button" data-quick="score"><span class="home-quick-ico">📝</span><span>스코어</span></button>
+      <button class="home-quick-item" type="button" data-quick="health"><span class="home-quick-ico">🛡️<i class="home-quick-badge">17</i></span><span>안전쇼츠</span></button>
+      <button class="home-quick-item" type="button" data-quick="live"><span class="home-quick-ico">🏆<i class="home-quick-badge live">LIVE</i></span><span>전광판</span></button>
+      <button class="home-quick-item" type="button" data-quick="passport"><span class="home-quick-ico">🏅</span><span>여권</span></button>
+      <button class="home-quick-item" type="button" data-quick="teamdraw"><span class="home-quick-ico">🎲</span><span>조편성</span></button>
       <button class="home-quick-item" type="button" data-quick="community"><span class="home-quick-ico">💬</span><span>소통</span></button>
+      <i class="home-quick-spacer" aria-hidden="true"></i>
       <button class="home-quick-item" type="button" data-quick="news"><span class="home-quick-ico">📰</span><span>뉴스</span></button>
     </div>
 
@@ -1579,7 +1659,7 @@ body.big-font .home-index-title { font-size: 19px; }
       <div class="home-index-top">
         <div>
           <div class="home-kicker">DIGITAL PARKGOLF PASSPORT</div>
-          <h2 class="home-index-title">🏅 나의 디지털 파크골프 여권</h2>
+          <h2 class="home-index-title">🏅 디지털 파크골프 여권</h2>
         </div>
         <span class="passport-badge-count" id="passportBadgeCount">도장 0 · 방문 0회</span>
       </div>
@@ -1603,6 +1683,7 @@ body.big-font .home-index-title { font-size: 19px; }
         <div id="passportBadges" class="passport-badges"></div>
         <div id="passportVisits"></div>
         <button class="mini-link" id="passportResetBtn" type="button">여권 기록 초기화</button>
+        <button class="mini-link" id="passportBackupLinkBtn" type="button">💾 내 기록 백업·복원</button>
       </div>
     </div>
 
@@ -1768,9 +1849,10 @@ body.big-font .home-index-title { font-size: 19px; }
       <button class="chip" data-cmode="closed" type="button">2026 종료</button>
     </div>
     <div class="count-row" id="compCount"></div>
+    <div class="comp-feed-row"><span class="comp-feed-meta" id="compFeedMeta">내장 대회 일정 사용 중</span><button class="mini-link comp-refresh-btn" id="compRefreshBtn" type="button">🔄 실시간 새로고침</button></div>
     <div class="list" id="compList"></div>
     <a class="link-btn" href="https://www.kpga7330.com/competitions" target="_blank" rel="noopener" style="margin-top:10px;">대한파크골프협회 공식 대회일정 보기</a>
-    <p class="source">자료: 대한파크골프협회(kpga7330.com) 2026 공식 일정 44건 + 연말·2027 예정 대회 3건 (2026-12-23 기준)<br>실제 접수 여부·참가 자격·요강은 반드시 주최 측 공식 공지를 확인하세요.</p>
+    <p class="source">자료: 대한파크골프협회(kpga7330.com) 공식 대회 일정 API·공지 + 예정 대회<br>실제 접수 여부·참가 자격·요강은 반드시 주최 측 공식 공지를 확인하세요.</p>
     </div>
 
     <div id="compsLiveBox" class="hidden">
@@ -1834,7 +1916,13 @@ body.big-font .home-index-title { font-size: 19px; }
         <h2 class="card-h">🎲 조 편성 자동 뽑기</h2>
       </div>
       <p class="body-p" style="margin-top:0;">이름을 한 줄에 하나씩(또는 쉼표로 구분) 붙여넣으면 <b>무작위로 조를 짜 줘요.</b> 4명~500명까지 · 조당 3명/4명 선택.</p>
-      <textarea class="ta" id="teamDrawNames" placeholder="예)&#10;홍길동&#10;김파크&#10;이버디&#10;박이글&#10;최알바" aria-label="조 편성 이름 목록"></textarea>
+      <textarea class="ta" id="teamDrawNames" placeholder="예)&#10;홍길동&#10;김파크&#10;이버디&#10;박이글&#10;최알바&#10;(엑셀에서 이름 열을 복사해 붙여넣어도 돼요!)" aria-label="조 편성 이름 목록"></textarea>
+      <div class="bulk-tools">
+        <label class="mini-link bulk-btn" for="teamDrawCsvFile">📂 엑셀(CSV) 불러오기</label>
+        <input class="bulk-file" id="teamDrawCsvFile" type="file" accept=".csv,.tsv,.txt" aria-label="조 편성 명단 CSV·엑셀 파일">
+        <button class="mini-link bulk-btn" id="teamDrawTemplateBtn" type="button">📥 전용 양식 다운로드</button>
+      </div>
+      <div id="teamDrawCsvMsg" class="live-msg hidden"></div>
       <div class="teamdraw-opts">
         <span class="field-lbl" style="margin:0;">조당 인원</span>
         <div class="teamdraw-size" id="teamDrawSize" role="group" aria-label="조당 인원">
@@ -1847,7 +1935,8 @@ body.big-font .home-index-title { font-size: 19px; }
       <div id="teamDrawResult" class="teamdraw-result"></div>
       <div id="teamDrawActions" class="teamdraw-actions hidden">
         <button class="btn gold" id="teamDrawShareBtn" type="button">💬 카톡 공유</button>
-        <button class="btn" id="teamDrawRosterBtn" type="button">📋 전광판 로스터에 넣기</button>
+        <button class="btn" id="teamDrawCsvSaveBtn" type="button">📊 CSV 저장</button>
+        <button class="btn" id="teamDrawRosterBtn" type="button">📋 전광판에 넣기</button>
       </div>
     </div>
 
@@ -1864,6 +1953,15 @@ body.big-font .home-index-title { font-size: 19px; }
         </div>
       </div>
       <div class="tour-mini-info" id="tourRoomMini">대회방을 만들거나 6자리 코드를 불러오면 그 홀수(9/18/27/36홀)에 맞춰 입력 칸이 바뀌어요.</div>
+      <div class="bulk-tools">
+        <label class="mini-link bulk-btn" for="tourRosterCsvFile">📂 엑셀(CSV) 불러오기</label>
+        <input class="bulk-file" id="tourRosterCsvFile" type="file" accept=".csv,.tsv,.txt" aria-label="전광판 로스터 CSV·엑셀 파일">
+        <button class="mini-link bulk-btn" id="tourRosterTemplateBtn" type="button">📥 전용 양식 다운로드</button>
+      </div>
+      <div class="bulk-paste-row">
+        <textarea class="ta bulk-paste" id="tourRosterPaste" rows="2" placeholder="엑셀에서 명단(이름 열)을 복사해 여기에 붙여넣으면 바로 자동 등록돼요. (쉼표·탭·줄바꿈 자동 인식)" aria-label="전광판 로스터 명단 붙여넣기"></textarea>
+        <button class="mini-link bulk-btn" id="tourRosterBulkApplyBtn" type="button">📋 명단 채우기</button>
+      </div>
       <div class="tour-roster" id="tourRosterList"></div>
       <div class="tour-roster-tools">
         <button class="tour-add-btn" id="tourAddPlayerBtn" type="button">➕ 선수 추가</button>
@@ -2276,23 +2374,60 @@ body.big-font .home-index-title { font-size: 19px; }
           </div>
         </div>
         <div id="game3dCoursePanel" class="hidden" role="region" aria-label="코스 보기"></div>
+        <div class="g3-term-card hidden" id="g3TermCard" role="status" aria-live="polite">
+          <span class="g3-term-tag">📖 용어·규칙</span>
+          <b class="g3-term-title" id="g3TermTitle"></b>
+          <span class="g3-term-text" id="g3TermText"></span>
+        </div>
         <div class="game-toast hidden" id="gameToast" role="status" aria-live="polite"></div>
         <div class="game-power hidden" id="gamePower" aria-hidden="true"><div class="game-power-fill" id="gamePowerFill"></div></div>
         <button class="game-mute" id="gameMuteBtn" type="button" aria-label="효과음 음소거" title="효과음 켜기/끄기">🔊</button>
       </div>
       <p class="game-3d-note hidden" id="game3dNote" role="status" aria-live="polite"></p>
       <div class="g3-controls hidden" id="game3dControls">
+        <div class="g3-aimbar" id="g3AimBar">
+          <div class="g3-aimbar-head">
+            <span class="g3-aimbar-lbl">🧭 조준 각도</span>
+            <b class="g3-aim-val" id="g3AimTxt">조준 각도 +0°</b>
+          </div>
+          <div class="g3-aimbar-row">
+            <span class="g3-aim-tick">-30°</span>
+            <input class="g3-aim-range" id="g3AimRange" type="range" min="-30" max="30" step="1" value="0" aria-label="조준 각도 (-30도에서 +30도)">
+            <span class="g3-aim-tick">+30°</span>
+          </div>
+          <div class="g3-aim-compass" aria-hidden="true"><span>◀ 왼쪽(훅)</span><i class="g3-aim-center"></i><span>오른쪽(슬라이스) ▶</span></div>
+        </div>
+        <div class="g3-arc-wrap">
+          <div class="g3-arc" id="g3ArcGauge" data-stage="power" data-power="0" data-acc="0.00">
+            <svg viewBox="0 0 320 188" class="g3-arc-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="g3ArcGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#14543D"/>
+                  <stop offset="55%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#C9643F"/>
+                </linearGradient>
+              </defs>
+              <path class="g3-arc-track" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100"/>
+              <path class="g3-arc-power" id="g3ArcPower" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="0 100"/>
+              <path class="g3-arc-zone" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="14 86" stroke-dashoffset="-43"/>
+              <line class="g3-arc-needle" id="g3ArcPowerNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(-90 160 168)"/>
+              <line class="g3-arc-acc" id="g3ArcAccNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(0 160 168)" style="opacity:0"/>
+              <circle class="g3-arc-hub" cx="160" cy="168" r="7"/>
+            </svg>
+            <div class="g3-arc-read">
+              <span class="g3-arc-big" id="g3PowerTxt">0%</span>
+              <span class="g3-arc-sub" id="g3AccTxt">1탭 — 파워 고정</span>
+            </div>
+            <button class="g3-tap-btn" id="g3TapBtn" type="button" aria-label="2탭 클래식 아크 게이지 — 1탭 파워 고정, 2탭 정확도 고정"><b>TAP</b><small id="g3TapHint">1탭 파워</small></button>
+          </div>
+        </div>
+        <div class="g3-arc-msg" id="g3GaugeMsg">아크 게이지가 움직여요 — <b>1탭</b>으로 파워를 고정하고, <b>2탭</b>으로 정확도를 고정하면 샷!</div>
         <div class="g3-power-wrap">
-          <div class="g3-power-lbl"><span>파워 <b id="g3AimTxt">조준 0°</b></span><span class="g3-marker-lbl" id="g3PowerMarkerLbl">홀까지 0.0m</span><span id="g3PowerTxt">0%</span></div>
+          <div class="g3-power-lbl"><span>거리 마커</span><span class="g3-marker-lbl" id="g3PowerMarkerLbl">홀까지 0.0m</span><span id="g3PowerPct">0%</span></div>
           <div class="g3-power-bar" aria-hidden="true">
             <div class="g3-power-fill" id="g3PowerFill"></div>
             <div class="g3-power-marker" id="g3PowerMarker"></div>
           </div>
-        </div>
-        <div class="g3-btn-row">
-          <button class="g3-aim-btn" id="g3AimLeftBtn" type="button" aria-label="왼쪽으로 조준">◀</button>
-          <button class="g3-shot-btn" id="g3ShotBtn" type="button">샷<small>누르고 있다가 떼기</small></button>
-          <button class="g3-aim-btn" id="g3AimRightBtn" type="button" aria-label="오른쪽으로 조준">▶</button>
         </div>
         <div class="g3-toggle-row">
           <button class="g3-toggle-btn" id="g3GridBtn" type="button" aria-pressed="false">🧭 격자 켜기</button>
@@ -2300,7 +2435,7 @@ body.big-font .home-index-title { font-size: 19px; }
         </div>
       </div>
       <div class="game-edu" id="gameEdu"><span class="game-edu-tag">📖 용어·규칙</span><b id="gameEduTitle">티샷 · 티잉 그라운드</b><span id="gameEduText"> — 티 위에 공을 올려놓고 치는 첫 샷! 먼저 치는 사람을 '오너'라고 해요.</span></div>
-      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 공 뒤를 따라가는 카메라로 3D 코스를 보고, 화면을 아래로 당겼다 놓아 샷을 날려요.</p>
+      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 상단 <b>조준 각도 바(-30°~+30°)</b>로 방향을 잡고, <b>반원 아크 게이지 2탭</b>(1탭 파워 고정 → 2탭 정확도 고정)으로 샷을 날려요!</p>
       <div class="game-actions" id="gameMainActions">
         <button class="btn primary" id="gameRetryBtn" type="button">↺ 다시 치기</button>
         <button class="btn gold" id="gameNextBtn" type="button" disabled>다음 홀 ▶</button>
@@ -2335,14 +2470,14 @@ body.big-font .home-index-title { font-size: 19px; }
   <section id="panel-more" class="hidden">
     <div class="subtabs subtabs-more" id="infoSubChips" role="tablist" aria-label="더보기 메뉴">
       <button class="subtab active" data-inmode="dir" type="button" role="tab" aria-selected="true">전체 메뉴</button>
-      <button class="subtab" data-inmode="cert" type="button" role="tab" aria-selected="false">📚 자격증</button>
-      <button class="subtab" data-inmode="health" type="button" role="tab" aria-selected="false">건강·안전</button>
-      <button class="subtab" data-inmode="community" type="button" role="tab" aria-selected="false">소통</button>
-      <button class="subtab" data-inmode="news" type="button" role="tab" aria-selected="false">뉴스</button>
-      <button class="subtab" data-inmode="guide" type="button" role="tab" aria-selected="false">가이드</button>
       <button class="subtab" data-inmode="intro" type="button" role="tab" aria-selected="false">소개</button>
-      <button class="subtab" data-inmode="gear" type="button" role="tab" aria-selected="false">용품</button>
       <button class="subtab" data-inmode="rules" type="button" role="tab" aria-selected="false">규칙·용어</button>
+      <button class="subtab" data-inmode="gear" type="button" role="tab" aria-selected="false">용품</button>
+      <button class="subtab" data-inmode="cert" type="button" role="tab" aria-selected="false">자격증</button>
+      <button class="subtab" data-inmode="health" type="button" role="tab" aria-selected="false">건강·안전</button>
+      <button class="subtab" data-inmode="news" type="button" role="tab" aria-selected="false">뉴스</button>
+      <button class="subtab" data-inmode="community" type="button" role="tab" aria-selected="false">소통</button>
+      <button class="subtab" data-inmode="guide" type="button" role="tab" aria-selected="false">가이드</button>
     </div>
 
     <div id="infoDirBox">
@@ -2571,7 +2706,6 @@ body.big-font .home-index-title { font-size: 19px; }
     <p class="source">자료 출처: (사)대한파크골프협회 공식 홈페이지(kpga7330.com) 소개·자격증 안내<br>세부 제출서류·검정일정은 당해 자격검정 시행 공고를 꼭 확인하세요.</p>
     </div>
     </div>
-    </div>
 <div id="analysisStrategyBox" class="hidden">
     <div class="card shorts-card" id="khsShortsCard">
       <div class="shorts-head-kicker">KHS_LAB · PARKGOLF SAFETY CLASS</div>
@@ -2621,6 +2755,24 @@ body.big-font .home-index-title { font-size: 19px; }
     </div>
     </div>
 <div id="infoCommunityBox" class="hidden">
+    <div class="notice-card" id="noticeCard">
+      <button class="notice-head" id="noticeToggleBtn" type="button" aria-expanded="true" aria-controls="noticeBody">
+        <span class="notice-ico" aria-hidden="true">📢</span>
+        <span class="notice-t"><b>공지사항</b><small id="noticeSub">커뮤니티 이용 수칙 · 업데이트 안내 등 5건</small></span>
+        <span class="notice-arrow" id="noticeArrow">접기 ▴</span>
+      </button>
+      <div class="notice-body" id="noticeBody">
+        <div class="notice-live" id="noticeLiveList"></div>
+        <div class="notice-defaults" id="noticeDefaultList"></div>
+        <div class="notice-admin hidden" id="noticeAdminBox">
+          <div class="notice-admin-t">🛠️ 관리자 공지 작성 (PIN 확인 후 표시)</div>
+          <input class="inp" id="noticeTitle" type="text" maxlength="60" placeholder="공지 제목" aria-label="공지 제목">
+          <textarea class="ta" id="noticeBodyInput" maxlength="500" rows="2" placeholder="공지 내용" aria-label="공지 내용"></textarea>
+          <button class="btn primary btn-full" id="noticeSubmitBtn" type="button" style="margin:0;">📢 공지 등록</button>
+        </div>
+        <div id="noticeMsg" class="live-msg hidden"></div>
+      </div>
+    </div>
     <div class="chips" id="commBoardChips">
       <button class="chip active" data-board="all" type="button">전체</button>
       <button class="chip" data-board="free" type="button">자유</button>
@@ -2785,6 +2937,29 @@ body.big-font .home-index-title { font-size: 19px; }
         <summary><span class="guide-q">Q.</span> 대회 TV 전광판은 어떻게 켜요?</summary>
         <p class="guide-a">「대회 &gt; 실시간 전광판」에서 대회방을 만들면 6자리 코드와 본부석 TV 전광판 링크가 자동으로 생겨요. 본부석 TV 브라우저에서 그 링크를 열거나 scoreboard.html에 코드를 입력하세요. 참가자가 타수를 올리면 5초마다 순위가 바뀌고, 「카톡 공유」로 링크를 보낼 수도 있어요.</p>
       </details>
+    </div>
+    <div class="card backup-card" id="pgBackupCard">
+      <div class="cg-head">
+        <div class="cg-kicker">MY DATA BACKUP · JSON</div>
+        <h2 class="card-h">💾 내 기록·여권 JSON 백업 / 복원</h2>
+        <p class="cg-sub">회원가입 없이도 <b>폰을 바꿀 때</b> 스코어·라운딩 일지·디지털 여권·자격증 900문항 진도·즐겨찾기·게임 기록을 그대로 옮길 수 있어요. 이 기기의 <b>pg_* 저장 데이터 전체</b>를 JSON 하나로 내보내고, 새 폰에서 불러오면 끝!</p>
+      </div>
+      <div class="backup-actions">
+        <button class="btn primary btn-full" id="pgBackupExportBtn" type="button" style="margin:0;">📤 JSON 내보내기 (다운로드)</button>
+        <div class="backup-row">
+          <button class="mini-link" id="pgBackupCopyBtn" type="button">📋 복사</button>
+          <label class="mini-link backup-file-btn" for="pgBackupFile">📂 JSON 파일 불러오기</label>
+          <input class="bulk-file" id="pgBackupFile" type="file" accept=".json,application/json,text/plain" aria-label="백업 JSON 파일 선택">
+        </div>
+      </div>
+      <label class="field-lbl" for="pgBackupText">내보낸 JSON · 또는 새 폰에서 받은 JSON을 여기에 붙여넣기</label>
+      <textarea class="ta backup-ta" id="pgBackupText" rows="4" placeholder='{"app":"parkgolf-all-in-one","count":12,"data":{"pg_passport":"{...}"}}'></textarea>
+      <div class="backup-actions">
+        <button class="btn gold btn-full" id="pgBackupApplyBtn" type="button" style="margin:0;">♻️ 이 JSON으로 복원하기</button>
+        <button class="btn btn-full" id="pgBackupReloadBtn" type="button" style="margin:0;">🔄 화면 새로고침</button>
+      </div>
+      <div id="pgBackupMsg" class="live-msg hidden"></div>
+      <p class="source">백업 대상: 이 기기의 <b>pg_</b>로 시작하는 모든 기록 (스코어·일지·여권·자격증 진도·게임 기록·즐겨찾기·설정). 복원할 때는 기존 기록을 덮어쓸지 먼저 확인 창이 떠요.</p>
     </div>
     </div>
 <div id="infoIntroBox" class="hidden">
@@ -3775,7 +3950,7 @@ function switchTab(name) {
 window.switchTab = switchTab;
 document.querySelectorAll(".tab").forEach(t => { t.onclick = () => showTab(t.dataset.tab); });
 document.querySelectorAll("#playSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("play", b.dataset.plmode); });
-document.querySelectorAll("#infoSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("info", b.dataset.inmode); });
+document.querySelectorAll("#infoSubChips .subtab").forEach(b => { b.onclick = () => { setSubTab("info", b.dataset.inmode); try { if (b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {} }; });
 document.querySelectorAll("#certSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("cert", b.dataset.cemode); });
 
 // --- ROUNDING LOG (per-item localStorage key: pg_log_<shortId>) ---
@@ -3910,7 +4085,7 @@ renderCourses();
 renderScreenCourses();
 renderRules();
 
-const COMPS = [["2027 밀양아리랑배 전국 포섬대회(혼성팀)","2027-01-08","2027-01-22","경남 밀양아리랑파크골프장","open","접수 ~12/25 · 예선 1/8·15 · 결승 1/22 · 1위 300만 원"],["제2회 GTS 플레이 파크골프 챔피언십","2026-12-09","2027-01-30","전국 GTS 참여 매장(스크린)","open","온라인 예선 ~1/8 · 결선 1/30 · 총상금·경품 1억 원 규모"],["2027년 제1회 PGK 파타야 파크골프대회","2027-01-26","2027-02-01","태국 파타야 타이시암 파크골프장","open","해외 원정 · 본경기 1/29~30 · 총상금 1,420만 원"],["2026 화천 왕중왕전 전국 파크골프대회","2026-11-24","2026-11-25","화천산천어파크골프장 제1, 2구장","closed","대한파크골프협회 2026 공식 일정"],["제1회 순창 고추장배 전국파크골프대회","2026-11-14","2026-11-15","순창군 섬진강파크골프장(전북 순창군 유등면 오교리 524-1번지)","closed","대한파크골프협회 2026 공식 일정"],["제16회 대한파크골프협회장기 전국 파크골프대회","2026-11-12","2026-11-13","군위 삼국유사파크골프장(대구광역시 군위군 의흥면 이지리 산117번지 일원)","closed","대한파크골프협회 2026 공식 일정"],["제12회 경상남도지사배 전국 파크골프대회","2026-11-10","2026-11-11","황산파크골프장 1구장(경상남도 양산시 물금읍 황산공원1길 101)","closed","대한파크골프협회 2026 공식 일정"],["제3회 예천 회룡포 & 판테온배 전국 파크골프대회","2026-11-08","2026-11-10","예천 한천파크골프장(경북 예천군 예천읍 왕신길 84-9)","closed","대한파크골프협회 2026 공식 일정"],["2026 수성그린 전국파크골프선수권대회","2026-11-06","2026-11-07","수성파크골프장(대구광역시 수성구 고모동 6-2번지)","closed","대한파크골프협회 2026 공식 일정"],["제2회 울진군수배 전국 파크골프대회","2026-11-06","2026-11-07","울진파크골프장(경북 울진군 근남면 수산리 337-4)","closed","대한파크골프협회 2026 공식 일정"],["2026 여주시장배 전국 파크골프 대회","2026-11-04","2026-11-05","오학파크골프장 오곡구장(1구장)(경기 여주시 강변북로 241 오학파크골프장)","closed","대한파크골프협회 2026 공식 일정"],["제3회 고령 대가야배 전국 파크골프대회","2026-11-04","2026-11-05","대가야파크골프장(경북 고령군 대가야읍 일량로 107-16)","closed","대한파크골프협회 2026 공식 일정"],["2026년 전남광주통합특별자시장배 전국 파크골프대회","2026-10-29","2026-10-30","함평파크골프장(전남광주통합특별 함평군 함평읍 곤재로 83)","closed","대한파크골프협회 2026 공식 일정"],["제3회 신한 쏠메이트·서울경제 파크골프 마스터즈 전국 대회","2026-10-29","2026-10-30","양평파크골프장 1구장(경기도 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 전국 건강(암, 기저질환) 파크골프대회","2026-10-28","2026-10-29","화천산천어파크골프장 제1, 2구장","closed","대한파크골프협회 2026 공식 일정"],["제2회 합천군수배 전국파크골프대회","2026-10-26","2026-10-27","합천파크골프장(경남 합천군 합천읍 합천리 17-1)","closed","대한파크골프협회 2026 공식 일정"],["제3회 남원춘향배 전국 파크골프대회","2026-10-24","2026-10-25","남원시 그린파크골프장","closed","대한파크골프협회 2026 공식 일정"],["제2회 청풍호반배 전국파크골프대회","2026-10-24","2026-10-24","청풍호파크골프장(충북 제천시 금성면 중전리)","closed","대한파크골프협회 2026 공식 일정"],["제9회 물맑은 양평 전국 파크골프대회","2026-10-24","2026-10-24","양평파크골프장(경기 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["제4회 문화체육관광부장관기 전국 파크골프대회","2026-10-20","2026-10-21","창원 대산면파크골프장(경상남도 창원시 의창구 대산면 북부리 195-3)","closed","대한파크골프협회 2026 공식 일정"],["2026 볼빅 전국 파크골프 챔피언십 (예선 일정 등 자세한 사항 요강 참조)","2026-10-19","2026-10-19","인천 아시아드파크골프장","closed","대한파크골프협회 2026 공식 일정"],["제5회 정읍시장배 전국파크골프대회","2026-10-17","2026-10-17","신태인파크골프장(전북특별자치도 정읍시 신태인읍 신룡리 881번지 일원)","closed","대한파크골프협회 2026 공식 일정"],["제2회 달성군·MBN 전국파크골프대회","2026-10-17","2026-10-19","다사세천파크골프장(대구 달성군 다사읍 매곡리 354-1)","closed","대한파크골프협회 2026 공식 일정"],["제1회 진주남강유등축제배 전국파크골프대회","2026-10-13","2026-10-14","송백파크골프장(경상남도 진주시 금산면 송백리 660-1번지)","closed","대한파크골프협회 2026 공식 일정"],["2026 파크골프투데이 코리아 오픈 양평","2026-10-09","2026-10-10","양평파크골프장(경기 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["제4회 임실N치즈배 전국 파크골프대회","2026-10-09","2026-10-10","임실군 오수의견파크골프장(전북 임실군 오수면 충효로 2132)","closed","대한파크골프협회 2026 공식 일정"],["제2회 브라마배 전국 파크골프대회","2026-10-05","2026-10-05","대저생태공원 파크골프장(부산광역시 강서구 대저1동 1-5)","closed","대한파크골프협회 2026 공식 일정"],["2026 전남·광주통합특별시장배 전국 파크골프대회","2026-09-28","2026-09-29","서봉파크골프장(광주광역시 광산구 서봉동 205-6 호남대학교 축구장 건너편)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 산천어 전국 파크골프 페스티벌","2026-09-15","2026-09-18","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"],["전주 하계올림픽 전북 유치 기원 전국 파크골프대회","2026-09-15","2026-09-16","전주시 온고을파크골프장 1, 2구장(전북 전주시 덕진구 화전신정길 20-24)","closed","대한파크골프협회 2026 공식 일정"],["제2회 농협중앙회장배 농업인 파크골프대회","2026-09-01","2026-10-29","모집요강 참조","closed","대한파크골프협회 2026 공식 일정"],["-서울신문과 함께하는-2026 연천구석기축제기념 전국 파크골프대회","2026-06-21","2026-06-22","연천파크골프대회(경기도 연천군 군남면 진상리 610)","closed","대한파크골프협회 2026 공식 일정"],["제3회 대통령기 전국 파크골프대회","2026-06-19","2026-06-20","구미 동락파크골프장(경상북도 구미시 진평동 880)","closed","대한파크골프협회 2026 공식 일정"],["제5회 문경새재배 전국파크골프대회","2026-06-16","2026-06-17","영강천변파크골프장(경상북도 문경시 창리강변길 40)","closed","대한파크골프협회 2026 공식 일정"],["제7회 충주시장배 전국 파크골프대회","2026-06-11","2026-06-12","충주호파크골프장(충북 충주시 충원대로 1005)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 부부(가족) 전국 파크골프대회","2026-06-09","2026-06-10","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"],["제4회 스타영천배 전국파크골프대회","2026-06-05","2026-06-06","조교파크골프장(경북 영천시 조교동 51-1)","closed","대한파크골프협회 2026 공식 일정"],["제2회 함안군수배 전국파크골프대회","2026-05-30","2026-05-31","강나루파크골프장(경남 함안군 칠서면 이룡리 208번지)","closed","대한파크골프협회 2026 공식 일정"],["제12회 진안홍삼배 전국 파크골프대회","2026-05-23","2026-05-24","진안군파크골프장(전북특별자치도 진안군 진안읍 진무로 1514)","closed","대한파크골프협회 2026 공식 일정"],["2026 MTN 전국파크골프대회 시리즈-화순대회","2026-05-16","2026-05-16","화순파크골프장(전남 화순군 청풍면 풍암리 93-9)","closed","대한파크골프협회 2026 공식 일정"],["제14회 대한체육회장기 생활체육 전국 파크골프대회","2026-04-29","2026-04-30","계룡파크골프장(충청남도 계룡시 신도안면 정장리 6)","closed","대한파크골프협회 2026 공식 일정"],["제3회 충무공 이순신배 전국 파크골프대회","2026-04-27","2026-04-28","이순신파크골프장(충남 아산시 염치읍 석정리 535-16)","closed","대한파크골프협회 2026 공식 일정"],["2026 전국생활체육대축전 파크골프대회","2026-04-23","2026-04-24","밀양파크골프장(경남 밀양시 삼문동 631번지)","closed","대한파크골프협회 2026 공식 일정"],["제20회 밀양시장배 전국파크골프대회","2026-04-04","2026-04-05","밀양파크골프장(경남 밀양시 삼문동 631번지)","closed","대한파크골프협회 2026 공식 일정"],["제8회 양산시장배 황산 전국파크골프대회","2026-03-27","2026-03-28","황산파크골프장(경남 양산시 물금읍 물금리 819-12)","closed","대한파크골프협회 2026 공식 일정"],["제2회 화순적벽배 황산 전국파크골프대회","2026-03-21","2026-03-21","화순파크골프장(전남 화순군 청풍면 풍암리 93-9)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 시즌 오픈 전국 파크골프 대회","2026-03-10","2026-03-11","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"]];
+let COMPS = [["2027 밀양아리랑배 전국 포섬대회(혼성팀)","2027-01-08","2027-01-22","경남 밀양아리랑파크골프장","open","접수 ~12/25 · 예선 1/8·15 · 결승 1/22 · 1위 300만 원"],["제2회 GTS 플레이 파크골프 챔피언십","2026-12-09","2027-01-30","전국 GTS 참여 매장(스크린)","open","온라인 예선 ~1/8 · 결선 1/30 · 총상금·경품 1억 원 규모"],["2027년 제1회 PGK 파타야 파크골프대회","2027-01-26","2027-02-01","태국 파타야 타이시암 파크골프장","open","해외 원정 · 본경기 1/29~30 · 총상금 1,420만 원"],["2026 화천 왕중왕전 전국 파크골프대회","2026-11-24","2026-11-25","화천산천어파크골프장 제1, 2구장","closed","대한파크골프협회 2026 공식 일정"],["제1회 순창 고추장배 전국파크골프대회","2026-11-14","2026-11-15","순창군 섬진강파크골프장(전북 순창군 유등면 오교리 524-1번지)","closed","대한파크골프협회 2026 공식 일정"],["제16회 대한파크골프협회장기 전국 파크골프대회","2026-11-12","2026-11-13","군위 삼국유사파크골프장(대구광역시 군위군 의흥면 이지리 산117번지 일원)","closed","대한파크골프협회 2026 공식 일정"],["제12회 경상남도지사배 전국 파크골프대회","2026-11-10","2026-11-11","황산파크골프장 1구장(경상남도 양산시 물금읍 황산공원1길 101)","closed","대한파크골프협회 2026 공식 일정"],["제3회 예천 회룡포 & 판테온배 전국 파크골프대회","2026-11-08","2026-11-10","예천 한천파크골프장(경북 예천군 예천읍 왕신길 84-9)","closed","대한파크골프협회 2026 공식 일정"],["2026 수성그린 전국파크골프선수권대회","2026-11-06","2026-11-07","수성파크골프장(대구광역시 수성구 고모동 6-2번지)","closed","대한파크골프협회 2026 공식 일정"],["제2회 울진군수배 전국 파크골프대회","2026-11-06","2026-11-07","울진파크골프장(경북 울진군 근남면 수산리 337-4)","closed","대한파크골프협회 2026 공식 일정"],["2026 여주시장배 전국 파크골프 대회","2026-11-04","2026-11-05","오학파크골프장 오곡구장(1구장)(경기 여주시 강변북로 241 오학파크골프장)","closed","대한파크골프협회 2026 공식 일정"],["제3회 고령 대가야배 전국 파크골프대회","2026-11-04","2026-11-05","대가야파크골프장(경북 고령군 대가야읍 일량로 107-16)","closed","대한파크골프협회 2026 공식 일정"],["2026년 전남광주통합특별자시장배 전국 파크골프대회","2026-10-29","2026-10-30","함평파크골프장(전남광주통합특별 함평군 함평읍 곤재로 83)","closed","대한파크골프협회 2026 공식 일정"],["제3회 신한 쏠메이트·서울경제 파크골프 마스터즈 전국 대회","2026-10-29","2026-10-30","양평파크골프장 1구장(경기도 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 전국 건강(암, 기저질환) 파크골프대회","2026-10-28","2026-10-29","화천산천어파크골프장 제1, 2구장","closed","대한파크골프협회 2026 공식 일정"],["제2회 합천군수배 전국파크골프대회","2026-10-26","2026-10-27","합천파크골프장(경남 합천군 합천읍 합천리 17-1)","closed","대한파크골프협회 2026 공식 일정"],["제3회 남원춘향배 전국 파크골프대회","2026-10-24","2026-10-25","남원시 그린파크골프장","closed","대한파크골프협회 2026 공식 일정"],["제2회 청풍호반배 전국파크골프대회","2026-10-24","2026-10-24","청풍호파크골프장(충북 제천시 금성면 중전리)","closed","대한파크골프협회 2026 공식 일정"],["제9회 물맑은 양평 전국 파크골프대회","2026-10-24","2026-10-24","양평파크골프장(경기 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["제4회 문화체육관광부장관기 전국 파크골프대회","2026-10-20","2026-10-21","창원 대산면파크골프장(경상남도 창원시 의창구 대산면 북부리 195-3)","closed","대한파크골프협회 2026 공식 일정"],["2026 볼빅 전국 파크골프 챔피언십 (예선 일정 등 자세한 사항 요강 참조)","2026-10-19","2026-10-19","인천 아시아드파크골프장","closed","대한파크골프협회 2026 공식 일정"],["제5회 정읍시장배 전국파크골프대회","2026-10-17","2026-10-17","신태인파크골프장(전북특별자치도 정읍시 신태인읍 신룡리 881번지 일원)","closed","대한파크골프협회 2026 공식 일정"],["제2회 달성군·MBN 전국파크골프대회","2026-10-17","2026-10-19","다사세천파크골프장(대구 달성군 다사읍 매곡리 354-1)","closed","대한파크골프협회 2026 공식 일정"],["제1회 진주남강유등축제배 전국파크골프대회","2026-10-13","2026-10-14","송백파크골프장(경상남도 진주시 금산면 송백리 660-1번지)","closed","대한파크골프협회 2026 공식 일정"],["2026 파크골프투데이 코리아 오픈 양평","2026-10-09","2026-10-10","양평파크골프장(경기 양평군 강상면 교평리 419)","closed","대한파크골프협회 2026 공식 일정"],["제4회 임실N치즈배 전국 파크골프대회","2026-10-09","2026-10-10","임실군 오수의견파크골프장(전북 임실군 오수면 충효로 2132)","closed","대한파크골프협회 2026 공식 일정"],["제2회 브라마배 전국 파크골프대회","2026-10-05","2026-10-05","대저생태공원 파크골프장(부산광역시 강서구 대저1동 1-5)","closed","대한파크골프협회 2026 공식 일정"],["2026 전남·광주통합특별시장배 전국 파크골프대회","2026-09-28","2026-09-29","서봉파크골프장(광주광역시 광산구 서봉동 205-6 호남대학교 축구장 건너편)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 산천어 전국 파크골프 페스티벌","2026-09-15","2026-09-18","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"],["전주 하계올림픽 전북 유치 기원 전국 파크골프대회","2026-09-15","2026-09-16","전주시 온고을파크골프장 1, 2구장(전북 전주시 덕진구 화전신정길 20-24)","closed","대한파크골프협회 2026 공식 일정"],["제2회 농협중앙회장배 농업인 파크골프대회","2026-09-01","2026-10-29","모집요강 참조","closed","대한파크골프협회 2026 공식 일정"],["-서울신문과 함께하는-2026 연천구석기축제기념 전국 파크골프대회","2026-06-21","2026-06-22","연천파크골프대회(경기도 연천군 군남면 진상리 610)","closed","대한파크골프협회 2026 공식 일정"],["제3회 대통령기 전국 파크골프대회","2026-06-19","2026-06-20","구미 동락파크골프장(경상북도 구미시 진평동 880)","closed","대한파크골프협회 2026 공식 일정"],["제5회 문경새재배 전국파크골프대회","2026-06-16","2026-06-17","영강천변파크골프장(경상북도 문경시 창리강변길 40)","closed","대한파크골프협회 2026 공식 일정"],["제7회 충주시장배 전국 파크골프대회","2026-06-11","2026-06-12","충주호파크골프장(충북 충주시 충원대로 1005)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 부부(가족) 전국 파크골프대회","2026-06-09","2026-06-10","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"],["제4회 스타영천배 전국파크골프대회","2026-06-05","2026-06-06","조교파크골프장(경북 영천시 조교동 51-1)","closed","대한파크골프협회 2026 공식 일정"],["제2회 함안군수배 전국파크골프대회","2026-05-30","2026-05-31","강나루파크골프장(경남 함안군 칠서면 이룡리 208번지)","closed","대한파크골프협회 2026 공식 일정"],["제12회 진안홍삼배 전국 파크골프대회","2026-05-23","2026-05-24","진안군파크골프장(전북특별자치도 진안군 진안읍 진무로 1514)","closed","대한파크골프협회 2026 공식 일정"],["2026 MTN 전국파크골프대회 시리즈-화순대회","2026-05-16","2026-05-16","화순파크골프장(전남 화순군 청풍면 풍암리 93-9)","closed","대한파크골프협회 2026 공식 일정"],["제14회 대한체육회장기 생활체육 전국 파크골프대회","2026-04-29","2026-04-30","계룡파크골프장(충청남도 계룡시 신도안면 정장리 6)","closed","대한파크골프협회 2026 공식 일정"],["제3회 충무공 이순신배 전국 파크골프대회","2026-04-27","2026-04-28","이순신파크골프장(충남 아산시 염치읍 석정리 535-16)","closed","대한파크골프협회 2026 공식 일정"],["2026 전국생활체육대축전 파크골프대회","2026-04-23","2026-04-24","밀양파크골프장(경남 밀양시 삼문동 631번지)","closed","대한파크골프협회 2026 공식 일정"],["제20회 밀양시장배 전국파크골프대회","2026-04-04","2026-04-05","밀양파크골프장(경남 밀양시 삼문동 631번지)","closed","대한파크골프협회 2026 공식 일정"],["제8회 양산시장배 황산 전국파크골프대회","2026-03-27","2026-03-28","황산파크골프장(경남 양산시 물금읍 물금리 819-12)","closed","대한파크골프협회 2026 공식 일정"],["제2회 화순적벽배 황산 전국파크골프대회","2026-03-21","2026-03-21","화순파크골프장(전남 화순군 청풍면 풍암리 93-9)","closed","대한파크골프협회 2026 공식 일정"],["2026 화천 시즌 오픈 전국 파크골프 대회","2026-03-10","2026-03-11","화천 산천어파크골프장 1, 2구장(강원도 화천군 하남면 춘화로 3061-17)","closed","대한파크골프협회 2026 공식 일정"]];
 let compMode = "all";
 let compQuery = "";
 
@@ -3967,7 +4142,78 @@ function renderComps() {
     };
   });
 }
+const COMPS_FEED_URLS = ["https://mangrove2079.github.io/parkgolf-all-in-one/competitions.json", "../docs/competitions.json"];
+let compsFeed = { source: "builtin", generatedAt: "", count: 0, url: "" };
+let compsFeedBusy = false;
+function compRowFromJson(x) {
+  if (!x) return null;
+  if (Array.isArray(x) && x.length >= 4) return [String(x[0] || ""), String(x[1] || ""), String(x[2] || x[1] || ""), String(x[3] || ""), x[4] === "open" ? "open" : "closed", String(x[5] || "")];
+  if (typeof x !== "object") return null;
+  const name = String(x.name || x.title || "").trim();
+  if (!name) return null;
+  const start = String(x.start || x.start_at || "").slice(0, 10);
+  const end = String(x.end || x.end_at || start).slice(0, 10);
+  const nowD = new Date();
+  const todayStr2 = nowD.getFullYear() + "-" + String(nowD.getMonth() + 1).padStart(2, "0") + "-" + String(nowD.getDate()).padStart(2, "0");
+  const stFlag = String(x.status || "").toLowerCase();
+  const st = (stFlag === "open" || stFlag === "upcoming" || stFlag === "예정" || stFlag === "진행" || (end && end >= todayStr2)) ? "open" : "closed";
+  return [name, start, end, String(x.venue || x.place || "요강 확인"), st, String(x.note || x.memo || "")];
+}
+function applyCompsFeed(json, url) {
+  try {
+    const list = (json && Array.isArray(json.competitions)) ? json.competitions : (json && Array.isArray(json.data) ? json.data : null);
+    if (!list || list.length < 5) return false;
+    const rows = list.map(compRowFromJson).filter(Boolean);
+    if (rows.length < 5) return false;
+    COMPS = rows.slice(0, 120);
+    compsFeed = { source: "live", generatedAt: String(json.generated_at || json.updated_at || ""), count: COMPS.length, url: url || "" };
+    try { renderComps(); } catch (e) {}
+    try { renderCompFeedMeta(); } catch (e) {}
+    try { if (window.__pgHome && typeof window.__pgHome.renderNotices === "function") window.__pgHome.renderNotices(); } catch (e) {}
+    try { if (window.__pgHome && typeof window.__pgHome.renderHomeList === "function") window.__pgHome.renderHomeList("comps"); } catch (e) {}
+    return true;
+  } catch (e) { return false; }
+}
+function renderCompFeedMeta() {
+  const el = document.getElementById("compFeedMeta");
+  if (!el) return;
+  if (compsFeed.source === "live") {
+    el.textContent = `🟢 실시간 반영 ${compsFeed.count}건 · ${compsFeed.generatedAt ? compsFeed.generatedAt.replace("T", " ").slice(5, 16) : "방금"} 갱신 (대한파크골프협회 공식 API + 예정 대회)`;
+  } else {
+    el.textContent = "내장 대회 일정 사용 중 · 인터넷 연결 시 실시간으로 최신 대회를 불러와요";
+  }
+}
+async function readJsonSafe(res) {
+  try {
+    if (res && typeof res.json === "function") return await res.json();
+    if (res && typeof res.text === "function") { const t = await res.text(); return t ? JSON.parse(t) : null; }
+  } catch (e) {}
+  return null;
+}
+async function loadCompsFeed(force) {
+  if (compsFeedBusy) return { ok: false, source: compsFeed.source };
+  if (!force && compsFeed.source === "live") return { ok: true, source: "live", count: COMPS.length };
+  if (typeof fetch !== "function") { renderCompFeedMeta(); return { ok: false, source: "builtin", count: COMPS.length }; }
+  compsFeedBusy = true;
+  try {
+    const isFilePage = (typeof location !== "undefined" && location && location.protocol === "file:");
+    const urls = COMPS_FEED_URLS.filter(u => /^https?:\/\//i.test(u) || !isFilePage);
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: "no-store" });
+        if (!res || !res.ok) continue;
+        const json = await readJsonSafe(res);
+        if (json && applyCompsFeed(json, urls[i])) return { ok: true, source: "live", count: COMPS.length, url: urls[i] };
+      } catch (e) { /* 다음 주소 시도 */ }
+    }
+    renderCompFeedMeta();
+    return { ok: false, source: compsFeed.source, count: COMPS.length };
+  } finally { compsFeedBusy = false; }
+}
+try { window.__pgComps = { applyCompsFeed: applyCompsFeed, loadCompsFeed: loadCompsFeed, renderCompFeedMeta: renderCompFeedMeta, compRowFromJson: compRowFromJson, getState: () => ({ source: compsFeed.source, generatedAt: compsFeed.generatedAt, count: COMPS.length, url: compsFeed.url, list: COMPS.map(c => c.slice()) }) }; } catch (e) {}
 document.getElementById("compSearch").oninput = e => { compQuery = e.target.value; renderComps(); };
+const compRefreshBtnEl = document.getElementById("compRefreshBtn");
+if (compRefreshBtnEl) compRefreshBtnEl.onclick = function () { loadCompsFeed(true); };
 document.querySelectorAll("#compChips .chip").forEach(ch => {
   ch.onclick = () => {
     compMode = ch.dataset.cmode;
@@ -7147,7 +7393,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   const ADMIN_PIN = "2079"; // 관리자 PIN — 앱 공개 전에 아래 상수 한 곳만 바꾸면 된다.
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const POLL_MS = 5000;
-  const BOARD_LABELS = { free: "자유", join: "조인·동반자", gear: "용품 질문", video: "스윙 영상" };
+  const BOARD_LABELS = { free: "자유", join: "조인·동반자", gear: "용품 질문", video: "스윙 영상", notice: "공지" };
   const STATUS_LABELS = { smooth: "원활", normal: "보통", busy: "혼잡" };
 
   const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
@@ -7210,6 +7456,18 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   }
   function sbDelete(table, filter) {
     return sbRequest(table, { method: "DELETE", params: filter, prefer: "return=representation" });
+  }
+  // 삭제 안전장치: return=representation 응답이 빈 배열(0건 삭제)이면 실패로 처리하고 화면에서 지우지 않는다.
+  function sbDeleteChecked(table, filter) {
+    return sbDelete(table, filter).then(function (data) {
+      if (!Array.isArray(data) || data.length === 0) {
+        const e = new Error("서버에서 삭제되지 않았어요(권한 확인 필요)");
+        e.code = "NO_ROWS_DELETED";
+        e.status = 0;
+        throw e;
+      }
+      return data;
+    });
   }
 
   function errText(err, fallback) {
@@ -7297,6 +7555,25 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const h = new URL(u).hostname.replace(/^www\./, "").toLowerCase();
       return /(^|\.)youtube\.com$/.test(h) || /(^|\.)youtu\.be$/.test(h) || /(^|\.)instagram\.com$/.test(h) || /(^|\.)tiktok\.com$/.test(h);
     } catch (e) { return false; }
+  }
+
+  // ---- 홍보·외부 링크 차단 (자유게시판 · 댓글) ----
+  const LINK_BLOCK_MSG = "자유게시판·댓글에는 홍보·외부 링크를 올릴 수 없어요. 스윙 영상은 '영상 공유' 게시판에만 올려 주세요!";
+  const LINK_PREFIX_RE = /(?:https?:\/\/|www\.)/i;
+  const LINK_DOMAIN_RE = /(?:^|[^a-z0-9.-])(?:[a-z0-9가-힣-]+\.)+(?:com|kr|net|org|io|me|cc|ly|gl|be|tv|info|app|shop|link|xyz|to|gg|co|biz|pro|site|online)(?=$|[^a-z0-9-])/i;
+  const LINK_SCAN_RE = /(?:https?:\/\/|www\.)[^\s<>"']+|(?:[a-z0-9가-힣-]+\.)+(?:com|kr|net|org|io|me|cc|ly|gl|be|tv|info|app|shop|link|xyz|to|gg|co)(?:\/[^\s<>"']*)?/gi;
+  function hasPromoLink(text) {
+    const v = String(text == null ? "" : text);
+    if (!v) return false;
+    return LINK_PREFIX_RE.test(v) || LINK_DOMAIN_RE.test(v);
+  }
+  function extractLinks(text) {
+    const v = String(text == null ? "" : text);
+    const out = [];
+    LINK_SCAN_RE.lastIndex = 0;
+    let m;
+    while ((m = LINK_SCAN_RE.exec(v)) !== null) out.push(m[0]);
+    return out;
   }
 
   // ================================================================
@@ -7452,7 +7729,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   function rosterSlot(id) { for (let i = 0; i < roster.length; i++) if (roster[i].id === id) return roster[i]; return null; }
   function rosterIndexOf(id) { for (let i = 0; i < roster.length; i++) if (roster[i].id === id) return i; return -1; }
   function newRosterSlot() {
-    return { id: rosterSeq++, name: "", group: "A조", holes: Array.from({ length: rosterHoles }, () => ""), open: true };
+    return { id: rosterSeq++, name: "", group: "A조", club: "", holes: Array.from({ length: rosterHoles }, () => ""), open: true };
   }
   function rosterSummary(slot) {
     let strokes = 0, playedPar = 0, count = 0;
@@ -7502,6 +7779,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       <div class="tour-slot-head">
         <span class="tour-slot-no" data-slot-no="${slot.id}">${idx + 1}</span>
         <input class="inp tour-slot-name" type="text" maxlength="12" placeholder="참가자 이름" data-slot-name="${slot.id}" value="${esc(slot.name)}" aria-label="참가자 이름">
+        ${slot.club ? `<span class="tour-slot-club" title="소속클럽">${esc(slot.club)}</span>` : ""}
         <div class="sel-wrap tour-slot-sel" style="margin-bottom:0;">
           <select class="search sel" data-slot-group="${slot.id}" aria-label="조 선택">${groupOpts}</select>
           <span class="sel-arrow" aria-hidden="true">▼</span>
@@ -8034,7 +8312,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
             <span class="live-item-time">${esc(fmtWhen(r.created_at))}</span>
           </div>
           <p class="live-item-comment">${esc(r.comment || "")}</p>
-          <div class="live-item-nick">${esc(r.nickname || "파크골퍼")} · ${esc(fmtDateClock(r.created_at))}</div>
+          <div class="live-item-nick">${esc(r.nickname || "파크골퍼")}</div>
           ${canDel ? `<div class="live-item-actions"><button class="comm-del-btn" type="button" data-del-review-id="${esc(r.id)}">🗑 삭제</button></div>` : ""}
         </div>`;
       }).join("");
@@ -8074,7 +8352,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (typeof window.confirm === "function" && !window.confirm("이 한줄평을 삭제할까요? 되돌릴 수 없어요.")) return false;
     if (btn) btn.disabled = true;
     try {
-      await sbDelete("course_live_reports", { id: "eq." + id });
+      await sbDeleteChecked("course_live_reports", { id: "eq." + id });
       removeMyId(LS_MY_REVIEWS, id);
       await refreshLiveFeed();
       if (commAdminUnlocked) { try { await refreshDashReviews(); } catch (eR) {} }
@@ -8096,6 +8374,98 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }, POLL_MS);
   }
   function stopLivePoll() { if (livePoll) { clearInterval(livePoll); livePoll = null; } }
+
+  // ================================================================
+  // 📢 공지사항 — 기본 탑재 5건 + community_posts(board='notice', 승인) 실시간 + 관리자 작성·삭제
+  // ================================================================
+  const NOTICE_DEFAULT = [
+    { no: 1, title: "커뮤니티 이용 수칙", text: "욕설·비방·허위사실·타 업체 홍보 링크는 금지예요. 신고가 누적되거나 수칙을 위반한 글·댓글은 예고 없이 삭제될 수 있어요." },
+    { no: 2, title: "업데이트 안내", text: "최신 기능: 2탭 클래식 3D 파크골프 게임(1탭 파워 → 2탭 정확도) · OB·해저드 말뚝과 홀 번호판 · 엑셀(CSV) 500명 일괄 업로드 · 내 기록·여권 JSON 백업/복원." },
+    { no: 3, title: "대회·구장 정보 안내", text: "실제 운영 시간·우천 휴장·대회 접수 일정은 주최 측과 대한파크골프협회 공식 공지를 꼭 확인해 주세요." },
+    { no: 4, title: "기록 보관·백업 팁", text: "이 앱은 회원가입이 없는 앱이에요. 폰을 바꾸거나 앱을 삭제하기 전에 [더보기 > 가이드 > 내 기록·여권 JSON 백업]으로 꼭 백업해 두세요." },
+    { no: 5, title: "점검·제휴 문의", text: "ojykk00@gmail.com 으로 오류 제보·구장 정보 수정·대회/협업 문의를 보내 주세요." }
+  ];
+  let noticeCollapsed = false;
+  let noticeLive = [];
+  let noticeLoaded = false;
+  function renderNoticeDefaults() {
+    const box = $("noticeDefaultList"); if (!box) return;
+    box.innerHTML = NOTICE_DEFAULT.map(n => `<div class="notice-item" data-notice-no="${n.no}"><b>${n.no}. ${esc(n.title)}</b><p>${esc(n.text)}</p></div>`).join("");
+    const sub = $("noticeSub");
+    if (sub) sub.textContent = "커뮤니티 이용 수칙 · 업데이트 안내 등 " + NOTICE_DEFAULT.length + "건" + (noticeLive.length ? " + 실시간 " + noticeLive.length + "건" : "");
+  }
+  function renderNoticeLive() {
+    const box = $("noticeLiveList"); if (!box) return;
+    if (!noticeLive.length) { box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="notice-live-cap">🟢 실시간 공지 ${noticeLive.length}건</div>` + noticeLive.map(p => `<div class="notice-item live" data-notice-id="${esc(p.id)}">
+        <b><span class="notice-live-badge">실시간</span>${esc(p.title)}</b>
+        <p>${esc(p.body)}</p>
+        <div class="notice-meta"><span>${esc(p.author || "운영자")} · ${esc(fmtWhen(p.created_at))}</span>${commAdminUnlocked ? `<button class="comm-del-btn" type="button" data-del-notice-id="${esc(p.id)}">🗑 삭제</button>` : ""}</div>
+      </div>`).join("");
+    box.querySelectorAll("button[data-del-notice-id]").forEach(btn => { btn.onclick = () => deleteNoticePost(btn.dataset.delNoticeId, btn); });
+  }
+  function renderNoticeCard() {
+    renderNoticeDefaults();
+    renderNoticeLive();
+    const ab = $("noticeAdminBox");
+    if (ab) ab.classList.toggle("hidden", !commAdminUnlocked);
+    const sub = $("noticeSub");
+    if (sub) sub.textContent = "커뮤니티 이용 수칙 · 업데이트 안내 등 " + NOTICE_DEFAULT.length + "건" + (noticeLive.length ? " + 실시간 " + noticeLive.length + "건" : "");
+  }
+  function setNoticeCollapsed(v) {
+    noticeCollapsed = !!v;
+    const body = $("noticeBody"); if (body) body.classList.toggle("hidden", noticeCollapsed);
+    const btn = $("noticeToggleBtn"); if (btn) btn.setAttribute("aria-expanded", noticeCollapsed ? "false" : "true");
+    const arrow = $("noticeArrow"); if (arrow) arrow.textContent = noticeCollapsed ? "펼치기 ▾" : "접기 ▴";
+    return noticeCollapsed;
+  }
+  async function refreshNotices() {
+    try {
+      const rows = await sbSelect("community_posts", { select: "id,board,title,body,author,approved,created_at", board: "eq.notice", approved: "eq.true", order: "created_at.desc", limit: 10 });
+      noticeLive = Array.isArray(rows) ? rows : [];
+      noticeLoaded = true;
+    } catch (e) { noticeLoaded = false; }
+    if (aliveDoc()) renderNoticeCard();
+    return noticeLive;
+  }
+  async function submitNotice() {
+    if (!commAdminUnlocked) { showMsg($("noticeMsg"), "관리자만 공지를 등록할 수 있어요.", "warn"); return { ok: false }; }
+    const tEl = $("noticeTitle"), bEl = $("noticeBodyInput");
+    const title = tEl ? tEl.value.trim() : "", body = bEl ? bEl.value.trim() : "";
+    if (!title) { showMsg($("noticeMsg"), "공지 제목을 입력해 주세요.", "warn"); return { ok: false }; }
+    if (!body) { showMsg($("noticeMsg"), "공지 내용을 입력해 주세요.", "warn"); return { ok: false }; }
+    const btn = $("noticeSubmitBtn"); if (btn && btn.disabled) return { ok: false };
+    if (btn) btn.disabled = true;
+    try {
+      const ins = await sbInsert("community_posts", { board: "notice", title: title, body: body, video_url: null, author: "운영자", approved: true, likes: 0, reports: 0, created_at: new Date().toISOString() });
+      if (tEl) tEl.value = ""; if (bEl) bEl.value = "";
+      showMsg($("noticeMsg"), "📢 공지를 등록했어요! 바로 전체 공개돼요.", null);
+      await refreshNotices();
+      return { ok: true, row: Array.isArray(ins) ? ins[0] : ins };
+    } catch (err) {
+      showMsg($("noticeMsg"), errText(err, "공지를 등록하지 못했어요. 잠시 후 다시 시도해 주세요."), "err");
+      return { ok: false };
+    } finally { if (btn) btn.disabled = false; }
+  }
+  async function deleteNoticePost(id, btn) {
+    if (!id || (btn && btn.disabled)) return false;
+    if (typeof window.confirm === "function" && !window.confirm("이 공지를 삭제할까요? 되돌릴 수 없어요.")) return false;
+    if (btn) btn.disabled = true;
+    try {
+      await sbDeleteChecked("community_posts", { id: "eq." + id });
+      showMsg($("noticeMsg"), "공지를 삭제했어요.", null);
+      await refreshNotices();
+      return true;
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      showMsg($("noticeMsg"), delPermText(err), "err");
+      return false;
+    }
+  }
+  const noticeToggleEl = $("noticeToggleBtn");
+  if (noticeToggleEl) noticeToggleEl.onclick = function () { setNoticeCollapsed(!noticeCollapsed); };
+  const noticeSubmitEl = $("noticeSubmitBtn");
+  if (noticeSubmitEl) noticeSubmitEl.onclick = submitNotice;
 
   // ================================================================
   // 3) 소개 탭 > 소통 게시판 (스윙 영상 승인제 + 신고)
@@ -8285,6 +8655,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const author = (authorEl && authorEl.value.trim()) || "파크골퍼";
     const content = (contentEl && contentEl.value.trim()) || "";
     if (!content) { showMsg($("commListMsg"), "댓글 내용을 입력해 주세요.", "warn"); return { ok: false, error: "empty" }; }
+    if (hasPromoLink(content)) { showMsg($("commListMsg"), LINK_BLOCK_MSG, "warn"); return { ok: false, error: "link" }; }
     const btn = box.querySelector(".comm-cmt-submit");
     if (btn && btn.disabled) return { ok: false, error: "busy" };
     if (btn) btn.disabled = true;
@@ -8308,7 +8679,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (typeof window.confirm === "function" && !window.confirm("이 댓글을 삭제할까요? 되돌릴 수 없어요.")) return false;
     if (btn) btn.disabled = true;
     try {
-      await sbDelete("post_comments", { id: "eq." + id });
+      await sbDeleteChecked("post_comments", { id: "eq." + id });
       removeMyId(LS_MY_COMMENTS, id);
       if (commComments[String(postId)]) commComments[String(postId)] = commComments[String(postId)].filter(c => String(c.id) !== String(id));
       commCommentCounts[String(postId)] = Math.max(0, (commCommentCounts[String(postId)] || 1) - 1);
@@ -8345,6 +8716,15 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const author = $("commAuthor").value.trim() || "파크골퍼";
     if (!title) { showMsg($("commSubmitMsg"), "제목을 입력해 주세요.", "warn"); return; }
     if (!body) { showMsg($("commSubmitMsg"), "내용을 입력해 주세요.", "warn"); return; }
+    if (board !== "video") {
+      if (hasPromoLink(title) || hasPromoLink(body) || hasPromoLink(videoRaw)) { showMsg($("commSubmitMsg"), LINK_BLOCK_MSG, "warn"); return; }
+    } else {
+      const extra = extractLinks(title + " " + body);
+      for (let i = 0; i < extra.length; i++) {
+        const u = safeVideoUrl(/^https?:\/\//i.test(extra[i]) ? extra[i] : ("https://" + extra[i]));
+        if (!u || !isVideoHost(u)) { showMsg($("commSubmitMsg"), "스윙 영상 게시판에는 유튜브·인스타그램·틱톡 영상 링크만 올릴 수 있어요.", "warn"); return; }
+      }
+    }
     let videoUrl = "";
     if (board === "video" || videoRaw) {
       videoUrl = safeVideoUrl(videoRaw);
@@ -8444,7 +8824,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       showMsg($("commAdminMsg"), "");
       setAdmTab("pending", true);
       refreshDashAll();
-      try { refreshCommunity(); refreshLiveFeed(); } catch (e) {}
+      try { refreshCommunity(); refreshLiveFeed(); refreshNotices(); } catch (e) {}
+      try { renderNoticeCard(); } catch (eNC) {}
       if (typeof document !== "undefined" && document.body) document.body.classList.add("admin-on");
     } else {
       showMsg($("commAdminMsg"), "PIN이 맞지 않아요.", "err");
@@ -8457,6 +8838,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   function delPermText(err) {
     const st = err && err.status, code = err && err.code;
     const msg = String((err && err.message) || "");
+    if (code === "NO_ROWS_DELETED") return msg || "서버에서 삭제되지 않았어요(권한 확인 필요)";
     if (st === 401 || st === 403 || code === "42501" || /permission denied|row-level security/i.test(msg)) {
       return "삭제 권한이 확인되지 않았어요. 잠시 후 다시 시도해 주세요.";
     }
@@ -8471,7 +8853,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (typeof window.confirm === "function" && !window.confirm("이 글을 삭제할까요? 되돌릴 수 없어요.")) return false;
     if (btn) btn.disabled = true;
     try {
-      await sbDelete("community_posts", { id: "eq." + id });
+      await sbDeleteChecked("community_posts", { id: "eq." + id });
       removeMyId(LS_MY_POSTS, id);
       delete commComments[String(id)];
       if (commAdminUnlocked) await refreshPending();
@@ -8524,7 +8906,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (typeof window.confirm === "function" && !window.confirm("이 한줄평을 삭제할까요? 되돌릴 수 없어요.")) return false;
     if (btn) btn.disabled = true;
     try {
-      await sbDelete("course_live_reports", { id: "eq." + id });
+      await sbDeleteChecked("course_live_reports", { id: "eq." + id });
       await refreshDashReviews();
       try { await refreshLiveFeed(); } catch (eLive) {}
       showMsg($("admReviewsMsg"), "한줄평을 삭제했어요.", null);
@@ -8615,12 +8997,162 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   } catch (e) {}
 
   // ================================================================
-  // 4) 🎲 대회 > 조 편성 자동 뽑기
+  // 4) 🎲 대회 > 조 편성 자동 뽑기 · 📂 엑셀(CSV) 명단 일괄 등록
   // ================================================================
   let teamDrawSize = 4;
   let teamDrawResult = [];
+  let teamDrawMeta = {};
+  const CSV_TEMPLATE_NAME = "khslab-parkgolf-roster-template.csv";
+  const CSV_TEMPLATE_HEADER = "번호,이름,소속클럽,조지정(선택)";
+  const CSV_TEMPLATE_ROWS = [
+    ["1", "홍길동", "목포클럽", "A조"],
+    ["2", "김파크", "목포클럽", ""],
+    ["3", "이버디", "무안클럽", ""],
+    ["4", "박이글", "목포클럽", "B조"],
+    ["5", "최알바", "목포클럽", ""]
+  ];
+  function csvTemplateText() {
+    return "\uFEFF" + [CSV_TEMPLATE_HEADER].concat(CSV_TEMPLATE_ROWS.map(r => r.join(","))).join("\r\n") + "\r\n";
+  }
+  function csvEscapeCell(v) {
+    const t = String(v == null ? "" : v);
+    return /[",\r\n]/.test(t) ? ('"' + t.replace(/"/g, '""') + '"') : t;
+  }
+  function downloadTextFile(name, text, mime) {
+    try {
+      const blob = new Blob([text], { type: (mime || "text/csv") + ";charset=utf-8" });
+      const url = (typeof URL !== "undefined" && URL.createObjectURL) ? URL.createObjectURL(blob) : "";
+      if (!url) return false;
+      const a = document.createElement("a");
+      a.href = url; a.download = name; a.style.display = "none";
+      (document.body || document.documentElement).appendChild(a);
+      a.click();
+      setTimeout(function () { try { a.remove(); if (URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (e) {} }, 500);
+      return true;
+    } catch (e) { return false; }
+  }
+  // CSV/TSV/줄바꿈 텍스트 → 2차원 셀 배열 (따옴표 셀 지원 · 구분자 자동: 탭/쉼표)
+  function parseCsvRows(text) {
+    const raw = String(text == null ? "" : text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    if (!raw.trim()) return { delimiter: ",", rows: [] };
+    const firstLine = raw.split("\n")[0] || "";
+    const tabs = firstLine.split("\t").length, commas = firstLine.split(",").length;
+    const delimiter = (tabs > commas) ? "\t" : ",";
+    const rows = [];
+    let row = [], cell = "", inQ = false;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if (inQ) {
+        if (ch === '"') { if (raw[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+        else cell += ch;
+      } else if (ch === '"' && cell === "") inQ = true;
+      else if (ch === delimiter) { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return { delimiter: delimiter, rows: rows };
+  }
+  const CSV_GROUP_RE = /^(?:[A-Za-z]{1,2}|[가-힣0-9]{1,2})\s*조$/;
+  const CSV_NAME_HEADER_RE = /^(이름|성명|선수|선수명|참가자|참가자명|이름\s*\(.*\))$/;
+  function isNameHeaderCell(c) { return CSV_NAME_HEADER_RE.test(String(c == null ? "" : c).replace(/\s+/g, " ").trim()); }
+  function parseRosterCsv(text) {
+    const pr = parseCsvRows(text);
+    const rawRows = (pr.rows || []).map(r => r.map(c => String(c == null ? "" : c).replace(/\s+/g, " ").trim())).filter(r => r.some(c => c !== ""));
+    if (!rawRows.length) return { rows: [], header: false, delimiter: pr.delimiter, skipped: 0 };
+    const h0 = rawRows[0];
+    const hasHeader = h0.some(isNameHeaderCell);
+    const cols = { no: -1, name: -1, club: -1, group: -1 };
+    if (hasHeader) {
+      cols.name = h0.findIndex(isNameHeaderCell);
+      cols.no = h0.findIndex(c => /번호|no\.?|순번/i.test(c));
+      cols.club = h0.findIndex(c => /소속|클럽|club/i.test(c));
+      cols.group = h0.findIndex(c => /조|팀|group/i.test(c));
+    }
+    const body = hasHeader ? rawRows.slice(1) : rawRows;
+    const out = [];
+    for (let i = 0; i < body.length && out.length < ROSTER_MAX; i++) {
+      const r = body[i];
+      let name = "", club = "", group = "", no = "";
+      if (hasHeader) {
+        name = cols.name >= 0 ? (r[cols.name] || "") : "";
+        no = cols.no >= 0 ? (r[cols.no] || "") : "";
+        club = cols.club >= 0 ? (r[cols.club] || "") : "";
+        group = cols.group >= 0 ? (r[cols.group] || "") : "";
+      } else {
+        const cells = r.slice();
+        if (cells.length && /^\d+$/.test(cells[0])) { no = cells[0]; cells.shift(); }
+        let gi = -1;
+        for (let k = 0; k < cells.length; k++) if (CSV_GROUP_RE.test(cells[k])) { gi = k; break; }
+        if (gi >= 0) { group = cells[gi]; cells.splice(gi, 1); }
+        name = cells[0] || "";
+        club = cells.length > 1 ? cells.slice(1).join(" ") : "";
+      }
+      name = String(name || "").replace(/\s+/g, " ").trim();
+      if (!name) continue;
+      if (isNameHeaderCell(name)) continue;
+      out.push({ no: String(no || ""), name: name, club: String(club || "").trim(), group: String(group || "").trim() });
+    }
+    return { rows: out, header: hasHeader, delimiter: pr.delimiter, skipped: rawRows.length - body.length };
+  }
+  function decodeSheetBytes(buf) {
+    const bytes = new Uint8Array(buf);
+    let start = 0;
+    if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) start = 3;
+    const TD = (typeof TextDecoder !== "undefined") ? TextDecoder : ((typeof window !== "undefined" && window.TextDecoder) ? window.TextDecoder : null);
+    if (TD) {
+      try { return new TD("utf-8", { fatal: true }).decode(bytes.subarray(start)); } catch (e) {}
+      try { return new TD("euc-kr").decode(bytes.subarray(start)); } catch (e2) {}
+    }
+    let out = "";
+    for (let i = start; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+    return out;
+  }
+  async function readSheetFile(file) {
+    if (!file) return "";
+    try { if (typeof file.arrayBuffer === "function") { const buf = await file.arrayBuffer(); return decodeSheetBytes(buf); } } catch (e) {}
+    try { if (typeof file.text === "function") return await file.text(); } catch (e2) {}
+    return await new Promise(function (resolve) {
+      try {
+        const fr = new FileReader();
+        fr.onload = function () { resolve(String(fr.result || "")); };
+        fr.onerror = function () { resolve(""); };
+        fr.readAsText(file, "utf-8");
+      } catch (e3) { resolve(""); }
+    });
+  }
+  function looksLikeCsvText(raw) {
+    const lines = String(raw == null ? "" : raw).replace(/\r\n?/g, "\n").split("\n").filter(l => l.trim() !== "");
+    if (!lines.length) return false;
+    return lines[0].split(/[,\t]/).some(isNameHeaderCell) || lines.some(l => /^\s*\d+\s*[,\t]/.test(l));
+  }
+  function loadTeamMetaFromText(text) {
+    const raw = String(text == null ? "" : text);
+    if (!looksLikeCsvText(raw)) {
+      // 이름만 나열된 텍스트면(CSV 로 불러온) 기존 소속클럽·조지정 메타를 이름 기준으로 유지
+      const names = raw.split(/[\n,，、;；\t]+/).map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+      const keep = {};
+      names.forEach(function (n) { if (teamDrawMeta[n]) keep[n] = teamDrawMeta[n]; });
+      teamDrawMeta = keep;
+      return Object.keys(keep).length;
+    }
+    teamDrawMeta = {};
+    const pr = parseRosterCsv(raw);
+    let n = 0;
+    pr.rows.forEach(r => { if (r.club || r.group) { teamDrawMeta[r.name] = { club: r.club || "", group: r.group || "" }; n++; } });
+    return n;
+  }
+  function teamDrawDisplayName(n) {
+    const m = teamDrawMeta[n];
+    return (m && m.club) ? (n + "(" + m.club + ")") : n;
+  }
   function parseTeamNames(text) {
-    return String(text == null ? "" : text).split(/[\n,，、;；]+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const raw = String(text == null ? "" : text);
+    if (looksLikeCsvText(raw)) {
+      const pr = parseRosterCsv(raw);
+      if (pr.rows.length) return pr.rows.map(r => r.name);
+    }
+    return raw.split(/[\n,，、;；\t]+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
   }
   function shuffleArr(arr) {
     const a = arr.slice();
@@ -8632,11 +9164,32 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const sz = (size === 3 || size === 4) ? size : teamDrawSize;
     if (names.length < 4) return { ok: false, reason: "min", count: names.length };
     if (names.length > ROSTER_MAX) return { ok: false, reason: "max", count: names.length };
-    const mixed = shuffleArr(names);
+    loadTeamMetaFromText(text);
+    const fixed = {}, fixedOrder = [], free = [];
+    names.forEach(function (n) {
+      const m = teamDrawMeta[n];
+      const g = m && m.group ? m.group : "";
+      if (g) { if (!fixed[g]) { fixed[g] = []; fixedOrder.push(g); } fixed[g].push(n); }
+      else free.push(n);
+    });
     const teams = [];
-    for (let i = 0; i < mixed.length; i += sz) {
-      const no = teams.length + 1;
-      teams.push({ team: no <= 4 ? GROUP_NAMES[no - 1] : (no + "조"), names: mixed.slice(i, i + sz) });
+    fixedOrder.forEach(function (g) { teams.push({ team: g, names: fixed[g] }); });
+    const mixed = shuffleArr(free);
+    if (!teams.length) {
+      for (let i = 0; i < mixed.length; i += sz) {
+        const no = teams.length + 1;
+        teams.push({ team: no <= 4 ? GROUP_NAMES[no - 1] : (no + "조"), names: mixed.slice(i, i + sz) });
+      }
+    } else {
+      let idx = 0;
+      while (idx < mixed.length) {
+        const no = teams.length + 1;
+        let gname = no <= 4 ? GROUP_NAMES[no - 1] : (no + "조");
+        if (teams.some(t => t.team === gname)) gname = no + "조";
+        if (teams.some(t => t.team === gname)) gname = (no + 1) + "조";
+        teams.push({ team: gname, names: mixed.slice(idx, idx + sz) });
+        idx += sz;
+      }
     }
     teamDrawResult = teams;
     return { ok: true, teams: teams, count: names.length, size: sz };
@@ -8655,7 +9208,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       return res;
     }
     showMsg(msg, `🎲 ${res.count}명을 ${res.teams.length}개 조로 무작위 편성했어요! (조당 ${res.size}명 기준)`, null);
-    if (box) box.innerHTML = res.teams.map(t => `<div class="teamdraw-team" data-team-name="${esc(t.team)}"><b>${esc(t.team)} · ${t.names.length}명</b><span>${t.names.map(esc).join(" · ")}</span></div>`).join("");
+    if (box) box.innerHTML = res.teams.map(t => `<div class="teamdraw-team" data-team-name="${esc(t.team)}"><b>${esc(t.team)} · ${t.names.length}명</b><span>${t.names.map(n => esc(teamDrawDisplayName(n))).join(" · ")}</span></div>`).join("");
     if (acts) acts.classList.remove("hidden");
     return res;
   }
@@ -8663,6 +9216,94 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const ta = $("teamDrawNames");
     return showTeamDraw(drawTeams(ta ? ta.value : "", teamDrawSize));
   }
+  function teamDrawCsvText() {
+    const lines = ["조,순번,이름"];
+    teamDrawResult.forEach(t => t.names.forEach((n, i) => lines.push([csvEscapeCell(t.team), String(i + 1), csvEscapeCell(n)].join(","))));
+    return "\uFEFF" + lines.join("\r\n") + "\r\n";
+  }
+  function downloadTeamDrawCsv() {
+    if (!teamDrawResult.length) { showMsg($("teamDrawMsg"), "먼저 조 편성을 뽑아 주세요.", "warn"); return false; }
+    const d = new Date();
+    const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const ok = downloadTextFile("khslab-parkgolf-teams-" + stamp + ".csv", teamDrawCsvText(), "text/csv");
+    showMsg($("teamDrawMsg"), ok ? "📊 조 편성 CSV를 저장했어요! (조,순번,이름 · 엑셀 한글 깨짐 없음)" : "CSV 저장을 시작하지 못했어요.", ok ? null : "warn");
+    return ok;
+  }
+  function downloadRosterTemplate() {
+    const ok = downloadTextFile(CSV_TEMPLATE_NAME, csvTemplateText(), "text/csv");
+    const m1 = $("teamDrawCsvMsg"), m2 = $("tourSendMsg");
+    const txt = ok ? ("📥 전용 양식(" + CSV_TEMPLATE_NAME + ")을 내려받았어요! 번호·이름·소속클럽·조지정(선택) 4컬럼, 예시 5줄이 들어 있어요.") : "양식 다운로드를 시작하지 못했어요.";
+    showMsg(m1, txt, ok ? null : "warn");
+    showMsg(m2, txt, ok ? null : "warn");
+    return ok;
+  }
+  function importTeamDrawCsvText(text, fileName) {
+    const pr = parseRosterCsv(text);
+    if (!pr.rows.length) { showMsg($("teamDrawCsvMsg"), "CSV에서 이름을 찾지 못했어요. 첫 줄에 '이름' 열이 있는지 확인해 주세요.", "warn"); return { ok: false, count: 0 }; }
+    const rows = pr.rows.slice(0, ROSTER_MAX);
+    const names = rows.map(r => r.name);
+    const ta = $("teamDrawNames");
+    if (ta) ta.value = names.join("\n");
+    loadTeamMetaFromText(text);
+    const clubN = rows.filter(r => r.club).length, groupN = rows.filter(r => r.group).length;
+    showMsg($("teamDrawCsvMsg"), `✓ ${names.length}명 자동 입력 완료!` + (clubN ? ` · 소속클럽 ${clubN}명` : "") + (groupN ? ` · 조지정 ${groupN}명` : "") + (fileName ? ` · ${fileName}` : ""), null);
+    return { ok: true, count: names.length, club: clubN, group: groupN };
+  }
+  function importRosterCsvText(text, fileName) {
+    const pr = parseRosterCsv(text);
+    if (!pr.rows.length) { showMsg($("tourSendMsg"), "CSV에서 이름을 찾지 못했어요. 첫 줄에 '이름' 열이 있는지 확인해 주세요.", "warn"); return { ok: false, count: 0 }; }
+    const rows = pr.rows.slice(0, ROSTER_MAX);
+    roster = [];
+    rosterSeq = 1;
+    rows.forEach(function (r, i) {
+      const slot = newRosterSlot();
+      slot.name = r.name;
+      slot.club = r.club || "";
+      if (r.group) slot.group = r.group;
+      slot.open = i < 4;
+      roster.push(slot);
+    });
+    renderRoster();
+    const clubN = rows.filter(r => r.club).length, groupN = rows.filter(r => r.group).length;
+    showMsg($("tourSendMsg"), `✓ ${rows.length}명 자동 등록 완료!` + (clubN ? ` · 소속클럽 ${clubN}명` : "") + (groupN ? ` · 조지정 ${groupN}명` : "") + (fileName ? ` · ${fileName}` : ""), null);
+    return { ok: true, count: rows.length, club: clubN, group: groupN };
+  }
+  function bindBulkTools() {
+    const tdFile = $("teamDrawCsvFile");
+    if (tdFile) tdFile.addEventListener("change", async function () {
+      const f = tdFile.files && tdFile.files[0];
+      if (!f) return;
+      const text = await readSheetFile(f);
+      importTeamDrawCsvText(text, f.name || "");
+      tdFile.value = "";
+    });
+    const tdTpl = $("teamDrawTemplateBtn"); if (tdTpl) tdTpl.onclick = downloadRosterTemplate;
+    const tdCsv = $("teamDrawCsvSaveBtn"); if (tdCsv) tdCsv.onclick = downloadTeamDrawCsv;
+    const rFile = $("tourRosterCsvFile");
+    if (rFile) rFile.addEventListener("change", async function () {
+      const f = rFile.files && rFile.files[0];
+      if (!f) return;
+      const text = await readSheetFile(f);
+      importRosterCsvText(text, f.name || "");
+      rFile.value = "";
+    });
+    const rTpl = $("tourRosterTemplateBtn"); if (rTpl) rTpl.onclick = downloadRosterTemplate;
+    const rPaste = $("tourRosterPaste");
+    if (rPaste) rPaste.addEventListener("paste", function () {
+      setTimeout(function () {
+        const v = String(rPaste.value || "");
+        if (v.trim()) { importRosterCsvText(v, "붙여넣기"); rPaste.value = ""; }
+      }, 30);
+    });
+    const rApply = $("tourRosterBulkApplyBtn");
+    if (rApply) rApply.onclick = function () {
+      const v = rPaste ? rPaste.value : "";
+      if (!String(v || "").trim()) { showMsg($("tourSendMsg"), "엑셀에서 복사한 명단을 붙여넣어 주세요. (쉼표·탭·줄바꿈 자동 인식)", "warn"); return; }
+      importRosterCsvText(v, "붙여넣기");
+      if (rPaste) rPaste.value = "";
+    };
+  }
+  bindBulkTools();
   async function shareTeamDraw() {
     if (!teamDrawResult.length) return false;
     const text = "🎲 파크골프 조 편성 결과\n" + teamDrawText(teamDrawResult);
@@ -8682,6 +9323,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const slot = newRosterSlot();
       slot.name = x.name;
       slot.group = x.group;
+      const m = teamDrawMeta[x.name];
+      slot.club = (m && m.club) ? m.club : "";
       slot.open = i < 8;
       roster.push(slot);
     });
@@ -8866,16 +9509,19 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     $("commAdminBox").classList.add("hidden");
     $("commAdminGate").classList.add("hidden");
     try { refreshCommunity(); refreshLiveFeed(); } catch (e) {}
+    try { renderNoticeCard(); } catch (eN2) {}
   };
 
   updateCommHint();
+  try { renderNoticeCard(); refreshNotices(); } catch (eN0) {}
 
   // 테스트용 읽기 전용 훅 (화면에 보이지 않음)
   try {
     window.__pgLive = {
       SB_URL: SB_URL, SB_KEY: SB_KEY, SCOREBOARD_BASE: SCOREBOARD_BASE, POLL_MS: POLL_MS,
       ADMIN_PIN: ADMIN_PIN, BOARD_LABELS: BOARD_LABELS, STATUS_LABELS: STATUS_LABELS,
-      sbQuery: sbQuery, sbUrl: sbUrl, sbRequest: sbRequest, sbSelect: sbSelect, sbInsert: sbInsert, sbUpsert: sbUpsert, sbPatch: sbPatch,
+      sbQuery: sbQuery, sbUrl: sbUrl, sbRequest: sbRequest, sbSelect: sbSelect, sbInsert: sbInsert, sbUpsert: sbUpsert, sbPatch: sbPatch, sbDelete: sbDelete, sbDeleteChecked: sbDeleteChecked,
+      hasPromoLink: hasPromoLink, extractLinks: extractLinks, LINK_BLOCK_MSG: LINK_BLOCK_MSG,
       genRoomCode: genRoomCode, normalizeCode: normalizeCode, isValidCode: isValidCode, scoreboardUrl: scoreboardUrl,
       rankRows: rankRows, diffLabel: diffLabel, errText: errText, fmtAgo: fmtAgo, fmtClock: fmtClock,
       createTourRoom: createTourRoom, enterTourRoom: enterTourRoom, refreshTourBoard: refreshTourBoard, sendTourScore: sendTourScore, sendGroupScores: sendGroupScores,
@@ -8883,7 +9529,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       isHolesJsonMissingErr: isHolesJsonMissingErr, fetchTourScores: fetchTourScores, upsertTourScores: upsertTourScores,
       initTourRoster: initTourRoster, addRosterPlayer: addRosterPlayer, removeRosterPlayer: removeRosterPlayer,
       rosterSummary: rosterSummary, slotSummaryText: slotSummaryText, applyRosterHoles: applyRosterHoles,
-      getRoster: () => roster.map(s => ({ id: s.id, name: s.name, group: s.group, holes: s.holes.slice() })),
+      getRoster: () => roster.map(s => ({ id: s.id, name: s.name, group: s.group, club: s.club || "", holes: s.holes.slice() })),
       setCommBoardState: setCommBoardState,
       refreshLiveFeed: refreshLiveFeed, submitLiveReport: submitLiveReport,
       refreshCommunity: refreshCommunity, submitCommunityPost: submitCommunityPost, reportCommunityPost: reportCommunityPost, approveCommunityPost: approveCommunityPost, refreshPending: refreshPending,
@@ -8892,7 +9538,12 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       fmtWhen: fmtWhen, fmtAbs: fmtAbs,
       refreshCommentCounts: refreshCommentCounts, loadComments: loadComments, toggleComments: toggleComments, submitComment: submitComment, deleteComment: deleteComment,
       deleteLiveReview: deleteLiveReview, myIds: myIds, isMyId: isMyId,
+      NOTICE_DEFAULT: NOTICE_DEFAULT, renderNoticeCard: renderNoticeCard, refreshNotices: refreshNotices, submitNotice: submitNotice, deleteNoticePost: deleteNoticePost, setNoticeCollapsed: setNoticeCollapsed,
+      getNoticeState: () => ({ collapsed: noticeCollapsed, defaults: NOTICE_DEFAULT.length, loaded: noticeLoaded, live: noticeLive.map(p => ({ id: p.id, title: p.title, body: p.body, author: p.author })) }),
       parseTeamNames: parseTeamNames, drawTeams: drawTeams, showTeamDraw: showTeamDraw, runTeamDraw: runTeamDraw, shareTeamDraw: shareTeamDraw, applyTeamsToRoster: applyTeamsToRoster, teamDrawText: teamDrawText,
+      parseCsvRows: parseCsvRows, parseRosterCsv: parseRosterCsv, csvTemplateText: csvTemplateText, csvTemplateName: CSV_TEMPLATE_NAME, csvTemplateHeader: CSV_TEMPLATE_HEADER,
+      importTeamDrawCsvText: importTeamDrawCsvText, importRosterCsvText: importRosterCsvText, teamDrawCsvText: teamDrawCsvText, downloadTeamDrawCsv: downloadTeamDrawCsv, downloadRosterTemplate: downloadRosterTemplate,
+      decodeSheetBytes: decodeSheetBytes, getTeamDrawMeta: () => JSON.parse(JSON.stringify(teamDrawMeta)), teamDrawDisplayName: teamDrawDisplayName,
       getTeamDraw: () => teamDrawResult.map(t => ({ team: t.team, names: t.names.slice() })), getTeamDrawSize: () => teamDrawSize,
       getState: () => ({ tourCode: tourCode, tourRoom: tourRoom, liveStatus: liveStatus, commBoard: commBoard, commAdminUnlocked: commAdminUnlocked, admTab: admTab, tourPoll: !!tourPoll, livePoll: !!livePoll, rosterHoles: rosterHoles, rosterCount: roster.length, holesJsonOff: holesJsonOff, tourExpanded: Object.keys(tourExpanded), commentCounts: Object.assign({}, commCommentCounts) })
     };
@@ -8916,7 +9567,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const KHS_CHANNEL_URL = "https://www.youtube.com/@KHS_lab";
   const KHS_CHANNEL_ID_URL = "https://www.youtube.com/channel/UCDlwkOtPOF_94JIfacCnDjA";
   const KHS_INSTA_URL = "https://www.instagram.com/khs_lab/";
-  const NEWS_SEED_URLS = ["https://mangrove2079.github.io/parkgolf-all-in-one/news.json", "docs/news.json"];
+  const NEWS_SEED_URLS = ["https://mangrove2079.github.io/parkgolf-all-in-one/news.json", "../docs/news.json"];
   let assocRegion = "all";
   let newsSource = "fallback";   // fallback | seed
   let newsItems = [];
@@ -9073,11 +9724,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     newsItems = data.articles.slice(0, 30);
     renderNews(newsItems);
     setNewsMeta(`최신 뉴스 ${newsItems.length}건 · ${newsDateText(data.generated_at)} 기준`);
+    try { if (window.__pgHome && typeof window.__pgHome.renderNotices === "function") window.__pgHome.renderNotices(); } catch (eHN) {}
     return { ok: true, source: "seed", count: newsItems.length, url: used };
   }
   function onShowNews() {
     if (newsSource !== "seed" && !newsLoading) loadNews();
   }
+  function latestNews() { return (newsItems && newsItems.length) ? newsItems[0] : null; }
   function onShowAssoc() { renderAssocChips(); renderAssoc(); }
 
   // ---------------- 이벤트 연결 · 초기 렌더 ----------------
@@ -9118,6 +9771,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       renderNews: renderNews,
       showFallbackNews: showFallbackNews,
       loadNews: loadNews,
+      latestNews: latestNews,
       onShowNews: onShowNews,
       onShowAssoc: onShowAssoc,
       goClubRegister: goClubRegister,
@@ -10474,7 +11128,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     let v = String(s == null ? "" : s).toLowerCase().trim();
     v = v.replace(/[\s,，()\[\]{}]/g, "").replace(/[-–—]/g, "~");
     v = v.replace(/센티미터|센티|센치/g, "cm").replace(/밀리미터|밀리/g, "mm").replace(/그램/g, "g");
-    v = v.replace(/(타수|벌타|이내|타|분|초|개|명|cm|mm|g|클럽)$/, "");
+    // 숫자 뒤 단위만 떼어 낸다: "2벌타"→"2", "3타"→"3". "벌타"·"무벌타" 같은 낱말은 그대로 둔다(sh147·sh148).
+    v = v.replace(/(\d)벌타$/, "$1");
+    v = v.replace(/(\d)(타수|타)$/, "$1");
+    v = v.replace(/(타수|이내|분|초|개|명|cm|mm|g|클럽)$/, "");
     return v;
   }
   function certShortGrade(q, input) {
@@ -11097,8 +11754,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
   ];
   const CW = 720, CH = 1000;        // 3D 캔버스 논리 크기 (2.5D와 동일 비율)
-  const MAX_DRAG_3D = 90;           // 3D 화면 드래그 최대 파워 거리(CSS px)
-  const CHARGE_MS = 1100;           // 샷 버튼 길게 누르면 0→100% 차지 시간
+  const MAX_DRAG_3D = 90;           // (호환용 상수) 2.5D 드래그 최대 거리 기준
+  const POWER_SWEEP_MS = 950;       // 2탭 클래식: 파워 게이지 0→100% 왕복(한 방향) 시간
+  const ACC_SWEEP_MS = 1050;        // 정확도 게이지 -1→+1 왕복(한 방향) 시간
+  const MAX_ACC_OFF = 12 * Math.PI / 180;  // 정확도 좌우 최대 편차 ±12° (약한 훅/슬라이스)
+  const PERFECT_ACC = 0.12;         // 골드 존(정중앙) = 완벽 스트레이트
+  const IMPACT_MS = 360;            // 2탭 → 임팩트(클럽 헤드가 공을 맞히는 순간) 지연 ms
+  const IMPACT_ANGLE = 0.55;        // 임팩트 프레임의 팔 각도(rad)
+  const LEAN_RAD = 0.30;            // 어드레스 상체 숙임(rad)
+  const AIM_MAX_RAD = 30 * Math.PI / 180;  // 조준 각도 -30°~+30°
   const BALL_R = 0.28;
   const CUP_R = 1.15;
   const PI = Math.PI;
@@ -11121,9 +11785,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     scene: null,
     world: null,
     note: "",
-    drag: { on: false, px: 0, py: 0, power: 0, dir: { x: 0, y: 1 } },
-    charge: { on: false, t0: 0, power: 0 },
-    aimOff: 0,               // ◀ ▶ 조준 보정(라디안)
+    aimOff: 0,               // 조준 각도 보정(라디안 · -30°~+30°)
     grid: false,             // 경사 컬러 그리드 토글
     swing: { t0: -1 },
     prevPhase: "aim",
@@ -11133,8 +11795,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     camPos: null,
     camLook: null,
     lastT: 0,
-    frames: 0
+    frames: 0,
+    pending: null,           // 2탭 후 임팩트 대기 샷 { vx, vy, at, power, acc }
+    impactFired: false,
+    sparkCount: 0,
+    termCard: { key: "", title: "", text: "", until: 0 }
   };
+  const GAUGE = { stage: "power", t0: 0, power: 0, acc: 0, lockedPower: 0, lockedAcc: 0, result: "", msg: "" };
 
   function nowMs() {
     return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
@@ -11407,6 +12074,38 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const bot = new T.Mesh(new T.SphereGeometry(r, 10, 8), mat); bot.position.y = -len / 2 + r; g.add(bot);
     return g;
   }
+  // ---- KHS_LAB 오리지널 3D 골퍼 — 둥근 캡슐·실린더 관절 + 우드 클럽 + 스윙 궤적 아크 ----
+  // 상체를 LEAN_RAD 만큼 숙이고, 임팩트 프레임(arm.rotation.x = IMPACT_ANGLE)에서
+  // 우드 클럽 헤드 중심이 공의 정중앙(골퍼 로컬 0, BALL_R, -HIT_D)을 정확히 관통하도록 클럽 길이·위치를 역산한다.
+  const GOLFER_RIG = { pelvisY: 0.8, armY: 0.4, armX: 0.265, armTiltZ: -0.2, clubY: -0.58, clubZ: -0.1 };
+  function rotX3(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x, y: v.y * c - v.z * s, z: v.y * s + v.z * c }; }
+  function rotZ3(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x * c - v.y * s, y: v.x * s + v.y * c, z: v.z }; }
+  function golferClubHeadLocal(theta, Yc, Zc) {
+    // club 로컬 → armR(Rz armTiltZ) → arm(Rx theta) → upper(+armY, Rx LEAN) → golfer(+pelvisY)
+    const v1 = rotZ3({ x: 0, y: Yc, z: Zc }, GOLFER_RIG.armTiltZ);
+    v1.x += GOLFER_RIG.armX;
+    const v2 = rotX3(v1, theta);
+    const v4 = rotX3({ x: v2.x, y: v2.y + GOLFER_RIG.armY, z: v2.z }, LEAN_RAD);
+    return { x: v4.x, y: v4.y + GOLFER_RIG.pelvisY, z: v4.z };
+  }
+  function solveImpactRig() {
+    // 1) 클럽 헤드의 x 를 0(정중앙)으로: 0.265 + (-Yc·sin(armTiltZ)) = 0
+    const Yc = GOLFER_RIG.armX / Math.sin(GOLFER_RIG.armTiltZ);
+    // 2) 임팩트 프레임에서 헤드 높이 = 공 중심 높이(BALL_R)가 되는 Zc 를 이분탐색
+    let lo = -1.8, hi = 1.8;
+    for (let i = 0; i < 64; i++) {
+      const mid = (lo + hi) / 2;
+      const p = golferClubHeadLocal(IMPACT_ANGLE, Yc, mid);
+      if (p.y > BALL_R) lo = mid; else hi = mid;
+    }
+    const Zc = (lo + hi) / 2;
+    const p = golferClubHeadLocal(IMPACT_ANGLE, Yc, Zc);
+    return {
+      Yc: Yc, Zc: Zc, hitD: -p.z, impactLocal: p,
+      headLocalY: Yc - GOLFER_RIG.clubY, headLocalZ: Zc - GOLFER_RIG.clubZ
+    };
+  }
+  const IMPACT_RIG = solveImpactRig();
   function buildGolfer(T, MatL, MatB) {
     const grp = new T.Group();
     const body = new T.Group();
@@ -11428,46 +12127,57 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       shoe.position.set(x, 0.05, -0.06);
       body.add(shoe);
     });
-    // 골반 · 몸통(캡슐) · 가슴 · 골드 벨트 · 어깨 관절
+    // 골반 · 골드 벨트 (허리)
     const pelvis = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), mEmerald); pelvis.position.set(0, 0.78, 0); pelvis.scale.set(1.15, 0.8, 0.85); body.add(pelvis);
-    const torso = capsuleMesh(T, mEmerald, 0.205, 0.54); torso.position.set(0, 1.03, 0); torso.scale.set(1.18, 1, 0.82); body.add(torso);
-    const chest = new T.Mesh(new T.SphereGeometry(0.21, 12, 10), mEmeraldMid); chest.position.set(0, 1.16, 0); chest.scale.set(1.22, 0.85, 0.85); body.add(chest);
     const belt = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.07, 14), mGold); belt.position.set(0, 0.84, 0); belt.scale.set(1.12, 1, 0.86); body.add(belt);
-    // 목 · 머리 · 크림 캡(골드 챙 박스)
-    const neck = new T.Mesh(new T.CylinderGeometry(0.06, 0.07, 0.1, 8), mSkin); neck.position.set(0, 1.33, 0); body.add(neck);
-    const head = new T.Mesh(new T.SphereGeometry(0.175, 14, 10), mSkin); head.position.set(0, 1.48, 0); body.add(head);
-    const cap = new T.Mesh(new T.SphereGeometry(0.188, 14, 8), mCream); cap.position.set(0, 1.56, 0.005); cap.scale.set(1, 0.66, 1); body.add(cap);
-    const brim = new T.Mesh(new T.BoxGeometry(0.34, 0.032, 0.22), mGold); brim.position.set(0, 1.545, -0.155); body.add(brim);
+
+    // 상체(허리 0.8m 피벗에서 LEAN_RAD 만큼 숙인 어드레스 자세) — 몸통·가슴·목·머리·캡·어깨·스윙 팔
+    const upper = new T.Group();
+    upper.position.set(0, GOLFER_RIG.pelvisY, 0);
+    upper.rotation.x = LEAN_RAD;
+    body.add(upper);
+    const UY = GOLFER_RIG.pelvisY;
+    const torso = capsuleMesh(T, mEmerald, 0.205, 0.54); torso.position.set(0, 1.03 - UY, 0); torso.scale.set(1.18, 1, 0.82); upper.add(torso);
+    const chest = new T.Mesh(new T.SphereGeometry(0.21, 12, 10), mEmeraldMid); chest.position.set(0, 1.16 - UY, 0); chest.scale.set(1.22, 0.85, 0.85); upper.add(chest);
+    const neck = new T.Mesh(new T.CylinderGeometry(0.06, 0.07, 0.1, 8), mSkin); neck.position.set(0, 1.33 - UY, 0); upper.add(neck);
+    const head = new T.Mesh(new T.SphereGeometry(0.175, 14, 10), mSkin); head.position.set(0, 1.48 - UY, 0); upper.add(head);
+    const cap = new T.Mesh(new T.SphereGeometry(0.188, 14, 8), mCream); cap.position.set(0, 1.56 - UY, 0.005); cap.scale.set(1, 0.66, 1); upper.add(cap);
+    const brim = new T.Mesh(new T.BoxGeometry(0.34, 0.032, 0.22), mGold); brim.position.set(0, 1.545 - UY, -0.155); upper.add(brim);
     [-0.265, 0.265].forEach(function (x) {
-      const sh = new T.Mesh(new T.SphereGeometry(0.105, 10, 8), mEmeraldMid); sh.position.set(x, 1.2, 0); body.add(sh);
+      const sh = new T.Mesh(new T.SphereGeometry(0.105, 10, 8), mEmeraldMid); sh.position.set(x, 1.2 - UY, 0); upper.add(sh);
     });
 
     // 스윙 피벗(양 어깨를 잇는 축) — arm.rotation.x = swingAngle(now)
     const arm = new T.Group();
-    arm.position.set(0, 1.2, 0);
-    body.add(arm);
+    arm.position.set(0, GOLFER_RIG.armY, 0);
+    upper.add(arm);
     function makeArm(sideX, tiltZ) {
       const a = new T.Group();
       a.position.set(sideX, 0, 0);
       a.rotation.z = tiltZ;
-      const upper = capsuleMesh(T, mCream, 0.075, 0.32); upper.position.y = -0.16; a.add(upper);
+      const upperArm = capsuleMesh(T, mCream, 0.075, 0.32); upperArm.position.y = -0.16; a.add(upperArm);
       const elbow = new T.Mesh(new T.SphereGeometry(0.078, 10, 8), mCream); elbow.position.y = -0.32; a.add(elbow);
       const fore = capsuleMesh(T, mCream, 0.064, 0.3); fore.position.set(0, -0.46, -0.04); fore.rotation.x = 0.3; a.add(fore);
       const glove = new T.Mesh(new T.SphereGeometry(0.082, 10, 8), mTerra); glove.position.set(0, -0.58, -0.1); a.add(glove);
       return a;
     }
-    const armR = makeArm(0.265, -0.2);
-    const armL = makeArm(-0.265, 0.2);
+    const armR = makeArm(GOLFER_RIG.armX, GOLFER_RIG.armTiltZ);
+    const armL = makeArm(-GOLFER_RIG.armX, -GOLFER_RIG.armTiltZ);
     arm.add(armR); arm.add(armL);
-    // 우드 클럽 (골드 샤프트 + 우드 헤드 박스 + 골드 페이스) — 오른팔 손에 쥠
+
+    // 우드 클럽 — 손(armR 로컬 0,-0.58,-0.1)에서 임팩트 프레임에 공 정중앙을 관통하는 헤드(0, HY, HZ)까지
+    const HY = IMPACT_RIG.headLocalY, HZ = IMPACT_RIG.headLocalZ;
     const club = new T.Group();
-    club.position.set(0, -0.58, -0.1);
-    const shaft = new T.Mesh(new T.CylinderGeometry(0.022, 0.03, 0.84, 8), mGold);
-    shaft.position.set(0, -0.38, -0.06); shaft.rotation.x = 0.12; club.add(shaft);
+    club.position.set(0, GOLFER_RIG.clubY, GOLFER_RIG.clubZ);
+    const shaftLen = Math.max(0.3, Math.hypot(HY, HZ));
+    const shaft = new T.Mesh(new T.CylinderGeometry(0.022, 0.03, shaftLen, 8), mGold);
+    shaft.position.set(0, HY / 2, HZ / 2);
+    shaft.rotation.x = Math.atan2(-HZ, -HY);
+    club.add(shaft);
     const clubHead = new T.Mesh(new T.BoxGeometry(0.24, 0.12, 0.17), mWood);
-    clubHead.position.set(0, -0.78, -0.13); club.add(clubHead);
+    clubHead.position.set(0, HY, HZ); club.add(clubHead);
     const clubFace = new T.Mesh(new T.SphereGeometry(0.075, 10, 8), mGold);
-    clubFace.position.set(0, -0.78, -0.21); clubFace.scale.set(1.3, 0.75, 0.5); club.add(clubFace);
+    clubFace.position.set(0, HY, HZ - 0.085); clubFace.scale.set(1.3, 0.75, 0.5); club.add(clubFace);
     armR.add(club);
 
     // 우드 클럽 헤드 스윙 궤적 아크 (백스윙 → 임팩트 → 팔로우스루 · 골드 소프트 점 18개)
@@ -11480,7 +12190,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       arc.add(dot);
     }
     grp.add(arc);
-    return { group: grp, body: body, arm: arm, armR: armR, armL: armL, club: club, swingArc: arc };
+    return { group: grp, body: body, upper: upper, arm: arm, armR: armR, armL: armL, club: club, clubHead: clubHead, swingArc: arc };
   }
 
   // ---- 구장별 실제 지형 특징 참고 오리지널 3D 조형 (순수 3D 절차 생성) ----
@@ -11603,6 +12313,130 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return out;
   }
 
+  // ---- v16 실제 파크골프장 소품: OB 흰 말뚝 + 로프 · 해저드/페널티 노란 말뚝 · 티마커 2개 · 홀 번호판(1H · PAR 3) ----
+  function makeSignTexture(T, text) {
+    try {
+      if (typeof T.CanvasTexture !== "function" || typeof document === "undefined" || !document.createElement) return null;
+      const cv = document.createElement("canvas");
+      cv.width = 512; cv.height = 192;
+      const c = cv.getContext && cv.getContext("2d");
+      if (!c) return null;
+      c.fillStyle = "#F8F4E8"; c.fillRect(0, 0, 512, 192);
+      c.strokeStyle = "#D4AF37"; c.lineWidth = 14; c.strokeRect(12, 12, 488, 168);
+      c.fillStyle = "#0B3D2E"; c.font = "900 88px Pretendard, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(String(text || ""), 256, 102);
+      const tex = new T.CanvasTexture(cv);
+      return tex;
+    } catch (e) { return null; }
+  }
+  function buildCourseProps(T, scene, lay, MatL, MatB, DS) {
+    const out = { obStakes: 0, ropeSegments: 0, yellowStakes: 0, teeMarkers: 0, holeSign: 0, holeSignText: "" };
+    const pts = lay.pts, N = lay.N;
+    const mStake = new MatL({ color: 0xFFFFFF });
+    const mStakeCap = new MatL({ color: COL.terracotta });
+    const mRope = new MatL({ color: COL.cream });
+    const mYellow = new MatL({ color: 0xF2C230 });
+    const mYellowCap = new MatL({ color: 0x1B1B1B });
+    const mGoldP = new MatL({ color: COL.gold });
+    const ROPE_H = 0.78;
+    // OB 흰 말뚝 + 로프 (경계선 pts ± corr)
+    const step = Math.max(4, Math.round(N / 12));
+    [-1, 1].forEach(function (sd) {
+      let prev = null;
+      for (let i = 0; i <= N; i += step) {
+        const p = pts[Math.min(N, i)];
+        const x = p.x + p.nx * sd * p.corr, y = p.y + p.ny * sd * p.corr;
+        const gy = heightAt(lay, x, y);
+        const stake = new T.Mesh(new T.CylinderGeometry(0.055, 0.065, 1.0, 7), mStake);
+        stake.position.set(x, gy + 0.5, -y);
+        scene.add(stake);
+        const cap = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.12, 7), mStakeCap);
+        cap.position.set(x, gy + 0.95, -y);
+        scene.add(cap);
+        out.obStakes++;
+        if (prev) {
+          const dx = x - prev.x, dz = -y - prev.z;
+          const len = Math.hypot(dx, dz);
+          if (len > 0.2 && len < 40) {
+            const rope = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, len, 6), mRope);
+            rope.position.set((x + prev.x) / 2, (gy + prev.gy) / 2 + ROPE_H, (-y + prev.z) / 2);
+            rope.rotation.z = Math.PI / 2;
+            rope.rotation.y = Math.atan2(dz, -dx);
+            scene.add(rope);
+            out.ropeSegments++;
+          }
+        }
+        prev = { x: x, z: -y, gy: gy };
+      }
+    });
+    // 해저드/페널티 구역 노란 말뚝 — 페어웨이 옆 중반 구간 (강변형은 강 쪽, 그 외는 홀 홀짝으로 좌우 교대)
+    const rKind = venueKindOf(lay.courseId);
+    const side = (lay.no % 2 === 1) ? 1 : -1;
+    const from = Math.round(N * 0.36), to = Math.round(N * 0.62);
+    for (let i = from; i <= to; i += 4) {
+      const p = pts[Math.min(N, i)];
+      const lat = p.fw + 1.6;
+      const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
+      const gy = heightAt(lay, x, y);
+      const st = new T.Mesh(new T.CylinderGeometry(0.055, 0.065, 0.95, 7), mYellow);
+      st.position.set(x, gy + 0.475, -y);
+      scene.add(st);
+      const cp = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.1, 7), mYellowCap);
+      cp.position.set(x, gy + 0.9, -y);
+      scene.add(cp);
+      out.yellowStakes++;
+    }
+    // 티잉 구역 티마커 2개 (티 패드 좌우)
+    const tp0 = pts[0];
+    [-1, 1].forEach(function (sd) {
+      const x = tp0.x + tp0.nx * sd * 1.5, y = tp0.y + tp0.ny * sd * 1.5;
+      const gy = heightAt(lay, x, y);
+      const base = new T.Mesh(new T.CylinderGeometry(0.13, 0.16, 0.26, 8), mGoldP);
+      base.position.set(x, gy + 0.13, -y);
+      scene.add(base);
+      const topBall = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), mStake);
+      topBall.position.set(x, gy + 0.33, -y);
+      scene.add(topBall);
+      out.teeMarkers++;
+    });
+    // 홀 입구 홀 번호판 (예: 1H · PAR 3) — 그린 앞쪽 입구에 세움
+    const text = (lay.no || (lay.holeIdx + 1)) + "H · PAR " + lay.par;
+    out.holeSignText = text;
+    const inX = lay.tee.x - lay.cup.x, inY = lay.tee.y - lay.cup.y;
+    const inL = Math.hypot(inX, inY) || 1;
+    const ux = inX / inL, uy = inY / inL;
+    const sx = lay.cup.x + ux * (lay.greenR + 0.9), sy = lay.cup.y + uy * (lay.greenR + 0.9);
+    const sgy = heightAt(lay, sx, sy);
+    const post = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.35, 7), mGoldP);
+    post.position.set(sx, sgy + 0.675, -sy);
+    scene.add(post);
+    const tex = makeSignTexture(T, text);
+    const boardMat = tex ? new MatL({ map: tex, color: 0xFFFFFF }) : new MatL({ color: COL.cream });
+    const board = new T.Mesh(new T.BoxGeometry(1.9, 0.72, 0.09), boardMat);
+    board.position.set(sx, sgy + 1.62, -sy);
+    board.rotation.y = Math.atan2(ux, -uy);   // 판면(+Z)이 티(입구) 쪽을 바라보게
+    scene.add(board);
+    const boardBack = new T.Mesh(new T.BoxGeometry(2.02, 0.84, 0.05), mGoldP);
+    boardBack.position.set(sx, sgy + 1.62, -sy + 0.06 * Math.cos(board.rotation.y));
+    boardBack.rotation.y = board.rotation.y;
+    scene.add(boardBack);
+    out.holeSign = 1;
+    return out;
+  }
+  // 골드 임팩트 스파크 파티클 (타격 순간 잠깐 반짝)
+  function buildSparks(T, scene) {
+    const grp = new T.Group(); grp.visible = false;
+    const mat = new T.MeshBasicMaterial({ color: COL.gold, transparent: true, opacity: 1 });
+    const parts = [];
+    for (let i = 0; i < 14; i++) {
+      const m = new T.Mesh(new T.SphereGeometry(0.075, 6, 5), mat);
+      m.visible = false; grp.add(m);
+      parts.push({ mesh: m, vx: 0, vy: 0, vz: 0, life: 0 });
+    }
+    scene.add(grp);
+    return { group: grp, parts: parts, mat: mat, t0: -1 };
+  }
+
   function buildWorld(T, lay, courseId, courseName) {
     disposeWorld();
     const scene = new T.Scene();
@@ -11667,6 +12501,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
     // 구장별 지형 특징 (구릉형·강변형·공원형) — 순수 3D 절차 조형
     const scenery = buildVenueScenery(T, scene, lay, vKind, MatL, MatB, DS);
+    // v16 실제 파크골프장 소품: OB 흰 말뚝 + 로프 · 해저드 노란 말뚝 · 티마커 2개 · 홀 번호판
+    const props = buildCourseProps(T, scene, lay, MatL, MatB, DS);
 
     // 홀컵 · 깃대 · 펄럭이는 깃발(테라코타)
     const hole = new T.Mesh(new T.CircleGeometry(CUP_R * 0.82, 16), new MatB({ color: COL.cup }));
@@ -11707,13 +12543,17 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     grid.visible = S.grid;
     scene.add(grid);
 
+    // 골드 임팩트 스파크
+    const sparks = buildSparks(T, scene);
+
     S.scene = scene;
     S.world = {
       key: courseId + ":" + lay.holeIdx, lay: lay, courseId: courseId, courseName: courseName,
       ball: ball, shadow: shadow, flag: flag, pole: pole, dots: dots, flagBaseX: flagBaseX, flagBaseY: flagBaseY,
-      golfer: golfer, grid: grid, scenery: scenery, venueKind: vKind
+      golfer: golfer, grid: grid, scenery: scenery, venueKind: vKind, props: props, sparks: sparks,
+      termShown: {}, lastToastSeen: ""
     };
-    S.aimOff = 0; S.swing.t0 = -1; S.prevPhase = "aim";
+    S.aimOff = 0; S.swing.t0 = -1; S.prevPhase = "aim"; S.pending = null; S.impactFired = false;
     return S.world;
   }
 
@@ -11726,9 +12566,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
   function setPowerUI(power) {
     const p = clamp01(power || 0);
-    const fill = $("g3PowerFill"), txt = $("g3PowerTxt");
-    if (fill) fill.style.width = Math.round(p * 100) + "%";
-    if (txt) txt.textContent = Math.round(p * 100) + "%";
+    const pct = Math.round(p * 100) + "%";
+    const fill = $("g3PowerFill"), txt = $("g3PowerTxt"), pctEl = $("g3PowerPct");
+    if (fill) fill.style.width = pct;
+    if (txt) txt.textContent = pct;
+    if (pctEl) pctEl.textContent = pct;
   }
   function setMarkerUI(dist) {
     const g = window.__pgGame;
@@ -11752,8 +12594,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     setText("g3Dist", "홀까지 " + distCup.toFixed(1) + "m · " + (sl ? "경사" : "평지") + " · " + terrainLabel(st.terrain));
     setText("g3VenueKind", venueKindLabel(venueKindOf(st.courseId)));
     setMarkerUI(distCup);
-    const deg = Math.round(S.aimOff * 180 / PI);
-    setText("g3AimTxt", "조준 " + (deg > 0 ? "+" : "") + deg + "°");
+    syncAimRange();
   }
 
   // ---- 코스 보기 패널 ----
@@ -11800,10 +12641,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (open) renderCoursePanel();
   }
 
-  // ---- 골퍼 스윙 애니메이션 ----
+  // ---- 골퍼 스윙 애니메이션 (2탭 완료 → 백스윙 → 임팩트(360ms) → 팔로우스루) ----
   function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function swingAngle(now) {
-    const ADDR = 0.45, BACK = -1.95, IMPACT = 0.35, FOLLOW = 1.8;
+    const ADDR = 0.45, BACK = -1.95, IMPACT = IMPACT_ANGLE, FOLLOW = 1.8;
     if (S.swing.t0 < 0) return ADDR;
     const t = (now - S.swing.t0) / 1000;
     if (t < 0) return ADDR;
@@ -11816,38 +12657,211 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return ADDR;
   }
 
+  // ---- 2탭 클래식 반원형 아크 게이지 (1탭 파워 고정 → 2탭 정확도 고정) ----
+  function resetGauge(now, keepMsg) {
+    GAUGE.stage = "power"; GAUGE.t0 = (now == null) ? nowMs() : now;
+    GAUGE.power = 0; GAUGE.acc = 0; GAUGE.lockedPower = 0; GAUGE.lockedAcc = 0; GAUGE.result = "";
+    if (!keepMsg) GAUGE.msg = "";
+    S.hudCache = {};
+    updateGaugeUI();
+  }
+  function gaugeUpdate(now) {
+    if (GAUGE.stage === "power") {
+      const u = (((now - GAUGE.t0) % (POWER_SWEEP_MS * 2)) + POWER_SWEEP_MS * 2) % (POWER_SWEEP_MS * 2) / POWER_SWEEP_MS;
+      GAUGE.power = u <= 1 ? u : 2 - u;
+    } else if (GAUGE.stage === "accuracy") {
+      const u = (((now - GAUGE.t0) % (ACC_SWEEP_MS * 2)) + ACC_SWEEP_MS * 2) % (ACC_SWEEP_MS * 2) / ACC_SWEEP_MS;
+      const w = u <= 1 ? u : 2 - u;
+      GAUGE.acc = w * 2 - 1;
+    }
+  }
+  function gaugePowerNow() { return (GAUGE.stage === "power") ? GAUGE.power : GAUGE.lockedPower; }
+  function updateGaugeUI() {
+    const pow = gaugePowerNow();
+    setPowerUI(pow);
+    const arc = $("g3ArcGauge");
+    if (arc) {
+      arc.setAttribute("data-stage", GAUGE.stage);
+      arc.setAttribute("data-power", String(Math.round(pow * 100)));
+      arc.setAttribute("data-acc", GAUGE.acc.toFixed(2));
+    }
+    const ap = $("g3ArcPower");
+    if (ap) ap.setAttribute("stroke-dasharray", Math.max(0, Math.min(100, pow * 100)).toFixed(1) + " 100");
+    const pn = $("g3ArcPowerNeedle");
+    if (pn) pn.setAttribute("transform", "rotate(" + (-90 + pow * 180).toFixed(1) + " 160 168)");
+    const an = $("g3ArcAccNeedle");
+    if (an) { an.setAttribute("transform", "rotate(" + (GAUGE.acc * 68).toFixed(1) + " 160 168)"); an.style.opacity = (GAUGE.stage === "accuracy") ? "1" : "0"; }
+    const sub = $("g3AccTxt");
+    if (sub) {
+      if (GAUGE.stage === "power") sub.textContent = "1탭 — 파워 고정";
+      else if (GAUGE.stage === "accuracy") sub.textContent = (Math.abs(GAUGE.acc) <= PERFECT_ACC ? "🎯 골드 존!" : (GAUGE.acc < 0 ? "왼쪽 훅 " : "오른쪽 슬라이스 ")) + Math.round(Math.abs(GAUGE.acc) * 100) + "%";
+      else sub.textContent = GAUGE.result || "샷!";
+    }
+    const hint = $("g3TapHint");
+    if (hint) hint.textContent = GAUGE.stage === "power" ? "1탭 파워" : (GAUGE.stage === "accuracy" ? "2탭 정확도" : "샷 완료");
+    const msg = $("g3GaugeMsg");
+    if (msg) {
+      if (GAUGE.msg) msg.innerHTML = GAUGE.msg;
+      else if (GAUGE.stage === "power") msg.innerHTML = "아크 게이지가 움직여요 — <b>1탭</b>으로 파워를 고정하세요!";
+      else if (GAUGE.stage === "accuracy") msg.innerHTML = "정확도 게이지 — <b>2탭</b>을 골드 존(정중앙)에서 누르면 완벽 스트레이트!";
+      else msg.innerHTML = "샷 완료! 공이 멈추면 다시 <b>1탭</b>부터 이어져요.";
+    }
+    const btn = $("g3TapBtn");
+    if (btn) btn.setAttribute("data-stage", GAUGE.stage);
+  }
+  function gaugeTap(now) {
+    now = (now == null) ? nowMs() : now;
+    const g = window.__pgGame; if (!g) return null;
+    const st = g.getState();
+    if (st.phase !== "aim" || S.pending) return null;
+    gaugeUpdate(now);
+    if (GAUGE.stage === "power") {
+      GAUGE.lockedPower = Math.max(0.10, Math.min(1, GAUGE.power));
+      GAUGE.stage = "accuracy"; GAUGE.t0 = now; GAUGE.acc = -1;
+      GAUGE.msg = "파워 " + Math.round(GAUGE.lockedPower * 100) + "% 고정! 이제 <b>2탭</b>으로 정확도를 맞추세요.";
+      updateGaugeUI();
+      return "accuracy";
+    }
+    if (GAUGE.stage === "accuracy") {
+      GAUGE.lockedAcc = GAUGE.acc;
+      GAUGE.stage = "shot";
+      fireShot(now);
+      updateGaugeUI();
+      return "shot";
+    }
+    return null;
+  }
+  function fireShot(now) {
+    const g = window.__pgGame; if (!g) return null;
+    const st = g.getState(); if (st.phase !== "aim") return null;
+    const lay = g.getLayout(st.courseId, st.holeIdx);
+    const base = aimDirAt(lay, st.ball.x, st.ball.y);
+    const acc = (Math.abs(GAUGE.lockedAcc) <= PERFECT_ACC) ? 0 : GAUGE.lockedAcc;
+    const dir = rotateDir(base, acc * MAX_ACC_OFF);
+    const pw = Math.max(0.10, Math.min(1, GAUGE.lockedPower || 0.10));
+    const sp = g.MAX_SPEED * pw * (1 - 0.18 * Math.abs(acc));
+    GAUGE.result = acc === 0 ? "완벽 스트레이트!" : (acc < 0 ? "약한 훅" : "약한 슬라이스");
+    GAUGE.msg = "파워 " + Math.round(pw * 100) + "% · 정확도 <b>" + GAUGE.result + "</b> — 스윙!";
+    S.swing.t0 = now; S.impactFired = false;
+    S.pending = { vx: dir.x * sp, vy: dir.y * sp, at: now + IMPACT_MS, power: pw, acc: acc, dir: dir };
+    try { setTimeout(function () { try { checkImpact(nowMs()); } catch (e) {} }, IMPACT_MS + 40); } catch (e) {}
+    updateGaugeUI();
+    return S.pending;
+  }
+  function checkImpact(now) {
+    const p = S.pending; if (!p || S.impactFired) return false;
+    if (now < p.at) return false;
+    S.impactFired = true;
+    const g = window.__pgGame; if (!g) { S.pending = null; return false; }
+    const st = g.getState();
+    if (st.phase !== "aim") { S.pending = null; return false; }
+    S.pending = null;
+    spawnImpactSpark(st.ball.x, st.ball.y);
+    try { g.launch(p.vx, p.vy); } catch (e) {}
+    return true;
+  }
+  function spawnImpactSpark(x, y) {
+    const W = S.world; if (!W || !W.sparks) return false;
+    const sp = W.sparks; sp.t0 = nowMs();
+    const gy = heightAt(W.lay, x, y) + BALL_R + 0.02;
+    sp.group.position.set(x, gy, -y);
+    sp.group.visible = true;
+    for (let i = 0; i < sp.parts.length; i++) {
+      const p = sp.parts[i];
+      const ang = (i / sp.parts.length) * PI * 2 + 0.35;
+      const rad = 1.5 + (i % 3) * 0.7;
+      p.vx = Math.cos(ang) * rad; p.vy = 1.4 + (i % 4) * 0.5; p.vz = Math.sin(ang) * rad;
+      p.life = 0.40 + (i % 3) * 0.06;
+      p.mesh.visible = true; p.mesh.position.set(0, 0, 0); p.mesh.scale.set(1, 1, 1);
+    }
+    S.sparkCount = (S.sparkCount || 0) + 1;
+    return true;
+  }
+  function updateSparks(now) {
+    const W = S.world; if (!W || !W.sparks) return;
+    const sp = W.sparks; if (sp.t0 < 0) return;
+    const lt = (now - sp.t0) / 1000;
+    if (lt > 0.62) { sp.t0 = -1; sp.group.visible = false; for (let i = 0; i < sp.parts.length; i++) sp.parts[i].mesh.visible = false; return; }
+    for (let i = 0; i < sp.parts.length; i++) {
+      const p = sp.parts[i]; if (!p.mesh.visible) continue;
+      p.mesh.position.set(p.vx * lt, p.vy * lt - 3.6 * lt * lt, p.vz * lt);
+      const sc = Math.max(0.05, 1 - lt / p.life);
+      p.mesh.scale.set(sc, sc, sc);
+      if (lt > p.life) p.mesh.visible = false;
+    }
+  }
+
+  // ---- 상황별 용어·규칙 학습 카드 (플레이 중 딱 1줄, 3.4초만 표시) ----
+  const TERM_CARDS = {
+    tee: { title: "오너(Honor) · 티잉 구역", text: "티잉 구역 안에서 치는 첫 티샷! 전 홀에서 가장 적게 친 사람이 먼저 치며, 그 권리를 '오너(Honor)'라고 해요." },
+    rough: { title: "러프 탈출 · 언듈레이션", text: "잔디가 긴 러프에선 공이 덜 굴러요 — 짧게 끊어 페어웨이로 탈출! 잔디 지형의 완만한 기복을 '언듈레이션'이라고 해요." },
+    fairway: { title: "러프 탈출 · 언듈레이션", text: "페어웨이는 짧게 깎은 잔디라 공이 잘 굴러요. 높낮이(언듈레이션)를 읽으면 홀컵까지 굴러가는 길이 보여요." },
+    green: { title: "어프로치 · 퍼팅 · 핀", text: "그린 근처 어프로치는 가볍게 띄워 올리고, 퍼팅은 시계추처럼 부드럽게! 파크골프는 깃대(핀)를 꽂은 채로 컵인해요." },
+    ob: { title: "OB +2벌타 (공식 규정)", text: "경계선 밖은 OB! 공식 규정대로 2벌타를 받고, 경계선 밖 2클럽 이내 후방(또는 원위치)에서 다시 쳐요." },
+    holed: { title: "이글 / 버디 / 파 / 보기", text: "기준타수(Par)보다 2타 적으면 이글, 1타 적으면 버디, 같으면 파, 1타 많으면 보기예요." }
+  };
+  function showTermCard(key, now) {
+    const def = TERM_CARDS[key]; if (!def) return false;
+    S.termCard = { key: key, title: def.title, text: def.text, until: now + 3400 };
+    const card = $("g3TermCard"), tt = $("g3TermTitle"), tx = $("g3TermText");
+    if (tt) tt.textContent = def.title;
+    if (tx) tx.textContent = def.text;
+    if (card) card.classList.remove("hidden");
+    return true;
+  }
+  function hideTermCard() {
+    const card = $("g3TermCard");
+    if (card) card.classList.add("hidden");
+  }
+  function updateTermCard(now, st, lay, distCup) {
+    const W = S.world; if (!W) return;
+    if (st.phase === "aim") {
+      if (!W.termShown.tee && st.strokes === 0 && Math.hypot(st.ball.x - lay.tee.x, st.ball.y - lay.tee.y) < 3.4) { W.termShown.tee = true; showTermCard("tee", now); }
+      else if (st.strokes > 0 && distCup > lay.greenR + 10) {
+        if (st.terrain === "rough" && !W.termShown["rough-" + st.strokes]) { W.termShown["rough-" + st.strokes] = true; showTermCard("rough", now); }
+        else if (st.terrain === "fairway" && !W.termShown["fair-" + st.strokes]) { W.termShown["fair-" + st.strokes] = true; showTermCard("fairway", now); }
+      }
+      if (distCup <= 18 && !W.termShown.green) { W.termShown.green = true; showTermCard("green", now); }
+    }
+    if (st.phase === "holed" && !W.termShown.holed) { W.termShown.holed = true; showTermCard("holed", now); }
+    if (st.lastToast && st.lastToast !== W.lastToastSeen) {
+      W.lastToastSeen = st.lastToast;
+      if (/OB/.test(st.lastToast)) showTermCard("ob", now);
+    }
+    if (S.termCard.until && now > S.termCard.until) { S.termCard.until = 0; hideTermCard(); }
+  }
+
   // ---- 프레임 렌더 (game_engine.js 루프에서 호출) ----
   function renderFrame() {
     if (S.mode !== "3d" || S.threeState !== "ready" || !S.renderer || !S.camera) return false;
     const g = window.__pgGame; if (!g) return false;
     const stage = $("gameStage");
     if (stage && stage.classList.contains("hidden")) return false;
+    const now = nowMs();
+    const t = now / 1000;
+    // 2탭 완료 후 임팩트(클럽이 공을 맞히는 순간) 처리 — 공 발사 + 스파크 + 타구음
+    checkImpact(now);
     const st = g.getState();
     const lay = g.getLayout(st.courseId, st.holeIdx);
     const key = st.courseId + ":" + st.holeIdx;
     const course = (g.courses && g.courses[st.courseId]) || { name: "" };
-    if (!S.world || S.world.key !== key) buildWorld(S.three, lay, st.courseId, course.name);
+    if (!S.world || S.world.key !== key) { buildWorld(S.three, lay, st.courseId, course.name); resetGauge(now, true); }
     const W = S.world; if (!W) return false;
 
-    const now = nowMs();
-    const t = now / 1000;
     const bx = st.ball.x, by = st.ball.y;
     const distCup = Math.hypot(lay.cup.x - bx, lay.cup.y - by);
 
-    // 위상 전환 감지: 발사 순간 스윙 시작 · 공 정지 시 조준 초기화
-    if (st.phase === "moving" && S.prevPhase !== "moving") S.swing.t0 = now;
+    // 위상 전환 감지: 공 정지 → 조준 초기화 + 게이지 리셋
+    if (st.phase === "moving" && S.prevPhase !== "moving") { if (S.swing.t0 < 0) S.swing.t0 = now; }
     if (S.prevPhase === "moving" && st.phase !== "moving") {
-      S.aimOff = 0; S.charge.on = false; S.charge.power = 0;
-      if (S.drag.on) { S.drag.on = false; S.drag.power = 0; }
-      setPowerUI(0);
+      S.aimOff = 0; syncAimRange();
+      resetGauge(now, true);
     }
     S.prevPhase = st.phase;
 
-    // 샷 버튼 길게 누르기 → 게이지 차오름
-    if (S.charge.on) {
-      S.charge.power = clamp01((now - S.charge.t0) / CHARGE_MS);
-      setPowerUI(S.charge.power);
-    }
+    // 2탭 게이지 진행 · UI
+    gaugeUpdate(now);
+    updateGaugeUI();
 
     // 공 · 그림자
     const bh = heightAt(lay, bx, by);
@@ -11859,29 +12873,31 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     W.flag.rotation.y = 0.35 * Math.sin(t * 3.1);
     W.flag.position.x = W.flagBaseX + 0.07 * Math.sin(t * 6.2);
 
-    // 골퍼 위치 · 회전 · 스윙
+    // 골퍼 위치 · 회전 — 임팩트 프레임에서 클럽 헤드가 공 정중앙을 관통하도록 공 위치에서 역산
     const anchor = (st.phase === "aim") ? { x: bx, y: by } : { x: st.shotStart.x, y: st.shotStart.y };
     const af = baseDir(lay, anchor.x, anchor.y);
-    const ar = { x: af.y, y: -af.x };   // 오른쪽
-    const gx = anchor.x + ar.x * 0.66 - af.x * 0.28;
-    const gy = anchor.y + ar.y * 0.66 - af.y * 0.28;
     const gf = rotateDir(af, S.aimOff);
-    W.golfer.group.position.set(gx, heightAt(lay, gx, gy) + 0.02, -gy);
-    W.golfer.group.rotation.y = Math.atan2(-gf.x, gf.y);
+    const th = Math.atan2(-gf.x, gf.y);
+    const D = IMPACT_RIG.hitD;
+    const gx = anchor.x + D * Math.sin(th);
+    const gy = anchor.y - D * Math.cos(th);
+    const gz3 = -anchor.y + D * Math.cos(th);
+    W.golfer.group.position.set(gx, heightAt(lay, anchor.x, anchor.y) + 0.02, gz3);
+    W.golfer.group.rotation.y = th;
     const swAng = swingAngle(now);
     W.golfer.arm.rotation.x = swAng;
     const swinging = S.swing.t0 >= 0;
-    if (W.golfer.body) W.golfer.body.rotation.y = swinging ? Math.max(-0.45, Math.min(0.45, swAng * 0.24)) : 0;
+    if (W.golfer.body) W.golfer.body.rotation.y = 0;   // 몸통 비틀기 없음(임팩트 정렬 유지)
     if (W.golfer.swingArc) W.golfer.swingArc.visible = swinging;
     if (W.scenery && W.scenery.shimmer) {
       W.scenery.shimmer.position.x = 0.32 * Math.sin(t * 1.7);
       W.scenery.shimmer.position.z = 0.22 * Math.cos(t * 1.3);
     }
 
-    // 조준 3D 점선 아크 — 어드레스(조준) 중이면 항상 표시 (◀▶ 방향 · 샷 누르는 동안 길이 변화)
-    const previewPower = S.charge.on ? S.charge.power : (S.drag.on ? S.drag.power : 0.6);
-    if (st.phase === "aim" && typeof g.previewPoints === "function" && previewPower >= 0.06) {
-      const dirNow = S.drag.on ? S.drag.dir : aimDirAt(lay, bx, by);
+    // 조준 3D 점선 아크 — 어드레스(조준) 중이면 항상 표시 (파워·조준각 반영)
+    const previewPower = (GAUGE.stage === "power") ? GAUGE.power : (GAUGE.stage === "accuracy" ? GAUGE.lockedPower : 0.6);
+    if (st.phase === "aim" && !S.pending && typeof g.previewPoints === "function" && previewPower >= 0.06) {
+      const dirNow = aimDirAt(lay, bx, by);
       const sp = g.MAX_SPEED * previewPower;
       const pts = g.previewPoints(dirNow.x * sp, dirNow.y * sp) || [];
       let n = 0;
@@ -11900,16 +12916,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       for (let i = 0; i < W.dots.children.length; i++) W.dots.children[i].visible = false;
     }
 
-    // 3D 팔로우 카메라: 샷 후에는 공 뒤를 가깝게 따라가고, 멈추면 어드레스 시점으로 복귀
+    // 3D 팔로우 카메라: 샷 후에는 공 뒤를 가깝게 따라가고, 멈추면 어드레스 시점으로 복귀 (¾ 대각선)
     let fx = af.x, fy = af.y;
-    if (S.drag.on && S.drag.power > 0.06) {
-      fx = S.drag.dir.x * 0.65 + fx * 0.35; fy = S.drag.dir.y * 0.65 + fy * 0.35;
-      const l2 = Math.hypot(fx, fy) || 1; fx /= l2; fy /= l2;
-    } else if (S.aimOff !== 0) {
-      fx = gf.x; fy = gf.y;
-    }
+    if (S.aimOff !== 0) { fx = gf.x; fy = gf.y; }
     const moving = st.phase === "moving";
-    // 약 30~45° 대각선(¾ 뷰) 카메라 — 골퍼의 백스윙→임팩트→팔로우스루 궤적이 옆에서 선명하게
     const camBack = moving ? 5.8 : 7.0;
     const camSide = moving ? 1.9 : 3.3;
     const camUp = moving ? 3.1 : 4.2;
@@ -11930,6 +12940,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     S.lastT = now;
     S.camera.position.set(S.camPos.x, S.camPos.y, S.camPos.z);
     S.camera.lookAt(S.camLook.x, S.camLook.y, S.camLook.z);
+
+    // 골드 스파크 · 상황별 용어·규칙 카드
+    updateSparks(now);
+    updateTermCard(now, st, lay, distCup);
 
     updateHud3d(st, lay, distCup);
     if (S.coursePanelOpen) renderCoursePanel();
@@ -11970,15 +12984,17 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     S.mode = "3d";
     S.lastT = 0;
     S.hudCache = {};
+    S.pending = null;
+    resetGauge(nowMs(), true);
     updateToggleUI();
     setNote("", false);
     try { renderFrame(); } catch (e) {}
   }
   function disable3d() {
     S.mode = "2d";
-    S.drag.on = false; S.drag.power = 0; S.charge.on = false; S.charge.power = 0; S.lastT = 0;
+    S.pending = null; S.impactFired = false; S.lastT = 0;
     const pwr = $("gamePower"); if (pwr) pwr.classList.add("hidden");
-    setPowerUI(0);
+    hideTermCard();
     updateToggleUI();
     setNote("", false);
   }
@@ -12012,83 +13028,24 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return S.pending;
   }
 
-  // ---- 3D 슬링샷 드래그 (캔버스) + ◀ ▶ 조준 + 샷 버튼 길게 누르기 ----
-  function update3dDrag(e) {
-    const g = window.__pgGame; if (!g) return;
-    const st = g.getState();
-    const lay = g.getLayout(st.courseId, st.holeIdx);
-    const dx = (e.clientX != null ? e.clientX : 0) - S.drag.px;
-    const dy = (e.clientY != null ? e.clientY : 0) - S.drag.py;
-    const dist = Math.hypot(dx, dy);
-    const power = clamp01(dist / MAX_DRAG_3D);
-    S.drag.power = power;
-    const f = aimDirAt(lay, st.ball.x, st.ball.y);
-    const rx = f.y, ry = -f.x;
-    // 화면 드래그: 아래로(dy>0) 당기면 앞으로, 왼쪽(dx<0) 당기면 오른쪽으로
-    const lx = f.x * dy - rx * dx, ly = f.y * dy - ry * dx;
-    const ll = Math.hypot(lx, ly);
-    if (ll > 0.5) S.drag.dir = { x: lx / ll, y: ly / ll };
-    setPowerUI(power);
+  // ---- 3D 조작: 상단 조준 각도 바(-30°~+30°) + 2탭 클래식 아크 게이지 ----
+  function syncAimRange() {
+    const deg = Math.round(S.aimOff * 180 / PI);
+    const rg = $("g3AimRange");
+    if (rg && String(rg.value) !== String(deg)) rg.value = String(deg);
+    setText("g3AimTxt", "조준 각도 " + (deg >= 0 ? "+" : "") + deg + "°");
   }
-  function on3dDown(e) {
-    const g = window.__pgGame; if (!g) return;
-    const st = g.getState(); if (st.phase !== "aim") return;
-    S.drag.on = true; S.drag.power = 0;
-    S.drag.px = (e.clientX != null ? e.clientX : 0);
-    S.drag.py = (e.clientY != null ? e.clientY : 0);
-    try { if (e.pointerId != null && e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
-    update3dDrag(e);
-    try { e.preventDefault(); } catch (err) {}
-  }
-  function on3dMove(e) {
-    if (!S.drag.on) return;
-    update3dDrag(e);
-    try { e.preventDefault(); } catch (err) {}
-  }
-  function on3dUp(e) {
-    if (!S.drag.on) return;
-    update3dDrag(e);
-    S.drag.on = false;
-    const g = window.__pgGame;
-    const pw = S.drag.power, dir = S.drag.dir;
-    S.drag.power = 0;
-    if (g && pw >= 0.06) {
-      const sp = g.MAX_SPEED * pw;
-      try { g.launch(dir.x * sp, dir.y * sp); } catch (err) {}
-    }
-    setPowerUI(0);
-    try { e.preventDefault(); } catch (err) {}
+  function setAimDeg(deg) {
+    deg = Math.max(-30, Math.min(30, Number(deg) || 0));
+    S.aimOff = deg * PI / 180;
+    S.hudCache = {};
+    syncAimRange();
+    return S.aimOff;
   }
   function aimStep(sign) {
     if (S.mode !== "3d") return S.aimOff;
-    S.aimOff = Math.max(-0.95, Math.min(0.95, S.aimOff + sign * 0.10));
-    S.hudCache = {};
-    return S.aimOff;
-  }
-  function chargeStart(e) {
-    const g = window.__pgGame; if (!g) return;
-    const st = g.getState(); if (st.phase !== "aim") return;
-    if (S.charge.on) return;
-    S.charge.on = true; S.charge.t0 = nowMs(); S.charge.power = 0;
-    try { if (e.pointerId != null && e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
-    setPowerUI(0);
-    try { e.preventDefault(); } catch (err) {}
-  }
-  function chargeEnd(e) {
-    if (!S.charge.on) return;
-    S.charge.on = false;
-    const g = window.__pgGame; if (!g) return;
-    const pw = S.charge.power;
-    S.charge.power = 0;
-    if (pw >= 0.06) {
-      const st = g.getState();
-      const lay = g.getLayout(st.courseId, st.holeIdx);
-      const d = aimDirAt(lay, st.ball.x, st.ball.y);
-      const sp = g.MAX_SPEED * pw;
-      try { g.launch(d.x * sp, d.y * sp); } catch (err) {}
-    }
-    setPowerUI(0);
-    try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+    const cur = Math.round(S.aimOff * 180 / PI);
+    return setAimDeg(cur + sign * 2);
   }
   function toggleGrid() {
     S.grid = !S.grid;
@@ -12097,34 +13054,33 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return S.grid;
   }
   function onShow() {
-    if (S.mode === "3d") updateToggleUI();
+    if (S.mode === "3d") { updateToggleUI(); updateGaugeUI(); }
   }
 
   function bind() {
     const b2 = $("gameView2dBtn"), b3 = $("gameView3dBtn");
     if (b2) b2.onclick = function () { disable3d(); };
     if (b3) b3.onclick = function () { enable3d(); };
-    const cv = $("game3dCanvas");
-    if (cv && cv.addEventListener) {
-      cv.addEventListener("pointerdown", on3dDown);
-      cv.addEventListener("pointermove", on3dMove);
-      cv.addEventListener("pointerup", on3dUp);
-      cv.addEventListener("pointercancel", on3dUp);
-    }
-    const al = $("g3AimLeftBtn"), ar = $("g3AimRightBtn");
-    if (al) al.onclick = function () { aimStep(1); };    // ◀ 왼쪽 조준
-    if (ar) ar.onclick = function () { aimStep(-1); };   // ▶ 오른쪽 조준
-    const sb = $("g3ShotBtn");
-    if (sb && sb.addEventListener) {
-      sb.addEventListener("pointerdown", chargeStart);
-      sb.addEventListener("pointerup", chargeEnd);
-      sb.addEventListener("pointercancel", chargeEnd);
-      sb.addEventListener("pointerleave", function (e) { if (S.charge.on) chargeEnd(e); });
+    // 3D 캔버스는 보기 전용 — 조준은 상단 각도 바, 샷은 2탭 아크 게이지(TAP 버튼/아크 탭)
+    const tap = $("g3TapBtn");
+    if (tap && tap.addEventListener) tap.addEventListener("click", function (e) { try { e.preventDefault(); } catch (err) {} gaugeTap(nowMs()); });
+    const arc = $("g3ArcGauge");
+    if (arc && arc.addEventListener) arc.addEventListener("click", function (e) {
+      // TAP 버튼 클릭은 버블링으로 여기까지 오므로 한 번만 처리
+      if (e && e.target && tap && tap.contains && tap.contains(e.target)) return;
+      try { e.preventDefault(); } catch (err) {}
+      gaugeTap(nowMs());
+    });
+    const rg = $("g3AimRange");
+    if (rg && rg.addEventListener) {
+      rg.addEventListener("input", function () { setAimDeg(rg.value); });
+      rg.addEventListener("change", function () { setAimDeg(rg.value); });
     }
     const gb = $("g3GridBtn"); if (gb) gb.onclick = function () { toggleGrid(); };
     const mb = $("g3MapBtn"); if (mb) mb.onclick = function () { disable3d(); };
     const cb = $("g3CourseBtn"); if (cb) cb.onclick = function () { toggleCoursePanel(); };
     updateToggleUI();
+    updateGaugeUI();
   }
   bind();
 
@@ -12132,25 +13088,87 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return S.mode === "3d" && S.threeState === "ready" && !!S.renderer && !!S.camera;
   }
 
+  // ---- 임팩트 정렬 측정 (실브라우저: 실제 클럽 헤드 월드 좌표 vs 공 월드 좌표) ----
+  function measureImpact() {
+    const W = S.world, T = S.three; if (!W || !T) return null;
+    try {
+      const arm = W.golfer.arm, head = W.golfer.clubHead;
+      const prev = arm.rotation.x;
+      arm.rotation.x = IMPACT_ANGLE;
+      if (S.scene && typeof S.scene.updateMatrixWorld === "function") S.scene.updateMatrixWorld(true);
+      let pos = null;
+      if (head && typeof head.getWorldPosition === "function" && typeof T.Vector3 === "function") {
+        const v = new T.Vector3();
+        head.getWorldPosition(v);
+        pos = { x: v.x, y: v.y, z: v.z };
+      }
+      arm.rotation.x = prev;
+      if (S.scene && typeof S.scene.updateMatrixWorld === "function") S.scene.updateMatrixWorld(true);
+      return pos;
+    } catch (e) { return null; }
+  }
+  function impactAlignment() {
+    const W = S.world, g = window.__pgGame; if (!W || !g) return null;
+    const st = g.getState();
+    const lay = W.lay;
+    const anchor = (st.phase === "aim") ? { x: st.ball.x, y: st.ball.y } : { x: st.shotStart.x, y: st.shotStart.y };
+    const af = baseDir(lay, anchor.x, anchor.y);
+    const gf = rotateDir(af, S.aimOff);
+    const th = Math.atan2(-gf.x, gf.y);
+    const D = IMPACT_RIG.hitD;
+    const gx = anchor.x + D * Math.sin(th), gy = anchor.y - D * Math.cos(th);
+    const gyH = heightAt(lay, anchor.x, anchor.y) + 0.02;
+    const p = IMPACT_RIG.impactLocal;
+    const wx = gx + (p.x * Math.cos(th) + p.z * Math.sin(th));
+    const wz = (-gy) + (-p.x * Math.sin(th) + p.z * Math.cos(th));
+    const wy = gyH + p.y;
+    const ballY = heightAt(lay, anchor.x, anchor.y) + BALL_R + 0.02;
+    return {
+      clubHead: { x: wx, y: wy, z: wz }, ball: { x: anchor.x, y: ballY, z: -anchor.y },
+      dist: Math.sqrt(Math.pow(wx - anchor.x, 2) + Math.pow(wy - ballY, 2) + Math.pow(wz + anchor.y, 2))
+    };
+  }
+  // 테스트용: 게이지 값을 원하는 위치로 맞춘다(파워 0~1 · 정확도 -1~+1)
+  function gaugeSet(power, acc) {
+    const now = nowMs();
+    if (GAUGE.stage === "power") { GAUGE.t0 = now - clamp01(power) * POWER_SWEEP_MS; gaugeUpdate(now); }
+    else if (GAUGE.stage === "accuracy") { GAUGE.t0 = now - ((Math.max(-1, Math.min(1, Number(acc) || 0)) + 1) / 2) * ACC_SWEEP_MS; gaugeUpdate(now); }
+    updateGaugeUI();
+    return { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc };
+  }
+
   // ---- 테스트/검증용 훅 ----
   try {
     window.__pgGame3d = {
-      url: THREE_URLS[0], urls: THREE_URLS.slice(), CW: CW, CH: CH, MAX_DRAG_3D: MAX_DRAG_3D, CHARGE_MS: CHARGE_MS,
+      url: THREE_URLS[0], urls: THREE_URLS.slice(), CW: CW, CH: CH, MAX_DRAG_3D: MAX_DRAG_3D,
+      POWER_SWEEP_MS: POWER_SWEEP_MS, ACC_SWEEP_MS: ACC_SWEEP_MS, MAX_ACC_OFF: MAX_ACC_OFF, PERFECT_ACC: PERFECT_ACC,
+      IMPACT_MS: IMPACT_MS, IMPACT_ANGLE: IMPACT_ANGLE, LEAN_RAD: LEAN_RAD, AIM_MAX_RAD: AIM_MAX_RAD,
       PALETTE: COL, venueKindOf: venueKindOf, venueKindLabel: venueKindLabel, buildVenueScenery: buildVenueScenery,
+      buildCourseProps: buildCourseProps, buildSparks: buildSparks, TERM_CARDS: TERM_CARDS, IMPACT_RIG: { hitD: IMPACT_RIG.hitD, impactLocal: IMPACT_RIG.impactLocal, headLocalY: IMPACT_RIG.headLocalY, headLocalZ: IMPACT_RIG.headLocalZ },
+      golferClubHeadLocal: golferClubHeadLocal,
       enable3d: enable3d, disable3d: disable3d, isRendering: isRendering, renderFrame: renderFrame, onShow: onShow,
-      heightAt: heightAt, aimStep: aimStep, aimDirAt: aimDirAt, toggleGrid: toggleGrid, toggleCoursePanel: toggleCoursePanel,
-      chargeStart: chargeStart, chargeEnd: chargeEnd, setPowerUI: setPowerUI,
+      heightAt: heightAt, aimStep: aimStep, setAimDeg: setAimDeg, aimDirAt: aimDirAt, toggleGrid: toggleGrid, toggleCoursePanel: toggleCoursePanel,
+      gaugeTap: gaugeTap, gaugeSet: gaugeSet, gaugeUpdate: gaugeUpdate, resetGauge: resetGauge, updateGaugeUI: updateGaugeUI, fireShot: fireShot, checkImpact: checkImpact,
+      impactAlignment: impactAlignment, measureImpact: measureImpact, showTermCard: showTermCard, hideTermCard: hideTermCard, updateTermCard: updateTermCard,
+      get pending() { return S.pending; },
+      getGAUGE: function () { return { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow() }; },
       getState: function () {
+        const card = $("g3TermCard");
         return {
           mode: S.mode, threeState: S.threeState, isRendering: isRendering(), frames: S.frames,
           hasScene: !!S.scene, hasWorld: !!S.world, note: S.note,
           noteWarn: (function () { const el = $("game3dNote"); return !!(el && el.classList.contains("warn")); })(),
-          drag: { on: S.drag.on, power: S.drag.power, dir: { x: S.drag.dir.x, y: S.drag.dir.y } },
-          charge: { on: S.charge.on, power: S.charge.power },
           aimOff: S.aimOff, grid: S.grid, gridVisible: !!(S.world && S.world.grid && S.world.grid.visible), coursePanelOpen: S.coursePanelOpen,
           swing: { t0: S.swing.t0, armAngle: (S.world && S.world.golfer) ? S.world.golfer.arm.rotation.x : null },
           camPos: S.camPos ? { x: S.camPos.x, y: S.camPos.y, z: S.camPos.z } : null,
           worldKey: S.world ? S.world.key : "",
+          gauge: { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow() },
+          pending: !!S.pending, impactFired: !!S.impactFired, sparkCount: S.sparkCount || 0,
+          pendingInfo: S.pending ? { vx: S.pending.vx, vy: S.pending.vy, acc: S.pending.acc, power: S.pending.power, at: S.pending.at } : null,
+          sparksVisible: !!(S.world && S.world.sparks && S.world.sparks.group && S.world.sparks.group.visible),
+          props: (S.world && S.world.props) ? { obStakes: S.world.props.obStakes, ropeSegments: S.world.props.ropeSegments, yellowStakes: S.world.props.yellowStakes, teeMarkers: S.world.props.teeMarkers, holeSign: S.world.props.holeSign, holeSignText: S.world.props.holeSignText } : null,
+          termCard: { key: S.termCard.key || "", title: S.termCard.title || "", text: S.termCard.text || "", visible: !!(card && !card.classList.contains("hidden")), until: S.termCard.until || 0 },
+          hitD: IMPACT_RIG.hitD,
           hud: { hole: (($("g3Hole") || {}).textContent || ""), score: (($("g3Score") || {}).textContent || ""), dist: (($("g3Dist") || {}).textContent || ""), marker: (($("g3PowerMarker") || {}).style || {}).left || "", aim: (($("g3AimTxt") || {}).textContent || ""), power: (($("g3PowerTxt") || {}).textContent || "") }
         };
       }
@@ -12184,7 +13202,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function applyBigFont(on) {
     on = !!on;
     try { document.body.classList.toggle("big-font", on); } catch (e) {}
-    ["heroBigFontBtn", "homeBigFontBtn", "homeIndexBigFontBtn", "moreBigFontBtn"].forEach(id => {
+    ["heroBigFontBtn", "homeBigFontBtn", "moreBigFontBtn"].forEach(id => {
       const b = $(id);
       if (!b) return;
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -12200,7 +13218,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     try { localStorage.setItem(LS_BIG, next ? "1" : "0"); } catch (e) {}
     return applyBigFont(next);
   }
-  document.querySelectorAll("#heroBigFontBtn, #homeBigFontBtn, #homeIndexBigFontBtn, #moreBigFontBtn").forEach(b => {
+  document.querySelectorAll("#heroBigFontBtn, #homeBigFontBtn, #moreBigFontBtn").forEach(b => {
     b.onclick = () => toggleBigFont();
   });
 
@@ -12245,6 +13263,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     else if (w > 10) s -= (w - 10) * 1.5;
     if (c >= 95) s -= 22; else if (c >= 61 && c < 95) s -= 10; else if (c >= 51 && c < 61) s -= 4;
     return Math.max(0, Math.min(100, Math.round(s)));
+  }
+  function fmtIndexStamp(v) {
+    if (v) {
+      const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+      if (m) return m[2] + "/" + m[3] + " " + m[4] + ":" + m[5];
+    }
+    const d = (v instanceof Date) ? v : new Date(v || Date.now());
+    if (isNaN(d.getTime())) return "";
+    return pad2h(d.getMonth() + 1) + "/" + pad2h(d.getDate()) + " " + pad2h(d.getHours()) + ":" + pad2h(d.getMinutes());
   }
   function computeIndex(wx) {
     wx = wx || {};
@@ -12306,7 +13333,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       "💨 바람 <b>" + (isFinite(wind) ? wind + "km/h" : "-") + "</b>",
       wmoText(code)
     ];
-    return { score: score, grade: grade, tone: tone, chips: chips, advice: advice, slots: slots, current: { temperature: temperature, feel: feel, prob: prob, wind: wind, code: code } };
+    return { score: score, grade: grade, tone: tone, chips: chips, advice: advice, slots: slots, stamp: fmtIndexStamp(curTime), current: { temperature: temperature, feel: feel, prob: prob, wind: wind, code: code } };
   }
   function renderIndex(res, locLabel) {
     if (!aliveDocH()) return;
@@ -12316,6 +13343,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (badge) badge.className = "home-index-badge" + (res ? (res.tone === "good" ? " tone-good" : res.tone === "bad" ? " tone-bad" : " tone-warn") : "");
     if (gr) gr.textContent = res ? res.grade : "날씨를 불러오지 못했어요";
     if (lc) lc.textContent = locLabel ? ("📍 " + locLabel) : "📍 위치를 확인해 주세요";
+    const stBox = $("indexStamp"), stTxt = $("indexStampTxt");
+    if (stBox) stBox.classList.toggle("offline", !res);
+    if (stTxt) stTxt.textContent = res ? (((res.stamp || fmtIndexStamp(new Date())) + " 실시간 기준")) : "오프라인 기본값";
     if (ch) ch.innerHTML = res ? res.chips.map(c => `<span class="home-index-chip">${c}</span>`).join("") : "";
     if (ad) {
       ad.innerHTML = res ? res.advice.map(a => `<div class="home-index-line${a.warn ? " warn" : ""}">${a.html}</div>`).join("")
@@ -12339,6 +13369,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (!aliveDocH()) return null;
       if (!wx || typeof wx !== "object" || !wx.current) throw new Error("bad-weather");
       const out = computeIndex(wx);
+      if (!out.stamp) out.stamp = fmtIndexStamp(new Date());
       INDEX_STATE.last = out;
       INDEX_STATE.lat = lat; INDEX_STATE.lng = lng; INDEX_STATE.label = label;
       try { localStorage.setItem("pg_index_cache", JSON.stringify({ at: new Date().toISOString(), label: label, wx: wx })); } catch (e) {}
@@ -12645,7 +13676,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const nBox = $("homeNoticeNews");
     if (nBox) {
       const nf = (window.__pgExtras && Array.isArray(window.__pgExtras.NEWS_FALLBACK)) ? window.__pgExtras.NEWS_FALLBACK : [];
-      const n = nf.length ? nf[0] : null;
+      const live = (window.__pgExtras && typeof window.__pgExtras.latestNews === "function") ? window.__pgExtras.latestNews() : null;
+      const n = live || (nf.length ? nf[0] : null);
       const txt = n ? (n.title + (n.press ? " · " + n.press : "")) : "최신 파크골프 뉴스를 확인해 보세요";
       nBox.innerHTML = `<span class="home-notice-tag">📰 소식</span><span class="home-notice-text">${escH(txt)}</span><span class="home-notice-arrow">›</span>`;
       nBox.onclick = () => runQuick("news");
@@ -12717,7 +13749,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   try {
     window.__pgHome = {
       LOCS: INDEX_LOCS, INDEX_STATE: INDEX_STATE,
-      wmoText: wmoText, scoreHour: scoreHour, computeIndex: computeIndex, fetchIndexFor: fetchIndexFor, loadIndex: loadIndex, indexFetchUrl: indexFetchUrl,
+      wmoText: wmoText, scoreHour: scoreHour, computeIndex: computeIndex, fmtIndexStamp: fmtIndexStamp, fetchIndexFor: fetchIndexFor, loadIndex: loadIndex, indexFetchUrl: indexFetchUrl,
       renderIndex: renderIndex, renderHomeList: renderHomeList, renderNotices: renderNotices,
       isBigFont: isBigFont, applyBigFont: applyBigFont, toggleBigFont: toggleBigFont,
       loadPassport: loadPassport, savePassport: savePassport, renderPassport: renderPassport,
@@ -12725,6 +13757,177 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       requestGpsStamp: requestGpsStamp, runQuick: runQuick, goVenueFromHome: goVenueFromHome, VENUE_CARDS: VENUE_CARDS
     };
   } catch (e) {}
+})();
+
+// ===== 💾 내 기록·여권 JSON 백업 / 복원 (pg_* localStorage 전체) =====
+(function initBackupRestore() {
+  const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
+  const PREFIX = "pg_";
+  const APP_ID = "parkgolf-all-in-one";
+  function collectBackup() {
+    const data = {};
+    let n = 0;
+    try {
+      if (typeof localStorage !== "undefined" && localStorage) {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf(PREFIX) === 0) { data[k] = localStorage.getItem(k); n++; }
+        }
+      }
+    } catch (e) {}
+    return { app: APP_ID, format: 1, exported_at: new Date().toISOString(), count: n, data: data };
+  }
+  function backupText() { try { return JSON.stringify(collectBackup()); } catch (e) { return "{}"; } }
+  function showBMsg(txt, kind) {
+    const el = $("pgBackupMsg");
+    if (!el) return;
+    if (!txt) { el.textContent = ""; el.classList.add("hidden"); el.classList.remove("warn", "err"); return; }
+    el.textContent = txt;
+    el.classList.remove("hidden", "warn", "err");
+    if (kind === "warn") el.classList.add("warn");
+    if (kind === "err") el.classList.add("err");
+  }
+  function pad2b(n) { return String(n).padStart(2, "0"); }
+  function exportBackup() {
+    const bk = collectBackup();
+    const text = JSON.stringify(bk);
+    const ta = $("pgBackupText"); if (ta) ta.value = text;
+    const d = new Date();
+    const name = "khslab-parkgolf-backup-" + d.getFullYear() + pad2b(d.getMonth() + 1) + pad2b(d.getDate()) + "-" + pad2b(d.getHours()) + pad2b(d.getMinutes()) + ".json";
+    let ok = false;
+    try {
+      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      const url = (typeof URL !== "undefined" && URL.createObjectURL) ? URL.createObjectURL(blob) : "";
+      if (url) {
+        const a = document.createElement("a");
+        a.href = url; a.download = name; a.style.display = "none";
+        (document.body || document.documentElement).appendChild(a);
+        a.click();
+        setTimeout(function () { try { a.remove(); if (URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (e) {} }, 500);
+        ok = true;
+      }
+    } catch (e) {}
+    showBMsg((ok ? ("📤 JSON 파일 " + name + " 로 내보냈어요! ") : "📋 아래 칸에 JSON을 담았어요 — 길게 눌러 복사해 보관하세요! ") + "(pg_* 기록 " + bk.count + "건)", ok ? null : "warn");
+    return { ok: ok, count: bk.count, file: name, json: bk };
+  }
+  async function copyBackup() {
+    const text = backupText();
+    const ta = $("pgBackupText"); if (ta) ta.value = text;
+    let ok = false;
+    try { if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+    if (!ok) { try { if (ta && ta.select) { ta.focus(); ta.select(); ok = !!(document.execCommand && document.execCommand("copy")); } } catch (e2) {} }
+    const n = collectBackup().count;
+    showBMsg(ok ? ("📋 백업 JSON을 클립보드에 복사했어요! (pg_* 기록 " + n + "건)") : "복사를 지원하지 않는 환경이에요 — 내보낸 뒤 아래 칸의 JSON을 길게 눌러 직접 복사해 주세요.", ok ? null : "warn");
+    return ok;
+  }
+  function parseBackupText(text) {
+    const raw = String(text == null ? "" : text).replace(/^\uFEFF/, "").trim();
+    if (!raw) return { ok: false, reason: "empty" };
+    let obj = null;
+    try { obj = JSON.parse(raw); } catch (e) { return { ok: false, reason: "json" }; }
+    if (!obj || typeof obj !== "object") return { ok: false, reason: "json" };
+    let data = obj.data;
+    if (!data && obj.app === APP_ID) data = null;
+    if (!data || typeof data !== "object" || Array.isArray(data)) return { ok: false, reason: "shape" };
+    const keys = Object.keys(data).filter(k => k.indexOf(PREFIX) === 0 && typeof data[k] === "string");
+    if (!keys.length) return { ok: false, reason: "nokeys" };
+    return { ok: true, keys: keys, data: data, exported_at: obj.exported_at || "" };
+  }
+  function applyBackupText(text) {
+    const pr = parseBackupText(text);
+    if (!pr.ok) {
+      const msg = pr.reason === "empty" ? "복원할 JSON이 비어 있어요. 먼저 JSON 파일을 불러오거나 붙여넣어 주세요."
+        : pr.reason === "nokeys" ? "JSON 안에 pg_* 기록이 없어요. 이 앱의 백업 파일이 맞는지 확인해 주세요."
+        : "JSON 형식이 올바르지 않아요. 이 앱에서 내보낸 백업 파일을 사용해 주세요.";
+      showBMsg(msg, "warn");
+      return { ok: false, reason: pr.reason };
+    }
+    const cur = collectBackup().count;
+    let yes = true;
+    if (typeof window.confirm === "function") {
+      yes = window.confirm("기존 기록(" + cur + "건)을 이 백업(" + pr.keys.length + "건)으로 덮어쓸까요? 되돌릴 수 없어요.");
+    }
+    if (!yes) { showBMsg("복원을 취소했어요. 기존 기록은 그대로예요.", "warn"); return { ok: false, reason: "cancel" }; }
+    let done = 0;
+    pr.keys.forEach(function (k) { try { localStorage.setItem(k, pr.data[k]); done++; } catch (e) {} });
+    showBMsg("♻️ 복원 완료! pg_* 기록 " + done + "건을 새로 받았어요. '🔄 화면 새로고침'을 누르면 모든 화면에 반영돼요.", null);
+    return { ok: true, count: done };
+  }
+  async function importBackupText(text) {
+    const ta = $("pgBackupText"); if (ta) ta.value = String(text == null ? "" : text);
+    return applyBackupText(text);
+  }
+  async function readBackupFile(file) {
+    if (!file) return { ok: false, reason: "nofile" };
+    let text = "";
+    try { if (typeof file.text === "function") text = await file.text(); } catch (e) {}
+    if (!text) {
+      try {
+        if (typeof file.arrayBuffer === "function") {
+          const buf = new Uint8Array(await file.arrayBuffer());
+          const TD = (typeof TextDecoder !== "undefined") ? TextDecoder : ((typeof window !== "undefined" && window.TextDecoder) ? window.TextDecoder : null);
+          if (TD) text = new TD("utf-8").decode(buf);
+          else { for (let i = 0; i < buf.length; i++) text += String.fromCharCode(buf[i]); }
+        }
+      } catch (e2) {}
+    }
+    if (!text) {
+      text = await new Promise(function (resolve) {
+        try {
+          const fr = new FileReader();
+          fr.onload = function () { resolve(String(fr.result || "")); };
+          fr.onerror = function () { resolve(""); };
+          fr.readAsText(file, "utf-8");
+        } catch (e3) { resolve(""); }
+      });
+    }
+    return importBackupText(text);
+  }
+  function bind() {
+    const ex = $("pgBackupExportBtn"); if (ex) ex.onclick = exportBackup;
+    const cp = $("pgBackupCopyBtn"); if (cp) cp.onclick = copyBackup;
+    const ap = $("pgBackupApplyBtn");
+    if (ap) ap.onclick = function () {
+      const ta = $("pgBackupText");
+      return applyBackupText(ta ? ta.value : "");
+    };
+    const rf = $("pgBackupReloadBtn");
+    if (rf) rf.onclick = function () { try { if (typeof location !== "undefined" && location.reload) location.reload(); } catch (e) {} };
+    const fi = $("pgBackupFile");
+    if (fi) fi.addEventListener("change", async function () {
+      const f = fi.files && fi.files[0];
+      if (!f) return;
+      await readBackupFile(f);
+      fi.value = "";
+    });
+    const pl = $("passportBackupLinkBtn");
+    if (pl) pl.onclick = function () {
+      try { if (typeof window.switchTab === "function") window.switchTab("guide"); } catch (e) {}
+      try { const box = $("pgBackupCard"); if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) {}
+      return true;
+    };
+  }
+  bind();
+  try {
+    window.__pgBackup = {
+      PREFIX: PREFIX, APP_ID: APP_ID, collectBackup: collectBackup, backupText: backupText,
+      exportBackup: exportBackup, copyBackup: copyBackup, parseBackupText: parseBackupText,
+      applyBackupText: applyBackupText, importBackupText: importBackupText, readBackupFile: readBackupFile
+    };
+  } catch (e) {}
+})();
+
+// ===== 앱 열릴 때 실시간 데이터(news.json · competitions.json) 자동 반영 =====
+(function bootLiveData() {
+  function runBoot() {
+    try { if (window.__pgComps && typeof window.__pgComps.loadCompsFeed === "function") window.__pgComps.loadCompsFeed(); } catch (e) {}
+    try { if (window.__pgExtras && typeof window.__pgExtras.loadNews === "function") window.__pgExtras.loadNews(); } catch (e) {}
+  }
+  try { renderCompFeedMeta(); } catch (e) {}
+  try { setTimeout(runBoot, 0); } catch (e) { runBoot(); }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("pageshow", function (ev) { try { if (ev && ev.persisted) { if (window.__pgComps && window.__pgComps.loadCompsFeed) window.__pgComps.loadCompsFeed(true); } } catch (e) {} });
+  }
 })();
 
 // ===== 더보기 허브: 통합 검색 + 2열 그룹 디렉토리 =====
