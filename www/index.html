@@ -1553,6 +1553,96 @@ body.big-font .home-index-title { font-size: 19px; }
 .live-item .comm-del-btn { min-height: 32px; }
 .live-item-when { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; margin-left: auto; }
 .live-item-when b { color: var(--key); font-weight: 800; }
+/* ===== v17: 조 편성 결과 버튼 3칸 1줄 · 공지 헤더 1줄 · 3D 오버레이 게이지 · 60초 타임어택/명예의 전당/합격증 ===== */
+.teamdraw-actions { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.teamdraw-actions .btn { min-height: 44px; padding: 0 3px; font-size: 11.5px; letter-spacing: -0.05em; white-space: nowrap; gap: 2px; }
+.notice-head { padding: 9px 12px; }
+.notice-t { flex-direction: row; align-items: baseline; gap: 5px; white-space: nowrap; }
+.notice-t b { flex: 0 0 auto; }
+.notice-t small { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 3D 캔버스 안쪽 하단 오버레이(다크 에메랄드 글라스) — 슬림 아크 게이지 + 작은 TAP 버튼 */
+.game-stage:not(.mode3d) .g3-overlay { display: none !important; }
+.g3-overlay { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 7; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.g3-gauge-glass { pointer-events: auto; width: 100%; max-width: 318px; margin: 0 auto; padding: 5px 10px 7px; border-radius: 16px; background: rgba(11, 61, 46, .72); border: 1.5px solid rgba(212, 175, 55, .9); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.g3-overlay .g3-arc { width: 190px; height: 104px; max-width: none; margin: 0 auto 8px; padding-bottom: 0; }
+.g3-overlay .g3-arc-svg { display: block; width: 100%; height: 100%; }
+.g3-overlay .g3-arc-read { top: 25%; width: 88%; }
+.g3-overlay .g3-arc-big { font-size: 20px; color: #F8F4E8; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.g3-overlay .g3-arc-sub { margin-top: 2px; font-size: 9px; color: #F3DD96; text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.g3-overlay .g3-arc[data-stage="accuracy"] .g3-arc-sub { color: #FFD9B8; }
+.g3-overlay .g3-tap-btn { bottom: -12px; width: 54px; height: 54px; border-width: 2px; box-shadow: 0 4px 10px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(212, 175, 55, .25); }
+.g3-overlay .g3-tap-btn b { font-size: 13px; }
+.g3-overlay .g3-tap-btn small { font-size: 8px; }
+.g3-overlay .g3-arc-msg { width: 100%; margin: 4px 0 0; padding: 3px 6px; border-radius: 8px; background: rgba(255, 255, 255, .07); border: 1px dashed rgba(212, 175, 55, .55); color: #F8F4E8; font-size: 9.5px; line-height: 1.35; }
+.g3-overlay .g3-arc-msg b { color: #F3DD96; }
+.game-stage.mode3d .g3-term-card { bottom: 152px; }
+.g3-badge-aim { background: rgba(11, 61, 46, .88); color: #F3DD96; border-color: rgba(212, 175, 55, .85); }
+#game3dCanvas { touch-action: none; }
+#game3dControls { margin: 6px 0 0; padding: 7px 10px 8px; }
+#game3dControls .g3-power-wrap { margin-bottom: 6px; }
+#game3dControls .g3-toggle-row { margin-top: 4px; }
+
+/* 60초 OX 타임어택 */
+.cert-mode-ta { grid-column: 1 / -1; flex-direction: row !important; gap: 6px; min-height: 42px !important; font-size: 12px !important; }
+.cert-mode-ta small { font-size: 9.5px; }
+.cert-ta-hero { background: linear-gradient(160deg, #0D4A30 0%, #073120 100%); color: #fff; border: 1.5px solid var(--gold); border-radius: 14px; padding: 12px 13px; margin-bottom: 9px; }
+.cert-ta-hero-title { font-size: 15px; font-weight: 900; color: #F3DD96; margin-bottom: 5px; }
+.cert-ta-hero-sub { font-size: 11.5px; line-height: 1.55; color: #F8F4E8; margin: 0; }
+.cert-ta-hero-sub b { color: #F3DD96; }
+.cert-ta-setup { background: #fff; border: 1px solid var(--gold-line); border-radius: 13px; padding: 10px 11px; }
+.cert-ta-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.cert-ta-tag { margin: 7px 0 9px; font-size: 11.5px; font-weight: 700; color: var(--text); background: var(--emerald-tint); border: 1px solid var(--emerald-line); border-radius: 10px; padding: 6px 9px; line-height: 1.5; }
+.cert-ta-tag b { color: var(--key-deep); }
+.cert-ta-timer { margin-bottom: 8px; }
+.cert-ta-timer-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 900; color: var(--key-deep); margin-bottom: 4px; }
+.cert-ta-timer-bar { height: 12px; border-radius: 999px; background: #E9E1CB; border: 1px solid var(--gold); overflow: hidden; }
+.cert-ta-timer-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #0D7A45 0%, #D4AF37 70%, #C9643F 100%); transition: width .1s linear; }
+.cert-ta-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+.cert-ta-stats span { background: #FFFDF6; border: 1px solid var(--gold-line); border-radius: 9px; padding: 5px 2px; text-align: center; font-size: 10px; font-weight: 800; color: var(--gold-ink); }
+.cert-ta-stats b { display: block; font-size: 14px; font-weight: 900; color: var(--key-deep); }
+.cert-ta-burst { min-height: 20px; text-align: center; font-size: 12.5px; font-weight: 900; color: #A84A2E; margin: 5px 0 2px; }
+.cert-ta-burst.gold { color: var(--gold-ink); }
+.cert-ta-quit { display: flex; justify-content: center; margin-top: 5px; }
+.cert-ta-result, .cert-mock-result { background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold); border-radius: 16px; padding: 12px 12px 11px; margin-top: 8px; }
+.cert-ta-result-title, .cert-mock-result-title { text-align: center; font-size: 16px; font-weight: 900; color: var(--key-deep); }
+.cert-ta-result-grade { display: block; width: fit-content; margin: 7px auto 8px; padding: 4px 16px; border-radius: 999px; background: linear-gradient(160deg, #14543D 0%, #0B3D2E 100%); color: #F3DD96; border: 1.5px solid var(--gold); font-size: 14px; font-weight: 900; }
+.cert-ta-result-grid, .cert-mock-result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+.cert-ta-result-grid > div, .cert-mock-result-grid > div { background: #fff; border: 1px solid var(--gold-line); border-radius: 11px; padding: 7px 2px; text-align: center; min-width: 0; }
+.cert-ta-result-grid span, .cert-mock-result-grid span { display: block; font-size: 9.5px; font-weight: 800; color: var(--gold-ink); margin-bottom: 2px; }
+.cert-ta-result-grid b, .cert-mock-result-grid b { display: block; font-size: 13px; font-weight: 900; color: var(--key-deep); white-space: nowrap; }
+.cert-ta-result-name, .cert-mock-result-name { text-align: center; font-size: 12.5px; font-weight: 900; color: var(--key); margin-bottom: 4px; }
+.cert-ta-result-best { text-align: center; font-size: 11px; font-weight: 700; color: var(--gold-ink); margin-bottom: 8px; }
+.cert-ta-result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.cert-ta-result-actions .btn { min-height: 42px; padding: 0 6px; font-size: 12px; white-space: nowrap; }
+.cert-ta-result .btn-full, .cert-mock-result .btn-full { min-height: 42px; font-size: 12.5px; margin-bottom: 6px; }
+.cert-mock-result { margin: 8px 0; background: linear-gradient(180deg, #FFF9E8 0%, #FBF2D9 100%); }
+.cert-mock-result .cert-mock-result-title { margin-bottom: 7px; font-size: 15px; }
+.cert-hall { margin-top: 12px; padding: 11px 10px 10px; border-radius: 16px; background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold-line); }
+.cert-ta-hall-list { display: grid; gap: 5px; }
+.cert-hall-row { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; column-gap: 7px; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 7px 9px; }
+.cert-hall-row.top1 { border-color: var(--gold-bright); background: linear-gradient(120deg, #FBF2D9 0%, #FAF4E4 100%); }
+.cert-hall-row.top2 { border-color: #B9C2CC; background: linear-gradient(120deg, #F2F5F8 0%, #FBFCFD 100%); }
+.cert-hall-row.top3 { border-color: #D9A47A; background: linear-gradient(120deg, #FBEEE2 0%, #FFF9F3 100%); }
+.cert-hall-row.me { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 175, 55, .45); background: #FFF9E8; }
+.cert-hall-no { font-size: 14px; font-weight: 900; color: var(--gold-ink); text-align: center; }
+.cert-hall-row.top1 .cert-hall-no, .cert-hall-row.top2 .cert-hall-no, .cert-hall-row.top3 .cert-hall-no { font-size: 19px; }
+.cert-hall-name { font-size: 12.5px; font-weight: 800; color: var(--key-deep); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cert-hall-sub { grid-column: 2 / 3; font-size: 10px; color: var(--quiet); font-weight: 600; }
+.cert-hall-score { grid-row: 1 / span 2; grid-column: 3; font-size: 15px; font-weight: 900; color: var(--key); white-space: nowrap; }
+.cert-hall-me-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #3E2E00; font-size: 9px; font-weight: 900; vertical-align: 1px; }
+.cert-rank-filter { grid-template-columns: repeat(4, 1fr); }
+.cert-rank-filter .chip { font-size: 11.5px; }
+.cert-rank-me-badge { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: var(--gold); color: #3E2E00; font-size: 9px; font-weight: 900; vertical-align: 1px; }
+
+/* 파일 저장 최종 폴백(선택형 텍스트 복사창) */
+.pg-fallback-modal { position: fixed; inset: 0; z-index: 999; background: rgba(7, 49, 32, .55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.pg-fallback-box { width: 100%; max-width: 360px; background: #FFFDF6; border: 1.5px solid var(--gold); border-radius: 16px; padding: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
+.pg-fallback-title { font-size: 14px; font-weight: 900; color: var(--key-deep); margin: 0 0 5px; }
+.pg-fallback-sub { font-size: 11.5px; line-height: 1.5; color: var(--quiet); margin: 0 0 8px; }
+.pg-fallback-ta { width: 100%; min-height: 150px; border: 1px solid var(--gold-line); border-radius: 10px; padding: 8px; font: 600 11.5px/1.45 Pretendard, system-ui, sans-serif; color: var(--key-deep); background: #fff; resize: vertical; }
+.pg-fallback-close { width: 100%; min-height: 42px; margin-top: 8px; border-radius: 11px; border: 1px solid var(--gold); background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #fff; font: 800 13px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+
 </style>
 </head>
 <body>
@@ -2370,6 +2460,7 @@ body.big-font .home-index-title { font-size: 19px; }
           <div class="g3-hud-row">
             <span class="g3-badge g3-badge-wide" id="g3Dist">홀까지 0.0m · 평지 · 페어웨이</span>
             <span class="g3-badge" id="g3VenueKind">구릉형</span>
+            <span class="g3-badge g3-badge-aim" id="g3AimTxt" title="3D 화면을 좌우로 드래그해 조준">조준 +0°</span>
             <button class="g3-hud-btn" id="g3MapBtn" type="button" aria-label="코스맵 2.5D 전환">🗺 코스맵(2.5D 전환)</button>
           </div>
         </div>
@@ -2382,46 +2473,36 @@ body.big-font .home-index-title { font-size: 19px; }
         <div class="game-toast hidden" id="gameToast" role="status" aria-live="polite"></div>
         <div class="game-power hidden" id="gamePower" aria-hidden="true"><div class="game-power-fill" id="gamePowerFill"></div></div>
         <button class="game-mute" id="gameMuteBtn" type="button" aria-label="효과음 음소거" title="효과음 켜기/끄기">🔊</button>
+        <div class="g3-overlay" id="g3Overlay">
+          <div class="g3-gauge-glass" id="g3GaugeGlass">
+            <div class="g3-arc" id="g3ArcGauge" data-stage="power" data-power="0" data-acc="0.00">
+              <svg viewBox="0 0 320 188" class="g3-arc-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g3ArcGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#14543D"/>
+                    <stop offset="55%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#C9643F"/>
+                  </linearGradient>
+                </defs>
+                <path class="g3-arc-track" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100"/>
+                <path class="g3-arc-power" id="g3ArcPower" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="0 100"/>
+                <path class="g3-arc-zone" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="14 86" stroke-dashoffset="-43"/>
+                <line class="g3-arc-needle" id="g3ArcPowerNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(-90 160 168)"/>
+                <line class="g3-arc-acc" id="g3ArcAccNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(0 160 168)" style="opacity:0"/>
+                <circle class="g3-arc-hub" cx="160" cy="168" r="7"/>
+              </svg>
+              <div class="g3-arc-read">
+                <span class="g3-arc-big" id="g3PowerTxt">0%</span>
+                <span class="g3-arc-sub" id="g3AccTxt">1탭 — 파워 고정</span>
+              </div>
+              <button class="g3-tap-btn" id="g3TapBtn" type="button" aria-label="2탭 클래식 아크 게이지 — 1탭 파워 고정, 2탭 정확도 고정"><b>TAP</b><small id="g3TapHint">1탭 파워</small></button>
+            </div>
+            <div class="g3-arc-msg" id="g3GaugeMsg">화면 드래그로 조준 — <b>1탭</b>으로 파워를 고정하세요!</div>
+          </div>
+        </div>
       </div>
       <p class="game-3d-note hidden" id="game3dNote" role="status" aria-live="polite"></p>
       <div class="g3-controls hidden" id="game3dControls">
-        <div class="g3-aimbar" id="g3AimBar">
-          <div class="g3-aimbar-head">
-            <span class="g3-aimbar-lbl">🧭 조준 각도</span>
-            <b class="g3-aim-val" id="g3AimTxt">조준 각도 +0°</b>
-          </div>
-          <div class="g3-aimbar-row">
-            <span class="g3-aim-tick">-30°</span>
-            <input class="g3-aim-range" id="g3AimRange" type="range" min="-30" max="30" step="1" value="0" aria-label="조준 각도 (-30도에서 +30도)">
-            <span class="g3-aim-tick">+30°</span>
-          </div>
-          <div class="g3-aim-compass" aria-hidden="true"><span>◀ 왼쪽(훅)</span><i class="g3-aim-center"></i><span>오른쪽(슬라이스) ▶</span></div>
-        </div>
-        <div class="g3-arc-wrap">
-          <div class="g3-arc" id="g3ArcGauge" data-stage="power" data-power="0" data-acc="0.00">
-            <svg viewBox="0 0 320 188" class="g3-arc-svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="g3ArcGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#14543D"/>
-                  <stop offset="55%" stop-color="#D4AF37"/>
-                  <stop offset="100%" stop-color="#C9643F"/>
-                </linearGradient>
-              </defs>
-              <path class="g3-arc-track" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100"/>
-              <path class="g3-arc-power" id="g3ArcPower" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="0 100"/>
-              <path class="g3-arc-zone" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="14 86" stroke-dashoffset="-43"/>
-              <line class="g3-arc-needle" id="g3ArcPowerNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(-90 160 168)"/>
-              <line class="g3-arc-acc" id="g3ArcAccNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(0 160 168)" style="opacity:0"/>
-              <circle class="g3-arc-hub" cx="160" cy="168" r="7"/>
-            </svg>
-            <div class="g3-arc-read">
-              <span class="g3-arc-big" id="g3PowerTxt">0%</span>
-              <span class="g3-arc-sub" id="g3AccTxt">1탭 — 파워 고정</span>
-            </div>
-            <button class="g3-tap-btn" id="g3TapBtn" type="button" aria-label="2탭 클래식 아크 게이지 — 1탭 파워 고정, 2탭 정확도 고정"><b>TAP</b><small id="g3TapHint">1탭 파워</small></button>
-          </div>
-        </div>
-        <div class="g3-arc-msg" id="g3GaugeMsg">아크 게이지가 움직여요 — <b>1탭</b>으로 파워를 고정하고, <b>2탭</b>으로 정확도를 고정하면 샷!</div>
         <div class="g3-power-wrap">
           <div class="g3-power-lbl"><span>거리 마커</span><span class="g3-marker-lbl" id="g3PowerMarkerLbl">홀까지 0.0m</span><span id="g3PowerPct">0%</span></div>
           <div class="g3-power-bar" aria-hidden="true">
@@ -2435,7 +2516,7 @@ body.big-font .home-index-title { font-size: 19px; }
         </div>
       </div>
       <div class="game-edu" id="gameEdu"><span class="game-edu-tag">📖 용어·규칙</span><b id="gameEduTitle">티샷 · 티잉 그라운드</b><span id="gameEduText"> — 티 위에 공을 올려놓고 치는 첫 샷! 먼저 치는 사람을 '오너'라고 해요.</span></div>
-      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 상단 <b>조준 각도 바(-30°~+30°)</b>로 방향을 잡고, <b>반원 아크 게이지 2탭</b>(1탭 파워 고정 → 2탭 정확도 고정)으로 샷을 날려요!</p>
+      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 <b>화면을 좌우로 드래그</b>해 조준(-30°~+30°)하고, 화면 아래 <b>아크 게이지 2탭</b>(1탭 파워 고정 → 2탭 정확도 고정)으로 샷을 날려요!</p>
       <div class="game-actions" id="gameMainActions">
         <button class="btn primary" id="gameRetryBtn" type="button">↺ 다시 치기</button>
         <button class="btn gold" id="gameNextBtn" type="button" disabled>다음 홀 ▶</button>
@@ -2568,6 +2649,7 @@ body.big-font .home-index-title { font-size: 19px; }
         <button class="cert-mode active" data-cert-mode="ox" type="button">① OX 퀴즈<small id="certModeCntOx">300문항</small></button>
         <button class="cert-mode" data-cert-mode="short" type="button">② 단답형<small id="certModeCntShort">300문항</small></button>
         <button class="cert-mode" data-cert-mode="oral" type="button">③ 구술 질문<small id="certModeCntOral">300문항</small></button>
+        <button class="cert-mode cert-mode-ta" data-cert-mode="timeattack" type="button">⏱️ 60초 OX 타임어택 랭킹전<small>300 OX 랜덤 · 콤보 보너스 · 전국 1~30위 명예의 전당</small></button>
       </div>
       <div class="cert-exam-row" id="certExamRow">
         <button class="cert-exam-btn active" data-exmode="seq" type="button" aria-pressed="true">전체 순차</button>
@@ -2575,6 +2657,21 @@ body.big-font .home-index-title { font-size: 19px; }
         <span class="cert-bank-total" id="certBankTotal">총 900문항</span>
       </div>
       <div class="cert-progress" id="certProgress">문제를 불러오는 중…</div>
+
+      <div class="cert-mock-result hidden" id="certMockResultCard">
+        <div class="cert-mock-result-title">🏅 모의고사 완료!</div>
+        <div class="cert-mock-result-grid">
+          <div><span>점수</span><b id="certMockScore">0점</b></div>
+          <div><span>정답</span><b id="certMockCorrect">0/20</b></div>
+          <div><span>정답률</span><b id="certMockAcc">0%</b></div>
+          <div><span>최대 콤보</span><b id="certMockCombo">0연속</b></div>
+        </div>
+        <div class="cert-mock-result-name" id="certMockName">-</div>
+        <button class="btn primary btn-full" id="certMockCertBtn" type="button">🏅 인증샷 PNG 저장·카톡 공유</button>
+        <button class="btn gold btn-full" id="certMockRankBtn" type="button">🏆 전국 랭킹 등록</button>
+        <button class="btn btn-full" id="certMockAgainBtn" type="button">🎲 새 모의고사 다시 풀기</button>
+        <p class="cg-msg" id="certMockMsg"></p>
+      </div>
 
       <div class="cert-pane" id="certOxPane">
         <div class="cert-qbox">
@@ -2651,6 +2748,87 @@ body.big-font .home-index-title { font-size: 19px; }
         <p class="cg-msg" id="certOralMsg"></p>
       </div>
 
+      <div class="cert-pane hidden" id="certTaPane">
+        <div id="certTaSetup">
+          <div class="cert-ta-hero">
+            <div class="cert-ta-hero-title">⏱️ 60초 OX 타임어택 랭킹전</div>
+            <p class="cert-ta-hero-sub">300 OX 문제에서 무작위 출제 · 정답 <b>+10점</b> · 연속 정답 콤보 보너스(<b>3연속 +2</b> · <b>5연속 +5</b> · <b>10연속 +10</b>, 이후 5연속마다 +10) · 오답이면 콤보 리셋 + 바로 1줄 해설! 60초 동안 최고 점수에 도전하세요.</p>
+          </div>
+          <div class="cert-ta-setup">
+            <div class="cert-ta-row2">
+              <div>
+                <label class="field-lbl" for="certUserRegion">지역 (시·도 또는 동네)</label>
+                <input class="inp" id="certUserRegion" type="text" list="pgRegionDatalist" maxlength="10" placeholder="예: 목포 · 전남" autocomplete="off">
+              </div>
+              <div>
+                <label class="field-lbl" for="certUserNick">닉네임</label>
+                <input class="inp" id="certUserNick" type="text" maxlength="12" placeholder="예: 버디왕" autocomplete="off">
+              </div>
+            </div>
+            <datalist id="pgRegionDatalist">
+              <option value="서울"></option><option value="부산"></option><option value="대구"></option><option value="인천"></option><option value="광주"></option><option value="대전"></option><option value="울산"></option><option value="세종"></option><option value="경기"></option><option value="강원"></option><option value="충북"></option><option value="충남"></option><option value="전북"></option><option value="전남"></option><option value="경북"></option><option value="경남"></option><option value="제주"></option><option value="목포"></option><option value="여수"></option><option value="순천"></option>
+            </datalist>
+            <div class="cert-ta-tag">로그인 0 · 내 기기 고유 태그 <b id="certUserTag">#0000</b><br>표시명 <b id="certDisplayName">-</b></div>
+            <button class="btn primary btn-full" id="certTaStartBtn" type="button" style="margin:0;">⏱️ 60초 타임어택 시작</button>
+          </div>
+        </div>
+
+        <div id="certTaPlay" class="hidden">
+          <div class="cert-ta-timer">
+            <div class="cert-ta-timer-head"><span id="certTaTimeTxt">60.0초</span><span id="certTaScoreTxt">0점</span></div>
+            <div class="cert-ta-timer-bar"><div class="cert-ta-timer-fill" id="certTaTimerFill"></div></div>
+          </div>
+          <div class="cert-ta-stats">
+            <span>정답<b id="certTaCorrect">0</b></span>
+            <span>콤보<b id="certTaCombo">0</b></span>
+            <span>최대 콤보<b id="certTaMaxCombo">0</b></span>
+          </div>
+          <div class="cert-qbox">
+            <div class="cert-qhead"><span class="cert-qno" id="certTaNo">Q1</span><span class="cert-tag" id="certTaTag">경기규칙</span></div>
+            <p class="cert-q" id="certTaQ"></p>
+            <div class="cert-ox-btns">
+              <button class="cert-ox-btn o" id="certTaO" type="button" aria-label="타임어택 O">O</button>
+              <button class="cert-ox-btn x" id="certTaX" type="button" aria-label="타임어택 X">X</button>
+            </div>
+            <div class="cert-feedback hidden" id="certTaFeedback">
+              <div class="cert-result" id="certTaResult"></div>
+              <p class="cert-exp" id="certTaExp"></p>
+            </div>
+          </div>
+          <div class="cert-ta-burst" id="certTaBurst"></div>
+          <div class="cert-ta-quit"><button class="mini-link" id="certTaQuitBtn" type="button">■ 그만하기</button></div>
+        </div>
+
+        <div class="cert-ta-result hidden" id="certTaResultCard">
+          <div class="cert-ta-result-title">🏁 60초 타임어택 종료!</div>
+          <div class="cert-ta-result-grade" id="certTaGrade">초급</div>
+          <div class="cert-ta-result-grid">
+            <div><span>최종 점수</span><b id="certTaFinalScore">0점</b></div>
+            <div><span>정답 수</span><b id="certTaFinalCorrect">0개</b></div>
+            <div><span>최대 콤보</span><b id="certTaFinalCombo">0연속</b></div>
+            <div><span>정답률</span><b id="certTaFinalAcc">0%</b></div>
+          </div>
+          <div class="cert-ta-result-name" id="certTaResultName">-</div>
+          <div class="cert-ta-result-best" id="certTaResultBest"></div>
+          <div class="cert-ta-result-actions">
+            <button class="btn gold" id="certTaRankBtn" type="button">🏆 전국 랭킹 등록</button>
+            <button class="btn" id="certTaAgainBtn" type="button">🔄 다시 도전</button>
+          </div>
+          <button class="btn primary btn-full" id="certTaCertBtn" type="button">🏅 인증샷 PNG 저장·카톡 공유</button>
+          <p class="cg-msg" id="certTaMsg"></p>
+        </div>
+
+        <div class="cert-hall" id="certTaHall">
+          <div class="cert-rank-head">
+            <h3 class="cert-rank-title">🏆 전국 명예의 전당 TOP 30</h3>
+            <button class="mini-link" id="certTaHallRefreshBtn" type="button">🔄 새로고침</button>
+          </div>
+          <div class="cert-rank-meta" id="certTaHallMeta">랭킹을 불러오는 중…</div>
+          <div class="cert-ta-hall-list" id="certTaHallList"></div>
+          <p class="source">전국 명예의 전당은 지역·닉네임과 기기 고유 #태그만 실시간 서버에 공개 저장돼요. 서버에 연결할 수 없으면 내 기기의 타임어택 기록 TOP 30으로 자동 전환돼요.</p>
+        </div>
+      </div>
+
       <p class="source">대한파크골프협회 파크골프 경기규칙(개정 2024.02.05.) · 경기용구·설치물·파크골프장 공인 및 검정규정(개정 2025.03.20.) · 자격증 안내(kpga7330.com) 기반의 학습용 문제은행이에요.<br>실제 시험 공고와 당해 연도 규정이 우선이니 응시 전 협회 최신 공지를 꼭 확인하세요.</p>
     </div>
     </div>
@@ -2671,6 +2849,7 @@ body.big-font .home-index-title { font-size: 19px; }
             <option value="종합">종합 (OX + 단답형)</option>
             <option value="OX">OX 퀴즈</option>
             <option value="단답">단답형</option>
+            <option value="타임어택">⏱️ 60초 타임어택</option>
           </select>
           <input class="inp" id="certRankNick" type="text" maxlength="12" placeholder="예: 목포파크골퍼" autocomplete="off">
           <button class="btn gold" id="certRankSubmitBtn" type="button">🏆 랭킹에 등록</button>
@@ -2685,6 +2864,7 @@ body.big-font .home-index-title { font-size: 19px; }
           <button class="chip active" data-rank-group="종합" type="button">종합</button>
           <button class="chip" data-rank-group="OX" type="button">OX</button>
           <button class="chip" data-rank-group="단답" type="button">단답</button>
+          <button class="chip" data-rank-group="타임어택" type="button">타임어택</button>
         </div>
         <div class="cert-rank-list" id="certRankList"></div>
         <p class="source">전국 랭킹은 닉네임·점수만 실시간 서버에 공개 저장돼요. 서버에 연결할 수 없을 때는 내 기기의 TOP 10으로 자동 전환돼요.</p>
@@ -2756,12 +2936,12 @@ body.big-font .home-index-title { font-size: 19px; }
     </div>
 <div id="infoCommunityBox" class="hidden">
     <div class="notice-card" id="noticeCard">
-      <button class="notice-head" id="noticeToggleBtn" type="button" aria-expanded="true" aria-controls="noticeBody">
+      <button class="notice-head" id="noticeToggleBtn" type="button" aria-expanded="false" aria-controls="noticeBody">
         <span class="notice-ico" aria-hidden="true">📢</span>
-        <span class="notice-t"><b>공지사항</b><small id="noticeSub">커뮤니티 이용 수칙 · 업데이트 안내 등 5건</small></span>
-        <span class="notice-arrow" id="noticeArrow">접기 ▴</span>
+        <span class="notice-t"><b>공지사항</b><small id="noticeSub">· 이용 수칙·업데이트 안내 등 5건</small></span>
+        <span class="notice-arrow" id="noticeArrow">펼치기 ▾</span>
       </button>
-      <div class="notice-body" id="noticeBody">
+      <div class="notice-body hidden" id="noticeBody">
         <div class="notice-live" id="noticeLiveList"></div>
         <div class="notice-defaults" id="noticeDefaultList"></div>
         <div class="notice-admin hidden" id="noticeAdminBox">
@@ -3282,6 +3462,129 @@ function nativeSharePng(filename, dataUrl, title, text) {
   }
   return nativeSharePngCore(filename, dataUrl, title, text);
 }
+
+// ---- 범용 파일 저장/공유 헬퍼: ① Capacitor 네이티브(저장/카톡/내 파일 시트) → ② 웹 <a download> → ③ 선택형 텍스트 복사창 ----
+function pgSafeFileName(name) {
+  const n = String(name == null ? "" : name).replace(/[\\/:*?"<>|\u0000-\u001F]+/g, "_").replace(/\s+/g, " ").trim();
+  return n || "parkgolf-file.txt";
+}
+function pgShareTitleFor(filename) {
+  const n = String(filename || "");
+  if (/\.csv$/i.test(n)) return "파크골프 CSV 파일";
+  if (/\.json$/i.test(n)) return "파크골프 기록 백업";
+  if (/\.png$/i.test(n)) return "파크골프 인증샷";
+  return "파크골프의 모든 것";
+}
+function pgEnsureFallbackModal() {
+  if (typeof document === "undefined" || !document) return null;
+  let m = document.getElementById("pgFileFallbackModal");
+  if (m) return m;
+  m = document.createElement("div");
+  m.id = "pgFileFallbackModal";
+  m.className = "pg-fallback-modal";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.innerHTML = '<div class="pg-fallback-box"><p class="pg-fallback-title" id="pgFileFallbackTitle">파일 저장</p><p class="pg-fallback-sub" id="pgFileFallbackSub">이 기기에서는 자동 저장이 막혀 있어요. 아래 내용을 길게 눌러 전체 선택 → 복사한 뒤 파일로 저장해 주세요.</p><textarea class="pg-fallback-ta" id="pgFileFallbackText" readonly></textarea><button class="pg-fallback-close" id="pgFileFallbackClose" type="button">닫기</button></div>';
+  (document.body || document.documentElement).appendChild(m);
+  const cl = m.querySelector("#pgFileFallbackClose");
+  if (cl) cl.onclick = function () { try { m.style.display = "none"; } catch (e) {} };
+  return m;
+}
+function showPgTextFallback(filename, content) {
+  const m = pgEnsureFallbackModal(); if (!m) return false;
+  const t = m.querySelector("#pgFileFallbackTitle"), ta = m.querySelector("#pgFileFallbackText");
+  if (t) t.textContent = "📋 " + filename + " — 복사해서 저장하세요";
+  if (ta) { ta.value = String(content == null ? "" : content); try { ta.focus(); ta.select(); } catch (e) {} }
+  try { m.style.display = "flex"; } catch (e) {}
+  return true;
+}
+function saveOrShareFile(filename, content, mimeType, onDone) {
+  const name = pgSafeFileName(filename || "parkgolf-file.txt");
+  const mime = String(mimeType || "text/plain").split(";")[0].trim() || "text/plain";
+  let text = String(content == null ? "" : content);
+  const isCsv = /csv/i.test(mime) || /\.csv$/i.test(name);
+  if (isCsv && text.charCodeAt(0) !== 0xFEFF) text = "\uFEFF" + text;   // CSV는 UTF-8 BOM 보존(엑셀 한글 깨짐 방지)
+  let settled = false;
+  function finish(res) { if (!settled) { settled = true; try { if (typeof onDone === "function") onDone(res); } catch (e) {} } return res; }
+  function webOrTextFallback() {
+    try {
+      if (typeof Blob === "function" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function" && typeof document !== "undefined" && document && typeof document.createElement === "function") {
+        const blob = new Blob([text], { type: mime + ";charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        if (url) {
+          const a = document.createElement("a");
+          a.href = url; a.download = name; a.style.display = "none";
+          (document.body || document.documentElement).appendChild(a);
+          a.click();
+          setTimeout(function () { try { if (a.parentNode) a.parentNode.removeChild(a); if (URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (e) {} }, 500);
+          return finish({ ok: true, method: "web", filename: name, bytes: text.length });
+        }
+      }
+    } catch (e) {}
+    try { showPgTextFallback(name, text); return finish({ ok: true, method: "textarea", filename: name, bytes: text.length }); }
+    catch (e2) { return finish({ ok: false, method: "none", filename: name }); }
+  }
+  const SH = capacitorPlugin("Share");
+  const FS = capacitorPlugin("Filesystem");
+  if (SH && typeof SH.share === "function" && FS && typeof FS.writeFile === "function") {
+    return Promise.resolve()
+      .then(function () { return FS.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8", recursive: true }); })
+      .then(function (res) {
+        const uri = res && res.uri;
+        if (!uri) throw new Error("no-uri");
+        return SH.share({ title: pgShareTitleFor(name), text: "", files: [uri], dialogTitle: "저장 · 공유" });
+      })
+      .then(function () { return finish({ ok: true, method: "native", filename: name, bytes: text.length, bom: isCsv ? text.charCodeAt(0) === 0xFEFF : undefined }); })
+      .catch(function (err) {
+        if (isShareCancel(err)) return finish({ ok: true, method: "native", filename: name, canceled: true });
+        try { return Promise.resolve(webOrTextFallback()); } catch (e) { return finish({ ok: false, method: "none", filename: name }); }
+      });
+  }
+  return Promise.resolve(webOrTextFallback());
+}
+function saveOrSharePng(filename, dataUrl, title, text, onDone) {
+  const name = pgSafeFileName(filename || "parkgolf-cert.png");
+  let settled = false;
+  function finish(res) { if (!settled) { settled = true; try { if (typeof onDone === "function") onDone(res); } catch (e) {} } return res; }
+  function webFallback() {
+    try {
+      if (typeof document !== "undefined" && document && typeof document.createElement === "function" && dataUrl) {
+        const a = document.createElement("a");
+        a.href = dataUrl; a.download = name; a.style.display = "none";
+        (document.body || document.documentElement).appendChild(a);
+        a.click();
+        setTimeout(function () { try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {} }, 500);
+        return finish({ ok: true, method: "web", filename: name });
+      }
+    } catch (e) {}
+    return finish({ ok: false, method: "none", filename: name });
+  }
+  const SH = capacitorPlugin("Share");
+  const FS = capacitorPlugin("Filesystem");
+  if (SH && typeof SH.share === "function" && FS && typeof FS.writeFile === "function" && dataUrl) {
+    const base64 = shareDataUrlToBase64(dataUrl);
+    return Promise.resolve()
+      .then(function () { return FS.writeFile({ path: name, data: base64, directory: "CACHE", recursive: true }); })
+      .then(function (res) { const uri = res && res.uri; if (!uri) throw new Error("no-uri"); return SH.share({ title: title || "파크골프 인증샷", text: text || "", files: [uri], dialogTitle: title || "공유" }); })
+      .then(function () { return finish({ ok: true, method: "native", filename: name }); })
+      .catch(function (err) { if (isShareCancel(err)) return finish({ ok: true, method: "native", filename: name, canceled: true }); return Promise.resolve(webFallback()); });
+  }
+  return Promise.resolve(webFallback());
+}
+function saveMethodToast(res, nativeText, webText, taText, failText) {
+  const m = res && res.method;
+  if (m === "native") return nativeText || "공유/저장 창을 열었어요!";
+  if (m === "web") return webText || "내려받았어요!";
+  if (m === "textarea") return taText || "복사창을 열었어요! 내용을 길게 눌러 복사하세요.";
+  return failText || "저장하지 못했어요.";
+}
+try {
+  window.__pgFileSave = {
+    saveOrShareFile: saveOrShareFile, saveOrSharePng: saveOrSharePng, showPgTextFallback: showPgTextFallback,
+    pgSafeFileName: pgSafeFileName, saveMethodToast: saveMethodToast
+  };
+  window.saveOrShareFile = saveOrShareFile;
+} catch (e) {}
 
 // 테스트용 읽기 전용 훅 (화면에 보이지 않음)
 try {
@@ -5273,16 +5576,14 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   byId("grpCsvBtn").onclick = () => {
     if (!overallStats().any) { flash(copyMsg, "저장할 점수가 아직 없어요.", true); return; }
     const rec = snapshotState();
-    const blob = new Blob([buildCsv(rec)], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `parkgolf-scorecard-${(rec.date || todayStr()).replace(/-/g, "")}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    flash(copyMsg, "CSV 파일로 저장했어요!");
+    const name = `parkgolf-scorecard-${(rec.date || todayStr()).replace(/-/g, "")}.csv`;
+    saveOrShareFile(name, buildCsv(rec), "text/csv", function (res) {
+      const m = res && res.method;
+      if (m === "native") flash(copyMsg, "CSV 공유/저장 창을 열었어요!");
+      else if (m === "web") flash(copyMsg, "CSV 파일을 내려받았어요!");
+      else if (m === "textarea") flash(copyMsg, "CSV를 복사창에 담았어요 — 길게 눌러 복사하세요.");
+      else flash(copyMsg, "CSV 저장을 시작하지 못했어요.", true);
+    });
   };
 
   byId("grpSaveBtn").onclick = () => {
@@ -8383,16 +8684,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     { no: 2, title: "업데이트 안내", text: "최신 기능: 2탭 클래식 3D 파크골프 게임(1탭 파워 → 2탭 정확도) · OB·해저드 말뚝과 홀 번호판 · 엑셀(CSV) 500명 일괄 업로드 · 내 기록·여권 JSON 백업/복원." },
     { no: 3, title: "대회·구장 정보 안내", text: "실제 운영 시간·우천 휴장·대회 접수 일정은 주최 측과 대한파크골프협회 공식 공지를 꼭 확인해 주세요." },
     { no: 4, title: "기록 보관·백업 팁", text: "이 앱은 회원가입이 없는 앱이에요. 폰을 바꾸거나 앱을 삭제하기 전에 [더보기 > 가이드 > 내 기록·여권 JSON 백업]으로 꼭 백업해 두세요." },
-    { no: 5, title: "점검·제휴 문의", text: "ojykk00@gmail.com 으로 오류 제보·구장 정보 수정·대회/협업 문의를 보내 주세요." }
+    { no: 5, title: "점검·제휴 문의", text: "khslab@naver.com 으로 오류 제보·구장 정보 수정·대회/협업 문의를 보내 주세요." }
   ];
-  let noticeCollapsed = false;
+  let noticeCollapsed = true;
   let noticeLive = [];
   let noticeLoaded = false;
   function renderNoticeDefaults() {
     const box = $("noticeDefaultList"); if (!box) return;
     box.innerHTML = NOTICE_DEFAULT.map(n => `<div class="notice-item" data-notice-no="${n.no}"><b>${n.no}. ${esc(n.title)}</b><p>${esc(n.text)}</p></div>`).join("");
     const sub = $("noticeSub");
-    if (sub) sub.textContent = "커뮤니티 이용 수칙 · 업데이트 안내 등 " + NOTICE_DEFAULT.length + "건" + (noticeLive.length ? " + 실시간 " + noticeLive.length + "건" : "");
+    if (sub) sub.textContent = "· 이용 수칙·업데이트 안내 등 " + NOTICE_DEFAULT.length + "건" + (noticeLive.length ? " + 실시간 " + noticeLive.length + "건" : "");
   }
   function renderNoticeLive() {
     const box = $("noticeLiveList"); if (!box) return;
@@ -8410,7 +8711,10 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const ab = $("noticeAdminBox");
     if (ab) ab.classList.toggle("hidden", !commAdminUnlocked);
     const sub = $("noticeSub");
-    if (sub) sub.textContent = "커뮤니티 이용 수칙 · 업데이트 안내 등 " + NOTICE_DEFAULT.length + "건" + (noticeLive.length ? " + 실시간 " + noticeLive.length + "건" : "");
+    if (sub) sub.textContent = "· 이용 수칙·업데이트 안내 등 " + NOTICE_DEFAULT.length + "건" + (noticeLive.length ? " + 실시간 " + noticeLive.length + "건" : "");
+    const body = $("noticeBody"); if (body) body.classList.toggle("hidden", !!noticeCollapsed);
+    const nbtn = $("noticeToggleBtn"); if (nbtn) nbtn.setAttribute("aria-expanded", noticeCollapsed ? "false" : "true");
+    const narrow = $("noticeArrow"); if (narrow) narrow.textContent = noticeCollapsed ? "펼치기 ▾" : "접기 ▴";
   }
   function setNoticeCollapsed(v) {
     noticeCollapsed = !!v;
@@ -8535,7 +8839,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
     list.innerHTML = rows.map(p => {
       const b = p.board || "free";
-      const reported = localStorage.getItem("pg_reported_" + p.id) === "1" || Number(p.reports) > 0;
+      const reported = localStorage.getItem("pg_reported_" + p.id) === "1";
       const video = p.video_url ? `<a class="comm-video-link" href="${esc(p.video_url)}" target="_blank" rel="noopener">▶ 영상 보기 · ${esc(shortUrl(p.video_url))}</a>` : "";
       const canDel = commAdminUnlocked || isMyId(LS_MY_POSTS, p.id);
       const open = !!commCommentsOpen[String(p.id)];
@@ -8693,18 +8997,26 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
   }
 
+  const BLIND_REPORT_LIMIT = 5;
+  const BLIND_REPORT_TOAST = "신고 5건 누적으로 자동 숨김 처리되었어요. 관리자 확인 후 복구 또는 삭제됩니다.";
   async function reportCommunityPost(id, currentReports) {
     if (!id) return;
     if (localStorage.getItem("pg_reported_" + id) === "1") return;
+    const newReports = (Number(currentReports) || 0) + 1;
+    const blind = newReports >= BLIND_REPORT_LIMIT;
     try {
-      await sbPatch("community_posts", { id: "eq." + id }, { reports: (Number(currentReports) || 0) + 1 });
+      const patchBody = blind ? { reports: newReports, approved: false } : { reports: newReports };
+      await sbPatch("community_posts", { id: "eq." + id }, patchBody);
       localStorage.setItem("pg_reported_" + id, "1");
       const row = commPosts.find(p => String(p.id) === String(id));
-      if (row) row.reports = (Number(currentReports) || 0) + 1;
-      renderCommunity(commPosts);
-      showMsg($("commListMsg"), "신고가 접수됐어요. 확인 후 조치할게요.", null);
+      if (row) { row.reports = newReports; if (blind) row.approved = false; }
+      if (blind) commPosts = commPosts.filter(p => String(p.id) !== String(id));
+      renderCommunity(blind ? commPosts.filter(p => p.approved !== false) : commPosts);
+      showMsg($("commListMsg"), blind ? BLIND_REPORT_TOAST : "신고가 접수됐어요. 확인 후 조치할게요.", blind ? "warn" : null);
+      return { ok: true, reports: newReports, blind: blind };
     } catch (err) {
       showMsg($("commListMsg"), errText(err, "신고를 접수하지 못했어요. 잠시 후 다시 시도해 주세요."), "err");
+      return { ok: false, error: (err && err.message) || "error" };
     }
   }
 
@@ -9020,16 +9332,9 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   }
   function downloadTextFile(name, text, mime) {
     try {
-      const blob = new Blob([text], { type: (mime || "text/csv") + ";charset=utf-8" });
-      const url = (typeof URL !== "undefined" && URL.createObjectURL) ? URL.createObjectURL(blob) : "";
-      if (!url) return false;
-      const a = document.createElement("a");
-      a.href = url; a.download = name; a.style.display = "none";
-      (document.body || document.documentElement).appendChild(a);
-      a.click();
-      setTimeout(function () { try { a.remove(); if (URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (e) {} }, 500);
-      return true;
-    } catch (e) { return false; }
+      if (typeof saveOrShareFile === "function") { saveOrShareFile(name, text, mime || "text/csv"); return true; }
+    } catch (e) {}
+    return false;
   }
   // CSV/TSV/줄바꿈 텍스트 → 2차원 셀 배열 (따옴표 셀 지원 · 구분자 자동: 탭/쉼표)
   function parseCsvRows(text) {
@@ -9225,17 +9530,33 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (!teamDrawResult.length) { showMsg($("teamDrawMsg"), "먼저 조 편성을 뽑아 주세요.", "warn"); return false; }
     const d = new Date();
     const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-    const ok = downloadTextFile("khslab-parkgolf-teams-" + stamp + ".csv", teamDrawCsvText(), "text/csv");
-    showMsg($("teamDrawMsg"), ok ? "📊 조 편성 CSV를 저장했어요! (조,순번,이름 · 엑셀 한글 깨짐 없음)" : "CSV 저장을 시작하지 못했어요.", ok ? null : "warn");
-    return ok;
+    const name = "khslab-parkgolf-teams-" + stamp + ".csv";
+    const done = function (res) {
+      const m = res && res.method;
+      if (m === "native") showMsg($("teamDrawMsg"), "📊 조 편성 CSV 공유/저장 창을 열었어요! (조,순번,이름 · 엑셀 한글 깨짐 없음)", null);
+      else if (m === "web") showMsg($("teamDrawMsg"), "📊 조 편성 CSV를 내려받았어요! (조,순번,이름 · 엑셀 한글 깨짐 없음)", null);
+      else if (m === "textarea") showMsg($("teamDrawMsg"), "📋 조 편성 CSV를 복사창에 담았어요. 내용을 길게 눌러 복사해 저장하세요.", null);
+      else showMsg($("teamDrawMsg"), "CSV 저장을 시작하지 못했어요.", "warn");
+    };
+    saveOrShareFile(name, teamDrawCsvText(), "text/csv", done);
+    return true;
   }
   function downloadRosterTemplate() {
-    const ok = downloadTextFile(CSV_TEMPLATE_NAME, csvTemplateText(), "text/csv");
-    const m1 = $("teamDrawCsvMsg"), m2 = $("tourSendMsg");
-    const txt = ok ? ("📥 전용 양식(" + CSV_TEMPLATE_NAME + ")을 내려받았어요! 번호·이름·소속클럽·조지정(선택) 4컬럼, 예시 5줄이 들어 있어요.") : "양식 다운로드를 시작하지 못했어요.";
-    showMsg(m1, txt, ok ? null : "warn");
-    showMsg(m2, txt, ok ? null : "warn");
-    return ok;
+    const done = function (res) {
+      const m = res && res.method;
+      const head = "📥 전용 양식(" + CSV_TEMPLATE_NAME + ") ";
+      const tail = " 번호·이름·소속클럽·조지정(선택) 4컬럼, 예시 5줄이 들어 있어요.";
+      const txt = m === "native" ? (head + "공유/저장 창을 열었어요!" + tail)
+        : m === "web" ? (head + "내려받았어요!" + tail)
+        : m === "textarea" ? ("📋 전용 양식(" + CSV_TEMPLATE_NAME + ")을 복사창에 담았어요. 내용을 길게 눌러 복사해 저장하세요.")
+        : "양식 다운로드를 시작하지 못했어요.";
+      const ok = m === "native" || m === "web" || m === "textarea";
+      const m1 = $("teamDrawCsvMsg"), m2 = $("tourSendMsg");
+      showMsg(m1, txt, ok ? null : "warn");
+      showMsg(m2, txt, ok ? null : "warn");
+    };
+    saveOrShareFile(CSV_TEMPLATE_NAME, csvTemplateText(), "text/csv", done);
+    return true;
   }
   function importTeamDrawCsvText(text, fileName) {
     const pr = parseRosterCsv(text);
@@ -9513,7 +9834,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   };
 
   updateCommHint();
-  try { renderNoticeCard(); refreshNotices(); } catch (eN0) {}
+  try { setNoticeCollapsed(true); renderNoticeCard(); refreshNotices(); } catch (eN0) {}
 
   // 테스트용 읽기 전용 훅 (화면에 보이지 않음)
   try {
@@ -9533,6 +9854,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       setCommBoardState: setCommBoardState,
       refreshLiveFeed: refreshLiveFeed, submitLiveReport: submitLiveReport,
       refreshCommunity: refreshCommunity, submitCommunityPost: submitCommunityPost, reportCommunityPost: reportCommunityPost, approveCommunityPost: approveCommunityPost, refreshPending: refreshPending,
+      BLIND_REPORT_LIMIT: BLIND_REPORT_LIMIT, BLIND_REPORT_TOAST: BLIND_REPORT_TOAST,
       deleteCommunityPost: deleteCommunityPost, refreshDashReviews: refreshDashReviews, deleteDashReview: deleteDashReview, refreshDashRooms: refreshDashRooms, refreshDashRanking: refreshDashRanking, setAdmTab: setAdmTab, refreshDashAll: refreshDashAll,
       showMsg: showMsg, stopTimers: stopTimers,
       fmtWhen: fmtWhen, fmtAbs: fmtAbs,
@@ -11086,15 +11408,17 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const LS_LOCAL_RANK = "pg_cert_local_rank";
   const LS_NICK = "pg_cert_nick";
   const LS_RANK_GROUP = "pg_cert_rank_group";
+  const LS_USER_TAG = "pg_user_tag";
+  const LS_USER_REGION = "pg_user_region";
   // ---- 전국 랭킹: 기존 실시간 전광판 테이블(tournament_scores)의 예약 코드 방 사용 (새 SQL 0줄) ----
   const QUIZ_ROOM = "QUIZ01";
   const QUIZ_ROOM_META = { code: "QUIZ01", title: "파크골프 자격증 문제은행 랭킹", course_name: "전국 랭킹", holes: 36 };
-  const RANK_GROUPS = ["종합", "OX", "단답"];
+  const RANK_GROUPS = ["종합", "OX", "단답", "타임어택"];
   const SB_URL_C = "https://jkpmnczmtgznkpdmziun.supabase.co";
   const SB_KEY_C = "sb_publishable_eoblh_OVG75tSOKYXiPbUg_V2UdWUMv";
 
   function defaultStats() {
-    return { ox: { total: 0, correct: 0, streak: 0, bestStreak: 0, wrong: [] }, short: { total: 0, correct: 0, wrong: [] }, oral: { done: [] }, history: [], bestScore: 0 };
+    return { ox: { total: 0, correct: 0, streak: 0, bestStreak: 0, wrong: [] }, short: { total: 0, correct: 0, wrong: [] }, oral: { done: [] }, ta: { best: 0, bestAt: "", bestCorrect: 0, bestCombo: 0 }, history: [], bestScore: 0 };
   }
   function loadStats() {
     try {
@@ -11104,6 +11428,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (raw.ox) Object.assign(d.ox, raw.ox);
       if (raw.short) Object.assign(d.short, raw.short);
       if (raw.oral) Object.assign(d.oral, raw.oral);
+      if (raw.ta && typeof raw.ta === "object") Object.assign(d.ta, raw.ta);
       if (Array.isArray(raw.history)) d.history = raw.history;
       d.bestScore = Number(raw.bestScore) || 0;
       if (!Array.isArray(d.ox.wrong)) d.ox.wrong = [];
@@ -11120,6 +11445,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     oxList: [], oxIdx: 0, oxAnswered: false, oxPicked: null, oxRun: { correct: 0, total: 0 }, oxRunRecorded: false, oxRetryMode: false,
     shortList: [], shortIdx: 0, shortAnswered: false, shortRun: { correct: 0, total: 0 }, shortRunRecorded: false,
     oralList: [], oralIdx: 0, oralRevealed: false,
+    mockResult: null,
     rankGroup: "종합", rankSource: "server", rankRows: [], rankingBusy: false
   };
 
@@ -11186,6 +11512,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function setExamMode(mode) {
     const m = (mode === "mock") ? "mock" : "seq";
     S.examMode = m;
+    S.mockResult = null;
+    const mrc = $("certMockResultCard"); if (mrc) mrc.classList.add("hidden");
     document.querySelectorAll("#certExamRow .cert-exam-btn").forEach(function (b) {
       const on = b.dataset.exmode === m;
       b.classList.toggle("active", on);
@@ -11213,6 +11541,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return h.length ? h[h.length - 1] : null;
   }
   function rankCandidate(group) {
+    if (group === "타임어택") {
+      const ta = lastHistory("타임어택");
+      return ta ? { correct: ta.correct, total: ta.total, score: ta.score, maxCombo: ta.combo || 0 } : null;
+    }
     const ox = lastHistory("OX"), sh = lastHistory("단답");
     if (group === "OX") return ox ? { correct: ox.correct, total: ox.total, score: ox.score } : null;
     if (group === "단답") return sh ? { correct: sh.correct, total: sh.total, score: sh.score } : null;
@@ -11247,10 +11579,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     S.oxRun.total += 1;
     if (ok) {
       stats.ox.correct = (stats.ox.correct || 0) + 1; S.oxRun.correct += 1;
+      S.oxRun.combo = (S.oxRun.combo || 0) + 1;
+      if (S.oxRun.combo > (S.oxRun.maxCombo || 0)) S.oxRun.maxCombo = S.oxRun.combo;
       stats.ox.streak = (stats.ox.streak || 0) + 1;
       if (stats.ox.streak > (stats.ox.bestStreak || 0)) stats.ox.bestStreak = stats.ox.streak;
       stats.ox.wrong = (stats.ox.wrong || []).filter(function (id) { return id !== q.id; });
     } else {
+      S.oxRun.combo = 0;
       stats.ox.streak = 0;
       if ((stats.ox.wrong || []).indexOf(q.id) < 0) stats.ox.wrong = (stats.ox.wrong || []).concat([q.id]);
     }
@@ -11267,7 +11602,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     renderWrong("ox");
     if (!S.oxRunRecorded && S.oxRun.total >= S.oxList.length) {
       S.oxRunRecorded = true;
-      if (!S.oxRetryMode) recordRun("OX", S.oxRun.correct, S.oxRun.total);
+      if (!S.oxRetryMode) {
+        recordRun("OX", S.oxRun.correct, S.oxRun.total);
+        if (S.examMode === "mock") showMockResult("ox");
+      }
     }
     renderRecords();
     updateCertProgress();
@@ -11368,7 +11706,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const ck = $("certShortCheck"), rv = $("certShortReveal");
     if (ck) ck.disabled = true; if (rv) rv.disabled = true;
     renderWrong("short");
-    if (!S.shortRunRecorded && S.shortRun.total >= S.shortList.length) { S.shortRunRecorded = true; recordRun("단답", S.shortRun.correct, S.shortRun.total); }
+    if (!S.shortRunRecorded && S.shortRun.total >= S.shortList.length) { S.shortRunRecorded = true; recordRun("단답", S.shortRun.correct, S.shortRun.total); if (S.examMode === "mock") showMockResult("short"); }
     renderRecords();
     updateCertProgress();
     return ok;
@@ -11386,7 +11724,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const ck = $("certShortCheck"), rv = $("certShortReveal");
     if (ck) ck.disabled = true; if (rv) rv.disabled = true;
     renderWrong("short");
-    if (!S.shortRunRecorded && S.shortRun.total >= S.shortList.length) { S.shortRunRecorded = true; recordRun("단답", S.shortRun.correct, S.shortRun.total); }
+    if (!S.shortRunRecorded && S.shortRun.total >= S.shortList.length) { S.shortRunRecorded = true; recordRun("단답", S.shortRun.correct, S.shortRun.total); if (S.examMode === "mock") showMockResult("short"); }
     renderRecords();
     updateCertProgress();
     return false;
@@ -11469,6 +11807,12 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (typeof document === "undefined" || !document) return;
     const el = $("certProgress"); if (!el) return;
     const pre = S.examMode === "mock" ? "🎲 모의고사 " + MOCK_N + "문항 · " : "";
+    if (S.mode === "timeattack") {
+      if (typeof TA !== "undefined" && TA.running) el.textContent = `⏱️ 60초 타임어택 진행 중 · ${TA.score}점 · 정답 ${TA.correct}/${TA.total} · ${TA.combo}연속 (최대 ${TA.maxCombo})`;
+      else if (typeof TA !== "undefined" && TA.finished && TA.lastResult) el.textContent = `⏱️ 60초 타임어택 완료 · ${TA.lastResult.score}점 · 정답 ${TA.lastResult.correct}/${TA.lastResult.total} · 최대 ${TA.lastResult.maxCombo}연속 · 등급 ${TA.lastResult.grade}`;
+      else el.textContent = "⏱️ 60초 OX 타임어택 랭킹전 · 지역·닉네임을 입력하고 시작하세요! (로그인 0 · 자동 #태그)";
+      return;
+    }
     if (S.mode === "ox") {
       const wrongN = (stats.ox.wrong || []).length;
       el.textContent = S.oxList.length ? `${pre}📝 OX 퀴즈 (${S.cat}) · 문제 ${S.oxIdx + 1} / ${S.oxList.length} · 이번 도전 ${S.oxRun.correct}/${S.oxRun.total} 정답 · 연속 ${stats.ox.streak || 0} · 오답 ${wrongN}개` : "표시할 문제가 없어요.";
@@ -11481,11 +11825,18 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
   }
   function setMode(mode) {
-    const m = ["ox", "short", "oral"].indexOf(mode) >= 0 ? mode : "ox";
+    const m = ["ox", "short", "oral", "timeattack"].indexOf(mode) >= 0 ? mode : "ox";
     S.mode = m;
     document.querySelectorAll("#certModes .cert-mode").forEach(function (b) { b.classList.toggle("active", b.dataset.certMode === m); });
-    const panes = { ox: "certOxPane", short: "certShortPane", oral: "certOralPane" };
+    const panes = { ox: "certOxPane", short: "certShortPane", oral: "certOralPane", timeattack: "certTaPane" };
     Object.keys(panes).forEach(function (k) { const el = $(panes[k]); if (el) el.classList.toggle("hidden", k !== m); });
+    const exRow = $("certExamRow"); if (exRow) exRow.classList.toggle("hidden", m === "timeattack");
+    if (m === "timeattack") {
+      try { taSyncInputs(); renderTaVisibility(); } catch (e) {}
+      updateCertProgress();
+      try { loadTaHall(); } catch (e2) {}
+      return m;
+    }
     if (S.examMode === "mock") buildMockList(m);
     if (m === "ox") renderOx(); else if (m === "short") renderShort(); else renderOral();
     updateCertProgress();
@@ -11496,6 +11847,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     S.cat = c;
     document.querySelectorAll("#certCats .chip").forEach(function (b) { b.classList.toggle("active", b.dataset.certCat === c); });
     rebuildLists();
+    if (S.mode === "timeattack") {
+      try { if (!TA.running) { TA.pool = []; TA.poolIdx = 0; } } catch (e) {}
+      updateCertProgress();
+      return c;
+    }
     if (S.examMode === "mock") buildMockList(S.mode);
     if (S.mode === "ox") renderOx(); else if (S.mode === "short") renderShort(); else renderOral();
     updateCertProgress();
@@ -11510,7 +11866,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       return (d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
     } catch (e) { return ""; }
   }
-  function typeLabel(t) { return t === "OX" ? "OX 퀴즈" : t === "단답" ? "단답형" : t; }
+  function typeLabel(t) { return t === "OX" ? "OX 퀴즈" : t === "단답" ? "단답형" : t === "타임어택" ? "⏱️ 타임어택" : t; }
   function renderRecords() {
     if (typeof document === "undefined" || !document) return;
     const ox = stats.ox || {}, sh = stats.short || {};
@@ -11585,17 +11941,21 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const meta = $("certRankMeta"), box = $("certRankList");
     const sorted = certSortRows(list);
     S.rankRows = sorted;
-    if (meta) meta.textContent = isLocal ? ("오프라인 · 내 기기 TOP 10 (" + S.rankGroup + " " + Math.min(sorted.length, 10) + "건)") : ("전국 실시간 랭킹 · " + S.rankGroup + " " + sorted.length + "명 참여 (점수 높은 순)");
+    const isTa = S.rankGroup === "타임어택";
+    const lim = isTa ? 30 : 10;
+    if (meta) meta.textContent = isLocal ? ("오프라인 · 내 기기 TOP " + lim + " (" + S.rankGroup + " " + Math.min(sorted.length, lim) + "건)") : ("전국 실시간 랭킹 · " + S.rankGroup + " " + sorted.length + "명 참여 (점수 높은 순)");
     if (!box) return;
-    const top = sorted.slice(0, 10);
+    const top = sorted.slice(0, lim);
     if (!top.length) { box.innerHTML = `<p class="cert-rank-empty">${isLocal ? "내 기기에 저장된 오프라인 랭킹 기록이 아직 없어요." : "아직 이 유형의 랭킹 기록이 없어요. 첫 기록의 주인공이 되어 보세요!"}</p>`; return; }
     let myNick = ""; try { myNick = localStorage.getItem(LS_NICK) || ""; } catch (e) {}
+    const myTag = isTa ? getOrCreateUserTag() : "";
     const medals = ["🥇", "🥈", "🥉"];
     box.innerHTML = top.map(function (r, i) {
-      const isMe = myNick && r.player_name === myNick;
+      const isMe = isTa ? (!!myTag && taTagOf(r.player_name) === myTag) : (!!myNick && r.player_name === myNick);
       const cls = "cert-rank-row" + (i === 0 ? " top1" : "") + (isMe ? " me" : "");
       const score = Number(r.total_strokes) || 0, hit = Number(r.holes_done) || 0;
-      return `<div class="${cls}" data-rank-player="${escC(r.player_name)}"><span class="cert-rank-no">${medals[i] || (i + 1)}</span><b class="cert-rank-name">${escC(r.player_name)}${isMe ? " (나)" : ""}</b><span class="cert-rank-score">${score}점</span><span class="cert-rank-sub">맞힌 수 ${hit} · ${escC(fmtAt(r.updated_at))}</span></div>`;
+      const meBadge = isMe ? ((isTa ? `<span class="cert-rank-me-badge">내 순위 ${i + 1}위</span>` : "") + " (나)") : "";
+      return `<div class="${cls}" data-rank-player="${escC(r.player_name)}"><span class="cert-rank-no">${medals[i] || (i + 1)}</span><b class="cert-rank-name">${escC(r.player_name)}${meBadge}</b><span class="cert-rank-score">${score}점</span><span class="cert-rank-sub">맞힌 수 ${hit} · ${escC(fmtAt(r.updated_at))}</span></div>`;
     }).join("");
   }
   async function loadRanking(group) {
@@ -11623,39 +11983,454 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (!nick) { setRankMsg("닉네임을 입력해 주세요. (최대 12자)", "err"); return { ok: false, error: "nick" }; }
     const cand = rankCandidate(group);
     if (!cand || !cand.total) {
-      const what = group === "단답" ? "단답형" : group === "OX" ? "OX 퀴즈" : "OX·단답형";
+      const what = group === "단답" ? "단답형" : group === "OX" ? "OX 퀴즈" : group === "타임어택" ? "60초 타임어택" : "OX·단답형";
       const tail = group === "OX" ? "를" : "을";
       setRankMsg(what + tail + " 끝까지 풀면 랭킹에 등록할 수 있어요!", "warn");
       return { ok: false, error: "no-run" };
     }
-    const score = Math.max(0, Math.min(100, Math.round((cand.correct / cand.total) * 100)));
-    const row = { room_code: QUIZ_ROOM, player_name: nick, group_name: group, total_strokes: score, total_par: 100, holes_done: cand.correct, updated_at: new Date().toISOString() };
+    const score = group === "타임어택" ? Math.max(0, Math.round(cand.score)) : Math.max(0, Math.min(100, Math.round((cand.correct / cand.total) * 100)));
     try { localStorage.setItem(LS_NICK, nick); } catch (e) {}
+    const playerName = group === "타임어택" ? userDisplayName() : nick;
+    const row = { room_code: QUIZ_ROOM, player_name: playerName, group_name: group, total_strokes: score, total_par: group === "타임어택" ? (cand.maxCombo || 0) : 100, holes_done: cand.correct, updated_at: new Date().toISOString() };
     document.querySelectorAll("#certRankFilter .chip").forEach(function (b) { b.classList.toggle("active", b.dataset.rankGroup === group); });
     S.rankGroup = group;
     setRankMsg("🏆 랭킹에 등록하는 중…", "");
     try {
       await ensureQuizRoom();
       await certRest("tournament_scores?on_conflict=room_code,player_name", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: row });
-      setRankMsg("🏆 랭킹에 등록했어요! " + nick + " · " + group + " " + score + "점 (정답 " + cand.correct + "/" + cand.total + ")", "");
+      setRankMsg("🏆 랭킹에 등록했어요! " + playerName + " · " + group + " " + score + "점 (정답 " + cand.correct + "/" + cand.total + ")", "");
       await loadRanking(group);
       return { ok: true, score: score, correct: cand.correct, total: cand.total, nickname: nick, group: group, row: row };
     } catch (err) {
       const saved = saveLocalRank(row);
       S.rankSource = "local";
       renderRanking(saved.filter(function (r) { return r.group_name === group; }), true);
-      setRankMsg("지금은 서버에 연결할 수 없어 내 기기 TOP 10에 저장했어요. (" + nick + " · " + score + "점)", "warn");
+      const lim = group === "타임어택" ? 30 : 10;
+      setRankMsg("지금은 서버에 연결할 수 없어 내 기기 TOP " + lim + "에 저장했어요. (" + playerName + " · " + score + "점)", "warn");
       return { ok: false, fallback: true, score: score, correct: cand.correct, total: cand.total, nickname: nick, group: group, row: row, error: (err && err.message) || "network" };
     }
   }
+
+  // ================================================================
+  // ⏱️ 60초 OX 타임어택 랭킹전 + 🏆 1~30위 전국 명예의 전당 + 로그인 0 자동 #태그 + 🏅 합격증 PNG
+  // ================================================================
+  const TA_DURATION_MS = 60000;
+  const TA_COMBO_RULES = [{ n: 3, bonus: 2 }, { n: 5, bonus: 5 }, { n: 10, bonus: 10 }];
+  const TA_GRADE_RULES = [{ min: 300, grade: "마스터" }, { min: 200, grade: "고수" }, { min: 100, grade: "중급" }, { min: 0, grade: "초급" }];
+  const MOCK_GRADE_RULES = [{ min: 90, grade: "마스터" }, { min: 75, grade: "고수" }, { min: 55, grade: "중급" }, { min: 0, grade: "초급" }];
+  function certNow() { return Date.now(); }
+  function getOrCreateUserTag() {
+    let tag = "";
+    try { tag = String(localStorage.getItem(LS_USER_TAG) || ""); } catch (e) {}
+    if (!/^\d{4}$/.test(tag)) {
+      tag = String(1000 + Math.floor(Math.random() * 9000));
+      try { localStorage.setItem(LS_USER_TAG, tag); } catch (e) {}
+    }
+    return tag;
+  }
+  function getUserRegion() { try { return String(localStorage.getItem(LS_USER_REGION) || "").trim().slice(0, 10); } catch (e) { return ""; } }
+  function setUserRegion(v) { const r = String(v == null ? "" : v).trim().slice(0, 10); try { localStorage.setItem(LS_USER_REGION, r); } catch (e) {} return r; }
+  function getUserNick() { try { return String(localStorage.getItem(LS_NICK) || "").trim().slice(0, 12); } catch (e) { return ""; } }
+  function setUserNick(v) { const n = String(v == null ? "" : v).trim().slice(0, 12); try { localStorage.setItem(LS_NICK, n); } catch (e) {} return n; }
+  function userDisplayName() {
+    const region = getUserRegion(), nick = getUserNick(), tag = getOrCreateUserTag();
+    const base = [region, nick].filter(Boolean).join("·") || "파크골퍼";
+    return base + " #" + tag;
+  }
+  function taTagOf(name) { const m = String(name == null ? "" : name).match(/#(\d{4})\s*$/); return m ? m[1] : ""; }
+  function comboBonus(streak) {
+    const s = Number(streak) || 0;
+    if (s === 3) return 2;
+    if (s === 5) return 5;
+    if (s >= 10 && s % 5 === 0) return 10;
+    return 0;
+  }
+  function gradeOfScore(score) { const sc = Number(score) || 0; for (let i = 0; i < TA_GRADE_RULES.length; i++) if (sc >= TA_GRADE_RULES[i].min) return TA_GRADE_RULES[i].grade; return "초급"; }
+  function gradeOfAccuracy(acc) { const a = Number(acc) || 0; for (let i = 0; i < MOCK_GRADE_RULES.length; i++) if (a >= MOCK_GRADE_RULES[i].min) return MOCK_GRADE_RULES[i].grade; return "초급"; }
+  function certDateStr(d) { const x = d ? new Date(d) : new Date(); const p = function (n) { return String(n).padStart(2, "0"); }; return x.getFullYear() + "." + p(x.getMonth() + 1) + "." + p(x.getDate()); }
+
+  const TA = {
+    running: false, finished: false, startAt: 0, endAt: 0, score: 0, correct: 0, wrong: 0, total: 0,
+    combo: 0, maxCombo: 0, pool: [], poolIdx: 0, q: null, answeredAt: 0, timerId: null,
+    lastResult: null, hallRows: [], hallSource: "", newBest: false
+  };
+  function taRemaining(now) { if (!TA.running) return 0; return Math.max(0, TA.endAt - ((now == null) ? certNow() : now)); }
+  function taSyncInputs() {
+    const regEl = $("certUserRegion"), nickEl = $("certUserNick"), tagEl = $("certUserTag"), nameEl = $("certDisplayName");
+    if (regEl && !regEl.value) regEl.value = getUserRegion();
+    if (nickEl && !nickEl.value) nickEl.value = getUserNick();
+    const tag = getOrCreateUserTag();
+    if (tagEl) tagEl.textContent = "#" + tag;
+    if (nameEl) nameEl.textContent = userDisplayName();
+    return { region: getUserRegion(), nick: getUserNick(), tag: tag, name: userDisplayName() };
+  }
+  function taSetMsg(txt, cls) { const m = $("certTaMsg"); if (m) { m.textContent = txt || ""; m.className = "cg-msg" + (cls ? " " + cls : ""); } }
+  function taBuildPool() {
+    const src = byCat(CERT_DATA.ox, S.cat);
+    TA.pool = certShuffle(src.length ? src : CERT_DATA.ox);
+    TA.poolIdx = 0;
+    return TA.pool.length;
+  }
+  function taNextQuestion() {
+    if (!TA.pool.length || TA.poolIdx >= TA.pool.length) taBuildPool();
+    TA.q = TA.pool[TA.poolIdx % TA.pool.length];
+    TA.poolIdx += 1;
+    const no = $("certTaNo"), tag = $("certTaTag"), qt = $("certTaQ");
+    if (no) no.textContent = "Q" + TA.poolIdx;
+    if (tag) { tag.textContent = TA.q.cat; tag.className = "cert-tag " + (CAT_CLASS[TA.q.cat] || ""); }
+    if (qt) qt.textContent = TA.q.q;
+    return TA.q;
+  }
+  function taUpdateHud() {
+    const score = $("certTaScoreTxt"), cor = $("certTaCorrect"), comb = $("certTaCombo"), maxc = $("certTaMaxCombo"), fill = $("certTaTimerFill"), time = $("certTaTimeTxt");
+    if (score) score.textContent = TA.score + "점";
+    if (cor) cor.textContent = String(TA.correct);
+    if (comb) comb.textContent = String(TA.combo);
+    if (maxc) maxc.textContent = String(TA.maxCombo);
+    if (TA.running) {
+      const rem = taRemaining(certNow());
+      if (time) time.textContent = (rem / 1000).toFixed(1) + "초";
+      if (fill) fill.style.width = Math.max(0, Math.min(100, (rem / TA_DURATION_MS) * 100)).toFixed(1) + "%";
+    }
+    updateCertProgress();
+  }
+  function taTick(now) {
+    if (!TA.running) return null;
+    const t = (now == null) ? certNow() : now;
+    const rem = Math.max(0, TA.endAt - t);
+    const time = $("certTaTimeTxt"), fill = $("certTaTimerFill");
+    if (time) time.textContent = (rem / 1000).toFixed(1) + "초";
+    if (fill) fill.style.width = Math.max(0, Math.min(100, (rem / TA_DURATION_MS) * 100)).toFixed(1) + "%";
+    if (rem <= 0) return endTimeAttack(t);
+    return { remaining: rem, score: TA.score, correct: TA.correct, combo: TA.combo };
+  }
+  function startTimeAttack() {
+    if (TA.timerId) { try { clearInterval(TA.timerId); } catch (e) {} TA.timerId = null; }
+    const regEl = $("certUserRegion"), nickEl = $("certUserNick");
+    if (regEl) setUserRegion(regEl.value);
+    if (nickEl) setUserNick(nickEl.value);
+    taSyncInputs();
+    const now = certNow();
+    TA.running = true; TA.finished = false; TA.startAt = now; TA.endAt = now + TA_DURATION_MS;
+    TA.score = 0; TA.correct = 0; TA.wrong = 0; TA.total = 0; TA.combo = 0; TA.maxCombo = 0; TA.answeredAt = 0;
+    TA.lastResult = null; TA.newBest = false;
+    taBuildPool();
+    taNextQuestion();
+    const fb = $("certTaFeedback"); if (fb) fb.className = "cert-feedback hidden";
+    const burst = $("certTaBurst"); if (burst) { burst.textContent = ""; burst.className = "cert-ta-burst"; }
+    taSetMsg("");
+    renderTaVisibility();
+    taUpdateHud();
+    try { TA.timerId = setInterval(function () { try { taTick(certNow()); } catch (e) {} }, 100); } catch (e) { TA.timerId = null; }
+    return getTaState();
+  }
+  function answerTimeAttack(val, nowOverride) {
+    if (!TA.running || !TA.q) return null;
+    const now = (typeof nowOverride === "number") ? nowOverride : certNow();
+    if (TA.answeredAt && now - TA.answeredAt < 180) return null;   // 초고속 연타로 다음 문제까지 오답 처리되지 않게
+    if (now >= TA.endAt) { endTimeAttack(now); return null; }
+    TA.answeredAt = now;
+    const q = TA.q;
+    const picked = !!val;
+    const ok = picked === q.a;
+    TA.total += 1;
+    let pts = 0, bonus = 0;
+    if (ok) {
+      TA.correct += 1; TA.combo += 1;
+      if (TA.combo > TA.maxCombo) TA.maxCombo = TA.combo;
+      bonus = comboBonus(TA.combo);
+      pts = 10 + bonus; TA.score += pts;
+    } else {
+      TA.combo = 0; TA.wrong += 1;
+    }
+    const fb = $("certTaFeedback"), rs = $("certTaResult"), ex = $("certTaExp"), burst = $("certTaBurst");
+    if (fb) fb.className = "cert-feedback" + (ok ? "" : " wrong");
+    if (rs) rs.textContent = ok ? ("⭕ 정답! +10점" + (bonus ? (" · " + TA.combo + "연속 보너스 +" + bonus) : "")) : ("❌ 오답 — 정답은 " + (q.a ? "O" : "X") + "예요.");
+    if (ex) ex.textContent = q.exp;   // 짧은 1줄 해설 즉시 표시
+    if (burst) {
+      if (ok && bonus) { burst.textContent = "🔥 " + TA.combo + "연속 정답! 보너스 +" + bonus + "점"; burst.className = "cert-ta-burst gold"; }
+      else if (!ok) { burst.textContent = "콤보 리셋 · 다시 노려보세요!"; burst.className = "cert-ta-burst"; }
+      else { burst.textContent = ""; burst.className = "cert-ta-burst"; }
+    }
+    taNextQuestion();
+    taUpdateHud();
+    return { ok: ok, pts: pts, bonus: bonus, combo: TA.combo, score: TA.score, correct: TA.correct, total: TA.total, q: q };
+  }
+  function endTimeAttack(nowOverride) {
+    if (!TA.running && TA.finished && TA.lastResult) return TA.lastResult;
+    const now = (typeof nowOverride === "number") ? nowOverride : certNow();
+    if (TA.timerId) { try { clearInterval(TA.timerId); } catch (e) {} TA.timerId = null; }
+    TA.running = false; TA.finished = true;
+    const accuracy = TA.total ? Math.round((TA.correct / TA.total) * 100) : 0;
+    const grade = gradeOfScore(TA.score);
+    const region = getUserRegion(), nick = getUserNick(), tag = getOrCreateUserTag();
+    const name = userDisplayName();
+    const prevBest = Number(stats.ta && stats.ta.best) || 0;
+    TA.newBest = TA.score > 0 && TA.score > prevBest;
+    if (TA.newBest) stats.ta = { best: TA.score, bestAt: new Date(now).toISOString(), bestCorrect: TA.correct, bestCombo: TA.maxCombo };
+    const entry = { at: new Date(now).toISOString(), type: "타임어택", correct: TA.correct, total: TA.total, score: TA.score, combo: TA.maxCombo, accuracy: accuracy, grade: grade };
+    stats.history = (stats.history || []).concat([entry]).slice(-30);
+    saveStats();
+    const rec = { title: "파크골프 자격증 모의고사 기록증", modeLabel: "⏱️ 60초 OX 타임어택", kind: "timeattack", name: name, region: region, nick: nick, tag: tag, score: TA.score, correct: TA.correct, total: TA.total, wrong: TA.wrong, accuracy: accuracy, maxCombo: TA.maxCombo, grade: grade, date: certDateStr(now), at: entry.at };
+    TA.lastResult = rec;
+    renderTaResult(rec);
+    renderTaVisibility();
+    renderRecords();
+    updateCertProgress();
+    return rec;
+  }
+  function quitTimeAttack() { if (TA.running) return endTimeAttack(certNow()); return TA.lastResult; }
+  function renderTaResult(rec) {
+    if (typeof document === "undefined" || !document) return;
+    const gEl = $("certTaGrade"), scEl = $("certTaFinalScore"), cEl = $("certTaFinalCorrect"), comboEl = $("certTaFinalCombo"), accEl = $("certTaFinalAcc"), nameEl = $("certTaResultName"), bestEl = $("certTaResultBest");
+    if (gEl) gEl.textContent = "등급 · " + rec.grade;
+    if (scEl) scEl.textContent = rec.score + "점";
+    if (cEl) cEl.textContent = rec.correct + "개";
+    if (comboEl) comboEl.textContent = rec.maxCombo + "연속";
+    if (accEl) accEl.textContent = rec.accuracy + "%";
+    if (nameEl) nameEl.textContent = rec.name;
+    const best = Number(stats.ta && stats.ta.best) || rec.score;
+    if (bestEl) bestEl.textContent = (TA.newBest ? "🎉 이 기기 신기록! " : "내 기기 최고 기록 ") + best + "점";
+    taSetMsg("");
+  }
+  function renderTaVisibility() {
+    const setup = $("certTaSetup"), play = $("certTaPlay"), result = $("certTaResultCard");
+    if (setup) setup.classList.toggle("hidden", TA.running || TA.finished);
+    if (play) play.classList.toggle("hidden", !TA.running);
+    if (result) result.classList.toggle("hidden", !(TA.finished && !TA.running));
+  }
+  function getTaState() {
+    return {
+      running: TA.running, finished: TA.finished, startAt: TA.startAt, endAt: TA.endAt,
+      score: TA.score, correct: TA.correct, wrong: TA.wrong, total: TA.total, combo: TA.combo, maxCombo: TA.maxCombo,
+      remaining: TA.running ? Math.max(0, TA.endAt - certNow()) : 0,
+      q: TA.q ? { id: TA.q.id, cat: TA.q.cat, q: TA.q.q, a: TA.q.a, exp: TA.q.exp } : null,
+      poolSize: TA.pool.length, lastResult: TA.lastResult ? Object.assign({}, TA.lastResult) : null,
+      tag: getOrCreateUserTag(), displayName: userDisplayName(),
+      hallCount: TA.hallRows.length, hallSource: TA.hallSource
+    };
+  }
+  function taHallRowHtml(r, i, myTag) {
+    const isMe = !!myTag && taTagOf(r.player_name) === myTag;
+    const cls = "cert-hall-row" + (i < 3 ? " top" + (i + 1) : "") + (isMe ? " me" : "");
+    const medals = ["🥇", "🥈", "🥉"];
+    const score = Number(r.total_strokes) || 0, hit = Number(r.holes_done) || 0;
+    const nameHtml = escC(r.player_name) + (isMe ? `<span class="cert-hall-me-badge">내 순위 ${i + 1}위</span>` : "");
+    return `<div class="${cls}" data-hall-rank="${i + 1}" data-hall-player="${escC(r.player_name)}"><span class="cert-hall-no">${medals[i] || (i + 1)}</span><b class="cert-hall-name">${nameHtml}</b><span class="cert-hall-score">${score}점</span><span class="cert-hall-sub">정답 ${hit}개${r.updated_at ? " · " + escC(fmtAt(r.updated_at)) : ""}</span></div>`;
+  }
+  function renderTaHall(list, isLocal) {
+    if (typeof document === "undefined" || !document) return;
+    const meta = $("certTaHallMeta"), box = $("certTaHallList");
+    const sorted = certSortRows(list);
+    TA.hallRows = sorted.slice(0, 30); TA.hallSource = isLocal ? "local" : "server";
+    if (meta) meta.textContent = isLocal ? ("오프라인 · 내 기기 TOP 30 (타임어택 " + TA.hallRows.length + "건)") : ("🏆 전국 명예의 전당 TOP 30 · 타임어택 " + sorted.length + "명 참여 (점수 높은 순)");
+    if (!box) return;
+    if (!TA.hallRows.length) { box.innerHTML = `<p class="cert-rank-empty">${isLocal ? "내 기기에 저장된 타임어택 기록이 아직 없어요." : "아직 타임어택 명예의 전당 기록이 없어요. 첫 1위의 주인공이 되어 보세요!"}</p>`; return; }
+    const myTag = getOrCreateUserTag();
+    box.innerHTML = TA.hallRows.map(function (r, i) { return taHallRowHtml(r, i, myTag); }).join("");
+  }
+  async function loadTaHall() {
+    const meta = $("certTaHallMeta"); if (meta) meta.textContent = "랭킹을 불러오는 중…";
+    try {
+      const rows = await certRest("tournament_scores?room_code=eq." + QUIZ_ROOM + "&group_name=eq." + encodeURIComponent("타임어택") + "&select=id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at&limit=500");
+      const list = (Array.isArray(rows) ? rows : []).filter(function (r) { return r.room_code === QUIZ_ROOM && r.group_name === "타임어택"; });
+      renderTaHall(list, false);
+      return { ok: true, source: "server", rows: certSortRows(list).slice(0, 30) };
+    } catch (err) {
+      const local = readLocalRank().filter(function (r) { return r.group_name === "타임어택"; });
+      renderTaHall(local, true);
+      return { ok: false, source: "local", rows: certSortRows(local).slice(0, 30), error: (err && err.message) || "network" };
+    }
+  }
+  async function submitTimeAttackRank() {
+    const rec = TA.lastResult;
+    if (!rec) { taSetMsg("먼저 60초 타임어택에 도전해 주세요.", "warn"); return { ok: false, error: "no-run" }; }
+    const regEl = $("certUserRegion"), nickEl = $("certUserNick");
+    if (regEl) setUserRegion(regEl.value);
+    if (nickEl) setUserNick(nickEl.value);
+    const nick = getUserNick();
+    if (!nick) { taSetMsg("닉네임을 입력해 주세요. (최대 12자)", "err"); return { ok: false, error: "nick" }; }
+    taSyncInputs();
+    const name = userDisplayName();
+    rec.name = name; rec.region = getUserRegion(); rec.nick = nick; rec.tag = getOrCreateUserTag();
+    const row = { room_code: QUIZ_ROOM, player_name: name, group_name: "타임어택", total_strokes: rec.score, total_par: rec.maxCombo, holes_done: rec.correct, updated_at: new Date().toISOString() };
+    taSetMsg("🏆 명예의 전당에 등록하는 중…", "");
+    try {
+      await ensureQuizRoom();
+      const existing = await certRest("tournament_scores?room_code=eq." + QUIZ_ROOM + "&player_name=eq." + encodeURIComponent(name) + "&group_name=eq." + encodeURIComponent("타임어택") + "&select=id,player_name,group_name,total_strokes,holes_done,updated_at&limit=1");
+      const prev = (Array.isArray(existing) && existing[0]) ? (Number(existing[0].total_strokes) || 0) : -1;
+      if (prev >= rec.score) {
+        taSetMsg("이 기기의 최고 기록 " + prev + "점이 이미 등록되어 있어요. (이번 " + rec.score + "점)", "warn");
+        await loadTaHall();
+        return { ok: true, skipped: true, best: prev, score: rec.score, name: name };
+      }
+      await certRest("tournament_scores?on_conflict=room_code,player_name", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: row });
+      taSetMsg("🏆 전국 명예의 전당에 등록했어요! " + name + " · " + rec.score + "점 (" + rec.grade + ")", "");
+      await loadTaHall();
+      return { ok: true, registered: true, score: rec.score, name: name, row: row };
+    } catch (err) {
+      const saved = saveLocalRank(row);
+      renderTaHall(saved.filter(function (r) { return r.group_name === "타임어택"; }), true);
+      taSetMsg("지금은 서버에 연결할 수 없어 내 기기 TOP 30에 저장했어요. (" + name + " · " + rec.score + "점)", "warn");
+      return { ok: false, fallback: true, score: rec.score, name: name, row: row, error: (err && err.message) || "network" };
+    }
+  }
+
+  // ---- 🏅 합격증/기록증 PNG (1080×1350 Canvas) ----
+  function certText(ctx, txt, x, y, px, color, weight, align) {
+    try {
+      ctx.font = (weight || 700) + " " + px + "px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = color || "#0B3D2E";
+      ctx.textAlign = align || "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(txt == null ? "" : txt), x, y);
+    } catch (e) {}
+  }
+  function certBox(ctx, x, y, w, h, fill, stroke, lw) {
+    try {
+      if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.strokeRect(x, y, w, h); }
+    } catch (e) {}
+  }
+  function buildCertCanvas(rec) {
+    rec = rec || {};
+    const W = 1080, H = 1350;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    let ctx = null; try { ctx = cv.getContext ? cv.getContext("2d") : null; } catch (e) { ctx = null; }
+    if (!ctx) return cv;
+    const DEEP = "#0B3D2E", GOLD = "#D4AF37", GOLD_L = "#F3DD96", CREAM = "#F8F4E8", QUIET = "#6B6A58", GOLD_D = "#8A6A16";
+    certBox(ctx, 0, 0, W, H, CREAM, null, 0);
+    let grad = null;
+    try { grad = ctx.createLinearGradient(0, 0, W, 560); grad.addColorStop(0, "#115E3D"); grad.addColorStop(0.55, "#0D4A30"); grad.addColorStop(1, "#073120"); } catch (e) { grad = null; }
+    certBox(ctx, 0, 0, W, 560, grad || DEEP, null, 0);
+    certBox(ctx, 34, 34, W - 68, H - 68, null, GOLD, 10);
+    certBox(ctx, 56, 56, W - 112, H - 112, null, "#E8CE7A", 3);
+    certText(ctx, "KHS_LAB · PARK GOLF CERTIFICATION", 540, 108, 26, GOLD_L, 800);
+    certText(ctx, "🏅", 540, 186, 70, GOLD_L, 900);
+    certText(ctx, "파크골프 자격증", 540, 282, 86, "#FFFFFF", 900);
+    certText(ctx, "모의고사 기록증", 540, 382, 86, GOLD_L, 900);
+    certText(ctx, rec.modeLabel || "🎲 랜덤 20문제 모의고사", 540, 478, 32, "#EAF5EE", 700);
+    certText(ctx, "이 기록증은 파크골프 자격증 모의고사·타임어택 도전 기록을 증명합니다.", 540, 618, 24, QUIET, 600);
+    certBox(ctx, 140, 660, 800, 100, "#FFFFFF", GOLD, 4);
+    certText(ctx, rec.name || "파크골퍼 #0000", 540, 711, 42, DEEP, 900);
+    certText(ctx, String(rec.score != null ? rec.score : 0) + "점", 540, 850, 112, GOLD_D, 900);
+    certBox(ctx, 330, 922, 420, 62, DEEP, GOLD, 4);
+    certText(ctx, "등급 · " + (rec.grade || "초급"), 540, 954, 34, GOLD_L, 900);
+    const stats = [
+      ["정답", (rec.correct != null ? rec.correct : 0) + " / " + (rec.total != null ? rec.total : 0)],
+      ["정답률", (rec.accuracy != null ? rec.accuracy : 0) + "%"],
+      ["최대 콤보", (rec.maxCombo != null ? rec.maxCombo : 0) + "연속"]
+    ];
+    stats.forEach(function (st, i) {
+      const bx = 120 + i * 288;
+      certBox(ctx, bx, 1022, 264, 104, "#FFFFFF", "#E7D9AE", 3);
+      certText(ctx, st[0], bx + 132, 1052, 24, QUIET, 800);
+      certText(ctx, st[1], bx + 132, 1094, 40, DEEP, 900);
+    });
+    certText(ctx, "도전일 " + (rec.date || certDateStr()), 540, 1172, 26, QUIET, 700);
+    certBox(ctx, 0, 1206, W, 144, DEEP, null, 0);
+    certText(ctx, "KHS_LAB 국민건강안전연구소 · 파크골프의 모든 것", 540, 1250, 28, GOLD_L, 800);
+    certText(ctx, "Google Play · 파크골프의 모든 것", 540, 1292, 23, "#EAF5EE", 600);
+    certText(ctx, PLAY_STORE_URL, 540, 1328, 19, GOLD_L, 600);
+    try {
+      ctx.beginPath(); ctx.arc(944, 466, 58, 0, Math.PI * 2);
+      ctx.fillStyle = GOLD; ctx.fill();
+      ctx.strokeStyle = DEEP; ctx.lineWidth = 4; ctx.stroke();
+    } catch (e) {}
+    certText(ctx, "KHS", 944, 452, 26, DEEP, 900);
+    certText(ctx, "LAB", 944, 482, 22, DEEP, 900);
+    return cv;
+  }
+  function buildCertPngDataUrl(rec) {
+    try {
+      const cv = buildCertCanvas(rec);
+      if (cv && typeof cv.toDataURL === "function") return cv.toDataURL("image/png");
+    } catch (e) {}
+    return "";
+  }
+  function shareCertRecord(rec, onDone) {
+    const dataUrl = buildCertPngDataUrl(rec);
+    const stamp = certDateStr().replace(/\./g, "");
+    const filename = "khslab-parkgolf-cert-" + stamp + ".png";
+    if (!dataUrl) { if (typeof onDone === "function") onDone({ ok: false, method: "none", filename: filename }); return Promise.resolve({ ok: false, method: "none", filename: filename }); }
+    const title = "파크골프 자격증 모의고사 기록증";
+    const text = "🏅 " + (rec.name || "파크골퍼") + " · " + (rec.score || 0) + "점 (" + (rec.grade || "") + ") · " + (rec.modeLabel || "") + "\n📱 파크골프의 모든 것 앱으로 보기";
+    return saveOrSharePng(filename, dataUrl, title, text, onDone);
+  }
+  function shareTaCert() {
+    const rec = TA.lastResult; if (!rec) return null;
+    shareCertRecord(rec, function (res) {
+      const m = res && res.method;
+      if (m === "native") taSetMsg("🏅 인증샷 공유/저장 창을 열었어요! 카톡·내 파일로 저장해 보세요.", "");
+      else if (m === "web") taSetMsg("🏅 인증샷 PNG를 내려받았어요!", "");
+      else taSetMsg("인증샷을 만들지 못했어요.", "warn");
+    });
+    return rec;
+  }
+  // ---- 🏅 모의고사(20문제) 종료 결과 카드 ----
+  function showMockResult(kind) {
+    const run = kind === "ox" ? S.oxRun : S.shortRun;
+    const total = run.total || (kind === "ox" ? S.oxList.length : S.shortList.length);
+    const correct = run.correct || 0;
+    const score = total ? Math.round((correct / total) * 100) : 0;
+    const maxCombo = kind === "ox" ? (run.maxCombo || 0) : 0;
+    const grade = gradeOfAccuracy(score);
+    const rec = {
+      title: "파크골프 자격증 모의고사 기록증", modeLabel: "🎲 랜덤 20문제 모의고사" + (kind === "short" ? " (단답형)" : " (OX)"), kind: "mock",
+      name: userDisplayName(), region: getUserRegion(), nick: getUserNick(), tag: getOrCreateUserTag(),
+      score: score, correct: correct, total: total, accuracy: score, maxCombo: maxCombo, grade: grade, date: certDateStr()
+    };
+    S.mockResult = rec;
+    const card = $("certMockResultCard");
+    if (card) card.classList.remove("hidden");
+    const sc = $("certMockScore"), co = $("certMockCorrect"), ac = $("certMockAcc"), cb = $("certMockCombo"), nm = $("certMockName");
+    if (sc) sc.textContent = score + "점";
+    if (co) co.textContent = correct + "/" + total;
+    if (ac) ac.textContent = score + "%";
+    if (cb) cb.textContent = maxCombo + "연속";
+    if (nm) nm.textContent = rec.name + " · 등급 " + grade;
+    const msg = $("certMockMsg"); if (msg) msg.textContent = "";
+    return rec;
+  }
+  function shareMockCert() {
+    const rec = S.mockResult; if (!rec) return null;
+    const msg = $("certMockMsg");
+    shareCertRecord(rec, function (res) {
+      const m = res && res.method;
+      if (msg) msg.textContent = m === "native" ? "🏅 인증샷 공유/저장 창을 열었어요! 카톡·내 파일로 저장해 보세요." : m === "web" ? "🏅 인증샷 PNG를 내려받았어요!" : "인증샷을 만들지 못했어요.";
+    });
+    return rec;
+  }
+  async function submitMockRank() {
+    const rec = S.mockResult; if (!rec) return { ok: false, error: "no-run" };
+    const group = rec.modeLabel.indexOf("단답") >= 0 ? "단답" : "OX";
+    const gEl = $("certRankGroup"), nEl = $("certRankNick");
+    if (gEl) gEl.value = group;
+    if (nEl && !nEl.value) nEl.value = getUserNick();
+    return await submitRank();
+  }
+  function retryMock() {
+    const card = $("certMockResultCard"); if (card) card.classList.add("hidden");
+    S.mockResult = null;
+    buildMockList(S.mode);
+    if (S.mode === "ox") renderOx(); else if (S.mode === "short") renderShort(); else renderOral();
+    updateCertProgress();
+    return true;
+  }
+
 
   // ---- 표시/초기화 ----
   function onShowCert() {
     ensureInit();
     renderRecords();
     renderWrong("ox"); renderWrong("short");
-    if (S.examMode === "mock" && !(S.mode === "ox" ? S.oxList.length === MOCK_N : S.mode === "short" ? S.shortList.length === MOCK_N : S.oralList.length === MOCK_N)) buildMockList(S.mode);
-    if (S.mode === "ox") renderOx(); else if (S.mode === "short") renderShort(); else renderOral();
+    if (S.mode === "timeattack") {
+      try { taSyncInputs(); renderTaVisibility(); } catch (e) {}
+      try { loadTaHall(); } catch (e2) {}
+    } else {
+      if (S.examMode === "mock" && !(S.mode === "ox" ? S.oxList.length === MOCK_N : S.mode === "short" ? S.shortList.length === MOCK_N : S.oralList.length === MOCK_N)) buildMockList(S.mode);
+      if (S.mode === "ox") renderOx(); else if (S.mode === "short") renderShort(); else renderOral();
+    }
     try { loadRanking(S.rankGroup); } catch (e) {}
   }
   function ensureInit() {
@@ -11690,6 +12465,20 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     on("certOralReset", function () { resetOral(); });
     on("certRankSubmitBtn", function () { submitRank(); });
     on("certRankRefreshBtn", function () { loadRanking(S.rankGroup); });
+    on("certTaStartBtn", function () { startTimeAttack(); });
+    on("certTaO", function () { answerTimeAttack(true); });
+    on("certTaX", function () { answerTimeAttack(false); });
+    on("certTaQuitBtn", function () { quitTimeAttack(); });
+    on("certTaAgainBtn", function () { startTimeAttack(); });
+    on("certTaRankBtn", function () { submitTimeAttackRank(); });
+    on("certTaCertBtn", function () { shareTaCert(); });
+    on("certTaHallRefreshBtn", function () { loadTaHall(); });
+    on("certMockCertBtn", function () { shareMockCert(); });
+    on("certMockRankBtn", function () { submitMockRank(); });
+    on("certMockAgainBtn", function () { retryMock(); });
+    const regInp = $("certUserRegion"), nickInp = $("certUserNick");
+    if (regInp && regInp.addEventListener) regInp.addEventListener("input", function () { setUserRegion(regInp.value); taSyncInputs(); });
+    if (nickInp && nickInp.addEventListener) nickInp.addEventListener("input", function () { setUserNick(nickInp.value); taSyncInputs(); });
     document.querySelectorAll("#certExamRow .cert-exam-btn").forEach(function (b) {
       b.onclick = function () { setExamMode(b.dataset.exmode); };
     });
@@ -11725,6 +12514,16 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       revealOral: revealOral, toggleMemorized: toggleMemorized, moveOral: moveOral, resetOral: resetOral,
       submitRank: submitRank, loadRanking: loadRanking, readLocalRank: readLocalRank, onShowCert: onShowCert,
       renderRecords: renderRecords,
+      getUserTag: getOrCreateUserTag, userDisplayName: userDisplayName, comboBonus: comboBonus, gradeOfScore: gradeOfScore, gradeOfAccuracy: gradeOfAccuracy,
+      buildCertificateCanvas: buildCertCanvas, buildCertificatePng: buildCertPngDataUrl, shareCertificate: shareCertRecord,
+      shareTaCert: shareTaCert, showMockResult: showMockResult, getMockResult: function () { return S.mockResult; },
+      timeAttack: {
+        start: startTimeAttack, answer: answerTimeAttack, tick: taTick, end: endTimeAttack, quit: quitTimeAttack,
+        submitRank: submitTimeAttackRank, loadHall: loadTaHall, renderHall: renderTaHall,
+        getState: getTaState, comboBonus: comboBonus, gradeOfScore: gradeOfScore, gradeOfAccuracy: gradeOfAccuracy,
+        getTag: getOrCreateUserTag, displayName: userDisplayName, setRegion: setUserRegion, setNick: setUserNick,
+        TA_DURATION_MS: TA_DURATION_MS, COMBO_RULES: TA_COMBO_RULES
+      },
       resetStats: function () { stats = defaultStats(); saveStats(); rebuildLists(); renderRecords(); setMode("ox"); renderOx(); return true; },
       getStats: function () { return JSON.parse(JSON.stringify(stats)); },
       getState: function () {
@@ -11735,6 +12534,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
           shortIds: S.shortList.map(function (q) { return q.id; }),
           oralIdx: S.oralIdx, oralRevealed: S.oralRevealed, oralIds: S.oralList.map(function (q) { return q.id; }),
           rankGroup: S.rankGroup, rankSource: S.rankSource, examMode: S.examMode,
+          mockResult: S.mockResult ? Object.assign({}, S.mockResult) : null,
+          ta: getTaState(),
           rankRows: S.rankRows.map(function (r) { return { name: r.player_name, group: r.group_name, score: r.total_strokes, hit: r.holes_done }; })
         };
       }
@@ -12702,7 +13503,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const msg = $("g3GaugeMsg");
     if (msg) {
       if (GAUGE.msg) msg.innerHTML = GAUGE.msg;
-      else if (GAUGE.stage === "power") msg.innerHTML = "아크 게이지가 움직여요 — <b>1탭</b>으로 파워를 고정하세요!";
+      else if (GAUGE.stage === "power") msg.innerHTML = "화면 드래그로 조준 — <b>1탭</b>으로 파워를 고정하세요!";
       else if (GAUGE.stage === "accuracy") msg.innerHTML = "정확도 게이지 — <b>2탭</b>을 골드 존(정중앙)에서 누르면 완벽 스트레이트!";
       else msg.innerHTML = "샷 완료! 공이 멈추면 다시 <b>1탭</b>부터 이어져요.";
     }
@@ -13028,12 +13829,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return S.pending;
   }
 
-  // ---- 3D 조작: 상단 조준 각도 바(-30°~+30°) + 2탭 클래식 아크 게이지 ----
+  // ---- 3D 조작: 캔버스 좌우 드래그 조준(-30°~+30°) + 2탭 클래식 오버레이 아크 게이지 ----
   function syncAimRange() {
     const deg = Math.round(S.aimOff * 180 / PI);
-    const rg = $("g3AimRange");
-    if (rg && String(rg.value) !== String(deg)) rg.value = String(deg);
-    setText("g3AimTxt", "조준 각도 " + (deg >= 0 ? "+" : "") + deg + "°");
+    setText("g3AimTxt", "조준 " + (deg >= 0 ? "+" : "") + deg + "°");
+    return deg;
   }
   function setAimDeg(deg) {
     deg = Math.max(-30, Math.min(30, Number(deg) || 0));
@@ -13061,21 +13861,79 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const b2 = $("gameView2dBtn"), b3 = $("gameView3dBtn");
     if (b2) b2.onclick = function () { disable3d(); };
     if (b3) b3.onclick = function () { enable3d(); };
-    // 3D 캔버스는 보기 전용 — 조준은 상단 각도 바, 샷은 2탭 아크 게이지(TAP 버튼/아크 탭)
-    const tap = $("g3TapBtn");
-    if (tap && tap.addEventListener) tap.addEventListener("click", function (e) { try { e.preventDefault(); } catch (err) {} gaugeTap(nowMs()); });
-    const arc = $("g3ArcGauge");
-    if (arc && arc.addEventListener) arc.addEventListener("click", function (e) {
-      // TAP 버튼 클릭은 버블링으로 여기까지 오므로 한 번만 처리
-      if (e && e.target && tap && tap.contains && tap.contains(e.target)) return;
-      try { e.preventDefault(); } catch (err) {}
-      gaugeTap(nowMs());
-    });
-    const rg = $("g3AimRange");
-    if (rg && rg.addEventListener) {
-      rg.addEventListener("input", function () { setAimDeg(rg.value); });
-      rg.addEventListener("change", function () { setAimDeg(rg.value); });
+    // 3D 캔버스: 좌우로 직접 드래그해 조준(-30°~+30°) · 카메라·골퍼·노란 점선이 실시간 회전
+    const cv3 = $("game3dCanvas");
+    let drag = null;
+    function dragX(e) {
+      if (!e) return null;
+      if (e.touches && e.touches.length) return e.touches[0].clientX;
+      if (e.changedTouches && e.changedTouches.length) return e.changedTouches[0].clientX;
+      return (typeof e.clientX === "number") ? e.clientX : null;
     }
+    function dragStart(e) {
+      if (S.mode !== "3d") return null;
+      const g = window.__pgGame; if (!g) return null;
+      const st = g.getState();
+      if (st.phase !== "aim" || S.pending || GAUGE.stage === "shot") return null;
+      const x = dragX(e); if (x == null) return null;
+      drag = { id: (e && e.pointerId != null) ? e.pointerId : null, startX: x, startDeg: S.aimOff * 180 / PI };
+      S.dragging = true;
+      try { if (cv3 && cv3.setPointerCapture && e && e.pointerId != null) cv3.setPointerCapture(e.pointerId); } catch (err) {}
+      try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+      return drag;
+    }
+    function dragMove(e) {
+      if (!drag) return null;
+      if (e && e.pointerId != null && drag.id != null && e.pointerId !== drag.id) return null;
+      const x = dragX(e); if (x == null) return null;
+      let w = 330;
+      try { if (cv3 && cv3.getBoundingClientRect) { const r = cv3.getBoundingClientRect(); if (r && r.width) w = r.width; } } catch (err) {}
+      const dxDeg = (x - drag.startX) * (60 / Math.max(120, w));   // 캔버스 폭 전체 드래그 ≈ -30°~+30°
+      setAimDeg(drag.startDeg + dxDeg);
+      try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+      try { renderFrame(); } catch (err) {}
+      return S.aimOff;
+    }
+    function dragEnd(e) {
+      if (!drag) return null;
+      drag = null; S.dragging = false;
+      try { if (cv3 && cv3.releasePointerCapture && e && e.pointerId != null) cv3.releasePointerCapture(e.pointerId); } catch (err) {}
+      try { renderFrame(); } catch (err) {}
+      return Math.round(S.aimOff * 180 / PI);
+    }
+    if (cv3 && cv3.addEventListener) {
+      cv3.addEventListener("pointerdown", dragStart);
+      cv3.addEventListener("pointermove", dragMove);
+      cv3.addEventListener("pointerup", dragEnd);
+      cv3.addEventListener("pointercancel", dragEnd);
+      if (typeof window !== "undefined" && !window.PointerEvent) {
+        cv3.addEventListener("mousedown", dragStart);
+        cv3.addEventListener("touchstart", dragStart, { passive: false });
+      }
+      if (cv3.setAttribute) cv3.setAttribute("data-drag-aim", "1");
+    }
+    S.drag = { start: dragStart, move: dragMove, end: dragEnd };
+
+    // 아크 게이지 글라스 전체가 터치 버튼 — 1탭 파워 고정 → 2탭 정확도 고정
+    const tap = $("g3TapBtn");
+    const glass = $("g3GaugeGlass") || $("g3ArcGauge");
+    let lastPointerTapAt = -100000;
+    function hitGauge(e) {
+      try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+      return gaugeTap(nowMs());
+    }
+    if (glass && glass.addEventListener) {
+      glass.addEventListener("pointerdown", function (e) { lastPointerTapAt = nowMs(); hitGauge(e); });
+      glass.addEventListener("click", function (e) {
+        if (nowMs() - lastPointerTapAt < 500) return;   // pointerdown 뒤에 따라오는 click 중복 무시
+        hitGauge(e);
+      });
+    } else if (tap && tap.addEventListener) {
+      tap.addEventListener("click", hitGauge);
+    }
+    if (tap && tap.addEventListener) tap.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { try { e.preventDefault(); } catch (err) {} hitGauge(e); }
+    });
     const gb = $("g3GridBtn"); if (gb) gb.onclick = function () { toggleGrid(); };
     const mb = $("g3MapBtn"); if (mb) mb.onclick = function () { disable3d(); };
     const cb = $("g3CourseBtn"); if (cb) cb.onclick = function () { toggleCoursePanel(); };
@@ -13148,6 +14006,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       golferClubHeadLocal: golferClubHeadLocal,
       enable3d: enable3d, disable3d: disable3d, isRendering: isRendering, renderFrame: renderFrame, onShow: onShow,
       heightAt: heightAt, aimStep: aimStep, setAimDeg: setAimDeg, aimDirAt: aimDirAt, toggleGrid: toggleGrid, toggleCoursePanel: toggleCoursePanel,
+      canvasDrag: function () { return S.drag || null; }, isDragging: function () { return !!S.dragging; },
       gaugeTap: gaugeTap, gaugeSet: gaugeSet, gaugeUpdate: gaugeUpdate, resetGauge: resetGauge, updateGaugeUI: updateGaugeUI, fireShot: fireShot, checkImpact: checkImpact,
       impactAlignment: impactAlignment, measureImpact: measureImpact, showTermCard: showTermCard, hideTermCard: hideTermCard, updateTermCard: updateTermCard,
       get pending() { return S.pending; },
@@ -13158,7 +14017,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
           mode: S.mode, threeState: S.threeState, isRendering: isRendering(), frames: S.frames,
           hasScene: !!S.scene, hasWorld: !!S.world, note: S.note,
           noteWarn: (function () { const el = $("game3dNote"); return !!(el && el.classList.contains("warn")); })(),
-          aimOff: S.aimOff, grid: S.grid, gridVisible: !!(S.world && S.world.grid && S.world.grid.visible), coursePanelOpen: S.coursePanelOpen,
+          aimOff: S.aimOff, dragging: !!S.dragging, grid: S.grid, gridVisible: !!(S.world && S.world.grid && S.world.grid.visible), coursePanelOpen: S.coursePanelOpen,
           swing: { t0: S.swing.t0, armAngle: (S.world && S.world.golfer) ? S.world.golfer.arm.rotation.x : null },
           camPos: S.camPos ? { x: S.camPos.x, y: S.camPos.y, z: S.camPos.z } : null,
           worldKey: S.world ? S.world.key : "",
@@ -13794,21 +14653,16 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const ta = $("pgBackupText"); if (ta) ta.value = text;
     const d = new Date();
     const name = "khslab-parkgolf-backup-" + d.getFullYear() + pad2b(d.getMonth() + 1) + pad2b(d.getDate()) + "-" + pad2b(d.getHours()) + pad2b(d.getMinutes()) + ".json";
-    let ok = false;
-    try {
-      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
-      const url = (typeof URL !== "undefined" && URL.createObjectURL) ? URL.createObjectURL(blob) : "";
-      if (url) {
-        const a = document.createElement("a");
-        a.href = url; a.download = name; a.style.display = "none";
-        (document.body || document.documentElement).appendChild(a);
-        a.click();
-        setTimeout(function () { try { a.remove(); if (URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (e) {} }, 500);
-        ok = true;
-      }
-    } catch (e) {}
-    showBMsg((ok ? ("📤 JSON 파일 " + name + " 로 내보냈어요! ") : "📋 아래 칸에 JSON을 담았어요 — 길게 눌러 복사해 보관하세요! ") + "(pg_* 기록 " + bk.count + "건)", ok ? null : "warn");
-    return { ok: ok, count: bk.count, file: name, json: bk };
+    saveOrShareFile(name, text, "application/json", function (res) {
+      const m = res && res.method;
+      let msg;
+      if (m === "native") msg = "📤 JSON 파일 " + name + " 공유/저장 창을 열었어요! (pg_* 기록 " + bk.count + "건)";
+      else if (m === "web") msg = "📤 JSON 파일 " + name + " 내려받았어요! (pg_* 기록 " + bk.count + "건)";
+      else if (m === "textarea") msg = "📋 아래 칸에 JSON을 담았어요 — 길게 눌러 복사해 보관하세요! (pg_* 기록 " + bk.count + "건)";
+      else msg = "백업을 내보내지 못했어요. 아래 칸의 JSON을 복사해 보관하세요. (pg_* 기록 " + bk.count + "건)";
+      showBMsg(msg, (m === "native" || m === "web" || m === "textarea") ? null : "warn");
+    });
+    return { ok: true, count: bk.count, file: name, json: bk };
   }
   async function copyBackup() {
     const text = backupText();
