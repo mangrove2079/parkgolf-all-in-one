@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e6b4a">
-<meta name="description" content="전국 파크골프장 575곳 검색·내 주변 구장 거리·용품·인증·규칙·공략·자격증·스코어 일지">
+<meta name="description" content="전국 파크골프장 575곳 검색·내 주변 구장 거리·용품·인증·규칙·공략·자격증·A~D코스 4인 스코어카드·기록">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
@@ -16,12 +16,14 @@
 :root {
   --ground: #F5F7F5; --card: #FFFFFF; --fill: #EEF2EE;
   --text: #101613; --quiet: #5B6860; --key: #1B5E3C; --on-key: #FFFFFF;
+  --line: #E3E9E4;
   --amber-bg: #FFF4E0; --amber: #9A5B00; --red-bg: #FDECEA; --red: #B42318;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --ground: #0E1310; --card: #171E19; --fill: rgb(255 255 255 / .08);
     --text: #F0F5F2; --quiet: #A5B5AA; --key: #6EE0A2; --on-key: #0D1F15;
+    --line: rgb(255 255 255 / .12);
     --amber-bg: rgb(255 196 102 / .14); --amber: #FFC466; --red-bg: rgb(249 112 102 / .16); --red: #F97066;
   }
 }
@@ -194,27 +196,97 @@ details.art summary::-webkit-details-marker { display: none; }
 .safe-row input { width:20px; height:20px; margin-top:1px; accent-color:var(--key); flex:0 0 auto; }
 .safe-row.done span { text-decoration:line-through; color:var(--quiet); }
 
+
+/* ===== v3: 안드로이드 상단 상태바(안전영역) 여백 보정 ===== */
+header { padding-top: calc(env(safe-area-inset-top, 0px) + 28px); margin: 0 0 12px; }
+
+/* ===== v3: 4인 동반 스코어카드 (A~D코스 · 파 · 소계/순위 · 기록 목록) ===== */
+.course-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 8px; }
+.course-chip {
+  min-height: 48px; border: 0; border-radius: 12px; background: var(--fill); color: var(--quiet);
+  font: 700 13px/1.1 Pretendard, system-ui, sans-serif; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+}
+.course-chip small { font-size: 10px; font-weight: 700; opacity: .8; }
+.course-chip.active { background: var(--key); color: var(--on-key); }
+.course-chip.active small { opacity: .9; }
+
+.grp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.grp-tbl th, .grp-tbl td { border-bottom: 1px solid var(--line); padding: 3px 2px; text-align: center; }
+.grp-tbl thead th { padding-bottom: 6px; font-weight: 700; color: var(--quiet); }
+.grp-tbl .hcol { width: 30px; font-weight: 800; color: var(--text); font-size: 12px; }
+.grp-tbl .pcol { width: 36px; }
+.grp-tbl input[type=text] {
+  width: 100%; min-width: 0; border: 0; border-radius: 8px; background: var(--fill); color: var(--text);
+  padding: 7px 2px; font: 700 12px/1.1 Pretendard, system-ui, sans-serif; text-align: center; outline: none;
+}
+.grp-tbl input[type=number] {
+  width: 100%; max-width: 54px; min-height: 38px; border: 0; border-radius: 8px; background: var(--fill); color: var(--text);
+  text-align: center; font: 800 15px/1 Pretendard, system-ui, sans-serif; padding: 0; outline: none;
+}
+.grp-tbl input:focus { box-shadow: 0 0 0 2px var(--key); }
+.par-cell {
+  width: 100%; min-height: 38px; border: 0; border-radius: 8px; background: var(--amber-bg); color: var(--amber);
+  font: 800 15px/1 Pretendard, system-ui, sans-serif; cursor: pointer; padding: 0;
+}
+.par-cell:active { transform: scale(.94); }
+.grp-tbl tr.sub-row td { border-bottom: 0; padding-top: 7px; }
+.sub-t { font-size: 15px; font-weight: 800; line-height: 1.1; }
+.sub-d { font-size: 11px; font-weight: 700; font-style: normal; color: var(--quiet); }
+.sub-d.under { color: var(--key); }
+.sub-d.over { color: var(--red); }
+.grp-note { font-size: 12px; color: var(--quiet); margin: 8px 2px 0; line-height: 1.5; }
+
+.sum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 16px 2px 6px; font-size: 12px; font-weight: 700; color: var(--quiet); }
+.sum-head b { color: var(--text); font-size: 12px; font-weight: 700; }
+.sum-list { display: grid; gap: 6px; }
+.sum-row { display: flex; align-items: center; gap: 8px; padding: 9px 11px; background: var(--fill); border-radius: 11px; font-size: 13px; }
+.sum-rank { flex: 0 0 auto; min-width: 42px; font-weight: 800; color: var(--key); font-size: 12px; }
+.sum-name { flex: 1 1 auto; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-holes { flex: 0 0 auto; font-size: 11px; color: var(--quiet); font-weight: 600; }
+.sum-score { flex: 0 0 auto; font-weight: 800; font-size: 14px; }
+.sum-main { flex: 1 1 auto; min-width: 0; }
+.sum-line { display: flex; align-items: baseline; gap: 6px; }
+.sum-sub { font-size: 11px; color: var(--quiet); font-weight: 600; margin-top: 2px; line-height: 1.3; }
+.sum-empty { font-size: 12px; color: var(--quiet); margin: 0; line-height: 1.5; }
+
+.hist-card { background: var(--fill); border-radius: 14px; padding: 12px 13px; }
+.hist-title { font-size: 14px; font-weight: 800; margin: 0; line-height: 1.3; }
+.hist-meta { font-size: 11px; color: var(--quiet); margin: 3px 0 0; font-weight: 600; }
+.hist-players { display: grid; gap: 5px; margin: 9px 0; }
+.hist-player { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; font-size: 13px; }
+.hist-rank { font-size: 11px; font-weight: 800; color: var(--key); min-width: 38px; }
+.hist-cc { font-size: 11px; color: var(--quiet); font-weight: 600; }
+.hist-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.hist-btn {
+  min-height: 42px; border: 0; border-radius: 10px; background: var(--card); color: var(--key);
+  font: 700 12px/1 Pretendard, system-ui, sans-serif; cursor: pointer;
+}
+.hist-btn:active { transform: scale(.97); }
+.hist-btn.load { background: var(--key); color: var(--on-key); }
+.hist-btn.del { color: var(--red); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>파크골프의 모든 것</h1>
-    <p class="sub">구장 575곳 · 대회 47건 · 용품 · 규칙 요약 · 공략 · 자격증 · 9홀 일지</p>
+    <p class="sub">구장 575곳 · 대회 47건 · 규칙 요약 · 공략 · 용품 · 자격증 · A~D코스 스코어카드</p>
   </header>
+  <datalist id="courseDatalist"></datalist>
 
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="courses" type="button">구장</button>
+    <button class="tab active" data-tab="log" type="button">스코어</button>
+    <button class="tab" data-tab="courses" type="button">구장</button>
     <button class="tab" data-tab="comps" type="button">대회</button>
-    <button class="tab" data-tab="gear" type="button">용품</button>
     <button class="tab" data-tab="rules" type="button">규칙</button>
     <button class="tab" data-tab="strategy" type="button">공략</button>
+    <button class="tab" data-tab="gear" type="button">용품</button>
     <button class="tab" data-tab="info" type="button">소개</button>
-    <button class="tab" data-tab="log" type="button">일지</button>
   </nav>
 
-  <!-- TAB 1: COURSES -->
-  <section id="panel-courses">
+  <!-- TAB 2: COURSES -->
+  <section id="panel-courses" class="hidden">
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <button class="more-btn" id="nearBtn" type="button" style="flex:1;margin:0;min-height:42px;font-size:13px;">내 주변 가까운 구장 TOP 10</button>
       <button class="more-btn hidden" id="nearClearBtn" type="button" style="margin:0;min-height:42px;padding:0 14px;font-size:13px;">해제</button>
@@ -373,13 +445,70 @@ details.art summary::-webkit-details-marker { display: none; }
     <p class="source">자료 출처: (사)대한파크골프협회 공식 홈페이지(kpga7330.com) 소개·자격증 안내<br>세부 제출서류·검정일정은 당해 자격검정 시행 공고를 꼭 확인하세요.</p>
   </section>
 
-  <!-- TAB 6: ROUNDING LOG -->
-  <section id="panel-log" class="hidden">
+  <!-- TAB 1: SCORE (기본 탭) — 4인 동반 스코어카드 · 개인 9홀 일지 -->
+  <section id="panel-log">
     <div class="chips" id="logModeChips">
-      <button class="chip active" data-lmode="solo" type="button">개인 9홀 일지</button>
-      <button class="chip" data-lmode="group" type="button">4인 동반 스코어카드</button>
+      <button class="chip active" data-lmode="group" type="button">4인 동반 스코어카드</button>
+      <button class="chip" data-lmode="solo" type="button">개인 9홀 일지 · 통계</button>
     </div>
-    <div id="logSoloBox">
+
+    <!-- 4인 동반 스코어카드 (A~D코스 · 최대 36홀) -->
+    <div id="logGroupBox">
+      <div class="card" id="grpCard">
+        <h2 class="card-h">4인 동반 스코어카드 <span style="font-weight:700;font-size:12px;color:var(--quiet);">A~D코스 · 최대 36홀</span></h2>
+        <div class="form-grid" style="margin-bottom:6px;">
+          <div>
+            <label class="field-lbl" for="grpDate">날짜</label>
+            <input class="inp" id="grpDate" type="date">
+          </div>
+          <div>
+            <label class="field-lbl" for="grpPlace">구장명 (575곳 자동완성)</label>
+            <input class="inp" id="grpPlace" type="text" list="courseDatalist" placeholder="구장명 입력 또는 선택">
+          </div>
+        </div>
+        <button class="btn primary btn-full" id="grpSaveBtn" type="button" style="margin-top:0;">기록 저장</button>
+        <div id="grpSaveMsg" class="hidden" style="margin-top:6px;font-size:12px;color:var(--key);font-weight:700;text-align:center;"></div>
+
+        <div class="course-chips" id="grpCourseChips" role="tablist" aria-label="코스 선택">
+          <button class="course-chip active" data-course="A" type="button">A코스<small id="grpCntA">0/9</small></button>
+          <button class="course-chip" data-course="B" type="button">B코스<small id="grpCntB">0/9</small></button>
+          <button class="course-chip" data-course="C" type="button">C코스<small id="grpCntC">0/9</small></button>
+          <button class="course-chip" data-course="D" type="button">D코스<small id="grpCntD">0/9</small></button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="grp-tbl" id="grpTable"></table>
+        </div>
+        <p class="grp-note">파 셀을 누르면 <b>3 → 4 → 5 → 3</b> 순으로 바뀌어요. 선수 이름은 맨 윗줄 칸에서 직접 고칠 수 있고, 입력하는 즉시 자동 저장돼요.</p>
+
+        <div class="sum-head"><span>현재 코스 소계</span><b id="grpSumCourseTitle">A코스 · 파 33</b></div>
+        <div class="sum-list" id="grpCourseSub"></div>
+        <div class="sum-head"><span>전체 합계 · 최종 순위</span><b id="grpSumTotalTitle">입력 0홀</b></div>
+        <div class="sum-list" id="grpOverall"></div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="more-btn" id="grpOrderBtn" type="button" style="flex:1;margin:0;font-size:13px;">티샷 순서 뽑기</button>
+          <button class="more-btn" id="grpCopyBtn" type="button" style="flex:1;margin:0;font-size:13px;">결과 복사</button>
+          <button class="more-btn" id="grpCsvBtn" type="button" style="flex:1;margin:0;font-size:13px;">CSV 저장</button>
+        </div>
+        <div id="grpOrderBox" class="hidden" style="margin-top:8px;padding:10px 12px;background:var(--fill);border-radius:10px;font-size:13px;font-weight:700;text-align:center;"></div>
+        <div id="grpCopyMsg" class="hidden" style="margin-top:6px;font-size:12px;color:var(--key);font-weight:600;text-align:center;"></div>
+        <textarea id="grpCopyArea" class="ta hidden" readonly rows="6" style="margin-top:8px;font-size:12px;line-height:1.5;user-select:text;" aria-label="복사용 결과 텍스트"></textarea>
+        <button class="more-btn" id="grpResetBtn" type="button" style="margin-top:10px;">새 게임 초기화</button>
+      </div>
+
+      <div class="card" id="grpHistoryCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+          <h2 class="card-h" style="margin:0;">지난 라운딩 기록</h2>
+          <span class="badge" id="grpHistCount">0건</span>
+        </div>
+        <p class="body-p" style="margin:0 0 10px;font-size:12px;">기록 저장을 누르면 여기에 최신순으로 쌓여요. <b>불러오기</b>로 이어 쓰거나 <b>복사</b>·<b>삭제</b>할 수 있어요.</p>
+        <div class="sum-list" id="grpHistoryList"></div>
+      </div>
+    </div><!-- /logGroupBox -->
+
+    <!-- 개인 9홀 일지 · 통계 (기존 유지) -->
+    <div id="logSoloBox" class="hidden">
       <div class="card" id="logStatsCard">
         <h2 class="card-h">내 라운딩 통계</h2>
         <div class="stat-grid">
@@ -404,7 +533,6 @@ details.art summary::-webkit-details-marker { display: none; }
       <div style="margin-bottom:8px">
         <label class="field-lbl" for="lPlace">파크골프장 (575곳 자동완성)</label>
         <input class="inp" id="lPlace" type="text" list="courseDatalist" placeholder="구장명 입력 또는 선택">
-        <datalist id="courseDatalist"></datalist>
       </div>
       <div style="margin-bottom:8px">
         <label class="field-lbl" for="lPlayers">동반자 · 날씨 (선택)</label>
@@ -426,25 +554,6 @@ details.art summary::-webkit-details-marker { display: none; }
     <div class="list" id="logList"></div>
   
     </div><!-- /logSoloBox -->
-    <div id="logGroupBox" class="hidden">
-      <div class="card">
-        <h2 class="card-h">4인 동반 9홀 스코어카드</h2>
-        <p class="body-p" style="margin-bottom:8px;font-size:12px;color:var(--quiet);">종이 대신 바로 입력해 보세요! 숫자를 넣는 즉시 저장되고 합계·순위가 자동 계산돼요.</p>
-        <div style="overflow-x:auto;">
-          <table class="grp-tbl" id="grpTable"></table>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="more-btn" id="grpOrderBtn" type="button" style="flex:1;margin:0;font-size:13px;">티샷 순서 뽑기</button>
-          <button class="more-btn" id="grpCopyBtn" type="button" style="flex:1;margin:0;font-size:13px;">결과 복사</button>
-          <button class="more-btn" id="grpCsvBtn" type="button" style="flex:1;margin:0;font-size:13px;">CSV 저장</button>
-        </div>
-        <div id="grpOrderBox" class="hidden" style="margin-top:8px;padding:10px 12px;background:var(--fill);border-radius:10px;font-size:13px;font-weight:700;text-align:center;"></div>
-        <div id="grpCopyMsg" class="hidden" style="margin-top:6px;font-size:12px;color:var(--key);font-weight:600;text-align:center;"></div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="more-btn" id="grpResetBtn" type="button" style="flex:1;margin:0;font-size:13px;">새 라운드 초기화</button>
-        </div>
-      </div>
-    </div>
   </section>
 </div>
 
@@ -822,7 +931,7 @@ function renderGlossary() {
   box.innerHTML = rows.map(g => `<div class="card"><h2 class="card-h" style="font-size:15px;margin-bottom:4px;">${g[0]}</h2><p class="body-p" style="margin:0;">${g[1]}</p></div>`).join("");
 }
 
-// --- LOG MODE SWITCH & 4-PLAYER SCORECARD ---
+// --- LOG MODE SWITCH & 4-PLAYER SCORECARD v2 (A~D코스 · 파 · 소계/순위 · 기록 목록) ---
 document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   ch.onclick = () => {
     const m = ch.dataset.lmode;
@@ -832,58 +941,529 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   };
 });
 
-(function initGroup() {
-  const KEY = "pg_grp_live";
-  const def = () => ({ names: ["선수1","선수2","선수3","선수4"], holes: Array.from({length:9}, ()=>["","","",""]) });
-  let state = def();
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (saved && Array.isArray(saved.names) && Array.isArray(saved.holes)) state = saved;
-  } catch(e) {}
-  const tbl = document.getElementById("grpTable");
-  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-  function calcTotals() {
-    const tots = [0,0,0,0], cnts = [0,0,0,0];
-    state.holes.forEach(row => row.forEach((v, p) => {
-      const n = parseInt(v, 10);
-      if (!isNaN(n) && n > 0) { tots[p] += n; cnts[p]++; }
-    }));
-    const ranks = tots.map((t, i) => cnts[i] > 0 ? 1 + tots.filter((x, j) => cnts[j] > 0 && x < t).length : 0);
-    for (let p = 0; p < 4; p++) {
-      const el = document.getElementById("grpTot" + p);
-      const rk = document.getElementById("grpRank" + p);
-      if (el) el.textContent = cnts[p] ? tots[p] + "타" : "-";
-      if (rk) rk.textContent = ranks[p] ? ranks[p] + "위" : "-";
+(function initGroupV2() {
+  const LIVE_KEY = "pg_grp_live_v2";
+  const LEGACY_KEY = "pg_grp_live";
+  const HIST_KEY = "pg_grp_history_v1";
+  const COURSE_KEYS = ["A", "B", "C", "D"];
+  const DEFAULT_PAR = [4, 3, 3, 4, 3, 4, 3, 4, 5]; // 파크골프 표준 9홀 33타 구성
+  const PAR_CYCLE = [3, 4, 5];
+
+  const byId = id => document.getElementById(id);
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const emptyHoles = () => Array.from({ length: 9 }, () => ["", "", "", ""]);
+  const newCourse = () => ({ par: DEFAULT_PAR.slice(), holes: emptyHoles() });
+  const newState = () => ({
+    v: 2,
+    names: ["선수1", "선수2", "선수3", "선수4"],
+    active: "A",
+    date: todayStr(),
+    place: "",
+    courses: { A: newCourse(), B: newCourse(), C: newCourse(), D: newCourse() }
+  });
+
+  function normalizeCourse(src) {
+    const c = newCourse();
+    if (src && typeof src === "object") {
+      if (Array.isArray(src.par)) {
+        for (let i = 0; i < 9; i++) {
+          const n = parseInt(src.par[i], 10);
+          if (n === 3 || n === 4 || n === 5) c.par[i] = n;
+        }
+      }
+      if (Array.isArray(src.holes)) {
+        for (let r = 0; r < 9; r++) {
+          const row = src.holes[r];
+          if (!Array.isArray(row)) continue;
+          for (let p = 0; p < 4; p++) c.holes[r][p] = row[p] == null ? "" : String(row[p]);
+        }
+      }
     }
+    return c;
   }
-  function render() {
-    let h = `<thead><tr><th style="width:32px;">홀</th>`;
+
+  function loadState() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(LIVE_KEY) || "null"); } catch (e) {}
+    if (saved && typeof saved === "object" && Array.isArray(saved.names) && saved.courses) {
+      const st = newState();
+      for (let p = 0; p < 4; p++) st.names[p] = String(saved.names[p] == null ? ("선수" + (p + 1)) : saved.names[p]);
+      st.active = COURSE_KEYS.indexOf(saved.active) >= 0 ? saved.active : "A";
+      st.date = saved.date || todayStr();
+      st.place = saved.place || "";
+      COURSE_KEYS.forEach(ck => { st.courses[ck] = normalizeCourse(saved.courses[ck]); });
+      return st;
+    }
+    // v1(pg_grp_live: 단일 9홀) 데이터가 있으면 A코스로 조용히 이어받기 (기존 키는 그대로 보존)
+    const st = newState();
+    try {
+      const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || "null");
+      if (old && Array.isArray(old.names) && Array.isArray(old.holes)) {
+        for (let p = 0; p < 4; p++) if (old.names[p] != null && String(old.names[p]).trim() !== "") st.names[p] = String(old.names[p]);
+        for (let r = 0; r < 9; r++) {
+          const row = old.holes[r];
+          if (!Array.isArray(row)) continue;
+          for (let p = 0; p < 4; p++) st.courses.A.holes[r][p] = row[p] == null ? "" : String(row[p]);
+        }
+      }
+    } catch (e) {}
+    return st;
+  }
+
+  let state = loadState();
+
+  const tbl = byId("grpTable");
+  const dateInp = byId("grpDate");
+  const placeInp = byId("grpPlace");
+  const saveMsg = byId("grpSaveMsg");
+  const copyMsg = byId("grpCopyMsg");
+  const copyArea = byId("grpCopyArea");
+  const orderBox = byId("grpOrderBox");
+
+  dateInp.value = state.date || todayStr();
+  placeInp.value = state.place || "";
+  dateInp.oninput = () => { state.date = dateInp.value; save(); };
+  placeInp.oninput = () => { state.place = placeInp.value; save(); };
+
+  function save() { try { localStorage.setItem(LIVE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function flash(el, txt, isWarn) {
+    el.textContent = txt;
+    el.style.color = isWarn ? "var(--red)" : "var(--key)";
+    el.classList.remove("hidden");
+    if (el._timer) clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.add("hidden"), 3400);
+  }
+
+  // ---- 계산 ----
+  function courseStats(c) {
+    const par = c.par.map(v => parseInt(v, 10) || 3);
+    const sums = [0, 0, 0, 0], cnts = [0, 0, 0, 0], parUsed = [0, 0, 0, 0];
+    let enteredRows = 0, parEntered = 0;
+    for (let r = 0; r < 9; r++) {
+      let any = false;
+      for (let p = 0; p < 4; p++) {
+        const n = parseInt(c.holes[r][p], 10);
+        if (!isNaN(n) && n > 0) { sums[p] += n; cnts[p]++; parUsed[p] += par[r]; any = true; }
+      }
+      if (any) { enteredRows++; parEntered += par[r]; }
+    }
+    return { par, sums, cnts, parUsed, enteredRows, parEntered, parTotal: par.reduce((a, b) => a + b, 0) };
+  }
+
+  function rankList(items) {
+    items.sort((a, b) => a.sum - b.sum || a.p - b.p);
+    items.forEach(x => {
+      x.rank = 1 + items.filter(y => y.sum < x.sum).length;
+      x.tied = items.filter(y => y.sum === x.sum).length > 1;
+    });
+    return items;
+  }
+
+  function overallStats() {
+    const sums = [0, 0, 0, 0], cnts = [0, 0, 0, 0], parUsed = [0, 0, 0, 0];
+    const perCourse = { A: [0, 0, 0, 0], B: [0, 0, 0, 0], C: [0, 0, 0, 0], D: [0, 0, 0, 0] };
+    const played = [];
+    let enteredRows = 0, parEntered = 0;
+    COURSE_KEYS.forEach(ck => {
+      const cs = courseStats(state.courses[ck]);
+      if (cs.enteredRows > 0) played.push(ck);
+      enteredRows += cs.enteredRows;
+      parEntered += cs.parEntered;
+      for (let p = 0; p < 4; p++) {
+        sums[p] += cs.sums[p]; cnts[p] += cs.cnts[p]; parUsed[p] += cs.parUsed[p];
+        perCourse[ck][p] = cs.sums[p];
+      }
+    });
+    let any = false;
+    for (let p = 0; p < 4; p++) if (cnts[p] > 0) any = true;
+    const ranked = rankList([0, 1, 2, 3].filter(p => cnts[p] > 0).map(p => ({
+      p, name: String(state.names[p] || "").trim() || ("선수" + (p + 1)),
+      sum: sums[p], cnt: cnts[p], diff: sums[p] - parUsed[p], perCourse
+    })));
+    return { sums, cnts, parUsed, perCourse, played, enteredRows, parEntered, any, ranked };
+  }
+
+  function diffStr(d) { return d === 0 ? "±0" : (d > 0 ? "+" + d : String(d)); }
+  function diffClass(d) { return d < 0 ? "under" : (d > 0 ? "over" : ""); }
+
+  // ---- 표 렌더 ----
+  function renderTable() {
+    const ck = state.active;
+    const c = state.courses[ck];
+    let h = `<colgroup><col style="width:30px"><col style="width:36px"><col><col><col><col></colgroup>`;
+    h += `<thead><tr><th>홀</th><th>파</th>`;
     for (let p = 0; p < 4; p++) {
-      h += `<th><input type="text" data-name="${p}" value="${state.names[p]}" maxlength="8"></th>`;
+      h += `<th><input type="text" data-name="${p}" value="${esc(state.names[p])}" maxlength="6" aria-label="선수 ${p + 1} 이름"></th>`;
     }
     h += `</tr></thead><tbody>`;
     for (let r = 0; r < 9; r++) {
-      h += `<tr><td><b>${r+1}H</b></td>`;
+      h += `<tr><td class="hcol">${r + 1}H</td>`;
+      h += `<td class="pcol"><button class="par-cell" type="button" data-par="${r}" aria-label="${r + 1}번 홀 파 ${c.par[r]}타">${c.par[r]}</button></td>`;
       for (let p = 0; p < 4; p++) {
-        h += `<td><input type="number" min="1" max="15" inputmode="numeric" data-r="${r}" data-p="${p}" value="${state.holes[r][p]}"></td>`;
+        h += `<td><input type="number" min="1" max="15" inputmode="numeric" data-r="${r}" data-p="${p}" value="${esc(c.holes[r][p])}" aria-label="${r + 1}홀 ${p + 1}번 선수"></td>`;
       }
       h += `</tr>`;
     }
-    h += `<tr><td><b>합계</b></td>` + [0,1,2,3].map(p=>`<td id="grpTot${p}" style="font-weight:800;">-</td>`).join("") + `</tr>`;
-    h += `<tr><td><b>순위</b></td>` + [0,1,2,3].map(p=>`<td id="grpRank${p}" style="font-weight:700;color:var(--key);">-</td>`).join("") + `</tr></tbody>`;
+    h += `<tr class="sub-row"><td class="hcol" style="font-size:11px;color:var(--quiet);">소계</td><td class="pcol"><b id="grpParTotal">${c.par.reduce((a, b) => a + b, 0)}</b></td>`;
+    for (let p = 0; p < 4; p++) {
+      h += `<td><div class="sub-t" id="grpSub${p}">-</div><div class="sub-d" id="grpDiff${p}"></div></td>`;
+    }
+    h += `</tr></tbody>`;
     tbl.innerHTML = h;
+
     tbl.querySelectorAll("input[data-name]").forEach(inp => {
-      inp.oninput = () => { state.names[+inp.dataset.name] = inp.value; save(); };
+      inp.oninput = () => {
+        state.names[+inp.dataset.name] = inp.value;
+        save();
+        renderSummary();
+      };
     });
     tbl.querySelectorAll("input[data-r]").forEach(inp => {
-      inp.oninput = () => { state.holes[+inp.dataset.r][+inp.dataset.p] = inp.value; save(); calcTotals(); };
+      inp.oninput = () => {
+        const r = +inp.dataset.r, p = +inp.dataset.p;
+        let v = inp.value.replace(/[^\d]/g, "");
+        if (v.length > 2) v = v.slice(0, 2);
+        if (inp.value !== v) inp.value = v;
+        state.courses[ck].holes[r][p] = v;
+        save();
+        updateTotals();
+      };
     });
-    calcTotals();
+    tbl.querySelectorAll(".par-cell").forEach(btn => {
+      btn.onclick = () => {
+        const r = +btn.dataset.par;
+        const cur = parseInt(state.courses[ck].par[r], 10) || 3;
+        const idx = PAR_CYCLE.indexOf(cur);
+        state.courses[ck].par[r] = PAR_CYCLE[(idx + 1) % PAR_CYCLE.length];
+        btn.textContent = state.courses[ck].par[r];
+        btn.setAttribute("aria-label", `${r + 1}번 홀 파 ${state.courses[ck].par[r]}타`);
+        save();
+        updateTotals();
+      };
+    });
+    updateTotals();
   }
-  document.getElementById("grpResetBtn").onclick = () => {
-    state = def(); save(); render();
+
+  function updateTotals() {
+    const ck = state.active;
+    const cs = courseStats(state.courses[ck]);
+    const pt = byId("grpParTotal");
+    if (pt) pt.textContent = cs.parTotal;
+    for (let p = 0; p < 4; p++) {
+      const sub = byId("grpSub" + p), dif = byId("grpDiff" + p);
+      if (!sub || !dif) continue;
+      if (cs.cnts[p] > 0) {
+        const d = cs.sums[p] - cs.parUsed[p];
+        sub.textContent = cs.sums[p] + "타";
+        dif.textContent = diffStr(d);
+        dif.className = "sub-d " + diffClass(d);
+      } else {
+        sub.textContent = "-";
+        dif.textContent = "";
+        dif.className = "sub-d";
+      }
+    }
+    COURSE_KEYS.forEach(k => {
+      const cs2 = courseStats(state.courses[k]);
+      const el = byId("grpCnt" + k);
+      if (el) el.textContent = cs2.enteredRows + "/9";
+    });
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const ck = state.active;
+    const cs = courseStats(state.courses[ck]);
+    byId("grpSumCourseTitle").textContent = `${ck}코스 · 파 ${cs.parTotal} · ${cs.enteredRows}/9홀`;
+    let subHtml = "";
+    for (let p = 0; p < 4; p++) {
+      const nm = esc(String(state.names[p] || "").trim() || ("선수" + (p + 1)));
+      if (cs.cnts[p] > 0) {
+        const d = cs.sums[p] - cs.parUsed[p];
+        subHtml += `<div class="sum-row"><b class="sum-name">${nm}</b><span class="sum-holes">${cs.cnts[p]}홀</span><span class="sum-score">${cs.sums[p]}타</span><em class="sub-d ${diffClass(d)}">${diffStr(d)}</em></div>`;
+      } else {
+        subHtml += `<div class="sum-row"><b class="sum-name">${nm}</b><span class="sum-holes">0홀</span><span class="sum-score" style="color:var(--quiet);font-weight:700;">-</span></div>`;
+      }
+    }
+    byId("grpCourseSub").innerHTML = subHtml;
+
+    const ov = overallStats();
+    byId("grpSumTotalTitle").textContent = ov.played.length ? `${ov.played.join("·")} ${ov.enteredRows}홀 · 파 ${ov.parEntered}` : "입력 0홀";
+    if (!ov.any) {
+      byId("grpOverall").innerHTML = `<p class="sum-empty">점수를 입력하면 A~D코스 전체 합계와 최종 순위가 자동으로 계산돼요.</p>`;
+      return;
+    }
+    byId("grpOverall").innerHTML = ov.ranked.map(x => {
+      const courseLine = ov.played.map(k => `${k} ${x.perCourse[k][x.p]}타`).join(" · ");
+      const rankTxt = (x.tied ? "공동 " : "") + x.rank + "위" + (x.rank === 1 ? " 🏆" : "");
+      return `<div class="sum-row">
+        <span class="sum-rank">${rankTxt}</span>
+        <div class="sum-main">
+          <div class="sum-line"><b class="sum-name">${esc(x.name)}</b><span class="sum-score">${x.sum}타</span><em class="sub-d ${diffClass(x.diff)}">${diffStr(x.diff)}</em></div>
+          <div class="sum-sub">${courseLine}</div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  // ---- 기록 목록 (pg_grp_history_v1) ----
+  function getHistory() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+      return Array.isArray(arr) ? arr.filter(r => r && typeof r === "object") : [];
+    } catch (e) { return []; }
+  }
+  function setHistory(arr) { try { localStorage.setItem(HIST_KEY, JSON.stringify(arr)); } catch (e) {} }
+
+  function snapshotState() {
+    const ov = overallStats();
+    const courses = {};
+    ov.played.forEach(ck => {
+      const c = state.courses[ck];
+      courses[ck] = { par: c.par.slice(0, 9), holes: c.holes.map(row => row.slice(0, 4)) };
+    });
+    return {
+      date: dateInp.value || todayStr(),
+      place: placeInp.value.trim(),
+      names: state.names.slice(),
+      courses,
+      played: ov.played.slice(),
+      holes: ov.enteredRows
+    };
+  }
+
+  function calcRecord(rec) {
+    const courses = rec.courses || {};
+    const played = (Array.isArray(rec.played) && rec.played.length ? rec.played : COURSE_KEYS).filter(k => COURSE_KEYS.indexOf(k) >= 0 && courses[k]);
+    const names = [0, 1, 2, 3].map(p => String((rec.names || [])[p] == null ? ("선수" + (p + 1)) : rec.names[p]));
+    const sums = [0, 0, 0, 0], cnts = [0, 0, 0, 0], parUsed = [0, 0, 0, 0], perCourse = {};
+    let enteredRows = 0, parEntered = 0;
+    played.forEach(ck => {
+      const cs = courseStats(normalizeCourse(courses[ck]));
+      enteredRows += cs.enteredRows;
+      parEntered += cs.parEntered;
+      perCourse[ck] = cs.sums.slice();
+      for (let p = 0; p < 4; p++) { sums[p] += cs.sums[p]; cnts[p] += cs.cnts[p]; parUsed[p] += cs.parUsed[p]; }
+    });
+    const ranked = rankList([0, 1, 2, 3].filter(p => cnts[p] > 0).map(p => ({
+      p, name: names[p].trim() || ("선수" + (p + 1)),
+      sum: sums[p], cnt: cnts[p], diff: sums[p] - parUsed[p], perCourse
+    })));
+    return { played, names, sums, cnts, parUsed, perCourse, enteredRows, parEntered, ranked };
+  }
+
+  function playedLabelOf(cr) {
+    return cr.played.length ? `${cr.played.join("·")} ${cr.enteredRows}홀` : "입력 없음";
+  }
+
+  function fmtSaved(ts) {
+    if (!ts) return "-";
+    const d = new Date(ts);
+    return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function buildCopyText(rec, cr) {
+    cr = cr || calcRecord(rec);
+    const lines = [];
+    lines.push(`[파크골프 스코어카드] ${rec.date || todayStr()}`);
+    if (rec.place) lines.push(`구장: ${rec.place}`);
+    lines.push(`코스: ${cr.played.join("·")} ${cr.enteredRows}홀 (파 ${cr.parEntered})`);
+    lines.push("");
+    cr.ranked.forEach(x => {
+      lines.push(`${x.tied ? "공동 " : ""}${x.rank}위 ${x.name} — ${x.sum}타 (파 대비 ${diffStr(x.diff)})`);
+      lines.push(`   ${cr.played.map(k => `${k}코스 ${x.perCourse[k][x.p]}타`).join(" · ")}`);
+    });
+    return lines.join("\n");
+  }
+
+  function showCopy(txt) {
+    copyArea.value = txt;
+    copyArea.classList.remove("hidden");
+    flash(copyMsg, "아래 결과 박스를 길게 눌러 복사하세요!");
+    try { copyArea.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    try { copyArea.focus(); copyArea.setSelectionRange(0, txt.length); } catch (e) {}
+  }
+
+  function renderHistory() {
+    const hist = getHistory().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0) || String(b.date || "").localeCompare(String(a.date || "")));
+    byId("grpHistCount").textContent = hist.length + "건";
+    const box = byId("grpHistoryList");
+    if (!hist.length) {
+      box.innerHTML = `<p class="sum-empty">아직 저장한 기록이 없어요. 위에서 스코어를 입력하고 <b>기록 저장</b>을 눌러 보세요.</p>`;
+      return;
+    }
+    box.innerHTML = hist.map(rec => {
+      const cr = calcRecord(rec);
+      const title = `${esc(rec.date || "날짜 없음")}${rec.place ? " · " + esc(rec.place) : ""}`;
+      const players = cr.ranked.map(x => {
+        const cc = cr.played.map(k => `${k} ${x.perCourse[k][x.p]}타`).join(" · ");
+        return `<div class="hist-player"><span class="hist-rank">${x.rank === 1 ? "🏆 " : ""}${x.tied ? "공동 " : ""}${x.rank}위</span><b>${esc(x.name)}</b><span><b>${x.sum}타</b></span><em class="sub-d ${diffClass(x.diff)}">${diffStr(x.diff)}</em><span class="hist-cc">${cc}</span></div>`;
+      }).join("");
+      return `<div class="hist-card" data-id="${esc(rec.id)}">
+        <p class="hist-title">${title}</p>
+        <p class="hist-meta">${esc(playedLabelOf(cr))} · 저장 ${esc(fmtSaved(rec.savedAt))}</p>
+        <div class="hist-players">${players}</div>
+        <div class="hist-btns">
+          <button class="hist-btn load" type="button" data-act="load">불러오기</button>
+          <button class="hist-btn" type="button" data-act="copy">복사</button>
+          <button class="hist-btn del" type="button" data-act="del">삭제</button>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll(".hist-card").forEach(card => {
+      const id = card.dataset.id;
+      const findRec = () => getHistory().find(r => String(r.id) === id);
+      card.querySelector('[data-act="load"]').onclick = () => loadRecord(id);
+      card.querySelector('[data-act="copy"]').onclick = () => {
+        const rec = findRec();
+        if (!rec) return;
+        const cr = calcRecord(rec);
+        if (!cr.ranked.length) { flash(copyMsg, "복사할 점수가 없어요.", true); return; }
+        showCopy(buildCopyText(rec, cr));
+      };
+      card.querySelector('[data-act="del"]').onclick = () => {
+        const rec = findRec();
+        if (!rec) return;
+        const label = `${rec.date || "날짜 없음"}${rec.place ? " · " + rec.place : ""}`;
+        if (!confirm(`이 기록을 삭제할까요?\n${label}\n(삭제하면 되돌릴 수 없어요.)`)) return;
+        setHistory(getHistory().filter(r => String(r.id) !== id));
+        renderHistory();
+        flash(saveMsg, "기록을 삭제했어요.");
+      };
+    });
+  }
+
+  function loadRecord(id) {
+    const rec = getHistory().find(r => String(r.id) === String(id));
+    if (!rec) return;
+    const cur = overallStats();
+    if (cur.any && !confirm("지금 카드에 입력 중인 스코어를 이 기록으로 바꿀까요?\n(저장된 기록은 그대로 남아 있어요.)")) return;
+    const st = newState();
+    for (let p = 0; p < 4; p++) st.names[p] = rec.names && rec.names[p] != null ? String(rec.names[p]) : ("선수" + (p + 1));
+    COURSE_KEYS.forEach(ck => { if (rec.courses && rec.courses[ck]) st.courses[ck] = normalizeCourse(rec.courses[ck]); });
+    const played = (Array.isArray(rec.played) && rec.played.length ? rec.played : COURSE_KEYS).filter(k => COURSE_KEYS.indexOf(k) >= 0 && rec.courses && rec.courses[k]);
+    st.active = played[0] || "A";
+    st.date = rec.date || todayStr();
+    st.place = rec.place || "";
+    state = st;
+    dateInp.value = state.date;
+    placeInp.value = state.place;
+    save();
+    document.querySelectorAll("#grpCourseChips .course-chip").forEach(b => b.classList.toggle("active", b.dataset.course === state.active));
+    renderTable();
+    flash(saveMsg, "기록을 불러왔어요. 이어서 수정할 수 있어요.");
+    try { byId("grpCard").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+
+  // ---- CSV ----
+  function csvCell(v) { return `"${String(v == null ? "" : v).replace(/"/g, '""')}"`; }
+  function buildCsv(rec) {
+    const cr = calcRecord(rec);
+    const rows = [];
+    rows.push(["날짜", rec.date || ""]);
+    rows.push(["구장", rec.place || ""]);
+    rows.push(["코스", "홀", "파", ...cr.names]);
+    cr.played.forEach(ck => {
+      const c = normalizeCourse((rec.courses || {})[ck]);
+      const cs = courseStats(c);
+      for (let r = 0; r < 9; r++) rows.push([ck + "코스", (r + 1) + "H", c.par[r], ...c.holes[r]]);
+      rows.push([ck + "코스 소계", "", cs.parTotal, ...cs.sums.map((s, p) => cs.cnts[p] > 0 ? s : "")]);
+      rows.push([ck + "코스 파대비", "", "", ...cs.sums.map((s, p) => cs.cnts[p] > 0 ? diffStr(s - cs.parUsed[p]) : "")]);
+    });
+    rows.push(["전체 합계", "", cr.parEntered, ...cr.sums.map((s, p) => cr.cnts[p] > 0 ? s : "")]);
+    rows.push(["파 대비", "", "", ...cr.sums.map((s, p) => cr.cnts[p] > 0 ? diffStr(s - cr.parUsed[p]) : "")]);
+    rows.push(["최종 순위", "", "", ...cr.sums.map((s, p) => {
+      const x = cr.ranked.find(r => r.p === p);
+      return x ? (x.tied ? "공동 " : "") + x.rank + "위" : "";
+    })]);
+    return "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\n");
+  }
+
+  // ---- 버튼 ----
+  byId("grpOrderBtn").onclick = () => {
+    const arr = state.names.map(n => String(n || "").trim()).filter(Boolean);
+    if (arr.length < 2) { flash(orderBox, "선수 이름을 2명 이상 입력해 주세요.", true); return; }
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    orderBox.textContent = "티샷 순서: " + arr.map((n, i) => `${i + 1}번${i === 0 ? "(오너)" : ""} ${n}`).join(" → ");
+    orderBox.style.color = "var(--text)";
+    orderBox.classList.remove("hidden");
   };
-  render();
+
+  byId("grpCopyBtn").onclick = () => {
+    if (!overallStats().any) { flash(copyMsg, "입력된 점수가 아직 없어요.", true); return; }
+    showCopy(buildCopyText(snapshotState()));
+  };
+
+  byId("grpCsvBtn").onclick = () => {
+    if (!overallStats().any) { flash(copyMsg, "저장할 점수가 아직 없어요.", true); return; }
+    const rec = snapshotState();
+    const blob = new Blob([buildCsv(rec)], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `parkgolf-scorecard-${(rec.date || todayStr()).replace(/-/g, "")}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    flash(copyMsg, "CSV 파일로 저장했어요!");
+  };
+
+  byId("grpSaveBtn").onclick = () => {
+    if (!overallStats().any) { flash(saveMsg, "입력된 점수가 없어요. 점수를 먼저 입력해 주세요.", true); return; }
+    const rec = snapshotState();
+    rec.id = "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    rec.savedAt = Date.now();
+    const sig = JSON.stringify([rec.date, rec.place, rec.names, rec.courses]);
+    const hist = getHistory().filter(h => JSON.stringify([h.date, h.place, h.names, h.courses]) !== sig);
+    hist.unshift(rec);
+    if (hist.length > 200) hist.length = 200;
+    setHistory(hist);
+    renderHistory();
+    flash(saveMsg, `저장 완료! ${rec.date}${rec.place ? " · " + rec.place : ""} (${playedLabelOf(calcRecord(rec))})`);
+  };
+
+  byId("grpResetBtn").onclick = () => {
+    if (!overallStats().any) { flash(saveMsg, "초기화할 입력이 없어요.", true); return; }
+    if (!confirm("지금 카드에 입력한 스코어를 모두 지울까요?\n(저장해 둔 '지난 라운딩 기록'은 그대로 남아 있어요.)")) return;
+    const keepNames = state.names.slice();
+    const keepPlace = placeInp.value.trim();
+    state = newState();
+    state.names = keepNames;
+    state.place = keepPlace;
+    dateInp.value = state.date;
+    placeInp.value = state.place;
+    save();
+    document.querySelectorAll("#grpCourseChips .course-chip").forEach(b => b.classList.toggle("active", b.dataset.course === "A"));
+    renderTable();
+    orderBox.classList.add("hidden");
+    copyArea.classList.add("hidden");
+    copyMsg.classList.add("hidden");
+    flash(saveMsg, "새 게임을 위해 스코어를 초기화했어요. 저장된 기록은 그대로예요.");
+  };
+
+  document.querySelectorAll("#grpCourseChips .course-chip").forEach(btn => {
+    btn.onclick = () => {
+      const ck = btn.dataset.course;
+      if (COURSE_KEYS.indexOf(ck) < 0 || ck === state.active) return;
+      state.active = ck;
+      save();
+      document.querySelectorAll("#grpCourseChips .course-chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderTable();
+    };
+  });
+
+  document.querySelectorAll("#grpCourseChips .course-chip").forEach(b => b.classList.toggle("active", b.dataset.course === state.active));
+  renderTable();
+  renderHistory();
 })();
 
 // --- SAFETY CHECKLIST ---
@@ -964,91 +1544,6 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       statusEl.textContent = "위치 권한이 꺼져 있어요. 권한을 허용한 뒤 다시 눌러 주세요.";
       statusEl.classList.remove("hidden");
     }, { timeout: 8000, maximumAge: 60000 });
-  };
-})();
-
-// --- GROUP SCORECARD: TEE ORDER DRAW, COPY TEXT, CSV EXPORT ---
-(function initGroupExtras() {
-  const KEY = "pg_grp_live";
-  const orderBtn = document.getElementById("grpOrderBtn");
-  const orderBox = document.getElementById("grpOrderBox");
-  const copyBtn = document.getElementById("grpCopyBtn");
-  const copyMsg = document.getElementById("grpCopyMsg");
-  const csvBtn = document.getElementById("grpCsvBtn");
-
-  function load() {
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (s && Array.isArray(s.names) && Array.isArray(s.holes)) return s;
-    } catch(e) {}
-    return { names: ["선수1","선수2","선수3","선수4"], holes: Array.from({length:9}, ()=>["","","",""]) };
-  }
-
-  function showMsg(txt) {
-    copyMsg.textContent = txt;
-    copyMsg.classList.remove("hidden");
-    setTimeout(() => copyMsg.classList.add("hidden"), 2500);
-  }
-
-  orderBtn.onclick = () => {
-    const s = load();
-    const arr = s.names.map(n => (n || "").trim()).filter(Boolean);
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    orderBox.textContent = "티샷 순서: " + arr.map((n, i) => `${i+1}번${i===0?"(오너)":""} ${n}`).join(" → ");
-    orderBox.classList.remove("hidden");
-  };
-
-  copyBtn.onclick = () => {
-    const s = load();
-    const tots = [0,0,0,0], cnts = [0,0,0,0];
-    s.holes.forEach(row => row.forEach((v, p) => {
-      const n = parseInt(v, 10);
-      if (!isNaN(n) && n > 0) { tots[p] += n; cnts[p]++; }
-    }));
-    const ranked = [0,1,2,3].map(p => ({ name: s.names[p] || `선수${p+1}`, tot: tots[p], cnt: cnts[p] }))
-      .filter(x => x.cnt > 0)
-      .sort((a, b) => a.tot - b.tot);
-    if (!ranked.length) {
-      copyMsg.textContent = "입력된 점수가 아직 없어요.";
-      copyMsg.classList.remove("hidden");
-      return;
-    }
-    const lines = ["[파크골프 9홀 결과]"];
-    ranked.forEach((x, idx) => lines.push(`${idx+1}위 ${x.name}: ${x.tot}타 (${x.cnt}홀)`));
-    const txt = lines.join("\n");
-    let ta = document.getElementById("grpCopyArea");
-    if (!ta) {
-      ta = document.createElement("textarea");
-      ta.id = "grpCopyArea";
-      ta.readOnly = true;
-      ta.rows = 5;
-      ta.style.cssText = "width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:var(--fill);color:var(--text);font:500 13px/1.5 Pretendard,system-ui,sans-serif;user-select:text;";
-      copyMsg.parentNode.insertBefore(ta, copyMsg.nextSibling);
-    }
-    ta.value = txt;
-    ta.classList.remove("hidden");
-    copyMsg.textContent = "아래 결과 박스를 길게 눌러 복사하세요!";
-    copyMsg.classList.remove("hidden");
-  };
-
-  csvBtn.onclick = () => {
-    const s = load();
-    const rows = [["홀", ...s.names]];
-    for (let r = 0; r < 9; r++) rows.push([`${r+1}H`, ...s.holes[r]]);
-    const tots = [0,1,2,3].map(p => s.holes.reduce((a, row) => a + (parseInt(row[p], 10) || 0), 0));
-    rows.push(["합계", ...tots]);
-    const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const today = new Date().toISOString().slice(0, 10);
-    a.href = url; a.download = `parkgolf-score-${today}.csv`;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showMsg("CSV 파일로 저장했어요!");
   };
 })();
 
