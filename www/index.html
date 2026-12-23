@@ -1576,7 +1576,6 @@ body.big-font .home-index-title { font-size: 19px; }
 .g3-overlay .g3-tap-btn small { font-size: 8px; }
 .g3-overlay .g3-arc-msg { width: 100%; margin: 4px 0 0; padding: 3px 6px; border-radius: 8px; background: rgba(255, 255, 255, .07); border: 1px dashed rgba(212, 175, 55, .55); color: #F8F4E8; font-size: 9.5px; line-height: 1.35; }
 .g3-overlay .g3-arc-msg b { color: #F3DD96; }
-.game-stage.mode3d .g3-term-card { bottom: 152px; }
 .g3-badge-aim { background: rgba(11, 61, 46, .88); color: #F3DD96; border-color: rgba(212, 175, 55, .85); }
 #game3dCanvas { touch-action: none; }
 #game3dControls { margin: 6px 0 0; padding: 7px 10px 8px; }
@@ -1643,6 +1642,187 @@ body.big-font .home-index-title { font-size: 19px; }
 .pg-fallback-ta { width: 100%; min-height: 150px; border: 1px solid var(--gold-line); border-radius: 10px; padding: 8px; font: 600 11.5px/1.45 Pretendard, system-ui, sans-serif; color: var(--key-deep); background: #fff; resize: vertical; }
 .pg-fallback-close { width: 100%; min-height: 42px; margin-top: 8px; border-radius: 11px; border: 1px solid var(--gold); background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #fff; font: 800 13px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
 
+
+/* ===== v18: 시니어 접근성 · 4단계 글씨 · 햇빛 모드 · 119 긴급 도움 · 초간단 스코어 · 3D 용어 칩 ===== */
+:root { --pg-zoom: 1; }
+html[data-font-scale="S"] { font-size: 14.5px; --pg-zoom: .92; }
+html[data-font-scale="M"] { font-size: 16px; --pg-zoom: 1; }
+html[data-font-scale="L"] { font-size: 18.5px; --pg-zoom: 1.16; }
+html[data-font-scale="XL"] { font-size: 21.5px; --pg-zoom: 1.32; }
+.wrap { zoom: var(--pg-zoom, 1); }
+body.big-font.font-xl .wrap { zoom: 1.32; }
+body.font-s .wrap { zoom: .92; }
+body.big-font .backdrop .sheet, body.big-font .shot-modal .shot-box, body.big-font .pg-fallback-box { zoom: 1.16; }
+body.big-font.font-xl .backdrop .sheet, body.big-font.font-xl .shot-modal .shot-box, body.big-font.font-xl .pg-fallback-box { zoom: 1.32; }
+body.font-s .backdrop .sheet, body.font-s .shot-modal .shot-box, body.font-s .pg-fallback-box { zoom: .92; }
+
+/* 접근성 상단 바 */
+.a11y-bar { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.a11y-seg { display: flex; flex: 1 1 auto; gap: 4px; padding: 3px; border-radius: 14px; background: var(--fill); border: 1.5px solid var(--line); }
+.a11y-btn { flex: 1 1 0; min-height: 44px; padding: 0 8px; border-radius: 11px; border: 1.5px solid transparent; background: transparent; color: var(--text); font: 800 13px/1.1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.a11y-btn.active, .a11y-btn[aria-pressed="true"] { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #F8EBC4; border-color: var(--gold); }
+.a11y-sun { flex: 0 0 auto; min-height: 44px; padding: 0 10px; border-radius: 13px; border: 1.5px solid var(--gold-line); background: #FFFDF6; color: var(--key-deep); font: 800 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.a11y-sun[aria-pressed="true"] { background: #FFD400; color: #000; border-color: #000; }
+
+/* 첫 방문 화면 모드 선택 카드 */
+.senior-welcome { margin: 0 0 10px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold); box-shadow: var(--shadow-sm); }
+.senior-welcome.hidden { display: none; }
+.senior-welcome h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; color: var(--key-deep); }
+.senior-welcome p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--quiet); font-weight: 600; }
+.senior-welcome-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.senior-welcome-btn { min-height: 64px; padding: 8px 8px; border-radius: 14px; border: 2px solid var(--emerald-line); background: #fff; color: var(--key-deep); font-family: inherit; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.senior-welcome-btn b { font-size: 16px; font-weight: 900; }
+.senior-welcome-btn small { font-size: 11px; color: var(--quiet); font-weight: 700; line-height: 1.35; }
+.senior-welcome-btn.easy { border-color: var(--gold); background: linear-gradient(160deg, #FFF6DA 0%, #F3DD96 100%); }
+
+/* 4단계 글자 크기 카드 */
+.font-scale-card { flex-wrap: wrap; cursor: default; }
+.font-scale-row { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.font-scale-btn { min-height: 48px; padding: 4px 2px; border-radius: 12px; border: 1.5px solid var(--emerald-line); background: #fff; color: var(--key-deep); font: 800 13px/1.15 Pretendard, system-ui, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; }
+.font-scale-btn small { font-size: 9.5px; font-weight: 800; color: var(--quiet); }
+.font-scale-btn[data-font-scale-btn="S"] { font-size: 11.5px; }
+.font-scale-btn[data-font-scale-btn="L"] { font-size: 15px; }
+.font-scale-btn[data-font-scale-btn="XL"] { font-size: 17px; }
+.font-scale-btn.active, .font-scale-btn[aria-pressed="true"] { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%); color: #F8EBC4; border-color: var(--gold); }
+body.font-xl .hero-capsule { display: none; }
+body.font-xl .hero-font-btn { font-size: 10px; padding: 0 6px; }
+.font-scale-btn.active small, .font-scale-btn[aria-pressed="true"] small { color: #F3DD96; }
+
+/* 쉬운 화면 (시니어 모드) */
+.senior-easy-card { display: none; }
+body.senior-easy .senior-easy-card { display: block; }
+body.senior-easy #panel-home { display: flex; flex-direction: column; }
+body.senior-easy #seniorEasyCard { order: -1; }
+body.senior-easy .a11y-btn, body.senior-easy .a11y-sun, body.senior-easy .btn, body.senior-easy .more-btn, body.senior-easy .subtab, body.senior-easy .chip, body.senior-easy .course-chip, body.senior-easy .font-scale-btn { min-height: 56px; font-size: 16px; }
+body.senior-easy .font-scale-row { grid-template-columns: repeat(2, 1fr); }
+body.senior-easy .tabs .tab { min-height: 64px; font-size: 14px; }
+body.senior-easy .card-h, body.senior-easy .senior-easy-title { font-size: 21px; }
+body.senior-easy .body-p, body.senior-easy .bullet, body.senior-easy .source { font-size: 17px; line-height: 1.7; }
+body.senior-easy .inp, body.senior-easy .search, body.senior-easy .ta, body.senior-easy select.search { min-height: 56px; font-size: 18px; }
+body.senior-easy #homeQuickGrid, body.senior-easy .home-notice-strip, body.senior-easy .home-quick-grid2, body.senior-easy .home-sec-head, body.senior-easy #homeVenueGrid, body.senior-easy #homeListChips, body.senior-easy #homeListRow, body.senior-easy #passportCard, body.senior-easy #homeEmergencyBtn { display: none !important; }
+.senior-easy-title { margin: 0 0 4px; font-size: 21px; font-weight: 900; color: var(--key-deep); }
+.senior-easy-sub { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text); font-weight: 700; }
+.senior-easy-btn { width: 100%; min-height: 72px; margin: 0 0 8px; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--emerald-line); background: #fff; color: var(--key-deep); font-family: inherit; cursor: pointer; display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 10px; text-align: left; align-items: center; }
+.senior-easy-btn > span { grid-row: 1 / span 2; font-size: 30px; line-height: 1; text-align: center; }
+.senior-easy-btn b { font-size: 20px; font-weight: 900; line-height: 1.25; }
+.senior-easy-btn small { font-size: 13.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; }
+.senior-easy-btn.primary { background: linear-gradient(160deg, #115E3D 0%, #0D4A30 70%); color: #fff; border-color: var(--gold); }
+.senior-easy-btn.primary small { color: #F3DD96; }
+.senior-easy-btn.danger { background: #FCECE8; border-color: #B42318; color: #7A1E12; }
+.senior-easy-btn.danger small { color: #7A1E12; }
+
+/* 119 긴급 도움 */
+.emergency-home-btn { width: 100%; min-height: 56px; margin: 0 0 10px; padding: 0 14px; border-radius: 16px; border: 2px solid #B42318; background: linear-gradient(160deg, #D63A2A 0%, #B42318 100%); color: #fff; font: 900 17px/1.2 Pretendard, system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 4px 12px rgba(180, 35, 24, .25); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.emergency-modal { position: fixed; inset: 0; z-index: 1000; background: rgba(7, 49, 32, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.emergency-modal.hidden { display: none; }
+.emergency-box { width: 100%; max-width: 380px; max-height: 88vh; overflow-y: auto; background: #FFFDF6; border: 2px solid #B42318; border-radius: 18px; padding: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .32); }
+.emergency-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.emergency-head h2 { margin: 0; font-size: 19px; font-weight: 900; color: #B42318; }
+.emergency-call-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; margin-bottom: 8px; border-radius: 16px; background: #B42318; color: #fff; text-decoration: none; font: 900 21px/1 Pretendard, system-ui, sans-serif; border: 2px solid #7A1E12; }
+.emergency-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.5; }
+.emergency-list { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 7px; }
+.emergency-list li { font-size: 13px; line-height: 1.55; color: var(--text); font-weight: 600; }
+.emergency-list li b { color: var(--key-deep); font-weight: 900; }
+
+/* 읽어주기 · 음성 입력 · 토스트 */
+.pg-tts-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--gold-line); background: #FFFDF6; color: var(--key-deep); font: 800 11.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.pg-tts-btn:active { transform: scale(.98); }
+.pg-tts-btn.big { min-height: 48px; padding: 0 14px; font-size: 14px; }
+.mic-btn { min-height: 44px; width: 100%; margin: 0 0 8px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--emerald-line); background: var(--emerald-tint); color: var(--key-deep); font: 800 13px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.mic-btn.hidden { display: none; }
+#pgToast { position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 1200; max-width: 88%; padding: 10px 16px; border-radius: 999px; background: rgba(7, 49, 32, .94); color: #F8EBC4; font: 800 13px/1.35 Pretendard, system-ui, sans-serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); pointer-events: none; }
+#pgToast.hidden { display: none; }
+.game-edu-tts { margin-left: auto; min-height: 30px; padding: 0 8px; font-size: 10.5px; flex: 0 0 auto; }
+
+/* 초간단 스코어 */
+.simple-score-launch { padding: 10px; }
+.simple-score-launch .btn { min-height: 58px; font-size: 18px; font-weight: 900; display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; }
+.simple-score-launch .btn small { font-size: 11.5px; font-weight: 700; opacity: .9; }
+.ss-step-row { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 8px; align-items: stretch; margin: 10px 0 6px; }
+.ss-step-btn { min-height: 96px; border-radius: 22px; font: 900 54px/1 Pretendard, system-ui, sans-serif; cursor: pointer; border: 2.5px solid var(--gold); }
+.ss-step-minus { background: #FFF3DF; color: #8A4B00; }
+.ss-step-plus { background: linear-gradient(160deg, #115E3D 0%, #0D4A30 70%); color: #fff; border-color: #073120; }
+.ss-step-btn:active { transform: scale(.97); }
+.ss-step-btn:disabled { opacity: .45; }
+.ss-strokes-box { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 22px; background: var(--fill); border: 2px solid var(--gold-line); min-height: 96px; }
+.ss-strokes-num { font: 900 46px/1 Pretendard, system-ui, sans-serif; color: var(--key-deep); }
+.ss-strokes-lbl { font-size: 12px; font-weight: 800; color: var(--quiet); margin-top: 4px; }
+.ss-total-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(160deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold); margin: 6px 0 8px; }
+.ss-total-main { font-size: 15px; font-weight: 800; color: var(--text); }
+.ss-total-main b { font-size: 24px; font-weight: 900; color: var(--key-deep); }
+.ss-diff { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--emerald-tint); color: var(--key-deep); font: 900 16px/1.2 Pretendard, system-ui, sans-serif; white-space: nowrap; }
+.ss-diff.over { background: #FCECE8; color: #B42318; }
+.ss-diff.under { background: #E6F4EC; color: #0D7A45; }
+.ss-badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.ss-par-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; background: var(--gold-tint); color: var(--gold-ink); border: 1px solid var(--gold-line); font-size: 11.5px; font-weight: 800; }
+.ss-par-badge.measured { background: var(--emerald-tint); color: var(--key-deep); border-color: var(--emerald-line); }
+.ss-hole-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 6px 0; }
+.ss-hole-nav .more-btn { width: auto; margin: 0; flex: 0 0 auto; min-height: 48px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+.ss-hole-title { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 17px; font-weight: 900; color: var(--key-deep); white-space: nowrap; }
+#ssChangeVenueBtn { width: auto; }
+.ss-par-row { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; flex-wrap: wrap; }
+.ss-par-lbl { font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+.ss-par-btn { min-height: 48px; min-width: 62px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--emerald-line); background: #fff; color: var(--key-deep); font: 900 15px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.ss-par-btn.active { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; border-color: var(--gold); }
+.ss-course-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.ss-course-btn { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--emerald-line); background: #fff; color: var(--key-deep); font: 800 13px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.ss-course-btn.active { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; border-color: var(--gold); }
+.ss-hole-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 5px; margin: 8px 0; }
+.ss-hole-chip { min-height: 46px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; color: var(--text); font: 800 12px/1.15 Pretendard, system-ui, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.ss-hole-chip small { font-size: 9px; color: var(--quiet); font-weight: 700; }
+.ss-hole-chip.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 175, 55, .35); background: #FFF9E8; }
+.ss-hole-chip.done { background: var(--emerald-tint); border-color: var(--emerald-line); }
+.ss-undo-btn { width: 100%; min-height: 52px; margin-top: 4px; border-radius: 14px; border: 1.5px solid var(--gold); background: #FFFDF6; color: var(--key-deep); font: 800 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.ss-undo-btn:disabled { opacity: .45; }
+.ss-venue-list { max-height: 300px; overflow-y: auto; display: grid; gap: 6px; margin-top: 6px; padding-right: 2px; }
+.ss-venue-item { width: 100%; min-height: 54px; padding: 7px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; text-align: left; cursor: pointer; font-family: inherit; color: var(--text); display: flex; flex-direction: column; gap: 2px; }
+.ss-venue-item b { font-size: 14px; font-weight: 800; color: var(--key-deep); }
+.ss-venue-item small { font-size: 11px; color: var(--quiet); font-weight: 600; }
+.ss-measured-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--emerald-tint); color: var(--key-deep); border: 1px solid var(--emerald-line); font-size: 9.5px; font-weight: 800; vertical-align: 1px; }
+.ss-size-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 8px; }
+.ss-size-btn { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--emerald-line); background: #fff; color: var(--key-deep); font: 800 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.ss-size-btn.active { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; border-color: var(--gold); }
+.ss-setup-msg { margin: 6px 0; font-size: 12px; font-weight: 700; color: var(--red); }
+.ss-setup-msg.hidden { display: none; }
+
+/* 3D 게임 용어·규칙 1줄 콤팩트 칩 (골퍼·필드·깃발 시야 확보) */
+.game-stage.mode3d .g3-term-card { top: 106px; bottom: auto; left: 10px; right: 10px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; padding: 5px 9px; border-radius: 999px; gap: 5px; align-items: center; }
+.game-stage.mode3d .g3-term-tag { font-size: 9px; padding: 2px 6px; }
+.game-stage.mode3d .g3-term-title { flex: 0 0 auto; font-size: 10.5px; }
+.game-stage.mode3d .g3-term-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; white-space: nowrap; }
+
+/* 건강·안전·산업 쇼츠 카테고리 필터 */
+.shorts-cat-chips { margin: 2px 0 8px; }
+.shorts-industry-empty { margin: 4px 0 8px; padding: 18px 14px; border-radius: 14px; border: 1.5px dashed var(--gold); background: linear-gradient(160deg, #FFFDF6 0%, #FAF4E4 100%); text-align: center; font-size: 15px; font-weight: 900; color: var(--key-deep); line-height: 1.5; }
+.shorts-industry-empty small { display: block; margin-top: 5px; font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.shorts-industry-empty.hidden { display: none; }
+
+/* ☀️ 햇빛 모드 — 초고대비 (진한 검정 글씨 · 순백 배경 · 굵은 테두리) */
+body.sun-mode { background: #FFFFFF !important; color: #000000 !important; }
+body.sun-mode .wrap { background: #FFFFFF; }
+body.sun-mode header { background: #000000 !important; border-radius: 0 0 12px 12px; box-shadow: none; }
+body.sun-mode header h1, body.sun-mode header .sub { color: #FFFFFF !important; text-shadow: none; }
+body.sun-mode .hero-capsule { background: #FFD400 !important; color: #000000 !important; border: 2px solid #000000; }
+body.sun-mode .hero-font-btn { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000 !important; }
+body.sun-mode .card, body.sun-mode .item, body.sun-mode .assoc-card, body.sun-mode .home-index-card, body.sun-mode .home-passport-card, body.sun-mode .home-quick-item, body.sun-mode .home-big-btn, body.sun-mode .more-dir-item, body.sun-mode .more-group-card, body.sun-mode .subtab, body.sun-mode .chip, body.sun-mode .btn, body.sun-mode .more-btn, body.sun-mode .inp, body.sun-mode .search, body.sun-mode .ta, body.sun-mode select.search, body.sun-mode .a11y-btn, body.sun-mode .a11y-sun, body.sun-mode .senior-easy-btn, body.sun-mode .big-font-toggle, body.sun-mode .notice-card, body.sun-mode .shorts-item, body.sun-mode .live-item, body.sun-mode .font-scale-btn, body.sun-mode .pg-tts-btn, body.sun-mode .ss-venue-item, body.sun-mode .ss-hole-chip, body.sun-mode .ss-par-btn, body.sun-mode .ss-course-btn, body.sun-mode .ss-size-btn, body.sun-mode .ss-undo-btn, body.sun-mode .senior-welcome, body.sun-mode .ss-strokes-box, body.sun-mode .ss-total-card, body.sun-mode .guide-item, body.sun-mode .news-item, body.sun-mode .buju-block, body.sun-mode .assoc-tel { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+body.sun-mode .body-p, body.sun-mode .bullet, body.sun-mode .kv, body.sun-mode .addr, body.sun-mode .source, body.sun-mode .card-h, body.sun-mode .cg-title, body.sun-mode h2, body.sun-mode h3, body.sun-mode h4, body.sun-mode .rule-txt, body.sun-mode .item-name, body.sun-mode .log-title, body.sun-mode .comm-title, body.sun-mode .guide-d, body.sun-mode .guide-t, body.sun-mode .shorts-title, body.sun-mode label, body.sun-mode .field-lbl, body.sun-mode .assoc-name, body.sun-mode .assoc-val, body.sun-mode .home-index-grade, body.sun-mode .home-index-advice, body.sun-mode .home-sec-title, body.sun-mode .shorts-ep, body.sun-mode .shorts-industry-empty, body.sun-mode .ss-total-main, body.sun-mode .ss-strokes-num, body.sun-mode .ss-hole-title, body.sun-mode .ss-venue-item b, body.sun-mode .ss-venue-item small, body.sun-mode .big-font-txt small, body.sun-mode .font-scale-btn small { color: #000000 !important; }
+body.sun-mode .btn.primary, body.sun-mode .btn.gold, body.sun-mode .a11y-btn.active, body.sun-mode .a11y-btn[aria-pressed="true"], body.sun-mode .a11y-sun[aria-pressed="true"], body.sun-mode .subtab.active, body.sun-mode .tab.active, body.sun-mode .chip.active, body.sun-mode .font-scale-btn.active, body.sun-mode .ss-par-btn.active, body.sun-mode .ss-course-btn.active, body.sun-mode .ss-size-btn.active, body.sun-mode .senior-easy-btn.primary, body.sun-mode .ss-step-plus { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
+body.sun-mode .ss-step-minus, body.sun-mode .emergency-home-btn, body.sun-mode .emergency-call-btn { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border: 2px solid #000000 !important; }
+body.sun-mode .tabs { background: #FFFFFF !important; border-top: 3px solid #000000 !important; }
+body.sun-mode .tab { color: #000000 !important; font-weight: 900; }
+body.sun-mode .ss-diff, body.sun-mode .ss-par-badge, body.sun-mode .ss-measured-badge, body.sun-mode .shorts-new { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000 !important; }
+body.sun-mode .g3-badge, body.sun-mode .g3-hud-btn { background: #000000 !important; color: #FFFFFF !important; border-color: #FFFFFF !important; }
+body.sun-mode .game-stage.mode3d .g3-term-card { background: #000000 !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; }
+body.sun-mode .game-stage.mode3d .g3-term-title, body.sun-mode .game-stage.mode3d .g3-term-text { color: #FFFFFF !important; }
+body.sun-mode .home-index-card .home-kicker, body.sun-mode .home-index-card .home-index-title, body.sun-mode .home-index-card .home-index-loc, body.sun-mode .home-index-card .home-index-grade, body.sun-mode .home-index-card .home-index-advice, body.sun-mode .home-index-card .home-index-src { color: #000000 !important; background: #FFFFFF !important; text-shadow: none !important; }
+body.sun-mode .home-index-chip { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000 !important; }
+body.sun-mode .home-index-chip b { color: #000000 !important; }
+body.sun-mode .home-index-badge, body.sun-mode .home-index-badge b, body.sun-mode .home-index-badge small { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border: 2px solid #000000 !important; }
+body.sun-mode .home-index-stamp, body.sun-mode .home-index-advice { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000 !important; }
+body.sun-mode .home-index-line { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; }
+body.sun-mode .home-index-line b { color: #000000 !important; }
+body.sun-mode .home-index-foot .mini-link, body.sun-mode .home-gps-btn { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000 !important; }
+body.sun-mode .home-passport-card *, body.sun-mode .passport-stats *, body.sun-mode .home-index-top * { text-shadow: none !important; }
 </style>
 </head>
 <body>
@@ -1654,10 +1834,17 @@ body.big-font .home-index-title { font-size: 19px; }
         <h1>파크골프의 모든 것</h1>
         <span class="hero-capsule">KHS_LAB · PREMIUM GUIDE</span>
       </div>
-      <button class="hero-font-btn" id="heroBigFontBtn" type="button" aria-pressed="false">가+ 큰 글씨</button>
+      <button class="hero-font-btn" id="heroBigFontBtn" type="button" aria-pressed="false" title="누르면 글자 크기가 작게·보통·크게·아주 크게로 바뀌어요">가 크기: 보통</button>
     </div>
     <p class="sub">야외 575 · 스크린 328 · 대회 47 · AI 자세분석</p>
   </header>
+  <div class="a11y-bar" id="a11yBar" role="group" aria-label="화면 편의 기능">
+    <div class="a11y-seg" id="seniorModeSeg" role="group" aria-label="화면 모드 선택">
+      <button class="a11y-btn" id="seniorEasyBtn" data-senior-mode="easy" type="button" aria-pressed="false">쉬운 화면</button>
+      <button class="a11y-btn" id="seniorNormalBtn" data-senior-mode="normal" type="button" aria-pressed="false">일반 화면</button>
+    </div>
+    <button class="a11y-sun" id="sunModeBtn" type="button" aria-pressed="false">☀️ 햇빛 모드</button>
+  </div>
   <datalist id="courseDatalist"></datalist>
   <datalist id="liveCourseDatalist"></datalist>
 
@@ -1687,12 +1874,22 @@ body.big-font .home-index-title { font-size: 19px; }
 
   <!-- TAB: HOME — 오늘의 지수 · 공지 띠 · 퀵 아이콘 · 디지털 여권 · 2×2 바로가기 · 대표 구장 · 리스트 -->
   <section id="panel-home">
+    <div class="senior-welcome" id="seniorWelcomeCard">
+      <h2>어떤 화면이 편하세요?</h2>
+      <p>한 번만 골라 주세요. 나중에 언제든 위쪽 <b>쉬운 화면 / 일반 화면</b>에서 바꿀 수 있어요.</p>
+      <div class="senior-welcome-row">
+        <button class="senior-welcome-btn easy" id="seniorWelcomeEasy" data-senior-mode="easy" type="button"><b>👵 쉬운 화면</b><small>큰 버튼·큰 글씨로 간단하게</small></button>
+        <button class="senior-welcome-btn" id="seniorWelcomeNormal" data-senior-mode="normal" type="button"><b>📱 일반 화면</b><small>모든 기능 그대로</small></button>
+      </div>
+    </div>
+    <button class="emergency-home-btn" id="homeEmergencyBtn" type="button">🚑 119 긴급 도움</button>
     <div class="home-index-card" id="indexCard">
       <div class="home-index-top">
         <div>
           <div class="home-kicker">TODAY'S PARKGOLF INDEX</div>
           <h2 class="home-index-title">☀️ 오늘의 파크골프 지수</h2>
         </div>
+        <button class="pg-tts-btn" id="indexSpeakBtn" type="button" data-tts-live="index" style="margin-left:auto;">🔊 읽어주기</button>
       </div>
       <div class="home-index-main">
         <div class="home-index-badge" id="indexBadge"><b id="indexScore">--</b><small>점</small></div>
@@ -1727,6 +1924,17 @@ body.big-font .home-index-title { font-size: 19px; }
       <p class="home-index-src">날씨: Open-Meteo 무료 API (키 없음) · 100점 만점 라운딩 적합도 · 오프라인 시 안내</p>
     </div>
 
+    <div class="card senior-easy-card" id="seniorEasyCard">
+      <h2 class="senior-easy-title">👵 쉬운 화면</h2>
+      <p class="senior-easy-sub">큰 버튼만 누르면 돼요. 글씨가 작으면 <b>글자 크기</b>를 ‘아주 크게’로 바꿔 보세요.</p>
+      <button class="senior-easy-btn primary" id="seScoreBtn" type="button" data-se-act="simpleScore"><span>📝</span><b>초간단 스코어</b><small>− / + 큰 버튼만 누르면 끝!</small></button>
+      <button class="senior-easy-btn" id="seCoursesBtn" type="button" data-se-act="out"><span>📍</span><b>구장 찾기</b><small>전국 야외 575곳</small></button>
+      <button class="senior-easy-btn" id="seHealthBtn" type="button" data-se-act="health"><span>🛡️</span><b>건강·안전·산업</b><small>안전 쇼츠 17편 · 곧 산업 쇼츠</small></button>
+      <button class="senior-easy-btn" id="seCertBtn" type="button" data-se-act="cert"><span>📚</span><b>자격증 공부</b><small>900문제 · 모의고사</small></button>
+      <button class="senior-easy-btn danger" id="seEmergencyBtn" type="button" data-se-act="emergency"><span>🚑</span><b>119 긴급 도움</b><small>야외 응급 행동요령</small></button>
+      <button class="senior-easy-btn" id="seSpeakBtn" type="button" data-se-act="speak"><span>🔊</span><b>쉬운 화면 설명 듣기</b><small>글씨를 소리로 읽어드려요</small></button>
+    </div>
+
     <button class="home-notice-strip" id="homeNoticeNews" type="button"></button>
     <button class="home-notice-strip" id="homeNoticeComp" type="button"></button>
 
@@ -1736,7 +1944,7 @@ body.big-font .home-index-title { font-size: 19px; }
       <button class="home-quick-item" type="button" data-quick="screen"><span class="home-quick-ico">🖥️</span><span>스크린</span></button>
       <button class="home-quick-item" type="button" data-quick="game"><span class="home-quick-ico">🎮<i class="home-quick-badge">NEW</i></span><span>3D게임</span></button>
       <button class="home-quick-item" type="button" data-quick="score"><span class="home-quick-ico">📝</span><span>스코어</span></button>
-      <button class="home-quick-item" type="button" data-quick="health"><span class="home-quick-ico">🛡️<i class="home-quick-badge">17</i></span><span>안전쇼츠</span></button>
+      <button class="home-quick-item" type="button" data-quick="health"><span class="home-quick-ico">🛡️<i class="home-quick-badge">17</i></span><span>안전·산업</span></button>
       <button class="home-quick-item" type="button" data-quick="live"><span class="home-quick-ico">🏆<i class="home-quick-badge live">LIVE</i></span><span>전광판</span></button>
       <button class="home-quick-item" type="button" data-quick="passport"><span class="home-quick-ico">🏅</span><span>여권</span></button>
       <button class="home-quick-item" type="button" data-quick="teamdraw"><span class="home-quick-ico">🎲</span><span>조편성</span></button>
@@ -1816,11 +2024,17 @@ body.big-font .home-index-title { font-size: 19px; }
     </div>
     <div class="home-list-row" id="homeListRow"></div>
 
-    <button class="big-font-toggle" id="homeBigFontBtn" type="button" aria-pressed="false">
-      <span class="big-font-ico">가+</span>
-      <span class="big-font-txt"><b>큰 글씨 모드</b><small>전체 글씨를 18% 크게 보여요</small></span>
-      <span class="big-font-state" id="homeBigFontState">꺼짐</span>
-    </button>
+    <div class="big-font-toggle font-scale-card" id="homeBigFontBtn" role="group" aria-label="글자 크기 4단계" aria-pressed="false">
+      <span class="big-font-ico">가</span>
+      <span class="big-font-txt"><b>글자 크기</b><small>작게 · 보통 · 크게 · 아주 크게 — 전 화면에 똑같이 적용돼요</small></span>
+      <span class="big-font-state" id="homeBigFontState">현재: 보통</span>
+      <div class="font-scale-row" id="homeFontScale" role="group" aria-label="글자 크기 선택">
+        <button class="font-scale-btn" type="button" data-font-scale-btn="S" aria-pressed="false">작게<small>S</small></button>
+        <button class="font-scale-btn active" type="button" data-font-scale-btn="M" aria-pressed="true">보통<small>M</small></button>
+        <button class="font-scale-btn" type="button" data-font-scale-btn="L" aria-pressed="false">크게<small>L</small></button>
+        <button class="font-scale-btn" type="button" data-font-scale-btn="XL" aria-pressed="false">아주 크게<small>XL</small></button>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 2: COURSES — 야외 구장(575) · 스크린 구장(328) 서브탭 -->
@@ -1838,6 +2052,7 @@ body.big-font .home-index-title { font-size: 19px; }
     </div>
     <div id="nearStatus" class="hidden" style="font-size:12px;color:var(--quiet);margin:-2px 2px 8px;"></div>
     <input class="search" id="searchBox" type="search" placeholder="구장명·시군구·주소 검색 (예: 목포, 화천, 대산, 송도)">
+    <button class="mic-btn hidden" id="searchMicBtn" type="button" data-mic-target="searchBox">🎤 말로 구장 찾기</button>
     <div class="chips" id="regionChips"></div>
     <div class="chips" id="typeChips"></div>
     <div class="count-row" id="countRow"></div>
@@ -2079,13 +2294,13 @@ body.big-font .home-index-title { font-size: 19px; }
     <div id="compsAssocBox" class="hidden">
     <div class="card">
       <h2 class="card-h">🏛️ 대한파크골프협회 시·도 협회 17곳</h2>
-      <p class="body-p" style="margin-top:0;">대한파크골프협회 공식 시·도 협회 목록이에요. 내 지역을 눌러 <b>회장·사무국장·사무실 전화</b>를 확인해 보세요.</p>
+      <p class="body-p" style="margin-top:0;">대한파크골프협회 공식 시·도 협회 목록이에요. 내 지역을 눌러 <b>회장·사무국장·사무실 전화</b>를 확인해 보세요. 개인정보 보호를 위해 <b>휴대폰 번호는 표시하지 않고</b>, 담당자 이름은 <b>첫 글자만</b> 보여요.</p>
       <div class="chips" id="assocRegionChips" role="tablist" aria-label="지역 필터"></div>
       <div class="count-row" id="assocCount">불러오는 중…</div>
       <div class="assoc-list" id="assocList"></div>
       <a class="link-btn" style="margin-top:10px;" href="https://www.kpga7330.com/association/regional" target="_blank" rel="noopener">대한파크골프협회 시·도 협회 공식 페이지 보기</a>
       <button class="assoc-club-btn" id="assocClubRegBtn" type="button">🏌️ 우리 동호회·클럽 무료 등록 신청</button>
-      <p class="source">자료: 대한파크골프협회 공식 시·도 협회 목록 (kpga7330.com, 2026-12-23 확인)<br>공식 제공 항목(회장·사무국장·사무국·사무실 전화)만 표시하며, 주소·홈페이지는 확인된 항목이 없어 생략했어요.<br>동호회·클럽 홍보는 [소개 &gt; 소통]의 조인·동반자 게시판에 무료로 올릴 수 있어요.</p>
+      <p class="source">자료: 대한파크골프협회 공식 시·도 협회 목록 (kpga7330.com, 2026-12-23 확인)<br>공식 제공 항목(회장·사무국장·사무국·사무실 전화)만 표시하며, 주소·홈페이지는 확인된 항목이 없어 생략했어요.<br>개인정보 보호를 위해 <b>010 휴대폰 번호는 모두 삭제</b>하고, <b>개인 실명은 첫 글자 + **</b> 로 가렸어요. 대표 유선번호가 없는 협회는 아래 대한파크골프협회 공식 페이지에서 확인해 주세요.<br>동호회·클럽 홍보는 [소개 &gt; 소통]의 조인·동반자 게시판에 무료로 올릴 수 있어요.</p>
     </div>
     </div>
   </section>
@@ -2102,6 +2317,104 @@ body.big-font .home-index-title { font-size: 19px; }
 <div class="chips" id="logModeChips">
       <button class="chip active" data-lmode="group" type="button">4인 동반 스코어카드</button>
       <button class="chip" data-lmode="solo" type="button">개인 9홀 일지 · 통계</button>
+    </div>
+    <div class="card simple-score-launch" id="simpleScoreLaunchCard">
+      <button class="btn gold btn-full" id="simpleScoreOpenBtn" type="button" style="margin:0;">📝 초간단 스코어<small>− / + 큰 버튼만 누르면 끝! · 전국 575구장 · 직접 입력</small></button>
+    </div>
+    <div id="simpleScoreBox" class="hidden">
+      <div class="card" id="ssSetupCard">
+        <div class="cg-head" style="margin-bottom:6px;">
+          <div class="cg-kicker">SUPER SIMPLE SCORE</div>
+          <h2 class="cg-title">📝 초간단 스코어</h2>
+          <p class="cg-sub">구장을 고르면 홀별 Par가 자동으로 들어가요. 큰 <b>−</b> / <b>+</b> 버튼만 누르면 돼요!</p>
+        </div>
+        <div class="chips" id="ssSourceChips" role="tablist" aria-label="구장 선택 방법">
+          <button class="chip active" type="button" data-ss-source="venue" role="tab" aria-selected="true">전국 구장에서 고르기</button>
+          <button class="chip" type="button" data-ss-source="manual" role="tab" aria-selected="false">✏️ 직접 입력하기</button>
+        </div>
+        <div id="ssVenuePane">
+          <div class="sel-wrap">
+            <select class="search sel" id="ssRegionSel" aria-label="초간단 스코어 지역 선택">
+              <option value="전체">전체 지역</option>
+              <option value="서울">서울</option>
+              <option value="경기">경기</option>
+              <option value="인천">인천</option>
+              <option value="강원">강원</option>
+              <option value="충북">충북</option>
+              <option value="충남">충남</option>
+              <option value="세종">세종</option>
+              <option value="대전">대전</option>
+              <option value="대구">대구</option>
+              <option value="경북">경북</option>
+              <option value="경남">경남</option>
+              <option value="부산">부산</option>
+              <option value="울산">울산</option>
+              <option value="광주">광주</option>
+              <option value="전북">전북</option>
+              <option value="전남">전남</option>
+              <option value="제주">제주</option>
+            </select>
+            <span class="sel-arrow" aria-hidden="true">▼</span>
+          </div>
+          <input class="search" id="ssVenueSearch" type="search" placeholder="구장 이름·지역·주소 검색 (예: 부주산, 목포, 화천)" autocomplete="off" aria-label="초간단 스코어 구장 검색">
+          <button class="mic-btn hidden" id="ssVenueMicBtn" type="button" data-mic-target="ssVenueSearch">🎤 말로 구장 찾기</button>
+          <div class="count-row" id="ssVenueCount">불러오는 중…</div>
+          <div class="ss-venue-list" id="ssVenueList"></div>
+        </div>
+        <div id="ssManualPane" class="hidden">
+          <label class="field-lbl" for="ssManualName">구장 이름 (직접 입력)</label>
+          <input class="inp" id="ssManualName" type="text" maxlength="40" placeholder="예: 동네 소공원 파크골프장">
+          <label class="field-lbl">홀 수</label>
+          <div class="ss-size-row" id="ssHoleCountRow" role="group" aria-label="홀 수 선택">
+            <button class="ss-size-btn active" type="button" data-ss-holes="9" aria-pressed="true">9홀</button>
+            <button class="ss-size-btn" type="button" data-ss-holes="18" aria-pressed="false">18홀</button>
+            <button class="ss-size-btn" type="button" data-ss-holes="27" aria-pressed="false">27홀</button>
+            <button class="ss-size-btn" type="button" data-ss-holes="36" aria-pressed="false">36홀</button>
+          </div>
+          <p class="body-p" style="margin:0 0 8px;font-size:12px;">처음에는 표준 Par(3·4·3·4·3·5·3·4·4)가 들어가요. 시작한 뒤 각 홀에서 Par <b>3 / 4 / 5</b>를 눌러 바꿀 수 있어요.</p>
+          <div class="ss-setup-msg hidden" id="ssManualMsg"></div>
+          <button class="btn primary btn-full" id="ssManualStartBtn" type="button">이 홀로 초간단 스코어 시작</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="ssPlayCard">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <div style="flex:1 1 auto;min-width:0;">
+            <div class="cg-kicker">SIMPLE SCORE</div>
+            <h2 class="cg-title" id="ssVenueName" style="margin:0;">구장</h2>
+          </div>
+          <button class="more-btn" id="ssChangeVenueBtn" type="button" style="margin:0;flex:0 0 auto;min-height:42px;padding:0 12px;font-size:12px;">구장 바꾸기</button>
+        </div>
+        <div class="ss-badge-row">
+          <span class="ss-par-badge measured" id="ssParBadge">실측 Par 적용</span>
+          <button class="pg-tts-btn" id="ssSpeakBtn" type="button" data-tts-live="simpleScore">🔊 읽어주기</button>
+        </div>
+        <div class="ss-course-row hidden" id="ssCourseRow" role="group" aria-label="코스 선택"></div>
+        <div class="ss-hole-nav">
+          <button class="more-btn" id="ssPrevHoleBtn" type="button">◀ 이전 홀</button>
+          <span class="ss-hole-title" id="ssHoleTitle">1번 홀 · Par 3</span>
+          <button class="more-btn" id="ssNextHoleBtn" type="button">다음 홀 ▶</button>
+        </div>
+        <div class="ss-par-row" role="group" aria-label="현재 홀 Par 수정">
+          <span class="ss-par-lbl">이 홀 Par</span>
+          <button class="ss-par-btn" type="button" data-ss-par="3">3</button>
+          <button class="ss-par-btn" type="button" data-ss-par="4">4</button>
+          <button class="ss-par-btn" type="button" data-ss-par="5">5</button>
+        </div>
+        <div class="ss-step-row">
+          <button class="ss-step-btn ss-step-minus" id="ssMinusBtn" type="button" aria-label="타수 하나 빼기">−</button>
+          <div class="ss-strokes-box"><span class="ss-strokes-num" id="ssHoleStrokes">0</span><span class="ss-strokes-lbl">이번 홀 타수</span></div>
+          <button class="ss-step-btn ss-step-plus" id="ssPlusBtn" type="button" aria-label="타수 하나 더하기">+</button>
+        </div>
+        <div class="ss-total-card" id="ssTotalCard">
+          <span class="ss-total-main">현재 총 <b id="ssTotalStrokes">0</b>타</span>
+          <span class="ss-diff" id="ssDiffBadge">파 대비 E</span>
+        </div>
+        <button class="ss-undo-btn" id="ssUndoBtn" type="button" disabled>↩ 실행 취소 (직전 1타 되돌리기)</button>
+        <div class="ss-hole-strip" id="ssHoleStrip" role="group" aria-label="홀별 기록"></div>
+        <button class="more-btn" id="ssResetBtn" type="button" style="margin-top:4px;">새로 시작 (기록 지우기)</button>
+        <div class="live-msg hidden" id="ssPlayMsg"></div>
+      </div>
     </div>
 
     <!-- 4인 동반 스코어카드 (A~D코스 · 최대 36홀) -->
@@ -2515,7 +2828,7 @@ body.big-font .home-index-title { font-size: 19px; }
           <span class="g3-legend hidden" id="g3GridLegend"><i class="hi"></i>높음 <i class="mid"></i>평지 <i class="lo"></i>낮음</span>
         </div>
       </div>
-      <div class="game-edu" id="gameEdu"><span class="game-edu-tag">📖 용어·규칙</span><b id="gameEduTitle">티샷 · 티잉 그라운드</b><span id="gameEduText"> — 티 위에 공을 올려놓고 치는 첫 샷! 먼저 치는 사람을 '오너'라고 해요.</span></div>
+      <div class="game-edu" id="gameEdu"><span class="game-edu-tag">📖 용어·규칙</span><b id="gameEduTitle">티샷 · 티잉 그라운드</b><span id="gameEduText"> — 티 위에 공을 올려놓고 치는 첫 샷! 먼저 치는 사람을 '오너'라고 해요.</span><button class="pg-tts-btn game-edu-tts" type="button" data-tts-live="gameEdu" aria-label="용어·규칙 읽어주기">🔊</button></div>
       <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 <b>화면을 좌우로 드래그</b>해 조준(-30°~+30°)하고, 화면 아래 <b>아크 게이지 2탭</b>(1탭 파워 고정 → 2탭 정확도 고정)으로 샷을 날려요!</p>
       <div class="game-actions" id="gameMainActions">
         <button class="btn primary" id="gameRetryBtn" type="button">↺ 다시 치기</button>
@@ -2555,7 +2868,7 @@ body.big-font .home-index-title { font-size: 19px; }
       <button class="subtab" data-inmode="rules" type="button" role="tab" aria-selected="false">규칙·용어</button>
       <button class="subtab" data-inmode="gear" type="button" role="tab" aria-selected="false">용품</button>
       <button class="subtab" data-inmode="cert" type="button" role="tab" aria-selected="false">자격증</button>
-      <button class="subtab" data-inmode="health" type="button" role="tab" aria-selected="false">건강·안전</button>
+      <button class="subtab" data-inmode="health" type="button" role="tab" aria-selected="false">건강·안전·산업</button>
       <button class="subtab" data-inmode="news" type="button" role="tab" aria-selected="false">뉴스</button>
       <button class="subtab" data-inmode="community" type="button" role="tab" aria-selected="false">소통</button>
       <button class="subtab" data-inmode="guide" type="button" role="tab" aria-selected="false">가이드</button>
@@ -2585,7 +2898,7 @@ body.big-font .home-index-title { font-size: 19px; }
           <button class="more-dir-item" type="button" data-more-act="comps"><b>대회 일정 47건</b><small>전국 대회 목록·상세</small></button>
           <button class="more-dir-item" type="button" data-more-act="live"><b>실시간 전광판</b><small>최대 500명 · 5초 갱신</small></button>
           <button class="more-dir-item" type="button" data-more-act="teamdraw"><b>조 편성 자동 뽑기</b><small>3명/4명 무작위 편성</small></button>
-          <button class="more-dir-item" type="button" data-more-act="assoc"><b>시·도 협회 17곳</b><small>회장·사무국 연락처</small></button>
+          <button class="more-dir-item" type="button" data-more-act="assoc"><b>시·도 협회 17곳</b><small>회장·사무국 연락처(마스킹)</small></button>
         </div>
       </div>
 
@@ -2615,15 +2928,21 @@ body.big-font .home-index-title { font-size: 19px; }
           <button class="more-dir-item" type="button" data-more-act="community"><b>소통 게시판</b><small>글·댓글·스윙 영상</small></button>
           <button class="more-dir-item" type="button" data-more-act="news"><b>실시간 뉴스</b><small>파크골프 최신 기사</small></button>
           <button class="more-dir-item" type="button" data-more-act="guide"><b>이용 가이드</b><small>5탭 사용법 · FAQ</small></button>
-          <button class="more-dir-item" type="button" data-more-act="bigfont"><b>큰 글씨 모드</b><small>가+ 전체 글씨 18% 확대</small></button>
+          <button class="more-dir-item" type="button" data-more-act="bigfont"><b>글자 크기 4단계</b><small>작게·보통·크게·아주 크게</small></button>
         </div>
       </div>
 
-      <button class="big-font-toggle" id="moreBigFontBtn" type="button" aria-pressed="false">
-        <span class="big-font-ico">가+</span>
-        <span class="big-font-txt"><b>큰 글씨 모드</b><small>전체 글씨를 18% 크게 보여요</small></span>
-        <span class="big-font-state" id="moreBigFontState">꺼짐</span>
-      </button>
+      <div class="big-font-toggle font-scale-card" id="moreBigFontBtn" role="group" aria-label="글자 크기 4단계" aria-pressed="false">
+        <span class="big-font-ico">가</span>
+        <span class="big-font-txt"><b>글자 크기</b><small>작게 · 보통 · 크게 · 아주 크게 — 전 화면에 똑같이 적용돼요</small></span>
+        <span class="big-font-state" id="moreBigFontState">현재: 보통</span>
+        <div class="font-scale-row" id="moreFontScale" role="group" aria-label="글자 크기 선택">
+          <button class="font-scale-btn" type="button" data-font-scale-btn="S" aria-pressed="false">작게<small>S</small></button>
+          <button class="font-scale-btn active" type="button" data-font-scale-btn="M" aria-pressed="true">보통<small>M</small></button>
+          <button class="font-scale-btn" type="button" data-font-scale-btn="L" aria-pressed="false">크게<small>L</small></button>
+          <button class="font-scale-btn" type="button" data-font-scale-btn="XL" aria-pressed="false">아주 크게<small>XL</small></button>
+        </div>
+      </div>
     </div>
 
     <div id="infoCertBox" class="hidden">
@@ -2890,8 +3209,15 @@ body.big-font .home-index-title { font-size: 19px; }
     <div class="card shorts-card" id="khsShortsCard">
       <div class="shorts-head-kicker">KHS_LAB · PARKGOLF SAFETY CLASS</div>
       <h2 class="card-h">🎬 KHS_LAB 파크골프 안전교실 쇼츠</h2>
-      <p class="body-p" style="margin-top:0;">국민건강안전연구소가 만든 <b>1분 파크골프 안전교실</b> — 유튜브 쇼츠와 인스타 릴스로 바로 볼 수 있어요. (17편 공개)</p>
+      <p class="body-p" style="margin-top:0;">국민건강안전연구소가 만든 <b>1분 파크골프 안전교실</b> — 유튜브 쇼츠와 인스타 릴스로 바로 볼 수 있어요. (건강·안전 17편 공개 · 산업·경영 쇼츠 준비 중)</p>
+      <button class="emergency-home-btn" id="healthEmergencyBtn" type="button" style="min-height:50px;font-size:15px;">🚑 119 긴급 도움 · 행동요령 보기</button>
+      <div class="chips shorts-cat-chips" id="shortsCategoryChips" role="tablist" aria-label="쇼츠 카테고리 필터">
+        <button class="chip active" type="button" data-shorts-cat="all" role="tab" aria-selected="true">전체</button>
+        <button class="chip" type="button" data-shorts-cat="health" role="tab" aria-selected="false">건강·안전</button>
+        <button class="chip" type="button" data-shorts-cat="industry" role="tab" aria-selected="false">산업</button>
+      </div>
       <div class="shorts-list" id="khsShortsList"></div>
+      <div class="shorts-industry-empty hidden" id="shortsIndustryEmpty">🏭 곧 KHS_LAB 파크골프 산업·경영 쇼츠가 올라옵니다!<small>산업·경영 편이 준비되면 이곳에 자동으로 표시돼요. (관리자 추가 대비)</small></div>
       <div class="shorts-channel-btns">
         <a class="mini-link yt" href="https://www.youtube.com/@KHS_lab" target="_blank" rel="noopener">▶ 유튜브 @KHS_lab 채널</a>
         <a class="mini-link ig" href="https://www.instagram.com/khs_lab/" target="_blank" rel="noopener">📸 인스타 @khs_lab</a>
@@ -2931,6 +3257,7 @@ body.big-font .home-index-title { font-size: 19px; }
     <div class="card">
       <h2 class="card-h">라운딩 안전 체크리스트 (출발 전·현장)</h2>
       <div id="safeList"></div>
+      <button class="pg-tts-btn" id="safeSpeakBtn" type="button" data-tts-src="#safeList" style="margin-top:8px;">🔊 안전 수칙 읽어주기</button>
       <a class="link-btn" style="margin-top:10px;" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨누리에서 오늘 날씨·특보 확인하기</a>
     </div>
     </div>
@@ -2989,7 +3316,7 @@ body.big-font .home-index-title { font-size: 19px; }
         <label class="field-lbl" for="commBody">내용</label>
         <textarea class="ta" id="commBody" maxlength="1000" placeholder="내용을 입력해 주세요"></textarea>
       </div>
-      <div style="margin-bottom:8px;">
+      <div id="commVideoUrlField" style="margin-bottom:8px;display:none;">
         <label class="field-lbl" for="commVideoUrl">영상 URL (유튜브 · 인스타 · 틱톡)</label>
         <input class="inp" id="commVideoUrl" type="url" maxlength="300" placeholder="https://youtube.com/...">
       </div>
@@ -3201,6 +3528,7 @@ body.big-font .home-index-title { font-size: 19px; }
       <button class="chip" data-rmode="appendix" type="button">공식 원문 안내</button>
     </div>
     <input class="search" id="ruleSearch" type="search" placeholder="조항·상황·벌타 검색 (예: 깃대, 제17조, 헛스윙, OB, 벙커, 실격)">
+    <button class="pg-tts-btn" id="ruleSpeakBtn" type="button" data-tts-live="rules" style="margin-bottom:8px;">🔊 지금 보이는 규칙 읽어주기</button>
     <div id="ruleSummaryBox">
       <div class="card">
         <h2 class="card-h">핵심 규정 5줄 요약 (2024.02.05 개정)</h2>
@@ -3278,6 +3606,26 @@ body.big-font .home-index-title { font-size: 19px; }
     <p class="shot-tip">1080×1350 PNG · 카톡·인스타 4:5 비율</p>
   </div>
 </div>
+
+<!-- v18: 🚑 119 긴급 도움 모달 (야외 응급 행동요령 3줄 · tel:119 확인) -->
+<div class="emergency-modal hidden" id="emergencyModal" role="dialog" aria-modal="true" aria-labelledby="emergencyTitle">
+  <div class="emergency-box">
+    <div class="emergency-head">
+      <h2 id="emergencyTitle">🚑 119 긴급 도움</h2>
+      <button class="close-btn" id="emergencyCloseBtn" type="button" aria-label="닫기">×</button>
+    </div>
+    <a class="emergency-call-btn" id="emergencyCallLink" href="tel:119">📞 119 바로 전화하기</a>
+    <p class="emergency-lead">야외 파크골프 중 아래 상황이면 망설이지 말고 119에 연락하세요.</p>
+    <ol class="emergency-list" id="emergencyList">
+      <li><b>온열질환(열사병·일사병)</b> — 시원한 그늘로 옮기고 옷을 느슨하게, 목·겨드랑이·사타구니를 젖은 수건으로 식혀요. 의식이 없거나 말이 어눌하면 즉시 119!</li>
+      <li><b>심정지·쓰러짐</b> — 어깨를 두드려 반응과 호흡을 확인하고, 119 신고 후 가슴 압박(분당 100~120회, 5~6cm)을 멈추지 마세요.</li>
+      <li><b>낙상·골절·출혈</b> — 함부로 일으키지 말고 다친 부위를 고정, 출혈은 깨끗한 수건으로 꾹 눌러요. 머리·골반을 다쳤으면 119를 기다리세요.</li>
+    </ol>
+    <button class="pg-tts-btn big" id="emergencyTtsBtn" type="button" data-tts-src="#emergencyList" style="margin-bottom:8px;">🔊 행동요령 읽어주기</button>
+    <button class="btn btn-full" id="emergencyCloseBtn2" type="button">닫기</button>
+  </div>
+</div>
+<div id="pgToast" class="hidden" role="status" aria-live="polite"></div>
 
 <script>
 const COURSES = [["c1","춘천 소양강파크골프장","강원",18,"강원특별자치도 춘천시 장학리 459-11",1,37.90749,127.75678],["c2","양양남대천파크골프장","강원",54,"강원특별자치도 양양군 양양읍 송암리 540",0,38.09026,128.63773],["c3","철원군파크골프장","강원",36,"강원특별자치도 철원군 갈말읍 군탄리 869",0,38.15671,127.30348],["c4","동해망상파크골프장","강원",27,"강원특별자치도 동해시 동해대로 6314 (망상컨벤션센터 옆)",0,37.59594,129.08469],["c5","동해무릉파크골프장","강원",27,"강원특별자치도 동해시 삼화동 34-27",0,37.47901,129.0582],["c6","인제군파크골프장","강원",27,"강원특별자치도 인제군 인제읍 살구미길 27-5",0,0,0],["c7","한반도섬 파크골프장","강원",27,"강원특별자치도 양구군 양구읍 동수리 315",0,38.12195,127.96539],["c8","간현파크골프장","강원",18,"강원특별자치도 원주시 지정면 간현리 1116-36번지",0,37.34876,127.83604],["c9","강릉사천파크골프장","강원",18,"강원특별자치도 강릉시 사천면 석교리 1028-1",0,37.826,128.84708],["c10","강릉파크골프장","강원",18,"강원특별자치도 강릉시 입암동 606-3",0,37.76244,128.91153],["c11","고성군파크골프장","강원",18,"강원특별자치도 고성군 토성면 도원리 115-27",0,38.27541,128.50598],["c12","기린국민체육센터 파크골프장","강원",18,"강원특별자치도 인제군 기린면 대내로 34-18",0,37.96492,128.31913],["c13","녹송파크골프장","강원",18,"강원특별자치도 정선군 정선읍 봉양리 37-3",0,37.38393,128.66878],["c14","대화 파크골프장","강원",18,"강원특별자치도 평창군 대화면 하원동길 25",0,37.48392,128.45992],["c15","문막파크골프장","강원",18,"강원특별자치도 원주시 문막읍 문막리 1071-17",0,0,0],["c16","봉평 파크골프장","강원",18,"강원특별자치도 평창군 봉평면 기운동길 12",0,37.63696,128.39502],["c17","북평파크골프장","강원",18,"강원특별자치도 정선군 북평면 북평리 149-1",0,37.44951,128.67527],["c18","사내 파크골프장","강원",18,"강원특별자치도 화천군 사내면 사창리 377번지",0,38.06667,127.52315],["c19","삼척시 도계파크골프장","강원",18,"강원특별자치도 삼척시 도계읍 강원남부로 1691-58",0,37.25288,129.05286],["c20","삼척시 미로파크골프장","강원",18,"강원특별자치도 삼척시 미로면 무사리 산62-10",0,37.42139,129.11725],["c21","속초시파크골프장","강원",18,"강원특별자치도 속초시 관광로 363번길92",0,38.19276,128.53467],["c22","영월파크골프장","강원",18,"강원특별자치도 영월군 영월읍 팔괴로7-15",0,37.17319,128.46053],["c23","영월파크골프장 1구장","강원",18,"강원특별자치도 영월군 영월읍 하송리 81~74번지 및 73번지 일원",0,37.17278,128.4587],["c24","청일파크골프장","강원",18,"강원특별자치도 횡성군 청일면 유평리 613-7",0,37.56549,128.1434],["c25","춘천 서면파크골프장","강원",18,"강원특별자치도 춘천시 서면 박서로800",0,37.8987,127.69283],["c26","취병파크골프장","강원",18,"강원특별자치도 원주시 문막읍 취병리 438-37번지",0,37.30576,127.80768],["c27","태백파크골프장","강원",18,"강원특별자치도 태백시 백두대간로 179 태백스포츠파크 내",0,37.20111,128.97403],["c28","태장파크골프장","강원",18,"강원특별자치도 원주시 태장동1346-16 둔치",0,37.363,127.95138],["c29","평창 파크골프장","강원",18,"강원특별자치도 평창군 평창읍 제방길 101",0,37.35894,128.38324],["c30","학성파크골프장","강원",18,"강원특별자치도 원주시 학성동 36번지",0,37.36044,127.95027],["c31","홍천강변파크골프장","강원",18,"강원특별자치도 홍천군 홍천읍 갈마곡리 266-1",0,37.69826,127.89573],["c32","홍천내면파크골프장","강원",18,"강원특별자치도 홍천군 내면 광원리 1656번지",0,37.83273,128.41662],["c33","화천 산천어파크골프장(1구장)","강원",18,"강원특별자치도 화천군 하남면 춘화로 3061-17",0,38.09093,127.69703],["c34","화천 산천어파크골프장(2구장)","강원",18,"강원특별자치도 화천군 하남면 춘화로 3061-17",0,38.09093,127.69703],["c35","화천 생활체육공원파크골프장","강원",18,"강원특별자치도 화천군 하남면 춘화로 3225-56",0,38.09403,127.69865],["c36","횡성명품구장","강원",18,"강원특별자치도 횡성군 횡성읍 정암리 514-16",0,37.46976,128.01953],["c37","횡성파크골프장","강원",18,"강원특별자치도 횡성군 횡성읍 앞들동2로 45-19",0,37.48327,127.98465],["c38","횡성파크골프장","강원",18,"강원특별자치도 횡성군 횡성읍 앞들동2로 45-19",0,37.4832,127.9878],["c39","동해전천파크골프장","강원",9,"강원특별자치도 동해시 동해대로 4898-5",0,37.48358,129.11614],["c40","둔내우용파크골프장","강원",9,"강원특별자치도 횡성군 둔내면 우용리 395-1",0,37.50036,128.21058],["c41","둔내파크골프장","강원",9,"강원특별자치도 횡성군 둔내면 둔방내리 563-3",0,37.50651,128.21073],["c42","벽산파크골프장","강원",9,"강원특별자치도 태백시 연화산길 410",0,37.1442,129.03295],["c43","삼척시 원덕파크골프장","강원",9,"강원특별자치도 원덕읍 월천리 587번지",0,37.16318,129.34112],["c44","삼척시미로파크골프장","강원",9,"강원특별자치도 삼척시 미로면 사둔리 20번지",0,37.42225,129.11472],["c45","삼척시생활체육공원파크골프장","강원",9,"강원특별자치도 강릉시 교동 262-4",0,37.76737,128.89664],["c46","속초 경동대 파크골프장","강원",9,"강원특별자치도 속초시 도리원길 5",0,38.19281,128.55231],["c47","용평 파크골프장","강원",9,"강원특별자치도 평창군 용평면 갈정지길 55-35",0,37.59375,128.41136],["c48","주문진파크골프장","강원",9,"강원특별자치도 강릉시 교항리 103-9",0,37.88276,128.82652],["c49","행구수변공원파크골프장","강원",9,"강원특별자치도 원주시 행구동 1029번지",0,37.34188,127.99619],["c50","현리근린공원파크골프장","강원",9,"강원특별자치도 인제군 기린면 현리 785 근린공원",0,37.94926,128.31343],["c51","가평파크골프장","경기",36,"경기도 가평군 청평면 대성리 388-13",1,37.69203,127.38399],["c52","연천재인폭포오토캠핑장파크골프장","경기",18,"경기도 연천군 연천읍 고문리130-1",1,38.06457,127.12947],["c53","양평파크골프장","경기",81,"경기도 양평군 강상면 교평리419",0,37.48558,127.48502],["c54","여주파크골프장","경기",36,"경기도 여주시 현암동 616-3",0,37.31326,127.63121],["c55","연천파크골프장","경기",36,"경기 연천군 군남면 진상리 610",0,0,0],["c56","포천시파크골프장","경기",36,"경기도 포천시 일동면 사직리 913-4",0,38.00102,127.32801],["c57","광주시파크골프장","경기",18,"경기도 광주시 청석로 245",0,37.41056,127.26523],["c58","나리공원파크골프장","경기",18,"경기도 양주시 광사로 131-66",0,0,0],["c59","남양주파크골프장","경기",18,"경기도 남양주시 다산동739 다산근린공원 앞 왕숙천",0,37.59701,127.16108],["c60","동두천파크골프장","경기",18,"경기도 동두천시 송내동 696",0,37.88468,127.05235],["c61","동탄제2신도시파크골프장","경기",18,"경기도 화성시 동탄면 방교동789",0,0,0],["c62","성저파크골프장","경기",18,"경기도 고양시 일산서구 대화동2325",0,37.68145,126.74185],["c63","심학산파크골프장","경기",18,"경기도 파주시 양지안길 1 동패동 2112",0,0,0],["c64","안산신길파크골프장","경기",18,"경기도 안산시 단원구 신길동1748",0,37.33057,126.75562],["c65","양평장애인파크골프장","경기",18,"경기도 양평군 강상면 교평리419",0,37.48558,127.48502],["c66","이천시파크골프장","경기",18,"경기도 이천시 안흥동 33번지",0,37.27131,127.46367],["c67","일동파크골프장","경기",18,"경기도 포천시 일동면 새낭로267",0,37.99991,127.3291],["c68","장암파크골프장","경기",18,"경기도 의정부시 장암동 299-11",0,37.70697,127.06172],["c69","장호원파크골프장","경기",18,"경기도 이천시 장호원읍 오남리 304-5(청미천 둔치)",0,37.10182,127.6326],["c70","구리시파크골프장","경기",9,"경기 구리시 검배로 200",0,37.59342,127.15665],["c71","군포시파크골프장","경기",9,"경기도 군포시 수변공원내",0,37.36152,126.93534],["c72","동두천파크골프장","경기",9,"경기도 동두천시 동두천로27 송내주공5단지",0,37.88412,127.05344],["c73","미사리파크골프장","경기",9,"경기도 하남시 미사동608 하남나무고아원",0,37.58211,127.19615],["c74","별내동파크골프장","경기",9,"경기도 남양주시 별내3로 244",0,37.67173,127.11424],["c75","서종파크골프장","경기",9,"경기도 양평군 서종면 문호리922-4 서종문화체육공원 내",0,37.59285,127.34874],["c76","성남시파크골프장","경기",9,"경기 성남시 분당구 수내동 47",0,0,0],["c77","수원시파크골프장","경기",9,"경기도 수원시 권선구 서수원로577번길 171(서수원칠보체육관)",0,37.2763,126.94832],["c78","시흥시청파크골프장","경기",9,"경기 시흥시 장현동 702-1",0,0,0],["c79","시흥파크골프장","경기",9,"경기 시흥시 마산로 43",0,37.37582,126.85647],["c80","아양근린공원파크골프장","경기",9,"경기도 안성시 옥산동 568-1",0,0,0],["c81","양지파인리조트파크골프장","경기",9,"경기도 용인시 처인구 양지면 남평로112 양지파인리조트",0,37.21264,127.29521],["c82","양촌파크골프장","경기",9,"경기도 김포시 양촌읍 학운리 3084-4",0,37.60965,126.62482],["c83","운정호수공원파크골프장","경기",9,"경기도 파주시 소리천로91",0,37.72022,126.76381],["c84","장애인파크골프장","경기",9,"경기도 남양주시 진건읍 송능2리(광해군묘)",0,37.65454,127.17775],["c85","정발파크골프장","경기",9,"경기도 고양시 일산동구 마두동819 정발산배수지",0,37.66242,126.77986],["c86","죽전파크골프장","경기",9,"경기도 용인시 수지구 죽전동555-4 죽전체육공원(하수처리장)",0,37.33018,127.11347],["c87","중산파크골프장","경기",9,"경기도 고양시 일산동구 중산로217 중산공원",0,37.69138,126.77998],["c88","청심빌리지파크골프장","경기",9,"경기도 가평군 설악면 송산리711 청심빌리지",0,37.68859,127.51374],["c89","파주금강산랜드파크골프장","경기",9,"경기도 파주시 월롱면 위전리89",0,37.79132,126.79994],["c90","평택파크골프장","경기",9,"경기도 평택시 비전동 1005-1",0,37.00089,127.10078],["c91","포곡파크골프장","경기",9,"경기도 용인시 처인구 포곡읍 경안천자전거길 1388",0,0,0],["c92","대산파크골프장","경남",90,"경상남도 창원시 의창구 대산면 북부리 195-3",1,35.35258,128.72069],["c93","칠서강나루파크골프장","경남",45,"경상남도 함안군 칠서면 이룡리 998",1,35.39245,128.50889],["c94","술뫼파크골프장","경남",72,"경상남도 김해시 한림면 시산리 495-2",0,35.33845,128.77601],["c95","밀양파크골프장","경남",45,"경상남도 밀양시 삼문동 631번지",0,35.48266,128.74255],["c96","가산수변공원 파크골프장","경남",36,"경상남도 양산시 동면 가산리807",0,35.29636,129.01863],["c97","거창군 파크골프장","경남",36,"경상남도 거창군 거창읍 심소정길 39-36",0,35.69364,127.92844],["c98","군북파크골프장","경남",36,"경상남도 함안군 군북면 함안산단7길70",0,35.29622,128.31976],["c99","송백지구 파크골프장","경남",36,"경상남도 진주시 금산면 송백리 663",0,35.20647,128.1312],["c100","와룡파크골프장","경남",36,"경상남도 진주시 금산면 장사리 1769",0,35.23359,128.13659],["c101","창녕낙동강파크골프장","경남",36,"경상남도 창녕군 남지읍 남지리 39",0,35.39949,128.49233],["c102","하동군파크골프장","경남",36,"경상남도 하동군 진교면 구 고속도로 934",0,35.01836,127.91372],["c103","합천군파크골프장","경남",36,"경상남도 합천군 합천읍 합천리 20-2",0,35.57212,128.1699],["c104","황산공원 파크골프장","경남",36,"경상남도 양산시 물금읍 증산리967-1",0,35.29638,128.99994],["c105","카멜리아파크골프장","경남",28,"경상남도 통영시 광도면 안정로 754",0,34.9433,128.41576],["c106","거제파크골프장","경남",27,"경상남도 거제시 거제면 스포츠파크 내",0,0,0],["c107","모충파크골프장","경남",27,"경상남도 사천시 송포동 산165-1",0,34.96701,128.04752],["c108","가곡파크골프장","경남",18,"경상남도 밀양시 가곡동 743-2",0,35.47361,128.7801],["c109","각북파크골프장","경남",18,"경상북도 청도군 각북면 낙산1길 산들팬션앞",0,0,0],["c110","고전파크골프장","경남",18,"경상남도 하동군 고전면 전도리 882-3",0,34.99727,127.78455],["c111","교암파크골프장","경남",18,"경상남도 의령군 용덕면 교암리 62-1",0,35.32413,128.29818],["c112","남해스포츠 파크골프장","경남",18,"경상남도 남해군 서면 스포츠파크길 15 남해스포츠파크 내",0,34.80596,127.83777],["c113","단성(묵곡) 파크골프장","경남",18,"경상남도 산청군 단성면 성철로 93번길(겁외사 옆)",0,35.28125,127.9661],["c114","도천파크골프장","경남",18,"경상남도 창녕군 도천면 도천리 770",0,35.42359,128.51353],["c115","동부5개면파크골프장","경남",18,"경상남도 진주시 사봉면 사군로 583",0,35.20379,128.3114],["c116","동부권파크골프장","경남",18,"경상남도 적중면 상부리242",0,35.54248,128.27936],["c117","마전비치파크골프장","경남",18,"경상남도 창원시 마산합포구 구산면 해양관광로 722-69",0,35.0961,128.55278],["c118","마전비치파크골프장","경남",18,"경상남도 창원시 마산합포구 구산면 해양관광로 722-69",0,35.0961,128.55278],["c119","부림파크골프장","경남",18,"경상남도 의령군 부림면 감암리 1256",0,35.47198,128.3212],["c120","북면 장애인 파크골프장","경남",18,"경상남도 창원시 의창구 북면 외산리 42-2",0,35.37552,128.61362],["c121","북부권파크골프장","경남",18,"경상남도 합천군 야로면 월광리388-1",0,35.73426,128.1544],["c122","삼장파크골프장","경남",18,"경상남도 산청군 삼장면 대하리 338-6",0,35.29417,127.83516],["c123","상평지구 파크골프장","경남",18,"경상남도 진주시 상평동 1067-200",0,35.17254,128.12736],["c124","소사파크골프장","경남",18,"경상남도 창원시 진해구 소사동 55-35",0,35.13128,128.78004],["c125","시천(덕산)파크골프장","경남",18,"경상남도 산청군 시천면 사리 900-48",0,35.29712,127.8493],["c126","신안파크골프장","경남",18,"경상남도 산청군 신안면 중촌갈전로 228-35",0,35.32212,127.97546],["c127","용원동 파크골프장","경남",18,"경상남도 창원시 용원동 1347-7",0,35.09136,128.81668],["c128","용주파크골프장","경남",18,"경상남도 합천군 용주면 성산리 1085-1",0,35.56354,128.14302],["c129","웅상파크골프장","경남",18,"경상남도 양산시 웅상읍 소주동 소남교 둔치",0,0,0],["c130","유어파크골프장","경남",18,"경상남도 창녕군 유어면 미구리 588",0,35.50765,128.40076],["c131","율곡파크골프장","경남",18,"경상남도 합천군 율곡면 영전리786-1",0,35.57376,128.21002],["c132","자혜파크골프장","경남",18,"경상남도 사천시 서포면 자혜리 356-2",0,35.00403,128.01557],["c133","장천파크골프장","경남",18,"경상남도 창원시 진해구 진해대로1099번길 149 생태숲가는길중간지점",0,35.13311,128.72287],["c134","정암파크골프장","경남",18,"경상남도 의령군 의령읍 정암리 14",0,35.32204,128.30332],["c135","조만강 장애인 파크골프장","경남",18,"경상남도 김해시 장유면 칠산로 127-25",0,0,0],["c136","조만강파크골프장","경남",18,"경상남도 김해시 장유면 칠산로 127-25",0,0,0],["c137","창선파크골프장","경남",18,"경상남도 남해군 창선면 동부대로 2308 (상죽리 10-9)",0,34.8622,128.01604],["c138","청량산파크골프장","경남",18,"경상남도 창원시 마산합포구 가포로 374-172",0,35.16133,128.56813],["c139","평거지구 파크골프장","경남",18,"경상남도 진주시 평거동",0,35.17503,128.06188],["c140","함안샛담파크골프장","경남",18,"경상남도 함안군 함안면 샛담길 35-15",0,35.2151,128.43726],["c141","함안파크골프장","경남",18,"경상남도 함안군 법수면 법정로 200-39",0,35.33256,128.36947],["c142","함양파크골프장","경남",18,"경상남도 함양군 함양읍 하림강변길 131 하림공원 내",0,35.51111,127.74004],["c143","호계리 파크골프장","경남",18,"경상남도 창원시 마산회원구 내서읍 호계 본동로 59-1",0,35.26457,128.51946],["c144","횡천파크골프장","경남",18,"경상남도 하동군 횡천면 횡천리 639-3",0,35.11116,127.81092],["c145","횡천파크골프장","경남",18,"경상남도 하동군 횡천면 횡천리 639-3",0,35.11568,127.8136],["c146","이방파크골프장","경남",15,"경상남도 창녕군 이방면 장천리 950",0,35.60167,128.3564],["c147","죽봉(정촌)파크골프장","경남",13,"경상남도 진주시 정촌면 화개리 553-8",0,35.13826,128.11719],["c148","대곡 파크골프장","경남",12,"경상남도 대곡면 광석리 330",0,35.26354,128.16692],["c149","가조파크골프장","경남",9,"경상남도 거창군 가조면 일부리 1121-1",0,35.71662,128.02614],["c150","가포체육공원 파크골프장","경남",9,"경상남도 창원시 마산합포구 가포신항남로 37",0,35.1633,128.57807],["c151","강변파크골프장","경남",9,"경상남도 거창군 거창읍 대평리 강변",0,35.6841,127.90748],["c152","거창파크골프장(제4구장)","경남",9,"경상남도 거창군 거창읍 심소정길 강변",0,0,0],["c153","궁류파크골프장","경남",9,"경상남도 의령군 궁류면 청정로 1209-32",0,35.43873,128.24339],["c154","금서파크골프장","경남",9,"경상남도 산청군 금서면 동의보감로 645",0,35.45626,127.80836],["c155","낙서파크골프장","경남",9,"경상남도 의령군 낙서면 낙서로 509-5",0,35.48384,128.37736],["c156","내동유수파크골프장","경남",9,"경상남도 진주시 내동 유수 935-11",0,0,0],["c157","대원레포츠공원 파크골프장","경남",9,"경상남도 창원시 의창구 두대로 46 (대상공원내)",0,0,0],["c158","대의파크골프장","경남",9,"경상남도 의령군 대의면 마쌍리 733-7",0,35.37126,128.10158],["c159","무안파크골프장","경남",9,"경상남도 밀양시 무안면 신법리 262-2",0,35.47842,128.65732],["c160","백전파크골프장","경남",9,"경상남도 함양군 백전면 평정리 343",0,35.54952,127.63746],["c161","봉산파크골프장","경남",9,"경상남도 합천군 봉산면 서부로4344-11",0,35.62771,128.04435],["c162","산외파크골프장","경남",9,"경상남도 밀양시 산외면 다죽리 1199-78",0,35.49121,128.80929],["c163","산청(모고)파크골프장","경남",9,"경상남도 산청군 산청읍 모고리",0,35.4372,127.8968],["c164","삼량진파크골프장","경남",9,"경상남도 밀양시 삼량진읍 송지리 456-6",0,0,0],["c165","삼신교통부지 파크골프장","경남",9,"경상남도 양산시 삼신교통부지",0,35.33505,129.03734],["c166","생비량파크골프장","경남",9,"경상남도 산청군 생비량면 가계리 939-2 생활체육공원내",0,35.36424,128.06432],["c167","송정파크골프장","경남",9,"경상남도 산청군 생초면 어서리",0,35.4951,127.8332],["c168","수동파크골프장","경남",9,"경상남도 함양군 수동면 화신리 1181-41",0,0,0],["c169","신등파크골프장","경남",9,"경상남도 산청군 신등면 단계리 859",0,35.38411,128.00428],["c170","쌍백파크골프장","경남",9,"경상남도 합천군 쌍백면 중앙로63",0,35.44163,128.14548],["c171","안의파크골프장","경남",9,"경상남도 함양군 안의면 봉산리 750",0,35.63379,127.81978],["c172","오부파크골프장","경남",9,"경상남도 산청군 오부면 오잔리",0,35.45871,127.86195],["c173","우주항공파크골프장","경남",9,"경상남도 사천시 정동면 예수리 420",0,35.06925,128.08567],["c174","원동 가야진사 파크골프장","경남",9,"경상남도 양산시 원동면 용당들길 43-62",0,35.36753,128.90236],["c175","유림파크골프장","경남",9,"경상남도 함양군 유림면 화촌장항호 17-1",0,0,0],["c176","의령파크골프장","경남",9,"경상남도 의령군 의령읍 정암리 193-3",0,35.32211,128.29389],["c177","정곡파크골프장","경남",9,"경상남도 의령군 정곡면 법정로 851-8",0,35.37683,128.33205],["c178","정촌파크골프장","경남",9,"경상남도 진주시 정촌면",0,35.12398,128.11082],["c179","지정파크골프장","경남",9,"경상남도 의령군 지정면 봉곡리 515",0,35.37997,128.39365],["c180","진주종합경기장파크골프장","경남",9,"경상남도 진주시 동진로 415 진주종합경기장내",0,35.18289,128.13582],["c181","차황파크골프장","경남",9,"경상남도 산청군 차황면 친환경로 3581",0,35.46356,127.92784],["c182","초전지구 파크골프장","경남",9,"경상남도 진주시 초전동 1583-1",0,35.20559,128.12751],["c183","칠곡파크골프장","경남",9,"경상남도 의령군 칠곡면 칠곡로 40-7",0,35.33946,128.19375],["c184","칠암파크골프장","경남",9,"경상남도 진주시 칠암동 남강둔치",0,35.18291,128.09339],["c185","풍호공원 파크골프장","경남",9,"경상남도 창원시 진해구 풍호동 26-1",0,35.13372,128.71554],["c186","하남파크골프장","경남",9,"경상남도 밀양시 하남읍 수산리 418-5",0,35.36885,128.71941],["c187","하대지구 파크골프장","경남",9,"경상남도 진주시 하대동",0,35.19136,128.11726],["c188","휴천파크골프장","경남",9,"경상남도 함양군 휴천면 휴천로 460-1",0,35.47847,127.74602],["c189","광석골파크골프장","경남",6,"경상남도 창원시 진해구 장천동 765번지",0,35.12983,128.71105],["c190","지수면 파크골프장","경남",6,"경상남도 진주시 지수면",0,35.23353,128.27205],["c191","오수파크골프장","경북",36,"경상북도 영천시 오수5길 75",1,35.95528,128.91947],["c192","구미파크골프장","경북",54,"경상북도 구미시 낙동제방길 200 낙동강체육공원 내",0,36.13113,128.368],["c193","서의성파크골프장","경북",54,"경상북도 의성군 안계면 소보안계로 1907",0,36.37007,128.43165],["c194","문경파크골프장","경북",45,"경상북도 문경시 창리강길45",0,36.58652,128.18679],["c195","솔숲파크골프장","경북",45,"경상북도 영천시 고경면 용담로 1379-56",0,35.92128,129.11653],["c196","강남파크골프장","경북",36,"경상북도 안동시 정상동 779",0,36.55241,128.74809],["c197","고아파크골프장","경북",36,"경상북도 구미시 고아읍 예강리 695-1",0,36.20302,128.35718],["c198","곡강천파크골프장","경북",36,"경상북도 포항시 남구 효곡동",0,36.01026,129.32926],["c199","남울진파크골프장","경북",36,"경상북도 울진군 평해읍 월송리 11-2",0,36.73061,129.46904],["c200","대가야파크골프장","경북",36,"경상북도 고령군 대가야읍 장기리 320-1",0,35.72068,128.27692],["c201","도개파크골프장","경북",36,"경상북도 구미시 도개면 궁기리 829-1",0,36.29571,128.33091],["c202","동락파크골프장","경북",36,"경상북도 구미시 진평동 880",0,36.09871,128.41633],["c203","병곡파크골프장","경북",36,"경상북도 영덕군 병곡면 송천리 434-1",0,36.55376,129.41711],["c204","산동파크골프장","경북",36,"경상북도 청도군 금천면 동곡1길 97 새들보옆",0,35.68569,128.89791],["c205","상주파크골프장","경북",36,"경상북도 상주시 병성천2길44",0,36.42298,128.1918],["c206","석적파크골프장","경북",36,"경상북도 칠곡군 석적읍 남율리 403",0,36.06357,128.4017],["c207","선산파크골프장","경북",36,"경상북도 구미시 선산읍 원리1057-26",0,36.22251,128.34914],["c208","성주참외파크골프장","경북",36,"경상북도 성주군 선남면 소학리 4-1",0,35.89284,128.39465],["c209","영주파크골프장(1구장)","경북",36,"경상북도 영주시 가흥동 1382 영주교 밑",0,36.82133,128.61408],["c210","영천조교파크골프장","경북",36,"경상북도 영천시 조교동 51-1",0,35.96833,128.96706],["c211","예천파크골프장","경북",36,"경상북도 예천군 예천읍 왕신길 84-9",0,36.64256,128.44643],["c212","왕피천파크골프장","경북",36,"경상북도 울진군 근남면 수산리 364-3",0,36.96715,129.39924],["c213","울진파크골프장","경북",36,"경상북도 울진군 근남면 수산리 369-1번지",0,36.9665,129.39635],["c214","의성군파크골프장","경북",36,"경상북도 의성군 비안면 동부리 162-1",0,36.33436,128.49916],["c215","피닉스산내파크골프장","경북",36,"경상북도 경주시 산내면 문복로 1280-8",0,35.74013,129.06223],["c216","형산파크골프장","경북",36,"경상북도 포항시 남구 해도동 119-1 형산둔치 형산강변체육공원 내",0,36.01692,129.37374],["c217","계평파크골프장","경북",27,"경상북도 안동시 계평리 717",0,36.55058,128.66291],["c218","김천파크골프장","경북",27,"경상북도 김천시 지좌동157-1",0,36.12689,128.13517],["c219","다산파크골프장","경북",27,"경상북도 고령군 다산면 사문나루1길 30",0,35.8205,128.46754],["c220","물빛파크골프장","경북",27,"경상북도 경산시 하양읍 대조리921-51",0,35.89229,128.79202],["c221","영양군 파크골프장","경북",27,"경상북도 영양군 영양읍 삼지리 200 삼지수변공원 내",0,36.66313,129.12977],["c222","오케이그린파크골프장","경북",27,"경상북도 경주시 산내면 내일리 165",0,35.77136,129.08551],["c223","일월파크골프장","경북",27,"경상북도 경산시 화랑로8길 34",0,35.82024,128.77104],["c224","청도파크골프장","경북",27,"경상북도 청도군 청도읍 사기점길 24",0,35.61154,128.77033],["c225","해뜨고달뜨고파크골프장","경북",27,"경상북도 칠곡군 지천면 용산로 170-72",0,35.89091,128.50337],["c226","경산파크골프장","경북",18,"경상북도 경산시 강변동로 369",0,35.82304,128.73091],["c227","경주쉐르빌파크골프장","경북",18,"경상북도 경주시 천북면 새터흥림길 51",0,35.91575,129.29218],["c228","경주파크골프장","경북",18,"경상북도 경주시 석장동1169-1",0,35.85236,129.19867],["c229","금소파크골프장","경북",18,"경상북도 안동시 임하면 금소리 생태공원",0,36.5059,128.855],["c230","금천파크골프장","경북",18,"경상북도 청도군 금천면 동곡리 새들보옆",0,35.70061,128.88424],["c231","금호숲파크골프장","경북",18,"경상북도 영천시 어은길 23",0,35.92079,128.88538],["c232","기산파크골프장","경북",18,"경상북도 칠곡군 기산면 죽전리621-1",0,35.98735,128.39032],["c233","다인문암파크골프장","경북",18,"경상북도 의성군 다인면 문암길 117-48",0,0,0],["c234","달맞이파크골프장","경북",18,"경상북도 청도군 대전철엽신길 69",0,0,0],["c235","매전파크골프장","경북",18,"경상북도 청도군 매전면 온장길 123 장연생태공원",0,35.63924,128.85089],["c236","무릉도원파크골프장","경북",18,"경상북도 성주군 선남면 선노로 188-17",0,35.89444,128.38378],["c237","미명명","경북",18,"경상북도 울릉군 북면 현포1길 38",0,37.52418,130.82144],["c238","봉화파크골프장","경북",18,"경상북도 봉화군 봉화읍 내성리 내성천 둔치",0,0,0],["c239","북삼파크골프장","경북",18,"경상북도 칠곡군 북삼읍 어로리 743=1",0,36.04061,128.32928],["c240","비안파크골프장","경북",18,"경상북도 의성군 비안면 이두리 이두교",0,36.33677,128.4979],["c241","산남파크골프장","경북",18,"경상북도 청송군 안덕면 청송로 1845",0,36.28793,128.94692],["c242","선남면파크골프장","경북",18,"경상북도 성주군 선남면 관화리 714 체육공원 내",0,35.90185,128.3474],["c243","수륜면파크골프장","경북",18,"경상북도 성주군 수륜면 신정리657-1",0,35.84869,128.19668],["c244","알천파크골프장","경북",18,"경상북도 경주시 구황동 883-1",0,35.84152,129.23829],["c245","양포파크구미교육원","경북",18,"경상북도 구미시 거양길 280(양호동 607-2)",0,36.13092,128.38817],["c246","어울림파크골프장","경북",18,"경상북도 구미시 신평동 구미시산업로193-105",0,36.12091,128.35927],["c247","영덕파크골프장","경북",18,"경상북도 영덕군 천전길364-5",0,36.41503,129.36527],["c248","영주파크골프장(2구장)","경북",18,"경상북도 영주시 가흥동 46 가흥제1교 밑",0,36.81653,128.61548],["c249","옥동파크골프장","경북",18,"경상북도 안동시 옥동 1381-15",0,36.55807,128.68278],["c250","옥성파크골프장","경북",18,"경상북도 구미시 옥성면 옥관리 30-16",0,36.32255,128.27852],["c251","왜관파크골프장","경북",18,"경상북도 칠곡군 왜관읍 왜관리 1282",0,35.98192,128.40393],["c252","울릉파크골프장","경북",18,"경상북도 울릉군울릉읍 중령길 129-128",0,37.46518,130.86898],["c253","월항면파크골프장","경북",18,"경상북도 성주군 월항면 보암리 890-2",0,35.96319,128.28358],["c254","지곡파크골프장","경북",18,"경상북도 포항시 남구 효곡동",0,36.01026,129.32926],["c255","청송파크골프장","경북",18,"경상북도 청송군 청송읍 송생리 784-1",0,36.38602,129.08613],["c256","풍기파크골프장","경북",18,"경상북도 영주시 풍기읍 창락리 303-1 남원천변",0,36.88287,128.47639],["c257","하구산농원파크골프장","경북",18,"경상북도 성주군 선남면 관용로 695-8",0,35.93213,128.38609],["c258","하양파크골프장","경북",18,"경상북도 경산시 하양읍 동서리172-4",0,35.91041,128.83454],["c259","해평파크골프장","경북",18,"경상북도 구미시 해평면 낙산리1095-34",0,36.24189,128.34552],["c260","형산장애인전용파크골프장","경북",18,"경상북도 포항시 남구 형산강북로 371",0,36.01184,129.37096],["c261","가산파크골프장","경북",9,"경상북도 칠곡군 가산면 송학리 268",0,36.1032,128.51893],["c262","가천면파크골프장","경북",9,"경상북도 성주군 가천면 금봉리812-11",0,35.88451,128.15106],["c263","건천파크골프장","경북",9,"경상북도 경주시 건천읍 천포리 1112번지",0,35.84165,129.0927],["c264","금성파크골프장","경북",9,"경상북도 의성군 금성면 탑운길 99",0,36.26133,128.68645],["c265","기성파크골프장","경북",9,"경상북도 울진군 기성면 척산리 8-4",0,36.79494,129.45647],["c266","남경주파크골프장","경북",9,"경상북도 경주시 외동읍 외남로 1773-129",0,35.71992,129.33791],["c267","남대천파크골프장","경북",9,"경상북도 울진군 평해읍 평해리 538-4",0,36.72283,129.44496],["c268","단북파크골프장","경북",9,"경상북도 의성군 단북면 단북다인로 168",0,36.3875,128.40476],["c269","대정파크골프장","경북",9,"경상북도 문경시 농암면 청화로 1128-6",0,36.59386,128.00458],["c270","덕산파크골프장","경북",9,"경상북도 칠곡군 약목면 덕산리 348-7",0,36.03352,128.39538],["c271","벽진면파크골프장","경북",9,"경상북도 성주군 벽진면 체육공원",0,35.94852,128.21646],["c272","별고을파크골프장","경북",9,"경상북도 성주군 대가면 참별로 2530-1",0,35.9132,128.2552],["c273","북경주파크골프장","경북",9,"경상북도 경주시 안강읍 갑산리 931외",0,35.97134,129.23513],["c274","사곡파크골프장","경북",9,"경상북도 의성군 사곡면 의성사곡로 995-9",0,36.31743,128.76262],["c275","성주읍파크골프장","경북",9,"경상북도 성주군 성주읍 경산리 경산교 일대 (성밖숲 건너편)",0,0,0],["c276","성주피닉스파크골프장","경북",9,"경상북도 성주군 성주읍 금산리 27-19",0,35.94941,128.28481],["c277","성주호파크골프장","경북",9,"경상북도 성주군 금수강산면 후평리 873",0,35.92756,128.14663],["c278","영해파크골프장","경북",9,"경상북도 영덕군 영해면 영덕로1582 영해생활체육공원 내",0,36.52378,129.40733],["c279","옥빛파크골프장","경북",9,"경상북도 경산시 백천서로8",0,35.80822,128.73587],["c280","용상파크골프장","경북",9,"경상북도 안동시 용상동 구 안동병원앞",0,0,0],["c281","용암면파크골프장","경북",9,"경상북도 성주군 용암면 상언리 907-1",0,35.83658,128.33751],["c282","점곡사촌문화골프장","경북",9,"경상북도 의성군 점곡면 점곡길 53",0,36.42536,128.76539],["c283","철우파크골프장","경북",9,"경상북도 안동시 운흥동 구 안동역내",0,0,0],["c284","청솔파크골프장","경북",9,"경상북도 문경시 가은읍 성저리 231",0,36.61528,128.03984],["c285","초전면파크골프장","경북",9,"경상북도 성주군 초전면 문덕리 775-2",0,35.96141,128.24839],["c286","패밀리파크골프장","경북",9,"경상북도 예천군 호명읍 산합리 84-3번지",0,36.57124,128.49069],["c287","황장산파크골프장","경북",9,"경상북도 문경시 동로면 벌개장터길 20-1",0,0,0],["c288","광산구 서봉파크골프장","광주",36,"광주광역시 광산구 서봉동 205-6",0,35.15537,126.75268],["c289","승촌파크골프장","광주",36,"광주광역시 남구 승촌동 588-47번지 일원(승촌공원 내)",0,35.06737,126.75852],["c290","대상파크골프장","광주",18,"광주광역시 북구 월출동 968",0,35.24144,126.86882],["c291","북구파크골프장","광주",18,"광주광역시 북구 연제동 730번지(북구종합운동장내)",0,35.20025,126.856],["c292","덕흥파크골프장","광주",9,"광주광역시 서구 덕흥동 157",0,35.16628,126.83696],["c293","무등산파크골프장","광주",9,"광주광역시 동구 남문로 418-13",0,35.08047,126.95259],["c294","염주파크골프장","광주",9,"광주광역시 서구 금화로 278",0,35.13534,126.87885],["c295","임곡파크골프장","광주",9,"광주광역시 광산구 내기길 42",0,0,0],["c296","첨단체육공원 파크골프장","광주",9,"광주광역시 광산구 쌍암동 695-3 첨단생활체육공원 내",0,35.21297,126.85225],["c297","패밀리파크골프장","광주",9,"광주광역시 북구 우치로 649",0,35.22153,126.90197],["c298","효령파크골프장","광주",9,"광주광역시 북구 하서로 950",0,35.198,126.87651],["c299","효령파크골프장","광주",9,"광주광역시 북구 하서로 950",0,35.2407,126.91234],["c300","강변파크골프장","대구",45,"대구광역시 북구 서변동 1506 강변축구장 옆",0,35.90794,128.58787],["c301","군위파크골프장","대구",36,"대구광역시 군위군 군위읍 내량길 28-60",0,36.24989,128.55763],["c302","논공 위천파크골프장","대구",36,"대구광역시 달성군 논공읍 위천리 646",0,35.75127,128.39464],["c303","다사파크골프장","대구",36,"대구광역시 달성군 다사읍 매곡리 354-1 금호강변 세천교 밑",0,35.86691,128.46602],["c304","동구 봉무동 파크골프장","대구",36,"대구광역시 동구 봉무동 1097-5 빗물펌프장(금호강변) 인근",0,35.92713,128.63251],["c305","북구 금호파크골프장","대구",36,"대구광역시 북구 금호동 393-2",0,35.89275,128.52038],["c306","달서 강창파크골프장","대구",27,"대구광역시 달서구 파호동 401-2",0,35.84601,128.47322],["c307","북구 검단파크골프장","대구",27,"대구광역시 북구 검단동 276",0,35.91382,128.62097],["c308","불로파크골프장","대구",27,"대구광역시 동구 불로동 866-2",0,35.90405,128.63388],["c309","수성파크골프장","대구",27,"대구광역시 수성구 고모동 6-2",0,35.86287,128.66911],["c310","수성팔현파크골프장","대구",27,"대구광역시 수성구 고모동 20-3 수성패미리파크",0,35.87004,128.67431],["c311","옥포파크골프장","대구",27,"대구광역시 달성군 옥포읍 간경리 966-1",0,35.80803,128.46978],["c312","하빈파크골프장","대구",27,"대구광역시 달성군 하빈면 봉촌리 1200-3",0,35.86232,128.38802],["c313","가창파크골프장","대구",18,"대구광역시 달성군 가창면 옥분리 788-1",0,35.74941,128.65349],["c314","강창파크골프장","대구",18,"대구광역시 달성군 다사읍 매곡리 91",0,35.8575,128.47158],["c315","고로파크골프장","대구",18,"대구광역시 군위군 삼국유사면 석산리 560",0,36.17407,128.85336],["c316","구지1호근린공원 파크골프장","대구",18,"대구광역시 달성군 구지면 내리 840 산업단지1호근린공원",0,35.64136,128.41873],["c317","구지평촌파크골프장","대구",18,"대구광역시 달성군 구지면 평촌리 1-10",0,35.64516,128.45729],["c318","달성보파크골프장","대구",18,"대구광역시 달성군 논공읍 남리 6-5 (달성보 하류)",0,35.73427,128.42313],["c319","무태파크골프장","대구",18,"대구광역시 북구 서변동 산격대교 밑",0,0,0],["c320","부계파크골프장","대구",18,"대구광역시 군위군 부계면 춘산리 976-18",0,36.07891,128.65729],["c321","비산파크골프장A-E","대구",18,"대구광역시 서구 비산동 2127(매천대교 밑)",0,35.89388,128.5461],["c322","비산파크골프장C-D","대구",18,"대구광역시 서구 비산동 2127(매천대교 밑)",0,35.89388,128.5461],["c323","서재파크골프장","대구",18,"대구광역시 달성군 다사읍 다사로 822(방천리 환경자원사업소)",0,35.87852,128.50932],["c324","소보파크골프장","대구",18,"대구광역시 군위군 봉황리",0,36.2647,128.4963],["c325","수림지파크골프장","대구",18,"대구광역시 달서구 대천동699",0,35.81763,128.50157],["c326","원오교파크골프장","대구",18,"대구광역시 달성군 현풍면 원교리 889-2 원오교",0,35.69208,128.41868],["c327","위천수변공원파크골프장","대구",18,"대구광역시 군위군 효령면 간동유원지길 8",0,36.1758,128.58647],["c328","유가한정파크골프장","대구",18,"대구광역시 달성군 유가읍 한정리 596-1 (차천변)",0,35.64318,128.45967],["c329","진천파크골프장","대구",18,"대구광역시 달성군 화원읍 구라리 1400",0,35.81743,128.5],["c330","화원 진천파크골프장","대구",18,"대구광역시 화원읍 구라리 1400번지 일원",0,35.81743,128.5],["c331","테크노폴리스파크골프장","대구",13,"대구광역시 달성군 유가읍 봉리624",0,35.69051,128.45949],["c332","과학관공원 파크골프장","대구",9,"대구광역시 달성군 유가읍 상리 916-1",0,35.6758,128.45151],["c333","남구파크골프장","대구",9,"대구광역시 남구 봉덕동 산128-1",0,35.83115,128.59689],["c334","동구도평파크골프장","대구",9,"대구광역시 동구 도동",0,35.92533,128.66264],["c335","성서5차산업단지파크골프장","대구",9,"대구광역시 달성군 다사읍 세천리 1691",0,35.87062,128.47324],["c336","우보파크골프장","대구",9,"대구광역시 군위군 미성리",0,36.1728,128.6687],["c337","의흥파크골프장","대구",9,"대구광역시 군위군 의흥면 수서리",0,36.1832,128.6948],["c338","효령파크골프장","대구",9,"대구광역시 군위군 효령면 장기리 116",0,36.14013,128.59285],["c339","효령파크골프장","대구",9,"대구광역시 군위군 효령면 장기리 116",0,36.14013,128.59285],["c340","유성구 갑천파크골프장","대전",36,"대전광역시 유성구 탑립동 211-2",0,36.41623,127.41118],["c341","유등파크골프장","대전",27,"대전광역시 서구 만년동 424",0,36.36823,127.383],["c342","을미기파크골프장","대전",18,"대전광역시 대덕구 대덕대로1448번길 120 을미기공원 내",0,36.44273,127.41132],["c343","태평-버드내파크골프장","대전",18,"대전광역시 중구 태평동515-2(가장교-태평교)",0,36.32632,127.38964],["c344","대저생태공원파크골프장","부산",54,"부산광역시 강서구 대저1동 1-5 대저생태공원",0,35.21074,128.98894],["c345","화명파크골프장","부산",54,"부산광역시 북구 화명동 1718-14 화명생태공원",0,35.2336,129.00452],["c346","화명생태공원 파크골프장","부산",45,"부산 북구 화명동 1718-14",0,35.2336,129.00452],["c347","삼락다이나믹파크골프장","부산",36,"부산광역시 사상구 삼락동 29-42",0,35.18378,128.97919],["c348","삼락생태공원 파크골프장","부산",36,"부산광역시 사상구 삼락동 29-18번지",0,35.17737,128.9701],["c349","범밤파크골프장","부산",18,"부산광역시 강서구 범방동 1998",0,35.1536,128.88189],["c350","사암파크골프장","부산",18,"부산광역시 강서구 신호공단",0,35.21222,128.98045],["c351","삼락18파크골프장","부산",18,"부산광역시 사상구 삼락동 658-2",0,35.18378,128.97919],["c352","삼락9&9파크골프장","부산",18,"부산광역시 사상구 삼락동 658-1",0,35.18378,128.97919],["c353","해운대수목원 파크골프장","부산",18,"부산광역시 해운대구 석대동 266 (2026. 01 개장)",0,35.22201,129.1296],["c354","강변파크골프장","부산",9,"부산광역시 사하구 을숙도대로 466",0,35.08253,128.95407],["c355","남항체육공원 파크골프장","부산",9,"부산광역시 서구 암남동 123-6 (인조잔디)",0,35.08132,129.02547],["c356","반여파크골프장","부산",9,"부산광역시 해운대구 삼어로 94-141",0,35.21058,129.12036],["c357","스포원 파크골프장","부산",9,"부산광역시 금정구 체육공원로399번길 324",0,35.29183,129.10517],["c358","신호파크골프장","부산",9,"부산광역시 강서구 신호산단로 72번길 46",0,0,0],["c359","영도파크골프장","부산",9,"부산광역시 영도구 동삼동 175-2",0,35.08507,129.07792],["c360","오륜파크골프장","부산",9,"부산광역시 금정구 오륜동 657-2",0,35.24592,129.12094],["c361","태종대파크골프장","부산",9,"부산광역시 영도구 동삼동 산 14-21",0,35.06067,129.08006],["c362","기장파크골프장","부산",6,"부산광역시 기장군 정관읍 모전리677 물빛공원",0,35.34108,129.167],["c363","전포파크곺프장","부산",6,"부산광역시 부산진구 진남로 42",0,0,0],["c364","좌동파크골프장","부산",6,"부산광역시 해운대구 좌동 1391",0,35.18144,129.16908],["c365","좌천파크골프장","부산",6,"부산광역시 동구 증산서로 18 (구, 좌천초)",0,35.13614,129.04861],["c366","탄천 파크골프장","서울",27,"서울특별시 강남구 세곡동 1-3",0,37.46546,127.12156],["c367","안양천 파크골프장","서울",18,"서울특별시 양천구 목동411일대",0,37.53738,126.88768],["c368","안양천 파크골프장","서울",18,"서울특별시 구로구 고척동60-1번지 일대",0,37.50362,126.87111],["c369","안양천 파크골프장","서울",18,"서울특별시 영등포구 양화동4-1일대",0,37.54503,126.88576],["c370","양평누리 파크골프장","서울",18,"서울특별시 영등포구 양평동25-1일대",0,37.54078,126.88812],["c371","여의도한강공원","서울",18,"서울특별시 영등포구 여의도동 70-1",0,37.5191,126.94229],["c372","월드컵공원 파크골프장","서울",18,"서울특별시 마포구 상암동478-1번지 일대",0,37.57503,126.87426],["c373","한내천 파크골프장","서울",18,"서울특별시 금천구 가산동557-3",0,37.47237,126.87973],["c374","관악 파크골프장","서울",9,"서울 관악구 신림동 산108-10",0,37.46729,126.9179],["c375","다락원 파크골프장","서울",9,"서울특별시 도봉구 마들로 932",0,37.68491,127.05007],["c376","동작 파크골프장","서울",9,"서울 동작구 동작동 327",0,37.50289,126.97753],["c377","망원유수지 파크골프장","서울",9,"서울 마포구 망원동 450-3",0,37.55586,126.90087],["c378","서남물재생센터 파크골프장","서울",9,"서울특별시 강서구 양천로201",0,37.57877,126.83164],["c379","안양천 우안 파크골프장","서울",9,"서울특별시 구로구 신도림동271-64번지 일대",0,37.51481,126.87913],["c380","안양천 파크골프장","서울",9,"서울특별시 양천구 목동411 일대",0,37.53738,126.88768],["c381","잠실운동장 파크골프장","서울",9,"서울특별시 송파구 올림픽로25번지",0,37.5148,127.07363],["c382","잠실파크골프장","서울",9,"서울특별시 잠실동 306(잠실 유수지)",0,37.5031,127.07889],["c383","중랑구립파크골프장","서울",9,"서울특별시 중랑구 묵동 361-5 일대",0,37.60885,127.07201],["c384","중랑물재생센터 파크골프장","서울",9,"서울특별시 성동구 자동차시장3길 64",0,37.55659,127.05558],["c385","중랑천 파크골프장","서울",9,"서울특별시 광진구 중곡동455-9번지 일대",0,37.56422,127.07499],["c386","중랑천 파크골프장","서울",9,"서울특별시 노원구 월계동230-10",0,37.63736,127.05828],["c387","중랑천 파크골프장","서울",9,"서울특별시 동대문구 장안동204번지 일대",0,37.56389,127.07381],["c388","중랑천파크골프장","서울",9,"서울특별시 노원구 상계동 754-14",0,37.63783,127.0587],["c389","난지천공원 파크골프장연습장","서울",6,"서울 마포구 상암동 1538",0,37.57157,126.87281],["c390","녹천교 파크골프장","서울",6,"서울 도봉구 창동 796",0,37.64643,127.04326],["c391","살곶이공원 파크골프장","서울",2,"서울특별시 성동구 사근동 104",0,37.5539,127.04863],["c392","금강파크골프장","세종",36,"세종특별자치시 세종동 747-321",0,36.47409,127.2704],["c393","부강파크골프장","세종",16,"세종특별자치시 부강면 금호리 82 부강생활체육공원내",0,36.51253,127.36964],["c394","대평파크골프장","세종",9,"세종특별자치시 대평동 578-12",0,36.47074,127.27884],["c395","오가낭파크골프장","세종",9,"세종특별자치시 한누리대로651",0,36.52223,127.25875],["c396","조천파크골프장","세종",9,"세종특별자치시 조치원읍 새내22길(서창천교 옆)",0,0,0],["c397","중앙공원파크골프장","세종",9,"세종특별자치시 연기면 세종동 1204",0,0,0],["c398","한솔파크골프장","세종",9,"세종특별자치시 가람동 765",0,36.46905,127.24609],["c399","남구 태화강 파크골프장","울산",36,"울산광역시 남구 신정동 391",0,35.53487,129.31199],["c400","동천 파크골프장","울산",27,"울산광역시 중구 남외동 508-1",0,35.5686,129.34695],["c401","진장 파크골프장","울산",27,"울산광역시 북구 진장동 400",0,35.56914,129.36195],["c402","남구 대공원 파크골프장","울산",18,"울산광역시 남구 대공원로 94",0,35.53372,129.28841],["c403","쇠평파크골프장","울산",18,"울산광역시 동구 남목3동 산153",0,35.55259,129.42824],["c404","울주군 범서 파크골프장","울산",18,"울산광역시 울주군 범서읍 천상리 1041-77번지",0,35.56386,129.23936],["c405","울주군 청량 파크골프장","울산",18,"울산광역시 울주군 청량읍 덕하리 979-63",0,35.48435,129.30175],["c406","송도파크골프장","인천",18,"인천광역시 연수구 송도동 1번지 달빛공원 내",1,37.39529,126.65975],["c407","아시아드파크골프장","인천",36,"인천광역시 서구 봉수대로806",0,37.54762,126.66662],["c408","계양파크골프장","인천",18,"인천광역시 계양구 봉오대로 855",0,37.53231,126.7495],["c409","공촌유수지파크골프장","인천",18,"인천광역시 서구 첨단서로 130 공촌유수지체육시설",0,37.54321,126.61991],["c410","송도달빛공원파크골프장","인천",18,"인천광역시 연수구 컨벤시아대로 43",0,37.39802,126.65364],["c411","영종미단시티파크골프장","인천",18,"인천광역시 중구 운북동 1279",0,37.51818,126.53582],["c412","남동파크골프장","인천",9,"인천광역시 남동구 소래로 540",0,37.42632,126.73494],["c413","선학파크골프장","인천",9,"인천광역시 연수구 경원대로 526",0,37.4387,126.69527],["c414","승기천파크골프장","인천",9,"인천광역시 남동구 고잔동 744",0,37.39418,126.69669],["c415","영종파크골프장","인천",9,"인천광역시 중구 중산동 1878-2",0,37.48977,126.55435],["c416","화순파크골프장","전남",87,"전라남도 화순군 청풍면 풍암리 93-9번지 일원",0,34.92685,126.98352],["c417","담양제1파크골프장","전남",36,"전라남도 담양군 담양읍 양각샛길 207",0,0,0],["c418","삼호대불파크골프장","전남",36,"전라남도 영암군 삼호읍 종합공원길 11",0,34.75975,126.45636],["c419","한빛원자력파크골프장","전남",36,"전라남도 영광군 홍농읍 성산리 494",0,35.41915,126.43131],["c420","함평군파크골프장","전남",36,"전라남도 함평군 함평읍 곤재로 83",0,35.05698,126.51946],["c421","부주산국제파크골프장","전남",27,"전라남도 목포시 부주로 159",0,34.81323,126.43039],["c422","장흥 탐진강파크골프장","전남",27,"전라남도 장흥군 장흥읍 신기1길",0,34.67977,126.90265],["c423","곡성동악파크골프장","전남",18,"전라남도 곡성군 죽동리 체육공원내",0,35.2786,127.2757],["c424","광양시파크골프장","전남",18,"전라남도 광양시 강변동길 216",0,34.96381,127.59876],["c425","남악파크골프장","전남",18,"전라남도 무안군 심향읍 남악리 2597",0,0,0],["c426","담양제2파크골프장","전남",18,"전라남도 담양군 담양읍 양각리 348",0,35.31909,126.97863],["c427","묘량파크골프장","전남",18,"전라남도 영광군 묘량면 신천리",0,35.2365,126.5387],["c428","무안파크골프장","전남",18,"전라남도 무안군 무안읍 성동리 1086-3",0,34.99206,126.48974],["c429","보성파크골프장","전남",18,"전라남도 보성군 보성읍 봉산리",0,34.7335,127.0929],["c430","복내파크골프장","전남",18,"전라남도 보성군 복내리 536-16",0,34.89399,127.13343],["c431","불갑파크골프장","전남",18,"전라남도 영광군 불갑면 방마리",0,35.21689,126.52197],["c432","비금이세돌파크골프장","전남",18,"전라남도 신안군 비금면 지당리 1007-1",0,34.77371,125.94651],["c433","산이파크골프장","전남",18,"전라남도 해남군 산이면 초두길 10-14",0,34.65016,126.44911],["c434","시종마한파크골프장","전남",18,"전라남도 영암군 시종면 남해당로 65",0,34.8954,126.5827],["c435","영산포체육공원파크골프장","전남",18,"전라남도 나주시 삼영동 131-1",0,35.00665,126.70399],["c436","영암파크골프장","전남",18,"전라남도 영암군 영암읍 영운재로 272",0,0,0],["c437","운림삼별초파크골프장","전남",18,"전라남도 진도군 의신면 사천길 15-21",0,0,0],["c438","율촌장도공원파크골프장","전남",18,"전라남도 여수시 율촌면 여동리 390",0,34.89066,127.60092],["c439","팔금면파크골프장","전남",18,"전라남도 신안군 팔금면 읍리 502-1",0,34.78486,126.14469],["c440","해남파크골프장","전남",18,"전라남도 해남군 삼산면 봉학리 154-7",0,34.52575,126.552],["c441","해룡파크골프장","전남",18,"전라남도 순천시 해룡면 선월리 893-2",0,34.90225,127.57226],["c442","화순능주파크골프장","전남",18,"전라남도 화순군 능주면 관영리 148",0,34.99216,126.96406],["c443","장성군 A파크골프장","전남",14,"전라남도 장성군 황룡면 월평리 590-1",0,35.28823,126.7732],["c444","상사파크골프장","전남",13,"전라남도 순천시 상사면 응령리 678-7",0,34.93827,127.45361],["c445","강진군 배드리파크골프장","전남",9,"전라남도 강진군 강진읍 지전로 586",0,0,0],["c446","강진군 석교파크골프장","전남",9,"전라남도 강진군 군동면 석교리",0,34.6372,126.8122],["c447","고금파크골프장","전남",9,"전라남도 완도군 고금면 농산리 759-1",0,0,0],["c448","구례군파크골프장","전남",9,"전라남도 구례군 서시천로 106",0,35.21263,127.47009],["c449","남해파크골프장","전남",9,"전라남도 목포시 연산동 864",0,34.81886,126.38348],["c450","보성미니파크골프장","전남",9,"전라남도 보성군 보성읍 용문길 36-16",0,34.77434,127.0928],["c451","북항파크골프장","전남",9,"전라남도 목포시 북항 하수종말처리장",0,0,0],["c452","삼학도파크골프장","전남",9,"전라남도 목포시 산정동 삼하도",0,34.80917,126.38657],["c453","상동파크골프장","전남",9,"전라남도 목포시 상동 연동건널목 석현동 산거리",0,0,0],["c454","서면파크골프장","전남",9,"전라남도 순천시 서면 강청리 828",0,0,0],["c455","서해파크골프장","전남",9,"전라남도 목포시 연산동",0,34.81886,126.38348],["c456","송월동파크골프장","전남",9,"전라남도 나주시 성북동 100",0,35.03604,126.71976],["c457","실내체육관파크골프장","전남",9,"전라남도 목포시 상동 349-1",0,34.80808,126.41896],["c458","오곡파크골프장","전남",9,"전라남도 곡성군 오곡천변내",0,35.28202,127.29198],["c459","장성 청솔파크골프장","전남",9,"전라남도 장성군 남면 황토로 220",0,35.24538,126.79688],["c460","장성군 B파크골프장","전남",9,"전라남도 장성군 황룡면 신호리 53-1",0,35.28823,126.7732],["c461","장흥파크골프장","전남",9,"전라남도 장흥군 관산읍 옥당리 535-16",0,34.56607,126.93489],["c462","혁신도시파크골프장","전남",9,"전라남도 나주시 빛가람동 4-346",0,35.01999,126.78947],["c463","생강골파크골프장","전북",36,"전북특별자치도 완주군 봉동읍 낙평리 795",0,35.93118,127.15915],["c464","신태인파크골프장","전북",36,"전북특별자치도 정읍시 신태인읍 신용리 881",0,35.67792,126.88487],["c465","익산이리로파크골프장","전북",36,"전북특별자치도 익산시 오산면 목천리 655",0,35.91378,126.92274],["c466","이서파크골프장","전북",27,"전북특별자치도 완주군 이서면 용서리 777-2 지사울공원",0,35.82939,127.01996],["c467","임실파크골프장","전북",27,"전북특별자치도 임실군 오수면 오수리 3",0,35.54847,127.33224],["c468","고산파크골프장","전북",18,"전북특별자치도 완주군 고산면 읍내리 902 고산체육공원 내",0,35.97447,127.20265],["c469","고창파크골프장","전북",18,"전북특별자치도 고창군 고창읍 월암리 407-2 (고창스포츠타운내)",0,35.42945,126.72568],["c470","군산파크골프장","전북",18,"전북특별자치도 군산시 수송동로 58",0,35.96481,126.72018],["c471","그린파크골프장","전북",18,"전북특별자치도 남원시 주생면 중동리 1009-43",0,35.38427,127.34471],["c472","남원파크골프장","전북",18,"전북특별자치도 남원시 춘향골 체육공원내",0,0,0],["c473","논개골파크골프장","전북",18,"전북특별자치도 장수군 장계면 장무로 352-90",0,35.74193,127.59452],["c474","둔산파크골프장","전북",18,"전북특별자치도 완주군 봉동읍 둔산리 881",0,35.96245,127.12867],["c475","마전교파크골프장","전북",18,"전북특별자치도 전주시 완산구 서신동 738-7",0,35.83387,127.11504],["c476","부귀파크골프장","전북",18,"전북특별자치도 진안군 부귀면 귀상로 652-41",0,35.83782,127.39197],["c477","북부권어울림파크골프장","전북",18,"전북특별자치도 익산시 용안면 칠목리 152-2",0,36.08848,126.96875],["c478","비봉파크골프장","전북",18,"전북특별자치도 완주군 비봉면 소농리454 비봉면체육공원 내",0,35.99282,127.13988],["c479","비비정파크골프장","전북",18,"전북특별자치도 완주군 삼례읍 후정리142-1 비비정공원 내",0,35.90111,127.06446],["c480","상관파크골프장","전북",18,"전북특별자치도 완주군 상관면 신리 916",0,35.7688,127.20626],["c481","순창군파크골프장","전북",18,"전북특별자치도 순창군 유등면 왜이리 555-2",0,0,0],["c482","순창섬진강파크골프장","전북",18,"전북특별자치도 순창군 유등면 오교리 524-88",0,35.37139,127.19582],["c483","어울림파크골프장","전북",18,"전북특별자치도 익산시 함영읍 칠복리 북부권",0,0,0],["c484","온고을파크골프장","전북",18,"전북특별자치도 전주시 덕진구 화전동 969-6 만경강하천",0,35.89392,127.07505],["c485","익산파크골프장","전북",18,"전북특별자치도 익산시 오산면 목천리 967-1",0,35.93105,126.91033],["c486","장계파크골프장","전북",18,"전북특별자치도 장수군 장계면 체육공원길 40",0,35.72797,127.59033],["c487","줄포노을파크골프장","전북",18,"전북특별자치도 부안군 줄포면 생태공원로 170",0,35.57912,126.66699],["c488","줄포파크골프장","전북",18,"전북특별자치도 부안군 줄포면 생태공원로 170 부안자연생태공원 내",0,35.57912,126.66699],["c489","진안파크골프장","전북",18,"전북특별자치도 진안군 진안읍 운산리 76",0,35.81584,127.46257],["c490","청하파크골프장","전북",18,"전북특별자치도 김제시 청하면 강변로151 근처",0,35.90431,126.85471],["c491","유등힐링파크골프장","전북",9,"전북특별자치도 순창군 유등면 외이리 555-2",0,35.36088,127.1854],["c492","무주파크골프장","전북",6,"전북특별자치도 무주군 설천면 상평지길 20 무주복지공원 내",0,36.00904,127.79062],["c493","강창학파크골프장","제주",18,"제주특별자치도 서귀포시 강정동 1353",0,33.24695,126.48927],["c494","구좌읍 상도리","제주",18,"제주특별자치도 제주시 구좌읍 상도리 202번지 일원",0,33.50843,126.86958],["c495","남원파크골프장","제주",18,"제주특별자치도 서귀포시 남원읍 수망리 산 158-1",0,33.34851,126.68456],["c496","렛츠런파크골프장","제주",18,"제주특별자치도 제주시 애월읍 유수암리 1206",0,33.43092,126.40305],["c497","아라파크골프장","제주",18,"제주특별자치도 제주시 오등동 1834-94",0,33.44719,126.52261],["c498","종합운동장간이파크골프장","제주",18,"제주특별자치도 제주시 오라일동 1181-1번지",0,33.49863,126.51214],["c499","칠십리파크골프장","제주",18,"제주특별자치도 서귀포시 서홍동 663-2",0,33.25965,126.55175],["c500","회천파크골프장","제주",18,"제주특별자치도 제주시 와흘전1길 32 제주시생활체육공원 내",0,33.47238,126.63651],["c501","월라봉파크골프장","제주",9,"제주특별자치도 서귀포시 신효동 1188-5",0,33.26471,126.60973],["c502","서산시파크골프장","충남",36,"충청남도 서산시 양대동 753-4",1,36.73412,126.4497],["c503","부여파크골프장","충남",54,"충청남도 부여군 부여읍 군수리 268-3",0,36.27402,126.89846],["c504","계룡시파크골프장","충남",36,"충청남도 계룡시 신도안면 정장리 6",0,36.2896,127.24369],["c505","곰나루파크골프장","충남",36,"충청남도 공주시 웅진동 722",0,36.46014,127.10651],["c506","금산군파크골프장","충남",36,"충청남도 금산군 제원면 수당리 986-1",0,36.10335,127.53204],["c507","논산시(신규)파크골프장","충남",36,"충청남도 논산시 성동면 원봉리 718-7",0,36.20323,127.07103],["c508","당진해나루파크골프장","충남",36,"충청남도 당진시 석문면 통정리 1349",0,36.99379,126.59069],["c509","무한천파크골프장","충남",36,"충청남도 예산군 예산읍 주교리 460",0,36.6821,126.82234],["c510","백세파크골프장","충남",36,"충청남도 청양군 청양읍 은천동길 16-6 백세공원 내",0,36.44318,126.79958],["c511","이순신파크골프장","충남",36,"충청남도 아산시 염치읍 석정리 536-16",0,36.79961,126.98307],["c512","천안백석골프장","충남",36,"충청남도 천안시 서북구 유봉로",0,36.87847,127.15465],["c513","천안유관순파크골프장","충남",36,"충청남도 천안시 서북구 백석동 571-2",0,36.83122,127.10463],["c514","청양왕진나루파크골프장","충남",36,"충청남도 청양군 청남면 왕진리 367",0,36.32517,126.94477],["c515","태안파크골프장","충남",36,"충청남도 태안군 태안읍 기업도시로 443",0,36.73759,126.32557],["c516","강경파크골프장","충남",27,"충청남도 논산시 강경읍 금백로 45",0,36.15634,127.00905],["c517","논산시파크골프장","충남",27,"충청남도 논산시 대교동 319-39번지",0,36.21195,127.08662],["c518","곡교천파크골프장","충남",18,"충청남도 아산시 권곡동 331-1",0,36.78638,127.01362],["c519","당진장애인파크골프장","충남",18,"충청남도 당진시 석문면 통정리 1350",0,36.99668,126.5926],["c520","보령파크골프구장","충남",18,"충청남도 보령시 웅천읍 오천리 534-1",0,0,0],["c521","삽교천파크골프장","충남",18,"충청남도 예산군 삽교읍 삽교체육공원내",0,36.68804,126.73939],["c522","상록파크골프구장","충남",18,"충청남도 당진시 송악읍 두곡공단로",0,36.90319,126.69016],["c523","서산나이스파크골프장","충남",18,"충청남도 서산시 음암면 바위백이길 12",0,36.79125,126.524],["c524","서천군노인복지관파크골프장","충남",18,"청남도 서천군 종천면 충서로302번길 88-26",0,0,0],["c525","전원파크골프장","충남",18,"충청남도 서산시 대산읍 운산리",0,36.9574,126.4635],["c526","천안도솔파크골프장","충남",18,"충청남도 천안시 동남구 천안대로 844 도솔광장 내",0,36.82418,127.16179],["c527","천안풍세천파크골프장","충남",18,"충청남도 천안시 풍세면 풍서천",0,36.72216,127.11854],["c528","천안풍세파크골프장","충남",18,"충청남도 천안시 동남구 풍세면 용정리 971 풍세산단 내 공원",0,36.73321,127.10566],["c529","천안한들파크골프장","충남",18,"충청남도 천안시 서북구 음봉로 861-50",0,36.82811,127.10449],["c530","탑정파크골프장","충남",18,"충청남도 논산시 부적면 탑정리 475-79",0,36.17966,127.14615],["c531","태안군 중부권파크골프장","충남",18,"충청남도 태안군 근흥면 마금리117-3",0,36.7539,126.2288],["c532","홍성군광천파크골프장","충남",18,"충청남도 홍성군 광천읍 옹암리 652",0,36.48972,126.61632],["c533","홍성군파크골프장","충남",18,"충청남도 홍성군 홍성읍 충서로1707번길 150",0,36.60716,126.68265],["c534","가야곡파크골프장","충남",9,"충청남도 논산시 가야곡면 덕은로 365",0,36.15253,127.17854],["c535","도고파크골프장","충남",9,"충청남도 아산시 도고면 신언리 826",0,36.75674,126.87124],["c536","둔포파크골프장","충남",9,"충청남도 아산시 둔포면 석곡리 1480",0,36.92298,127.06248],["c537","삽교파크골프구장","충남",9,"충청남도 당진시 신평면 삽교호 호수공원내",0,0,0],["c538","수암파크골프장","충남",9,"충청남도 예산군 삽교읍 내포신도시 수암체육공원내",0,0,0],["c539","신암파크골프장","충남",9,"충청남도 예산군 신암면 무한천체육공원내",0,36.7345,126.82624],["c540","역천파크골프장","충남",9,"충청남도 서산시 운산면 용장리 416-4",0,36.80907,126.58507],["c541","연산파크골프장","충남",9,"충청남도 논산시 연산면 표정리 249-2",0,36.21444,127.18357],["c542","한진파크골프구장","충남",9,"충청남도 당진시 송악읍 신복운로 5",0,36.9443,126.78372],["c543","청주 미호강 파크골프장","충북",36,"충청북도 청주시 흥덕구 미호로 99",1,36.66798,127.39354],["c544","제천 청풍호파크골프장","충북",18,"충청북도 제천시 금성면 신담길 213",1,37.05668,128.17924],["c545","충주호 파크골프장","충북",54,"충청북도 충주시 목행동 749-3",0,37.01093,127.92629],["c546","충청북도 도립파크골프장","충북",45,"충청북도 청주시 청원구 내수읍",0,36.72393,127.53541],["c547","보은덕동파크골프장","충북",36,"충청북도 보은군 보은읍 성지리(덕동교옆)",0,36.48359,127.71701],["c548","보은파크골프골프장","충북",36,"충청북도 보은군 탄부면 삼승탄부로 518",0,36.42186,127.77579],["c549","오송KTX파크골프장","충북",36,"충청북도 청주시 흥덕구 오송읍 오송리 358-3",0,36.61058,127.32894],["c550","진천 제2파크골프장","충북",36,"충청북도 진천읍 성석리 726-1",0,36.85846,127.45075],["c551","수안보온천 파크골프장","충북",27,"충북 충주시 수안보면 안보리 425-4",0,36.83964,128.00627],["c552","괴산파크골프장","충북",18,"충청북도 괴산군 괴산읍 임꺽정로 222",0,36.81491,127.78459],["c553","단양 파크골프장","충북",18,"충북 단양군 단양읍 별곡리 93",0,36.99179,128.36307],["c554","단양단성파크골프장","충북",18,"충청북도 단양군 단성면 하방리 162-2(단성생활체육공원내)",0,36.93848,128.31999],["c555","대소원 파크골프장","충북",18,"충청북도 충주시 대소원면 새터2길 29-15",0,36.97721,127.81724],["c556","문백파크골프장","충북",18,"충청북도 진천군 문백면 봉죽리",0,36.78542,127.4262],["c557","양산파크골프장","충북",18,"충청북도 영동군 양산면 송호리 293-1",0,36.132,127.67251],["c558","음성 금왕파크골프장","충북",18,"충청북도 음성군 금왕읍 오산리 산 2-4",0,0,0],["c559","음성 생극 파크골프장","충북",18,"충청북도 음성군 생극면 신양리 793-2",0,37.04163,127.59996],["c560","음성읍파크골프장","충북",18,"충청북도 음성군 음성읍 평곡리 1022-38",0,36.92452,127.69539],["c561","진천파크골프장","충북",18,"충청북도 진천군 진천읍 장관리",0,36.8717,127.4253],["c562","청주 장애인 파크골프장","충북",18,"충청북도 청주시 흥덕구 미호로 99",0,36.66798,127.39354],["c563","충주 단월 파크골프장","충북",18,"충청북도 충주시 단월동 635-4",0,36.94667,127.90656],["c564","영동송호파크골프장","충북",9,"충청북도 영동군 양산면 송호리 282(관광지내)",0,36.13106,127.67591],["c565","유원대학교파크골프장","충북",9,"충청북도 영동군 설계리 대힉로 310",0,0,0],["c566","음성 맹동파크골프장","충북",9,"충청북도 음성군 맹동면 동성리 6",0,36.92041,127.54434],["c567","증평 파크골프장","충북",9,"충청북도 증평군 증평읍 환경개선사업소 내",0,0,0],["c568","증평 파크골프장(B코스)","충북",9,"충청북도 증평군 증평읍 연탄리 반탄교 아래",0,0,0],["c569","청주 오송 파크골프장","충북",9,"충청북도 청주시 흥덕구 오송읍 생명과학단지 공원 내",0,0,0],["c570","청주 호미골 파크골프장","충북",9,"충청북도 청주시 상당구 용정동 25",0,36.65621,127.53101],["c571","추풍령파크골프장","충북",9,"충청북도 영동군 추풍령면 추풍령리 494-1",0,36.2135,127.99363],["c572","충주 목계파크골프장","충북",9,"충청북도 충주시 중앙탑면",0,37.02898,127.85696],["c573","충주 신니 파크골프장","충북",9,"충청북도 충주시 용원2길 9",0,36.99777,127.73372],["c574","충주 앙성 파크골프장","충북",9,"충청북도 충주시 앙성면 용포리 479-25",0,37.10831,127.7578],["c575","충주 장애인 파크골프장","충북",9,"충청북도 충주시 창현로 1400 (용관동)",0,36.958,127.88499]];
@@ -4547,6 +4895,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     document.querySelectorAll("#logModeChips .chip").forEach(x => x.classList.toggle("active", x === ch));
     document.getElementById("logSoloBox").classList.toggle("hidden", m !== "solo");
     document.getElementById("logGroupBox").classList.toggle("hidden", m !== "group");
+    const ssb = document.getElementById("simpleScoreBox");
+    if (ssb) ssb.classList.add("hidden");
   };
 });
 
@@ -9024,7 +9374,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const board = $("commBoardSel").value || "free";
     const title = $("commTitle").value.trim();
     const body = $("commBody").value.trim();
-    const videoRaw = $("commVideoUrl").value.trim();
+    const videoRaw = board === "video" ? $("commVideoUrl").value.trim() : "";
     const author = $("commAuthor").value.trim() || "파크골퍼";
     if (!title) { showMsg($("commSubmitMsg"), "제목을 입력해 주세요.", "warn"); return; }
     if (!body) { showMsg($("commSubmitMsg"), "내용을 입력해 주세요.", "warn"); return; }
@@ -9038,7 +9388,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       }
     }
     let videoUrl = "";
-    if (board === "video" || videoRaw) {
+    if (board === "video") {
       videoUrl = safeVideoUrl(videoRaw);
       if (!videoUrl) { showMsg($("commSubmitMsg"), "영상 URL을 https:// 로 시작하는 주소로 입력해 주세요.", "warn"); return; }
       if (!isVideoHost(videoUrl)) { showMsg($("commSubmitMsg"), "유튜브 · 인스타그램 · 틱톡 영상 링크만 올릴 수 있어요.", "warn"); return; }
@@ -9674,11 +10024,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   function updateCommHint() {
     const b = $("commBoardSel").value;
     const hint = $("commFormHint");
+    // v18: 영상 URL 입력 칸은 '스윙 영상' 게시판에서만 표시 (자유·조인·용품 질문은 display:none)
+    const vf = $("commVideoUrlField");
+    const vInp = $("commVideoUrl");
+    if (vf) vf.style.display = (b === "video") ? "" : "none";
+    if (b !== "video" && vInp) vInp.value = "";
     if (!hint) return;
     if (b === "video") {
       hint.innerHTML = "<b>스윙 영상</b>은 <b>관리자 확인·승인 후 전체 공개돼요!</b> 영상 URL(유튜브·인스타·틱톡)을 꼭 넣어 주세요.";
     } else {
-      hint.innerHTML = "자유·조인·용품 글은 등록 즉시 공개돼요. <b>스윙 영상</b>은 관리자 확인·승인 후 전체 공개돼요!";
+      hint.innerHTML = "자유·조인·용품 글은 등록 즉시 공개돼요. 외부 홍보·영상 링크는 올릴 수 없어요. <b>스윙 영상</b>은 관리자 확인·승인 후 전체 공개돼요!";
     }
     hint.className = "live-msg warn";
   }
@@ -9876,7 +10231,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
 (function initParkgolfExtras() {
 // 대한파크골프협회 공식 시·도 협회 17곳 (https://www.kpga7330.com/association/regional · 2026-12-23 확인)
 // 확인된 항목(회장·사무국장·사무국·사무실 전화)만 수록. 주소·홈페이지는 공식 제공 항목이 없어 생략.
-const SIDO_ASSOC = [{"region": "서울", "chair": "이영우", "secretary": "신계수", "secretaryPhone": "", "staff": [{"name": "이강식", "title": "지원실장", "phone": ""}], "officePhone": "070-4334-7505/6"}, {"region": "부산", "chair": "김성호", "secretary": "김경수", "secretaryPhone": "", "staff": [{"name": "한선미", "title": "대리", "phone": ""}], "officePhone": "051-312-7330"}, {"region": "대구", "chair": "이성수", "secretary": "금석진", "secretaryPhone": "", "staff": [{"name": "최금연", "title": "간사", "phone": ""}], "officePhone": "053-354-7330"}, {"region": "인천", "chair": "황정오", "secretary": "정천수", "secretaryPhone": "010-5496-3220", "staff": [], "officePhone": ""}, {"region": "광주", "chair": "이용범", "secretary": "신영용", "secretaryPhone": "", "staff": [{"name": "정희정", "title": "사무장", "phone": ""}], "officePhone": "062-971-7330"}, {"region": "대전", "chair": "연규양", "secretary": "박종권", "secretaryPhone": "010-5409-5703", "staff": [], "officePhone": ""}, {"region": "울산", "chair": "김익성", "secretary": "김태석", "secretaryPhone": "", "staff": [], "officePhone": "010-7209-8272"}, {"region": "세종", "chair": "강용수", "secretary": "고명근", "secretaryPhone": "010-8694-8245", "staff": [], "officePhone": ""}, {"region": "경기", "chair": "용수영", "secretary": "", "secretaryPhone": "", "staff": [{"name": "양정실", "title": "실장", "phone": ""}, {"name": "김예림", "title": "차장(회원)", "phone": "010-7578-5213"}], "officePhone": ""}, {"region": "강원", "chair": "곽기송", "secretary": "박경균", "secretaryPhone": "", "staff": [], "officePhone": "033-655-0898 / 010-5702-7330"}, {"region": "충북", "chair": "서승우", "secretary": "박서영", "secretaryPhone": "", "staff": [{"name": "신지원", "title": "사무원", "phone": ""}], "officePhone": "043-254-0099"}, {"region": "충남", "chair": "권영욱", "secretary": "이규찬", "secretaryPhone": "010-5338-9247", "staff": [{"name": "권영숙", "title": "차장", "phone": "010-8839-7632"}], "officePhone": ""}, {"region": "전북", "chair": "정한수", "secretary": "윤종삼", "secretaryPhone": "010-5622-0559", "staff": [{"name": "서요석", "title": "실장", "phone": "010-3412-1100"}], "officePhone": ""}, {"region": "전남", "chair": "박경래", "secretary": "이계춘", "secretaryPhone": "", "staff": [{"name": "강성완", "title": "차장", "phone": ""}], "officePhone": "061-277-9929"}, {"region": "경북", "chair": "이현준", "secretary": "권명하", "secretaryPhone": "", "staff": [{"name": "주언정", "title": "차장", "phone": ""}], "officePhone": "054-652-2999"}, {"region": "경남", "chair": "김태환", "secretary": "박성욱", "secretaryPhone": "", "staff": [{"name": "신영창", "title": "차장", "phone": ""}], "officePhone": "055-353-3057"}, {"region": "제주", "chair": "송양화", "secretary": "이명자", "secretaryPhone": "", "staff": [], "officePhone": "064-759-8496"}];
+const SIDO_ASSOC = [{"region": "서울", "chair": "이**", "secretary": "신**", "secretaryPhone": "", "staff": [{"name": "이**", "title": "지원실장", "phone": ""}], "officePhone": "070-4334-7505/6"}, {"region": "부산", "chair": "김**", "secretary": "김**", "secretaryPhone": "", "staff": [{"name": "한**", "title": "대리", "phone": ""}], "officePhone": "051-312-7330"}, {"region": "대구", "chair": "이**", "secretary": "금**", "secretaryPhone": "", "staff": [{"name": "최**", "title": "간사", "phone": ""}], "officePhone": "053-354-7330"}, {"region": "인천", "chair": "황**", "secretary": "정**", "secretaryPhone": "", "staff": [], "officePhone": ""}, {"region": "광주", "chair": "이**", "secretary": "신**", "secretaryPhone": "", "staff": [{"name": "정**", "title": "사무장", "phone": ""}], "officePhone": "062-971-7330"}, {"region": "대전", "chair": "연**", "secretary": "박**", "secretaryPhone": "", "staff": [], "officePhone": ""}, {"region": "울산", "chair": "김**", "secretary": "김**", "secretaryPhone": "", "staff": [], "officePhone": ""}, {"region": "세종", "chair": "강**", "secretary": "고**", "secretaryPhone": "", "staff": [], "officePhone": ""}, {"region": "경기", "chair": "용**", "secretary": "", "secretaryPhone": "", "staff": [{"name": "양**", "title": "실장", "phone": ""}, {"name": "김**", "title": "차장(회원)", "phone": ""}], "officePhone": ""}, {"region": "강원", "chair": "곽**", "secretary": "박**", "secretaryPhone": "", "staff": [], "officePhone": "033-655-0898"}, {"region": "충북", "chair": "서**", "secretary": "박**", "secretaryPhone": "", "staff": [{"name": "신**", "title": "사무원", "phone": ""}], "officePhone": "043-254-0099"}, {"region": "충남", "chair": "권**", "secretary": "이**", "secretaryPhone": "", "staff": [{"name": "권**", "title": "차장", "phone": ""}], "officePhone": ""}, {"region": "전북", "chair": "정**", "secretary": "윤**", "secretaryPhone": "", "staff": [{"name": "서**", "title": "실장", "phone": ""}], "officePhone": ""}, {"region": "전남", "chair": "박**", "secretary": "이**", "secretaryPhone": "", "staff": [{"name": "강**", "title": "차장", "phone": ""}], "officePhone": "061-277-9929"}, {"region": "경북", "chair": "이**", "secretary": "권**", "secretaryPhone": "", "staff": [{"name": "주**", "title": "차장", "phone": ""}], "officePhone": "054-652-2999"}, {"region": "경남", "chair": "김**", "secretary": "박**", "secretaryPhone": "", "staff": [{"name": "신**", "title": "차장", "phone": ""}], "officePhone": "055-353-3057"}, {"region": "제주", "chair": "송**", "secretary": "이**", "secretaryPhone": "", "staff": [], "officePhone": "064-759-8496"}];
 // 국민건강안전연구소(KHS_LAB) 유튜브 @KHS_lab 공식 업로드 목록에서 확인한 "1분 파크골프 안전교실" 쇼츠 17편
 // (https://www.youtube.com/channel/UCDlwkOtPOF_94JIfacCnDjA · 2026-12-23 oEmbed 17/17 확인)
 const KHS_PARKGOLF_SHORTS = [{"ep": 17, "title": "일사병과 열사병, 다릅니다! 40°C 넘으면 즉시 119", "videoId": "D_cX_1cACXI", "url": "https://www.youtube.com/shorts/D_cX_1cACXI"}, {"ep": 16, "title": "동상과 동창, 다릅니다! 겨울 라운딩 필수 대처법", "videoId": "YzyKwT0LuyE", "url": "https://www.youtube.com/shorts/YzyKwT0LuyE"}, {"ep": 15, "title": "응급상황 3단계 원칙! 현장조사·신고·처치 순서", "videoId": "pu3G9Du4Drc", "url": "https://www.youtube.com/shorts/pu3G9Du4Drc"}, {"ep": 14, "title": "사고 나면 지도자에게 가장 먼저 알려야 합니다!", "videoId": "z2J55EybK04", "url": "https://www.youtube.com/shorts/z2J55EybK04"}, {"ep": 13, "title": "지도자의 의무 전·중·후! 이것만 챙기면 사고 예방", "videoId": "ZiCXH3cFNec", "url": "https://www.youtube.com/shorts/ZiCXH3cFNec"}, {"ep": 12, "title": "파크골프 위험요인 10가지 — 내적·외적 요인 한 번에!", "videoId": "BAhGhXN5cnM", "url": "https://www.youtube.com/shorts/BAhGhXN5cnM"}, {"ep": 11, "title": "강습 중 사고 나면 지도자도 형사책임까지 집니다!", "videoId": "kslf45HvMjg", "url": "https://www.youtube.com/shorts/kslf45HvMjg"}, {"ep": 10, "title": "천둥·번개 칠 땐 채 내려놓고 바로 대피하세요!", "videoId": "hurwNJfMN44", "url": "https://www.youtube.com/shorts/hurwNJfMN44"}, {"ep": 9, "title": "라운딩 끝나고 바로 앉지 마세요! 어지럼증·실신 막는 수칙", "videoId": "SJ2K6jM9sp4", "url": "https://www.youtube.com/shorts/SJ2K6jM9sp4"}, {"ep": 8, "title": "삐끗했을 때 파스·온찜질부터 하면 더 붓습니다!", "videoId": "fbuTsdW8QiU", "url": "https://www.youtube.com/shorts/fbuTsdW8QiU"}, {"ep": 7, "title": "공만 조심했는데 동반자 채에 맞으면 큰일 난다?", "videoId": "N879sZEKq1o", "url": "https://www.youtube.com/shorts/N879sZEKq1o"}, {"ep": 6, "title": "파크골프장에서 발 헛디뎠다가 큰 골절?", "videoId": "JqzCxWaLjAM", "url": "https://www.youtube.com/shorts/JqzCxWaLjAM"}, {"ep": 5, "title": "겨울철 파크골프, 무심코 쳤다가 큰 부상?", "videoId": "ygGO_6mKgGc", "url": "https://www.youtube.com/shorts/ygGO_6mKgGc"}, {"ep": 4, "title": "파크골프 안 치던 산책객도 공에 맞을 수 있다?", "videoId": "F6ebIGfhSZs", "url": "https://www.youtube.com/shorts/F6ebIGfhSZs"}, {"ep": 3, "title": "파크골프 공에 얼굴을 맞으면? 실명 위기까지 갈 수 있다", "videoId": "LeUlRnYQ3Pk", "url": "https://www.youtube.com/shorts/LeUlRnYQ3Pk"}, {"ep": 2, "title": "파크골프에서 가장 흔한 부상 원인은? 10명 중 9명꼴이 이 행동", "videoId": "UxsVrY9p8gQ", "url": "https://www.youtube.com/shorts/UxsVrY9p8gQ"}, {"ep": 1, "title": "파크골프에서 가장 많이 다치는 신체 부위는?", "videoId": "wyFOmpeXR5Y", "url": "https://www.youtube.com/shorts/wyFOmpeXR5Y"}];
@@ -9917,22 +10272,35 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     });
     return out;
   }
+  // v18 개인정보 보호: 개인 실명은 첫 글자 + ** 마스킹 · 010 휴대폰 번호는 표시하지 않음
+  function maskAssocName(name) {
+    const nm = String(name == null ? "" : name).trim();
+    if (!nm) return "";
+    if (/\*\*$/.test(nm)) return nm;
+    return nm.charAt(0) + "**";
+  }
+  function isMobilePhone(p) {
+    const d = String(p == null ? "" : p).replace(/[^0-9]/g, "");
+    return /^01[016789]/.test(d);
+  }
   function telLinksHtml(text) {
-    const phones = parsePhones(text);
-    if (!phones.length) return esc(text);
+    const phones = parsePhones(text).filter(p => !isMobilePhone(p));
+    if (!phones.length) return "";
     return phones.map(p => `<a class="assoc-tel" href="tel:${esc(p.replace(/[^0-9+]/g, ""))}">📞 ${esc(p)}</a>`).join(" ");
   }
   function assocCardHtml(a) {
     const rows = [];
-    if (a.chair) rows.push(`<div class="assoc-row"><span class="assoc-role">회장</span><span class="assoc-val">${esc(a.chair)}</span></div>`);
+    if (a.chair) rows.push(`<div class="assoc-row"><span class="assoc-role">회장</span><span class="assoc-val">${esc(maskAssocName(a.chair))}</span></div>`);
     if (a.secretary || a.secretaryPhone) {
-      rows.push(`<div class="assoc-row"><span class="assoc-role">사무국장</span><span class="assoc-val">${esc(a.secretary || "-")}${a.secretaryPhone ? " " + telLinksHtml(a.secretaryPhone) : ""}</span></div>`);
+      const secTel = a.secretaryPhone ? telLinksHtml(a.secretaryPhone) : "";
+      rows.push(`<div class="assoc-row"><span class="assoc-role">사무국장</span><span class="assoc-val">${esc(a.secretary ? maskAssocName(a.secretary) : "-")}${secTel ? " " + secTel : ""}</span></div>`);
     }
     if (a.staff && a.staff.length) {
-      const staffTxt = a.staff.map(s => esc(s.name) + (s.title ? " " + esc(s.title) : "") + (s.phone ? " " + telLinksHtml(s.phone) : "")).join("<br>");
+      const staffTxt = a.staff.map(s => esc(maskAssocName(s.name)) + (s.title ? " " + esc(s.title) : "") + (s.phone ? (telLinksHtml(s.phone) ? " " + telLinksHtml(s.phone) : "") : "")).join("<br>");
       rows.push(`<div class="assoc-row"><span class="assoc-role">사무국</span><span class="assoc-val">${staffTxt}</span></div>`);
     }
-    if (a.officePhone) rows.push(`<div class="assoc-row"><span class="assoc-role">사무실</span><span class="assoc-val">${telLinksHtml(a.officePhone)}</span></div>`);
+    const officeTel = a.officePhone ? telLinksHtml(a.officePhone) : "";
+    if (officeTel) rows.push(`<div class="assoc-row"><span class="assoc-role">사무실</span><span class="assoc-val">${officeTel}</span></div>`);
     return `<div class="assoc-card" data-assoc-region="${esc(a.region)}">
       <div class="assoc-head"><span class="assoc-name">${esc(a.region)}</span><span class="assoc-badge">시·도협회</span></div>
       ${rows.join("")}
@@ -9972,10 +10340,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return true;
   }
 
-  // ---------------- 2) 분석 > 안전 · 쇼츠 (KHS_LAB 1분 파크골프 안전교실) ----------------
+  // ---------------- 2) 더보기 > 건강·안전·산업 (KHS_LAB 1분 파크골프 안전교실 + 산업·경영 쇼츠 준비) ----------------
+  // v18: 전체 · 건강·안전 · 산업 카테고리 필터 — 산업·경영 쇼츠는 추후 관리자 추가 대비 빈 피드로 준비
+  const KHS_PARKGOLF_INDUSTRY_SHORTS = [];
+  let shortsCategory = "all"; // all | health | industry
   function shortsItemHtml(s) {
-    const isLatest = s.ep === KHS_PARKGOLF_SHORTS[0].ep;
-    return `<div class="shorts-item" data-shorts-ep="${s.ep}">
+    const cat = s.cat || "health";
+    const isLatest = cat === "health" && s.ep === KHS_PARKGOLF_SHORTS[0].ep;
+    return `<div class="shorts-item" data-shorts-ep="${s.ep}" data-shorts-cat="${esc(cat)}">
       <div class="shorts-top"><span class="shorts-ep">${s.ep}편</span>${isLatest ? '<span class="shorts-new">최신</span>' : ""}</div>
       <p class="shorts-title">${esc(s.title)}</p>
       <div class="shorts-links">
@@ -9984,11 +10356,36 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       </div>
     </div>`;
   }
+  function shortsItemsFor(cat) {
+    const health = KHS_PARKGOLF_SHORTS.map(s => Object.assign({ cat: "health" }, s));
+    const industry = KHS_PARKGOLF_INDUSTRY_SHORTS.map(s => Object.assign({ cat: "industry" }, s));
+    if (cat === "industry") return industry;
+    if (cat === "health") return health;
+    return health.concat(industry);
+  }
   function renderShorts() {
     const box = $("khsShortsList");
     if (!box) return;
-    box.innerHTML = KHS_PARKGOLF_SHORTS.map(shortsItemHtml).join("");
+    const cat = shortsCategory;
+    const items = shortsItemsFor(cat);
+    box.innerHTML = items.map(shortsItemHtml).join("");
+    const empty = $("shortsIndustryEmpty");
+    if (empty) empty.classList.toggle("hidden", !(cat === "industry" && items.length === 0));
+    document.querySelectorAll("#shortsCategoryChips .chip").forEach(b => {
+      const on = b.getAttribute("data-shorts-cat") === cat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
   }
+  function setShortsCategory(cat) {
+    const c = String(cat == null ? "" : cat);
+    shortsCategory = (c === "health" || c === "industry" || c === "all") ? c : "all";
+    renderShorts();
+    return shortsCategory;
+  }
+  document.querySelectorAll("#shortsCategoryChips .chip").forEach(b => {
+    b.onclick = () => setShortsCategory(b.getAttribute("data-shorts-cat"));
+  });
 
   // ---------------- 3) 소개 > 뉴스 (정적 시드 docs/news.json + 내장 fallback 10건) ----------------
   function newsDateText(d) {
@@ -10085,8 +10482,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       NEWS_SEED_URLS: NEWS_SEED_URLS,
       SIDO_ASSOC: SIDO_ASSOC,
       KHS_PARKGOLF_SHORTS: KHS_PARKGOLF_SHORTS,
+      KHS_PARKGOLF_INDUSTRY_SHORTS: KHS_PARKGOLF_INDUSTRY_SHORTS,
+      setShortsCategory: setShortsCategory,
+      getShortsCategory: () => shortsCategory,
       NEWS_FALLBACK: NEWS_FALLBACK,
-      parsePhones: parsePhones,
+      parsePhones: parsePhones, maskAssocName: maskAssocName, isMobilePhone: isMobilePhone,
       renderAssoc: renderAssoc,
       renderAssocChips: renderAssocChips,
       renderShorts: renderShorts,
@@ -14055,30 +14455,67 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const escH = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad2h = n => String(n).padStart(2, "0");
 
-  // ---------------- 1) 가+ 큰 글씨 모드 ----------------
+  // ---------------- 1) 글자 크기 4단계 (작게 S · 보통 M · 크게 L · 아주 크게 XL) ----------------
   const LS_BIG = "pg_big_font";
-  function isBigFont() { try { return localStorage.getItem(LS_BIG) === "1"; } catch (e) { return false; } }
-  function applyBigFont(on) {
-    on = !!on;
-    try { document.body.classList.toggle("big-font", on); } catch (e) {}
-    ["heroBigFontBtn", "homeBigFontBtn", "moreBigFontBtn"].forEach(id => {
-      const b = $(id);
-      if (!b) return;
+  const LS_FONT = "pg_font_scale";
+  const FONT_SCALES = ["S", "M", "L", "XL"];
+  const FONT_LABELS = { S: "작게", M: "보통", L: "크게", XL: "아주 크게" };
+  function normFontScale(v) {
+    const u = String(v == null ? "" : v).trim().toUpperCase();
+    if (u === "1") return "L";
+    if (u === "0") return "M";
+    return FONT_SCALES.indexOf(u) >= 0 ? u : "M";
+  }
+  function getFontScale() {
+    let v = null;
+    try { v = localStorage.getItem(LS_FONT); } catch (e) {}
+    if (v == null || v === "") {
+      try { if (localStorage.getItem(LS_BIG) === "1") return "L"; } catch (e) {}
+      return "M";
+    }
+    return normFontScale(v);
+  }
+  function applyFontScale(scale) {
+    scale = normFontScale(scale);
+    const big = scale === "L" || scale === "XL";
+    try { if (document.documentElement && document.documentElement.setAttribute) document.documentElement.setAttribute("data-font-scale", scale); } catch (e) {}
+    try {
+      document.body.classList.toggle("big-font", big);
+      document.body.classList.toggle("font-xl", scale === "XL");
+      document.body.classList.toggle("font-s", scale === "S");
+    } catch (e) {}
+    try { localStorage.setItem(LS_BIG, big ? "1" : "0"); } catch (e) {}
+    const lbl = FONT_LABELS[scale] || "보통";
+    ["homeBigFontBtn", "moreBigFontBtn"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-pressed", big ? "true" : "false"); });
+    const hs = $("homeBigFontState"); if (hs) hs.textContent = "현재: " + lbl;
+    const ms = $("moreBigFontState"); if (ms) ms.textContent = "현재: " + lbl;
+    document.querySelectorAll("[data-font-scale-btn]").forEach(b => {
+      const on = b.getAttribute("data-font-scale-btn") === scale;
+      b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (id === "homeBigFontBtn") {
-        const st = $("homeBigFontState");
-        if (st) st.textContent = on ? "켜짐" : "꺼짐";
-      }
     });
-    return on;
+    const hero = $("heroBigFontBtn");
+    if (hero) { hero.textContent = "가 크기: " + lbl; hero.setAttribute("aria-pressed", big ? "true" : "false"); }
+    return scale;
   }
-  function toggleBigFont() {
-    const next = !isBigFont();
-    try { localStorage.setItem(LS_BIG, next ? "1" : "0"); } catch (e) {}
-    return applyBigFont(next);
+  function setFontScale(scale) {
+    scale = normFontScale(scale);
+    try { localStorage.setItem(LS_FONT, scale); } catch (e) {}
+    return applyFontScale(scale);
   }
-  document.querySelectorAll("#heroBigFontBtn, #homeBigFontBtn, #moreBigFontBtn").forEach(b => {
-    b.onclick = () => toggleBigFont();
+  function cycleFontScale() {
+    const cur = getFontScale();
+    const i = FONT_SCALES.indexOf(cur);
+    return setFontScale(FONT_SCALES[(i + 1) % FONT_SCALES.length]);
+  }
+  // 하위 호환 API (기존 가+ 큰 글씨)
+  function isBigFont() { const sc = getFontScale(); return sc === "L" || sc === "XL"; }
+  function applyBigFont(on) { return applyFontScale(on ? "L" : "M"); }
+  function toggleBigFont() { return setFontScale(isBigFont() ? "M" : "L"); }
+  const heroFontBtnEl = $("heroBigFontBtn");
+  if (heroFontBtnEl) heroFontBtnEl.onclick = () => cycleFontScale();
+  document.querySelectorAll("[data-font-scale-btn]").forEach(b => {
+    b.onclick = (ev) => { try { ev.stopPropagation(); } catch (e) {} setFontScale(b.getAttribute("data-font-scale-btn")); };
   });
 
   // ---------------- 2) 오늘의 파크골프 지수 (Open-Meteo 무료 API) ----------------
@@ -14525,7 +14962,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (act === "news") { window.switchTab("news"); return; }
       if (act === "guide") { window.switchTab("guide"); return; }
       if (act === "passport") { const box = $("passportDetail"); if (box && box.classList.contains("hidden") && ppDetailBtn) ppDetailBtn.click(); scrollToEl("passportCard"); return; }
-      if (act === "bigfont") { toggleBigFont(); return; }
+      if (act === "bigfont") { cycleFontScale(); return; }
     } catch (e) {}
   }
   document.querySelectorAll("#panel-home [data-quick]").forEach(b => { b.onclick = () => runQuick(b.dataset.quick); });
@@ -14600,7 +15037,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   document.querySelectorAll("#homeListChips .chip").forEach(ch => { ch.onclick = () => renderHomeList(ch.dataset.hlist); });
 
   // ---------------- 초기화 ----------------
-  applyBigFont(isBigFont());
+  applyFontScale(getFontScale());
   renderPassport();
   renderHomeList("comps");
   try { loadIndex(); } catch (e) {}
@@ -14611,6 +15048,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       wmoText: wmoText, scoreHour: scoreHour, computeIndex: computeIndex, fmtIndexStamp: fmtIndexStamp, fetchIndexFor: fetchIndexFor, loadIndex: loadIndex, indexFetchUrl: indexFetchUrl,
       renderIndex: renderIndex, renderHomeList: renderHomeList, renderNotices: renderNotices,
       isBigFont: isBigFont, applyBigFont: applyBigFont, toggleBigFont: toggleBigFont,
+      LS_FONT: LS_FONT, FONT_SCALES: FONT_SCALES, FONT_LABELS: FONT_LABELS,
+      getFontScale: getFontScale, setFontScale: setFontScale, cycleFontScale: cycleFontScale, applyFontScale: applyFontScale, normFontScale: normFontScale,
       loadPassport: loadPassport, savePassport: savePassport, renderPassport: renderPassport,
       haversineM: haversineM, findNearestCourse: findNearestCourse, stampAt: stampAt, manualVisit: manualVisit, addHoleInOne: addHoleInOne,
       requestGpsStamp: requestGpsStamp, runQuick: runQuick, goVenueFromHome: goVenueFromHome, VENUE_CARDS: VENUE_CARDS
@@ -14807,7 +15246,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     { label: "문제은행 900문항", act: "cert", kw: "자격증 문제은행 900 OX 단답 구술" },
     { label: "전국 실시간 랭킹", act: "rank", kw: "랭킹 QUIZ01 순위" },
     { label: "자격증 안내", act: "certguide", kw: "지도자 심판 자격증 안내" },
-    { label: "안전 쇼츠 17편", act: "health", kw: "안전 쇼츠 안전교실 KHS_LAB" },
+    { label: "건강·안전·산업 쇼츠 17편", act: "health", kw: "안전 쇼츠 안전교실 KHS_LAB 건강 산업 산업·경영" },
     { label: "소통 게시판", act: "community", kw: "소통 게시판 댓글" },
     { label: "실시간 뉴스", act: "news", kw: "뉴스 기사" },
     { label: "이용 가이드", act: "guide", kw: "이용 가이드 사용법 FAQ" },
@@ -14868,6 +15307,521 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   } catch (e) {}
 })();
 
+</script>
+
+<script>
+// ===== v18: 시니어 접근성(쉬운 화면 · 햇빛 모드) · 읽어주기(TTS) · 음성 입력 · 119 긴급 도움 · 초간단 스코어 =====
+(function initV18SeniorA11y() {
+  const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
+  const escV = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const LS_SENIOR = "pg_senior_mode";
+  const LS_SUN = "pg_sun_mode";
+
+  // ---------- 토스트 ----------
+  let toastTimer = null;
+  function showToast(msg, ms) {
+    const el = $("pgToast");
+    if (!el) return;
+    el.textContent = String(msg == null ? "" : msg);
+    el.classList.remove("hidden");
+    if (toastTimer) { try { clearTimeout(toastTimer); } catch (e) {} }
+    toastTimer = setTimeout(() => { try { el.classList.add("hidden"); } catch (e) {} }, ms || 2600);
+  }
+
+  // ---------- 1) 화면 모드 (쉬운 화면 ↔ 일반 화면, pg_senior_mode) ----------
+  function normSeniorMode(v) { v = String(v == null ? "" : v).toLowerCase(); return v === "easy" ? "easy" : (v === "normal" ? "normal" : ""); }
+  function getSeniorMode() { try { return normSeniorMode(localStorage.getItem(LS_SENIOR)); } catch (e) { return ""; } }
+  function applySeniorMode(mode) {
+    mode = normSeniorMode(mode);
+    const easy = mode === "easy";
+    try {
+      document.body.classList.toggle("senior-easy", easy);
+      document.body.classList.toggle("senior-normal", mode === "normal");
+    } catch (e) {}
+    document.querySelectorAll("[data-senior-mode]").forEach(b => {
+      const on = mode !== "" && normSeniorMode(b.getAttribute("data-senior-mode")) === mode;
+      b.classList.toggle("active", on && b.classList.contains("a11y-btn"));
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const wc = $("seniorWelcomeCard");
+    if (wc) wc.classList.toggle("hidden", mode !== "");
+    return mode;
+  }
+  function setSeniorMode(mode) {
+    mode = normSeniorMode(mode) || "normal";
+    try { localStorage.setItem(LS_SENIOR, mode); } catch (e) {}
+    applySeniorMode(mode);
+    showToast(mode === "easy" ? "👵 쉬운 화면으로 바꿨어요. 큰 버튼으로 간단하게 써 보세요!" : "📱 일반 화면으로 바꿨어요.");
+    return mode;
+  }
+  document.querySelectorAll("[data-senior-mode]").forEach(b => {
+    b.onclick = () => setSeniorMode(b.getAttribute("data-senior-mode"));
+  });
+  applySeniorMode(getSeniorMode());
+
+  // ---------- 2) ☀️ 햇빛 모드 (초고대비, pg_sun_mode) ----------
+  function getSunMode() { try { return localStorage.getItem(LS_SUN) === "1"; } catch (e) { return false; } }
+  function applySunMode(on) {
+    on = !!on;
+    try { document.body.classList.toggle("sun-mode", on); } catch (e) {}
+    const btn = $("sunModeBtn");
+    if (btn) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.textContent = on ? "☀️ 햇빛 모드 끄기" : "☀️ 햇빛 모드"; }
+    return on;
+  }
+  function setSunMode(on) {
+    on = !!on;
+    try { localStorage.setItem(LS_SUN, on ? "1" : "0"); } catch (e) {}
+    applySunMode(on);
+    showToast(on ? "☀️ 햇빛 모드(초고대비)를 켰어요. 야외에서도 선명하게 보여요!" : "햇빛 모드를 껐어요.");
+    return on;
+  }
+  const sunBtn = $("sunModeBtn");
+  if (sunBtn) sunBtn.onclick = () => setSunMode(!getSunMode());
+  applySunMode(getSunMode());
+
+  // ---------- 3) 🔊 읽어주기 (TTS · window.speechSynthesis, 미지원 시 안내 토스트) ----------
+  function cleanText(t) { return String(t == null ? "" : t).replace(/[\u2022·]/g, " ").replace(/\s+/g, " ").trim(); }
+  function pgSpeak(text) {
+    const msg = cleanText(text);
+    if (!msg) { showToast("읽어드릴 내용이 없어요."); return false; }
+    const syn = (typeof window !== "undefined") && (window.speechSynthesis || null);
+    const Utter = (typeof window !== "undefined") && (window.SpeechSynthesisUtterance || (typeof SpeechSynthesisUtterance !== "undefined" ? SpeechSynthesisUtterance : null));
+    if (syn && typeof syn.speak === "function" && Utter) {
+      try {
+        if (typeof syn.cancel === "function") syn.cancel();
+        const u = new Utter(msg.slice(0, 900));
+        u.lang = "ko-KR"; u.rate = 0.95; u.pitch = 1;
+        syn.speak(u);
+        showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
+        return true;
+      } catch (e) {}
+    }
+    showToast("이 기기에서는 읽어주기를 지원하지 않아요. 글자 크기를 ‘아주 크게’로 키워 보세요.");
+    return false;
+  }
+  function ttsTextFor(el) {
+    if (!el) return "";
+    const live = el.getAttribute ? (el.getAttribute("data-tts-live") || "") : "";
+    if (live === "index") {
+      const score = ($("indexScore") || {}).textContent || "";
+      const grade = ($("indexGrade") || {}).textContent || "";
+      const adv = ($("indexAdvice") || {}).textContent || "";
+      return cleanText("오늘의 파크골프 지수 " + score + "점. " + grade + ". " + adv);
+    }
+    if (live === "rules") {
+      const boxes = ["ruleSummaryBox", "ruleFullBox", "ruleGlossaryBox", "ruleAppendixBox"];
+      for (let i = 0; i < boxes.length; i++) {
+        const b = $(boxes[i]);
+        if (b && !b.classList.contains("hidden")) return cleanText(b.textContent);
+      }
+    }
+    if (live === "gameEdu") {
+      const t = ($("gameEduTitle") || {}).textContent || "";
+      const x = ($("gameEduText") || {}).textContent || "";
+      return cleanText(t + " " + x);
+    }
+    if (live === "simpleScore") {
+      try { if (window.__pgSimpleScore && typeof window.__pgSimpleScore.summaryText === "function") return cleanText(window.__pgSimpleScore.summaryText()); } catch (e) {}
+    }
+    const src = el.getAttribute ? (el.getAttribute("data-tts-src") || "") : "";
+    if (src) { const t = document.querySelector(src); if (t) return cleanText(t.textContent); }
+    const txt = el.getAttribute ? (el.getAttribute("data-tts-text") || "") : "";
+    return cleanText(txt || (el.textContent || ""));
+  }
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const btn = t && t.closest ? t.closest("[data-tts-live],[data-tts-src],[data-tts-text]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    pgSpeak(ttsTextFor(btn));
+  });
+
+  // ---------- 4) 🎤 음성 입력 (SpeechRecognition 지원 기기에서만 표시 · 미지원 시 숨김) ----------
+  function getSR() { try { return (typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition)) || null; } catch (e) { return null; } }
+  function startVoiceInput(targetId, btn) {
+    const SR = getSR();
+    const input = $(targetId);
+    if (!SR || !input) { showToast("이 기기에서는 음성 입력을 지원하지 않아요. 검색어를 직접 입력해 주세요."); return false; }
+    try {
+      const rec = new SR();
+      rec.lang = "ko-KR"; rec.interimResults = false; rec.maxAlternatives = 1;
+      if (btn) { btn.classList.add("listening"); btn.textContent = "🎙 듣는 중…"; }
+      const done = () => { if (btn) { btn.classList.remove("listening"); btn.textContent = "🎤 말로 구장 찾기"; } };
+      rec.onresult = ev => {
+        try {
+          const res = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          if (res) { input.value = res; input.dispatchEvent(new Event("input", { bubbles: true })); showToast("🎤 \"" + res + "\" 로 찾았어요!"); }
+        } catch (e) {}
+      };
+      rec.onerror = () => { done(); showToast("음성을 잘 못 들었어요. 다시 한 번 눌러 주세요."); };
+      rec.onend = done;
+      rec.start();
+      showToast("🎤 말씀해 주세요. 구장 이름을 듣고 있어요.");
+      return true;
+    } catch (e) { showToast("음성 입력을 시작하지 못했어요."); return false; }
+  }
+  document.querySelectorAll("[data-mic-target]").forEach(btn => {
+    if (getSR()) btn.classList.remove("hidden"); else btn.classList.add("hidden");
+    btn.onclick = () => startVoiceInput(btn.getAttribute("data-mic-target"), btn);
+  });
+
+  // ---------- 5) 🚑 119 긴급 도움 ----------
+  let emergencyCallConfirmed = 0;
+  function openEmergency() { const m = $("emergencyModal"); if (!m) return false; m.classList.remove("hidden"); return true; }
+  function closeEmergency() { const m = $("emergencyModal"); if (m) m.classList.add("hidden"); return true; }
+  ["homeEmergencyBtn", "healthEmergencyBtn"].forEach(id => { const b = $(id); if (b) b.onclick = openEmergency; });
+  const emClose = $("emergencyCloseBtn"); if (emClose) emClose.onclick = closeEmergency;
+  const emClose2 = $("emergencyCloseBtn2"); if (emClose2) emClose2.onclick = closeEmergency;
+  const emModal = $("emergencyModal");
+  if (emModal) emModal.addEventListener("click", e => { if (e.target === emModal) closeEmergency(); });
+  const emCall = $("emergencyCallLink");
+  if (emCall) emCall.addEventListener("click", e => {
+    let yes = true;
+    try { if (typeof window.confirm === "function") yes = window.confirm("119에 전화를 걸까요?\n지금 바로 119 상황실로 연결됩니다."); } catch (er) { yes = true; }
+    if (!yes) { e.preventDefault(); return; }
+    emergencyCallConfirmed += 1;
+  });
+
+  // ---------- 6) 📝 초간단 스코어 (전국 야외 575구장 · ㄱㄴㄷ순 · 실측/표준 Par · 직접 입력 · 실행 취소) ----------
+  const SIMPLE_STD_PAR = [3, 4, 3, 4, 3, 5, 3, 4, 4]; // 표준 9홀 Par 33
+  const SIMPLE_LS = "pg_simple_score";
+  const SIMPLE_MEASURED = (function () {
+    const out = [];
+    try {
+      if (typeof BUJU_COURSES !== "undefined") {
+        const cs = {};
+        Object.keys(BUJU_COURSES).forEach(function (cid) { cs[cid] = { par: BUJU_COURSES[cid].holes.map(function (h) { return h[1]; }) }; });
+        out.push({ key: "buju", name: "목포 부주산국제 파크골프장", short: "목포 부주산", match: /부주산/, courses: cs });
+      }
+      if (typeof PG_VENUES !== "undefined" && Array.isArray(PG_VENUES)) {
+        PG_VENUES.forEach(function (v) {
+          const cs = {};
+          Object.keys(v.courses).forEach(function (cid) { cs[cid] = { par: v.courses[cid].holes.map(function (h) { return h[1]; }) }; });
+          out.push({ key: v.key, name: v.name, short: v.short, match: v.match, courses: cs });
+        });
+      }
+    } catch (e) {}
+    return out;
+  })();
+  function measuredForName(name) {
+    const nm = String(name == null ? "" : name);
+    const clean = (typeof cleanPlaceName === "function") ? cleanPlaceName(nm) : nm.trim();
+    for (let i = 0; i < SIMPLE_MEASURED.length; i++) {
+      const m = SIMPLE_MEASURED[i];
+      if (m.match && m.match.test(clean)) return m;
+    }
+    return null;
+  }
+  function buildSimpleVenues() {
+    const list = [];
+    try {
+      for (let i = 0; i < COURSES.length; i++) {
+        const c = COURSES[i];
+        const nm = (typeof cleanPlaceName === "function") ? cleanPlaceName(c[1]) : String(c[1]).trim();
+        const mv = measuredForName(nm);
+        list.push({ id: c[0], rawName: c[1], name: nm, region: c[2], holes: c[3], addr: c[4], measured: !!mv, measuredKey: mv ? mv.key : "" });
+      }
+    } catch (e) {}
+    list.sort((a, b) => a.name.localeCompare(b.name, "ko") || a.region.localeCompare(b.region, "ko") || a.id.localeCompare(b.id));
+    return list;
+  }
+  const SIMPLE_VENUES = buildSimpleVenues();
+
+  let ss = null;            // 현재 초간단 스코어 상태
+  let ssHoleCountChoice = 9;
+  let ssSource = "venue";
+
+  function ssSave() {
+    if (!ss) return;
+    try {
+      localStorage.setItem(SIMPLE_LS, JSON.stringify({ venueName: ss.venueName, courseId: ss.courseId, courseLabel: ss.courseLabel, source: ss.source, measuredKey: ss.measuredKey, holes: ss.holes, pars: ss.pars, strokes: ss.strokes, hole: ss.hole }));
+    } catch (e) {}
+  }
+  function ssLoad() {
+    try {
+      const raw = localStorage.getItem(SIMPLE_LS);
+      if (!raw) return null;
+      const o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.pars) || !Array.isArray(o.strokes) || !o.pars.length) return null;
+      const holes = o.pars.length;
+      return {
+        venueName: String(o.venueName || "내 구장"), courseId: String(o.courseId || ""), courseLabel: String(o.courseLabel || ""),
+        source: o.source === "measured" ? "measured" : (o.source === "manual" ? "manual" : "standard"),
+        measuredKey: String(o.measuredKey || ""), holes: holes,
+        pars: o.pars.map(n => Number(n) || 3), strokes: o.strokes.map(n => Number(n) || 0),
+        hole: Math.max(0, Math.min(holes - 1, Number(o.hole) || 0)), history: []
+      };
+    } catch (e) { return null; }
+  }
+  function startSimpleRound(opts) {
+    opts = opts || {};
+    const pars = (Array.isArray(opts.pars) && opts.pars.length ? opts.pars : SIMPLE_STD_PAR).map(n => Number(n) || 3);
+    ss = {
+      venueName: opts.venueName || "내 구장", courseId: opts.courseId || "", courseLabel: opts.courseLabel || "",
+      source: opts.source || "standard", measuredKey: opts.measuredKey || "",
+      holes: pars.length, pars: pars, strokes: pars.map(() => 0), hole: 0, history: []
+    };
+    ssSave();
+    renderSimple();
+    showSimplePlay(true);
+    return ss;
+  }
+  function showSimplePlay(on) {
+    const setup = $("ssSetupCard"), play = $("ssPlayCard"), box = $("simpleScoreBox");
+    if (box) box.classList.remove("hidden");
+    if (setup) setup.classList.toggle("hidden", !!on);
+    if (play) play.classList.toggle("hidden", !on);
+    if (on) { const lb = $("logGroupBox"), sb2 = $("logSoloBox"); if (lb) lb.classList.add("hidden"); if (sb2) sb2.classList.add("hidden"); }
+  }
+  function openSimple() {
+    const box = $("simpleScoreBox"); if (!box) return false;
+    document.querySelectorAll("#logModeChips .chip").forEach(x => x.classList.remove("active"));
+    const lb = $("logGroupBox"), sb2 = $("logSoloBox"); if (lb) lb.classList.add("hidden"); if (sb2) sb2.classList.add("hidden");
+    if (ss) { renderSimple(); showSimplePlay(true); }
+    else { showSimplePlay(false); renderSimpleVenues(); }
+    try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    return true;
+  }
+  function closeSimple() {
+    const box = $("simpleScoreBox"); if (box) box.classList.add("hidden");
+    const g = document.querySelector('#logModeChips .chip[data-lmode="group"]');
+    if (g && typeof g.click === "function") g.click();
+    return true;
+  }
+  function renderSimpleVenues() {
+    const listBox = $("ssVenueList"); if (!listBox) return;
+    const regEl = $("ssRegionSel"); const reg = regEl ? regEl.value : "전체";
+    const qEl = $("ssVenueSearch"); const q = String(qEl ? qEl.value : "").trim().toLowerCase();
+    const rows = SIMPLE_VENUES.filter(v => (reg === "전체" || v.region === reg) && (!q || (v.name + " " + v.region + " " + v.addr).toLowerCase().indexOf(q) >= 0));
+    listBox.innerHTML = rows.map(v => `<button class="ss-venue-item" type="button" data-ss-venue="${escV(v.id)}" data-measured="${v.measured ? "1" : "0"}"><b>${escV(v.name)}${v.measured ? '<span class="ss-measured-badge">실측 Par</span>' : ""}</b><small>${escV(v.region)}${v.holes ? " · " + escV(v.holes) + "홀" : ""} · ${escV(v.addr)}</small></button>`).join("") || '<p class="tour-empty">검색 결과가 없어요. 다른 이름으로 찾거나 ‘✏️ 직접 입력하기’를 눌러 주세요.</p>';
+    const cnt = $("ssVenueCount");
+    if (cnt) cnt.textContent = (q || reg !== "전체") ? ("검색 결과 " + rows.length + "곳 · ㄱㄴㄷ 순") : ("전국 야외 " + SIMPLE_VENUES.length + "곳 · ㄱㄴㄷ 순");
+    listBox.querySelectorAll("[data-ss-venue]").forEach(b => { b.onclick = () => pickSimpleVenue(b.getAttribute("data-ss-venue")); });
+  }
+  function pickSimpleVenue(id) {
+    const v = SIMPLE_VENUES.find(x => x.id === id);
+    if (!v) return null;
+    if (v.measured) {
+      const mv = SIMPLE_MEASURED.find(m => m.key === v.measuredKey);
+      if (!mv) return null;
+      const cids = Object.keys(mv.courses);
+      const cid = cids[0];
+      return startSimpleRound({ venueName: v.name, courseId: cid, courseLabel: cid + "코스", source: "measured", measuredKey: mv.key, pars: mv.courses[cid].par });
+    }
+    return startSimpleRound({ venueName: v.name, courseId: "", courseLabel: "", source: "standard", measuredKey: "", pars: SIMPLE_STD_PAR });
+  }
+  function startManualSimple() {
+    const nameEl = $("ssManualName");
+    const nm = String(nameEl ? nameEl.value : "").trim();
+    const msg = $("ssManualMsg");
+    if (!nm) { if (msg) { msg.textContent = "구장 이름을 적어 주세요. (예: 동네 소공원 파크골프장)"; msg.classList.remove("hidden"); } return false; }
+    if (msg) msg.classList.add("hidden");
+    const n = [9, 18, 27, 36].indexOf(ssHoleCountChoice) >= 0 ? ssHoleCountChoice : 9;
+    const pars = Array.from({ length: n }, (_, i) => SIMPLE_STD_PAR[i % 9]);
+    startSimpleRound({ venueName: nm, courseId: "", courseLabel: "", source: "manual", measuredKey: "", pars: pars });
+    return true;
+  }
+  function simpleTotals() {
+    if (!ss) return { total: 0, par: 0, diff: 0 };
+    const total = ss.strokes.reduce((a, b) => a + b, 0);
+    let par = 0;
+    ss.strokes.forEach((v, i) => { if (v > 0) par += (ss.pars[i] || 0); });
+    return { total: total, par: par, diff: total - par };
+  }
+  function diffLabel() {
+    const T = simpleTotals();
+    if (!T.total) return "파 대비 E";
+    return "파 대비 " + (T.diff > 0 ? "+" + T.diff : (T.diff < 0 ? String(T.diff) : "E"));
+  }
+  function parBadgeText() {
+    if (!ss) return "";
+    if (ss.source === "measured") return "실측 Par 적용";
+    if (ss.source === "standard") return "표준 Par(33) · 수정 가능";
+    return "직접 입력 · 수정 가능";
+  }
+  function renderSimple() {
+    if (!ss) return;
+    const vn = $("ssVenueName"); if (vn) vn.textContent = ss.venueName + (ss.courseLabel ? " · " + ss.courseLabel : "");
+    const title = $("ssHoleTitle"); if (title) title.textContent = (ss.hole + 1) + "번 홀 · Par " + ss.pars[ss.hole];
+    const hs = $("ssHoleStrokes"); if (hs) hs.textContent = String(ss.strokes[ss.hole] || 0);
+    const T = simpleTotals();
+    const tot = $("ssTotalStrokes"); if (tot) tot.textContent = String(T.total);
+    const diff = $("ssDiffBadge");
+    if (diff) { diff.textContent = diffLabel(); diff.classList.toggle("over", T.total > 0 && T.diff > 0); diff.classList.toggle("under", T.total > 0 && T.diff < 0); }
+    const badge = $("ssParBadge");
+    if (badge) { badge.textContent = parBadgeText(); badge.classList.toggle("measured", ss.source === "measured"); }
+    document.querySelectorAll("#simpleScoreBox [data-ss-par]").forEach(b => b.classList.toggle("active", Number(b.getAttribute("data-ss-par")) === ss.pars[ss.hole]));
+    const cr = $("ssCourseRow");
+    if (cr) {
+      const mv = ss.measuredKey ? SIMPLE_MEASURED.find(m => m.key === ss.measuredKey) : null;
+      if (mv) {
+        cr.classList.remove("hidden");
+        cr.innerHTML = Object.keys(mv.courses).map(cid => `<button class="ss-course-btn${cid === ss.courseId ? " active" : ""}" type="button" data-ss-course="${escV(cid)}">${escV(cid)}코스</button>`).join("");
+        cr.querySelectorAll("[data-ss-course]").forEach(b => { b.onclick = () => switchSimpleCourse(b.getAttribute("data-ss-course")); });
+      } else { cr.classList.add("hidden"); cr.innerHTML = ""; }
+    }
+    const strip = $("ssHoleStrip");
+    if (strip) {
+      strip.innerHTML = ss.pars.map((p, i) => `<button class="ss-hole-chip${i === ss.hole ? " active" : ""}${ss.strokes[i] > 0 ? " done" : ""}" type="button" data-ss-hole="${i}">${i + 1}<small>${ss.strokes[i] || 0}타·파${p}</small></button>`).join("");
+      strip.querySelectorAll("[data-ss-hole]").forEach(b => { b.onclick = () => goSimpleHole(Number(b.getAttribute("data-ss-hole"))); });
+    }
+    const prev = $("ssPrevHoleBtn"), next = $("ssNextHoleBtn");
+    if (prev) prev.disabled = ss.hole <= 0;
+    if (next) next.disabled = ss.hole >= ss.holes - 1;
+    const undo = $("ssUndoBtn"); if (undo) undo.disabled = !ss.history.length;
+    const minus = $("ssMinusBtn"); if (minus) minus.disabled = !(ss.strokes[ss.hole] > 0);
+    ssSave();
+  }
+  function ssPushHistory() {
+    if (!ss) return;
+    ss.history.push({ strokes: ss.strokes.slice(), hole: ss.hole });
+    if (ss.history.length > 40) ss.history.shift();
+  }
+  function ssPlus() {
+    if (!ss) return null;
+    ssPushHistory();
+    ss.strokes[ss.hole] = (ss.strokes[ss.hole] || 0) + 1;
+    renderSimple();
+    return ss.strokes[ss.hole];
+  }
+  function ssMinus() {
+    if (!ss) return null;
+    if (!(ss.strokes[ss.hole] > 0)) { showToast("이 홀은 0타예요."); return 0; }
+    ssPushHistory();
+    ss.strokes[ss.hole] -= 1;
+    renderSimple();
+    return ss.strokes[ss.hole];
+  }
+  function ssUndo() {
+    if (!ss || !ss.history.length) { showToast("되돌릴 기록이 없어요."); return false; }
+    const h = ss.history.pop();
+    ss.strokes = h.strokes.slice();
+    ss.hole = h.hole;
+    renderSimple();
+    showToast("↩ 직전 1타를 되돌렸어요.");
+    return true;
+  }
+  function setSimplePar(n) {
+    if (!ss) return null;
+    n = Number(n);
+    if ([3, 4, 5].indexOf(n) < 0) return null;
+    ss.pars[ss.hole] = n;
+    renderSimple();
+    return n;
+  }
+  function goSimpleHole(i) {
+    if (!ss) return null;
+    i = Number(i);
+    if (isNaN(i) || i < 0 || i >= ss.holes) return null;
+    ss.hole = i;
+    renderSimple();
+    return i;
+  }
+  function switchSimpleCourse(cid) {
+    if (!ss || !ss.measuredKey) return null;
+    const mv = SIMPLE_MEASURED.find(m => m.key === ss.measuredKey);
+    if (!mv || !mv.courses[cid]) return null;
+    const vname = ss.venueName;
+    return startSimpleRound({ venueName: vname, courseId: cid, courseLabel: cid + "코스", source: "measured", measuredKey: mv.key, pars: mv.courses[cid].par });
+  }
+  function simpleSummaryText() {
+    if (!ss) return "초간단 스코어를 준비하고 있어요.";
+    const T = simpleTotals();
+    const d = T.total ? (T.diff > 0 ? "파 대비 " + T.diff + "타 많아요" : (T.diff < 0 ? "파 대비 " + Math.abs(T.diff) + "타 적어요" : "파와 같아요")) : "아직 기록한 타수가 없어요";
+    return ss.venueName + (ss.courseLabel ? " " + ss.courseLabel : "") + ". " + (ss.hole + 1) + "번 홀, 파 " + ss.pars[ss.hole] + ", 이번 홀 " + (ss.strokes[ss.hole] || 0) + "타. 현재 총 " + T.total + "타, " + d + ".";
+  }
+  function setSimpleSource(src) {
+    ssSource = src === "manual" ? "manual" : "venue";
+    document.querySelectorAll("#ssSourceChips .chip").forEach(x => {
+      const on = x.getAttribute("data-ss-source") === ssSource;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const vp = $("ssVenuePane"), mp = $("ssManualPane");
+    if (vp) vp.classList.toggle("hidden", ssSource !== "venue");
+    if (mp) mp.classList.toggle("hidden", ssSource !== "manual");
+    if (ssSource === "venue") renderSimpleVenues();
+    return ssSource;
+  }
+  // 이벤트 연결
+  const ssOpenBtn = $("simpleScoreOpenBtn"); if (ssOpenBtn) ssOpenBtn.onclick = openSimple;
+  document.querySelectorAll("#ssSourceChips .chip").forEach(b => { b.onclick = () => setSimpleSource(b.getAttribute("data-ss-source")); });
+  const ssRegSel = $("ssRegionSel"); if (ssRegSel) ssRegSel.onchange = () => renderSimpleVenues();
+  const ssSearchEl = $("ssVenueSearch"); if (ssSearchEl) ssSearchEl.oninput = () => renderSimpleVenues();
+  document.querySelectorAll("#ssHoleCountRow [data-ss-holes]").forEach(b => {
+    b.onclick = () => {
+      const n = Number(b.getAttribute("data-ss-holes"));
+      if ([9, 18, 27, 36].indexOf(n) < 0) return;
+      ssHoleCountChoice = n;
+      document.querySelectorAll("#ssHoleCountRow [data-ss-holes]").forEach(x => {
+        const on = Number(x.getAttribute("data-ss-holes")) === n;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+  });
+  const ssManualStart = $("ssManualStartBtn"); if (ssManualStart) ssManualStart.onclick = startManualSimple;
+  const ssPlusBtn = $("ssPlusBtn"); if (ssPlusBtn) ssPlusBtn.onclick = () => ssPlus();
+  const ssMinusBtn = $("ssMinusBtn"); if (ssMinusBtn) ssMinusBtn.onclick = () => ssMinus();
+  const ssUndoBtn = $("ssUndoBtn"); if (ssUndoBtn) ssUndoBtn.onclick = () => ssUndo();
+  const ssPrevBtn = $("ssPrevHoleBtn"); if (ssPrevBtn) ssPrevBtn.onclick = () => goSimpleHole((ss ? ss.hole : 0) - 1);
+  const ssNextBtn = $("ssNextHoleBtn"); if (ssNextBtn) ssNextBtn.onclick = () => goSimpleHole((ss ? ss.hole : 0) + 1);
+  document.querySelectorAll("#simpleScoreBox [data-ss-par]").forEach(b => { b.onclick = () => setSimplePar(b.getAttribute("data-ss-par")); });
+  const ssChangeVenueBtn = $("ssChangeVenueBtn");
+  if (ssChangeVenueBtn) ssChangeVenueBtn.onclick = () => { showSimplePlay(false); renderSimpleVenues(); };
+  const ssResetBtn = $("ssResetBtn");
+  if (ssResetBtn) ssResetBtn.onclick = () => {
+    let yes = true;
+    try { if (typeof window.confirm === "function") yes = window.confirm("초간단 스코어 기록을 지우고 새로 시작할까요?"); } catch (e) { yes = true; }
+    if (!yes) return;
+    ss = null;
+    try { localStorage.removeItem(SIMPLE_LS); } catch (e) {}
+    showSimplePlay(false);
+    renderSimpleVenues();
+    showToast("새로 시작할 준비가 됐어요. 구장을 골라 주세요!");
+  };
+
+  // 쉬운 화면 카드 버튼
+  document.querySelectorAll("[data-se-act]").forEach(b => {
+    b.onclick = () => {
+      const act = b.getAttribute("data-se-act");
+      if (act === "simpleScore") { try { window.switchTab("score"); } catch (e) {} openSimple(); return; }
+      if (act === "out") { try { window.switchTab("out"); } catch (e) {} return; }
+      if (act === "health") { try { window.switchTab("health"); } catch (e) {} return; }
+      if (act === "cert") { try { window.switchTab("cert"); } catch (e) {} return; }
+      if (act === "emergency") { openEmergency(); return; }
+      if (act === "speak") { pgSpeak("쉬운 화면이에요. 큰 버튼만 누르면 돼요. 초간단 스코어, 구장 찾기, 건강과 안전 산업, 자격증 공부, 119 긴급 도움 순서예요."); return; }
+    };
+  });
+
+  // 초기화
+  ss = ssLoad();
+  renderSimpleVenues();
+
+  try {
+    window.__pgA11y = {
+      LS_SENIOR: LS_SENIOR, LS_SUN: LS_SUN,
+      getSeniorMode: getSeniorMode, setSeniorMode: setSeniorMode, applySeniorMode: applySeniorMode,
+      getSunMode: getSunMode, setSunMode: setSunMode, applySunMode: applySunMode,
+      showToast: showToast, pgSpeak: pgSpeak, ttsTextFor: ttsTextFor,
+      voiceSupported: () => !!getSR(), startVoiceInput: startVoiceInput,
+      openEmergency: openEmergency, closeEmergency: closeEmergency, emergencyCallCount: () => emergencyCallConfirmed
+    };
+    window.__pgSpeak = pgSpeak;
+    window.__pgSimpleScore = {
+      STANDARD_PAR: SIMPLE_STD_PAR, LS_KEY: SIMPLE_LS, MEASURED: SIMPLE_MEASURED,
+      venues: () => SIMPLE_VENUES,
+      measuredVenueCount: () => SIMPLE_MEASURED.length,
+      measuredCourseCount: () => SIMPLE_MEASURED.reduce((a, m) => a + Object.keys(m.courses).length, 0),
+      open: openSimple, close: closeSimple, pickVenue: pickSimpleVenue, startManual: startManualSimple, setSource: setSimpleSource,
+      plus: ssPlus, minus: ssMinus, undo: ssUndo, setPar: setSimplePar, goHole: goSimpleHole, switchCourse: switchSimpleCourse,
+      setHoleCount: (n) => { if ([9, 18, 27, 36].indexOf(Number(n)) >= 0) ssHoleCountChoice = Number(n); return ssHoleCountChoice; },
+      getState: () => ss ? JSON.parse(JSON.stringify({ venueName: ss.venueName, courseId: ss.courseId, courseLabel: ss.courseLabel, source: ss.source, measuredKey: ss.measuredKey, holes: ss.holes, pars: ss.pars.slice(), strokes: ss.strokes.slice(), hole: ss.hole, history: ss.history.length })) : null,
+      totals: () => ss ? simpleTotals() : null,
+      diffLabel: diffLabel, parBadgeText: parBadgeText, summaryText: simpleSummaryText, renderVenues: renderSimpleVenues
+    };
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
