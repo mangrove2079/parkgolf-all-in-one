@@ -425,6 +425,48 @@ details.art summary::-webkit-details-marker { display: none; }
 .hist-btn:active { transform: scale(.97); }
 .hist-btn.load { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #FFFFFF; border-color: #0D4A30; }
 .hist-btn.del { color: var(--red); border-color: #F3D3CD; background: var(--red-bg); }
+
+/* ===== v5: 카톡·문자 공유 · 인증샷(PNG) · 파 대비 순위 ===== */
+.share-row { display: flex; gap: 8px; margin-top: 8px; }
+.share-row .more-btn { margin-top: 0; }
+.more-btn.share-btn {
+  background: linear-gradient(155deg, #115E3D 0%, #0D4A30 60%, #073120 100%);
+  color: #FFFFFF; border: 1px solid rgba(212, 175, 55, .55);
+  box-shadow: 0 4px 12px rgba(7, 49, 32, .18);
+}
+.more-btn.shot-btn {
+  background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%);
+  color: #4E3800; border: 1px solid var(--gold);
+  box-shadow: 0 3px 10px rgba(180, 140, 30, .16);
+}
+.more-btn.share-btn:active, .more-btn.shot-btn:active { transform: scale(.99); }
+.hist-btn.share { color: #FFFFFF; background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); border-color: #0D4A30; }
+.hist-btn.shot { background: var(--gold-tint); color: var(--gold-ink); border-color: var(--gold-line); }
+.hist-btn.wide { grid-column: span 2; }
+.btn.gold { background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; border: 1px solid var(--gold); }
+
+/* 인증샷 미리보기 모달 */
+.shot-modal {
+  position: fixed; inset: 0; z-index: 60; display: none;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(7, 35, 24, .72);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.shot-modal.open { display: flex; }
+.shot-box {
+  width: 100%; max-width: 440px; max-height: 94vh; overflow-y: auto;
+  background: var(--card); border-radius: 22px; border-top: 2px solid var(--gold);
+  padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .35);
+}
+.shot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 0 2px; }
+.shot-title { font-size: 15px; font-weight: 800; color: var(--key-deep); margin: 0; }
+.shot-preview-wrap { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--fill); }
+#grpImgPreview { display: block; width: 100%; height: auto; }
+.shot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.shot-actions .btn { min-height: 48px; }
+.shot-msg { margin: 8px 2px 0; font-size: 12px; font-weight: 600; color: var(--key); text-align: center; line-height: 1.45; min-height: 17px; }
+.shot-tip { margin: 6px 2px 0; font-size: 11.5px; color: var(--quiet); text-align: center; line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -682,6 +724,10 @@ details.art summary::-webkit-details-marker { display: none; }
           <button class="more-btn" id="grpCopyBtn" type="button" style="flex:1;margin:0;font-size:13px;">결과 복사</button>
           <button class="more-btn" id="grpCsvBtn" type="button" style="flex:1;margin:0;font-size:13px;">CSV 저장</button>
         </div>
+        <div class="share-row">
+          <button class="more-btn share-btn" id="grpShareBtn" type="button" style="flex:1;font-size:13.5px;">📤 카톡·문자 공유</button>
+          <button class="more-btn shot-btn" id="grpShotBtn" type="button" style="flex:1;font-size:13.5px;">📸 인증샷 만들기</button>
+        </div>
         <div id="grpOrderBox" class="hidden" style="margin-top:8px;padding:10px 12px;background:var(--fill);border-radius:10px;font-size:13px;font-weight:700;text-align:center;"></div>
         <div id="grpCopyMsg" class="hidden" style="margin-top:6px;font-size:12px;color:var(--key);font-weight:600;text-align:center;"></div>
         <textarea id="grpCopyArea" class="ta hidden" readonly rows="6" style="margin-top:8px;font-size:12px;line-height:1.5;user-select:text;" aria-label="복사용 결과 텍스트"></textarea>
@@ -693,7 +739,7 @@ details.art summary::-webkit-details-marker { display: none; }
           <h2 class="card-h" style="margin:0;">지난 라운딩 기록</h2>
           <span class="badge" id="grpHistCount">0건</span>
         </div>
-        <p class="body-p" style="margin:0 0 10px;font-size:12px;">기록 저장을 누르면 여기에 최신순으로 쌓여요. <b>불러오기</b>로 이어 쓰거나 <b>복사</b>·<b>삭제</b>할 수 있어요.</p>
+        <p class="body-p" style="margin:0 0 10px;font-size:12px;">기록 저장을 누르면 여기에 최신순으로 쌓여요. <b>불러오기</b>로 이어 쓰거나 <b>공유</b>·<b>인증샷</b>·<b>복사</b>·<b>삭제</b>할 수 있어요.</p>
         <div class="sum-list" id="grpHistoryList"></div>
       </div>
     </div><!-- /logGroupBox -->
@@ -767,6 +813,23 @@ details.art summary::-webkit-details-marker { display: none; }
       <a class="btn" id="btnMap" target="_blank" rel="noopener">지도 열기</a>
     </div>
     <a class="btn primary btn-full" id="btnAsk" href="https://search.naver.com/search.naver?query=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EC%9E%A5%20%EC%9A%B4%EC%98%81%EC%8B%9C%EA%B0%84%20%EC%98%88%EC%95%BD%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener">운영시간·예약·날씨 검색하기</a>
+  </div>
+</div>
+
+<!-- v5: 결과 인증샷 미리보기 모달 (1080×1350 PNG) -->
+<div class="shot-modal" id="grpImgModal" role="dialog" aria-modal="true" aria-labelledby="grpImgTitle">
+  <div class="shot-box">
+    <div class="shot-head">
+      <h2 class="shot-title" id="grpImgTitle">인증샷 미리보기</h2>
+      <button class="close-btn" id="grpImgCloseBtn" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="shot-preview-wrap"><img id="grpImgPreview" alt="파크골프 스코어 인증샷 미리보기"></div>
+    <div class="shot-actions">
+      <button class="btn primary" id="grpImgShareBtn" type="button">이미지 공유</button>
+      <a class="btn gold" id="grpImgSaveLink" href="#" download="parkgolf-score.png">PNG 저장</a>
+    </div>
+    <p class="shot-msg" id="grpImgMsg"></p>
+    <p class="shot-tip">1080×1350 PNG · 카톡·인스타 4:5 비율</p>
   </div>
 </div>
 
@@ -1246,11 +1309,19 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     return { par, sums, cnts, parUsed, enteredRows, parEntered, parTotal: par.reduce((a, b) => a + b, 0) };
   }
 
+  // v5: 파크골프 실시간 리더보드 기준 정렬 — ①파 대비 오름차순 ②입력 완료 홀 많은 순 ③총타수 오름차순
+  //     (파 대비·홀 수·총타수가 모두 같으면 공동 순위)
+  function rankBetter(a, b) {
+    return (a.diff - b.diff) || (b.cnt - a.cnt) || (a.sum - b.sum);
+  }
+  function rankSame(a, b) {
+    return a.diff === b.diff && a.cnt === b.cnt && a.sum === b.sum;
+  }
   function rankList(items) {
-    items.sort((a, b) => a.sum - b.sum || a.p - b.p);
+    items.sort((a, b) => rankBetter(a, b) || (a.p - b.p));
     items.forEach(x => {
-      x.rank = 1 + items.filter(y => y.sum < x.sum).length;
-      x.tied = items.filter(y => y.sum === x.sum).length > 1;
+      x.rank = 1 + items.filter(y => rankBetter(y, x) < 0).length;
+      x.tied = items.filter(y => rankSame(y, x)).length > 1;
     });
     return items;
   }
@@ -1258,6 +1329,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   function overallStats() {
     const sums = [0, 0, 0, 0], cnts = [0, 0, 0, 0], parUsed = [0, 0, 0, 0];
     const perCourse = { A: [0, 0, 0, 0], B: [0, 0, 0, 0], C: [0, 0, 0, 0], D: [0, 0, 0, 0] };
+    const perCourseCnt = { A: [0, 0, 0, 0], B: [0, 0, 0, 0], C: [0, 0, 0, 0], D: [0, 0, 0, 0] };
     const played = [];
     let enteredRows = 0, parEntered = 0;
     COURSE_KEYS.forEach(ck => {
@@ -1268,15 +1340,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       for (let p = 0; p < 4; p++) {
         sums[p] += cs.sums[p]; cnts[p] += cs.cnts[p]; parUsed[p] += cs.parUsed[p];
         perCourse[ck][p] = cs.sums[p];
+        perCourseCnt[ck][p] = cs.cnts[p];
       }
     });
     let any = false;
     for (let p = 0; p < 4; p++) if (cnts[p] > 0) any = true;
     const ranked = rankList([0, 1, 2, 3].filter(p => cnts[p] > 0).map(p => ({
       p, name: String(state.names[p] || "").trim() || ("선수" + (p + 1)),
-      sum: sums[p], cnt: cnts[p], diff: sums[p] - parUsed[p], perCourse
+      sum: sums[p], cnt: cnts[p], diff: sums[p] - parUsed[p], perCourse, perCourseCnt
     })));
-    return { sums, cnts, parUsed, perCourse, played, enteredRows, parEntered, any, ranked };
+    return { sums, cnts, parUsed, perCourse, perCourseCnt, played, enteredRows, parEntered, any, ranked };
   }
 
   function diffStr(d) { return d === 0 ? "±0" : (d > 0 ? "+" + d : String(d)); }
@@ -1389,16 +1462,19 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const ck = state.active;
     const cs = courseStats(state.courses[ck]);
     byId("grpSumCourseTitle").textContent = `${ck}코스 · 파 ${cs.parTotal} · ${cs.enteredRows}/9홀`;
-    let bestSub = Infinity;
-    for (let p = 0; p < 4; p++) if (cs.cnts[p] > 0 && cs.sums[p] < bestSub) bestSub = cs.sums[p];
-    const leadPs = [];
-    for (let p = 0; p < 4; p++) if (cs.cnts[p] > 0 && cs.sums[p] === bestSub) leadPs.push(p);
+    // v5: 현재 코스 소계·LEADER 도 같은 파 대비(+/-) 순위 기준을 씀
+    const csRanked = rankList([0, 1, 2, 3].filter(p => cs.cnts[p] > 0).map(p => ({
+      p, name: String(state.names[p] || "").trim() || ("선수" + (p + 1)),
+      sum: cs.sums[p], cnt: cs.cnts[p], diff: cs.sums[p] - cs.parUsed[p]
+    })));
+    const leadPs = csRanked.filter(x => x.rank === 1).map(x => x.p);
     const leaderEl = byId("grpLeaderStrip");
     if (leaderEl) {
-      if (leadPs.length) {
-        const lp = leadPs[0];
-        const lnm = esc(String(state.names[lp] || "").trim() || ("선수" + (lp + 1)));
-        leaderEl.innerHTML = `<span class="crown">👑</span>LEADER${leadPs.length > 1 ? " (공동)" : ""} · <b>${lnm}</b> <span class="leader-diff">(${diffStr(bestSub - cs.parUsed[lp])})</span>`;
+      if (csRanked.length) {
+        const top = csRanked[0];
+        const lnm = esc(top.name);
+        const tieTxt = top.tied ? ` 외 ${Math.max(0, leadPs.length - 1)}명` : "";
+        leaderEl.innerHTML = `<span class="crown">👑</span>LEADER${top.tied ? " (공동)" : ""} · <b>${lnm}</b>${tieTxt} <span class="leader-diff">(${diffStr(top.diff)} · ${top.cnt}홀)</span>`;
         leaderEl.classList.remove("empty");
       } else {
         leaderEl.innerHTML = "";
@@ -1466,20 +1542,21 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const courses = rec.courses || {};
     const played = (Array.isArray(rec.played) && rec.played.length ? rec.played : COURSE_KEYS).filter(k => COURSE_KEYS.indexOf(k) >= 0 && courses[k]);
     const names = [0, 1, 2, 3].map(p => String((rec.names || [])[p] == null ? ("선수" + (p + 1)) : rec.names[p]));
-    const sums = [0, 0, 0, 0], cnts = [0, 0, 0, 0], parUsed = [0, 0, 0, 0], perCourse = {};
+    const sums = [0, 0, 0, 0], cnts = [0, 0, 0, 0], parUsed = [0, 0, 0, 0], perCourse = {}, perCourseCnt = {};
     let enteredRows = 0, parEntered = 0;
     played.forEach(ck => {
       const cs = courseStats(normalizeCourse(courses[ck]));
       enteredRows += cs.enteredRows;
       parEntered += cs.parEntered;
       perCourse[ck] = cs.sums.slice();
+      perCourseCnt[ck] = cs.cnts.slice();
       for (let p = 0; p < 4; p++) { sums[p] += cs.sums[p]; cnts[p] += cs.cnts[p]; parUsed[p] += cs.parUsed[p]; }
     });
     const ranked = rankList([0, 1, 2, 3].filter(p => cnts[p] > 0).map(p => ({
       p, name: names[p].trim() || ("선수" + (p + 1)),
-      sum: sums[p], cnt: cnts[p], diff: sums[p] - parUsed[p], perCourse
+      sum: sums[p], cnt: cnts[p], diff: sums[p] - parUsed[p], perCourse, perCourseCnt
     })));
-    return { played, names, sums, cnts, parUsed, perCourse, enteredRows, parEntered, ranked };
+    return { played, names, sums, cnts, parUsed, perCourse, perCourseCnt, enteredRows, parEntered, ranked };
   }
 
   function playedLabelOf(cr) {
@@ -1506,12 +1583,375 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     return lines.join("\n");
   }
 
-  function showCopy(txt) {
+  function showCopy(txt, notice) {
     copyArea.value = txt;
     copyArea.classList.remove("hidden");
-    flash(copyMsg, "아래 결과 박스를 길게 눌러 복사하세요!");
+    flash(copyMsg, notice || "아래 결과 박스를 길게 눌러 복사하세요!");
     try { copyArea.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
     try { copyArea.focus(); copyArea.setSelectionRange(0, txt.length); } catch (e) {}
+  }
+
+  // ---- v5: 카톡·문자 텍스트 공유 (navigator.share + #grpCopyArea fallback) ----
+  function shareTitleOf(rec) {
+    return `파크골프 스코어카드${rec.date ? " · " + rec.date : ""}${rec.place ? " · " + rec.place : ""}`;
+  }
+
+  function shareScoreText(rec, cr) {
+    cr = cr || calcRecord(rec);
+    if (!cr.ranked.length) { flash(copyMsg, "공유할 점수가 아직 없어요.", true); return Promise.resolve(false); }
+    const text = buildCopyText(rec, cr);
+    const title = shareTitleOf(rec);
+    const fallback = () => {
+      showCopy(text, "공유 기능을 쓸 수 없어 결과 박스를 열었어요. 길게 눌러 복사해 카톡·문자로 보내세요!");
+      return false;
+    };
+    if (typeof navigator.share !== "function") return Promise.resolve(fallback());
+    let ret;
+    try {
+      ret = navigator.share({ title, text });
+    } catch (e) {
+      if (e && e.name === "AbortError") return Promise.resolve(true);
+      return Promise.resolve(fallback());
+    }
+    return Promise.resolve(ret).then(() => true).catch(e => {
+      if (e && e.name === "AbortError") return true; // 사용자가 공유 시트를 닫음 = 오류 아님
+      return fallback();
+    });
+  }
+
+  // ---- v5: 에메랄드 & 골드 결과 인증샷 (순수 HTML5 canvas · 1080×1350 PNG) ----
+  const SHOT_W = 1080, SHOT_H = 1350;
+  const SHOT_FONT = 'Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  let shotState = null;
+
+  function shotFileName(rec) {
+    const d = String(rec.date || todayStr()).trim() || todayStr();
+    return `parkgolf-score-${d}.png`;
+  }
+
+  function rrect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  // 글씨가 폭을 넘으면 font 크기를 줄여 맞춤 (minPx까지)
+  function fitFont(ctx, text, weight, size, maxWidth, minPx) {
+    let px = size;
+    const floor = minPx || Math.max(18, Math.round(size * 0.55));
+    do {
+      ctx.font = `${weight} ${px}px ${SHOT_FONT}`;
+      if (ctx.measureText(String(text)).width <= maxWidth) break;
+      px -= 2;
+    } while (px > floor);
+    return px;
+  }
+
+  function drawCrown(ctx, cx, cy, w, h) {
+    const x0 = cx - w / 2, y0 = cy + h / 2;
+    const g = ctx.createLinearGradient(0, cy - h / 2, 0, y0);
+    g.addColorStop(0, "#FFE9A8"); g.addColorStop(1, "#C9971F");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0 - h * 0.1);
+    ctx.lineTo(x0 + w * 0.03, cy - h * 0.42);
+    ctx.lineTo(x0 + w * 0.27, y0 - h * 0.46);
+    ctx.lineTo(cx, cy - h * 0.5);
+    ctx.lineTo(x0 + w * 0.73, y0 - h * 0.46);
+    ctx.lineTo(x0 + w * 0.97, cy - h * 0.42);
+    ctx.lineTo(x0 + w, y0 - h * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#8A6A1C"; ctx.lineWidth = 2; ctx.stroke();
+    rrect(ctx, x0, y0 - h * 0.22, w, h * 0.22, h * 0.09);
+    ctx.fillStyle = "#A97F1E"; ctx.fill();
+    ctx.fillStyle = "#FFF7D6";
+    [[0.03, -0.42], [0.5, -0.5], [0.97, -0.42]].forEach(pt => {
+      ctx.beginPath(); ctx.arc(x0 + w * pt[0], cy + h * pt[1], Math.max(3, h * 0.09), 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function drawShotCard(rec, cr) {
+    let canvas;
+    try { canvas = document.createElement("canvas"); } catch (e) { return null; }
+    canvas.width = SHOT_W; canvas.height = SHOT_H;
+    let ctx = null;
+    try { ctx = canvas.getContext("2d"); } catch (e) {}
+    if (!ctx || typeof ctx.fillText !== "function") return null;
+
+    const W = SHOT_W, H = SHOT_H;
+    const F = SHOT_FONT;
+
+    // 1) 배경: 딥 에메랄드 그라데이션
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#115E3D"); bg.addColorStop(0.55, "#0D4A30"); bg.addColorStop(1, "#073120");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // 골드 글로우 + 장식 원 (앱 상단 헤더와 같은 분위기)
+    const glow = ctx.createRadialGradient(W - 90, 70, 10, W - 90, 70, 430);
+    glow.addColorStop(0, "rgba(212,175,55,0.22)"); glow.addColorStop(1, "rgba(212,175,55,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, 620);
+    ctx.strokeStyle = "rgba(212,175,55,0.24)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(W - 60, 40, 220, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(212,175,55,0.16)";
+    ctx.beginPath(); ctx.arc(W - 60, 40, 145, 0, Math.PI * 2); ctx.stroke();
+
+    // 골드 라운드 테두리 (이중)
+    ctx.strokeStyle = "#D4AF37"; ctx.lineWidth = 4;
+    rrect(ctx, 26, 26, W - 52, H - 52, 46); ctx.stroke();
+    ctx.strokeStyle = "rgba(212,175,55,0.38)"; ctx.lineWidth = 2;
+    rrect(ctx, 40, 40, W - 80, H - 80, 36); ctx.stroke();
+
+    // 2) KHS_LAB 뱃지 (우상단)
+    const badgeTxt = "KHS_LAB";
+    ctx.font = `800 30px ${F}`;
+    const bw = ctx.measureText(badgeTxt).width + 52;
+    const bx = W - 84 - bw, by = 78, bh = 58;
+    rrect(ctx, bx, by, bw, bh, 29);
+    ctx.fillStyle = "rgba(212,175,55,0.16)"; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,0.65)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#ECD58C"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(badgeTxt, bx + bw / 2, by + bh / 2 + 1);
+
+    // 타이틀 · 캡슐
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#F8EBC4";
+    ctx.font = `900 78px ${F}`;
+    ctx.fillText("파크골프의 모든 것", 84, 192);
+    const capTxt = "4인 동반 스코어카드 · 결과 인증샷";
+    ctx.font = `800 26px ${F}`;
+    const cw = ctx.measureText(capTxt).width + 44;
+    rrect(ctx, 84, 218, cw, 50, 25);
+    ctx.fillStyle = "rgba(212,175,55,0.15)"; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,0.55)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#ECD58C"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(capTxt, 84 + 22, 218 + 26);
+
+    // 골드 구분선
+    const div = ctx.createLinearGradient(84, 0, W - 84, 0);
+    div.addColorStop(0, "rgba(212,175,55,0.08)"); div.addColorStop(0.5, "rgba(212,175,55,0.75)"); div.addColorStop(1, "rgba(212,175,55,0.08)");
+    ctx.strokeStyle = div; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(84, 294); ctx.lineTo(W - 84, 294); ctx.stroke();
+
+    // 3) 날짜 · 구장명 · 플레이 코스
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "rgba(255,255,255,0.86)";
+    ctx.font = `700 36px ${F}`;
+    ctx.fillText(rec.date || todayStr(), 84, 354);
+
+    const placeTxt = String(rec.place || "").trim() || "구장 미입력";
+    ctx.fillStyle = "#FFFFFF";
+    fitFont(ctx, placeTxt, 900, 52, W - 168, 30);
+    ctx.fillText(placeTxt, 84, 420);
+
+    const courseTxt = cr.played.length
+      ? `${cr.played.join("·")}코스 · ${cr.enteredRows}홀 · 파 ${cr.parEntered}`
+      : "입력 홀 없음";
+    ctx.fillStyle = "#F0D68E";
+    fitFont(ctx, courseTxt, 800, 40, W - 168, 28);
+    ctx.fillText(courseTxt, 84, 480);
+
+    // 4) 순위별 선수 카드 패널
+    const px = 64, py = 506, pw = W - 128, ph = 700, pr = 40;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+    rrect(ctx, px, py, pw, ph, pr);
+    ctx.fillStyle = "#FBFAF5"; ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "rgba(212,175,55,0.55)"; ctx.lineWidth = 2;
+    rrect(ctx, px, py, pw, ph, pr); ctx.stroke();
+
+    const rows = cr.ranked;
+    const n = rows.length;
+    const padX = 28, gap = 14;
+    const rowH = n > 0 ? Math.min(150, Math.floor((ph - padX - 30 - (n - 1) * gap) / n)) : 0;
+    const rowX = px + padX, rowW = pw - padX * 2;
+    const totalH = n * rowH + Math.max(0, n - 1) * gap;
+    let ry = py + Math.max(padX, Math.floor((ph - totalH) / 2));
+    const rightEdge = rowX + rowW - 28;
+
+    rows.forEach(x => {
+      const isFirst = x.rank === 1;
+      if (isFirst) {
+        const g = ctx.createLinearGradient(rowX, ry, rowX + rowW, ry);
+        g.addColorStop(0, "#FBF2D9"); g.addColorStop(1, "#FAF4E4");
+        rrect(ctx, rowX, ry, rowW, rowH, 26); ctx.fillStyle = g; ctx.fill();
+        ctx.strokeStyle = "#D4AF37"; ctx.lineWidth = 3; ctx.stroke();
+      } else {
+        rrect(ctx, rowX, ry, rowW, rowH, 26); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+        ctx.strokeStyle = "#EFE3C4"; ctx.lineWidth = 2; ctx.stroke();
+      }
+
+      const yc = ry + rowH / 2;
+
+      // 순위 배지 (1위 = 골드 왕관)
+      const rbx = rowX + 26, rbw = 124, rbh = 96, rby = yc - rbh / 2;
+      rrect(ctx, rbx, rby, rbw, rbh, 22);
+      if (isFirst) {
+        const bg1 = ctx.createLinearGradient(rbx, rby, rbx, rby + rbh);
+        bg1.addColorStop(0, "#F7E3A1"); bg1.addColorStop(1, "#D4AF37");
+        ctx.fillStyle = bg1; ctx.fill();
+        ctx.strokeStyle = "#B8902A"; ctx.lineWidth = 2; ctx.stroke();
+        drawCrown(ctx, rbx + rbw / 2, rby + 30, 58, 34);
+      } else {
+        ctx.fillStyle = "#E6F4EC"; ctx.fill();
+        ctx.strokeStyle = "#BFE0CE"; ctx.lineWidth = 2; ctx.stroke();
+      }
+      const rankTxt = (x.tied ? "공동 " : "") + x.rank + "위";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = isFirst ? "#4E3800" : "#0D4A30";
+      fitFont(ctx, rankTxt, 900, isFirst ? 28 : 38, rbw - 14, 18);
+      ctx.fillText(rankTxt, rbx + rbw / 2, isFirst ? rby + 74 : yc + 2);
+
+      // 선수 이름 + 코스별 소계
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      const nameX = rbx + rbw + 26;
+      const totalTxt = `${x.sum}타`;
+      ctx.font = `900 64px ${F}`;
+      const totalW = ctx.measureText(totalTxt).width;
+      const nameMax = Math.max(140, rightEdge - totalW - 30 - nameX);
+
+      ctx.fillStyle = "#13231B";
+      fitFont(ctx, x.name, 900, 46, nameMax, 24);
+      ctx.fillText(x.name, nameX, yc - 6);
+
+      const parts = cr.played.filter(k => ((cr.perCourseCnt || {})[k] || [])[x.p] > 0)
+        .map(k => `${k} ${x.perCourse[k][x.p]}`);
+      const subTxt = parts.length ? parts.join(" · ") : `${x.cnt}홀`;
+      ctx.fillStyle = "#6C7A71";
+      fitFont(ctx, subTxt, 700, 28, nameMax, 20);
+      ctx.fillText(subTxt, nameX, yc + 40);
+
+      // 우측 총타수 + 파 대비 배지
+      ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#073120";
+      ctx.font = `900 64px ${F}`;
+      ctx.fillText(totalTxt, rightEdge, yc + 2);
+
+      const dTxt = diffStr(x.diff);
+      ctx.font = `800 28px ${F}`;
+      const dW = Math.max(84, ctx.measureText(dTxt).width + 40);
+      const dH = 46, dx = rightEdge - dW, dy = yc + 18;
+      let dbg = "#FAF4E4", dfg = "#80621C", dline = "#E7D7AA";
+      if (x.diff < 0) { dbg = "#E6F4EC"; dfg = "#0D4A30"; dline = "#BFE0CE"; }
+      else if (x.diff > 0) { dbg = "#FCECE8"; dfg = "#B42318"; dline = "#F3D3CD"; }
+      rrect(ctx, dx, dy, dW, dH, 23);
+      ctx.fillStyle = dbg; ctx.fill();
+      ctx.strokeStyle = dline; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = dfg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(dTxt, dx + dW / 2, dy + dH / 2 + 1);
+
+      ry += rowH + gap;
+    });
+
+    // 5) 브랜드 푸터
+    ctx.strokeStyle = "rgba(212,175,55,0.38)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(84, 1236); ctx.lineTo(W - 84, 1236); ctx.stroke();
+    const footTxt = "파크골프의 모든 것 · 전국 구장 · 대회 · 4인 스코어카드";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(255,255,255,0.84)";
+    fitFont(ctx, footTxt, 600, 27, W - 150, 20);
+    ctx.fillText(footTxt, W / 2, 1272);
+
+    return canvas;
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    try {
+      const parts = String(dataUrl).split(",");
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+      const bin = atob(parts[1] || "");
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e) { return null; }
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise(resolve => {
+      try {
+        if (typeof canvas.toBlob === "function") {
+          let done = false;
+          const fallback = () => { if (!done) { done = true; resolve(dataUrlToBlob(canvas.toDataURL("image/png"))); } };
+          try {
+            canvas.toBlob(b => { if (!done) { done = true; resolve(b || dataUrlToBlob(canvas.toDataURL("image/png"))); } }, "image/png");
+            setTimeout(fallback, 1500);
+          } catch (e) { fallback(); }
+          return;
+        }
+        resolve(dataUrlToBlob(canvas.toDataURL("image/png")));
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function setShotMsg(txt, color) {
+    const el = byId("grpImgMsg");
+    el.textContent = txt || "";
+    el.style.color = color || "var(--key)";
+  }
+
+  function canShareFile(file) {
+    try { return !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; }
+  }
+
+  function closeShotModal() {
+    byId("grpImgModal").classList.remove("open");
+    if (shotState && shotState.url) { try { URL.revokeObjectURL(shotState.url); } catch (e) {} }
+    shotState = null;
+  }
+
+  function openShotModal(rec) {
+    const cr = calcRecord(rec);
+    if (!cr.ranked.length) { flash(copyMsg, "인증샷으로 만들 점수가 아직 없어요.", true); return Promise.resolve(false); }
+    const canvas = drawShotCard(rec, cr);
+    if (!canvas) { flash(copyMsg, "이 브라우저에서는 인증샷 이미지 생성을 지원하지 않아요.", true); return Promise.resolve(false); }
+    return canvasToBlob(canvas).then(blob => {
+      if (!blob) { flash(copyMsg, "인증샷 이미지를 만들지 못했어요. 다시 시도해 주세요.", true); return false; }
+      if (shotState && shotState.url) { try { URL.revokeObjectURL(shotState.url); } catch (e) {} }
+      const name = shotFileName(rec);
+      const url = URL.createObjectURL(blob);
+      const file = new File([blob], name, { type: "image/png" });
+      shotState = { url, blob, file, name, title: shareTitleOf(rec), text: buildCopyText(rec, cr) };
+      byId("grpImgPreview").src = url;
+      const dl = byId("grpImgSaveLink");
+      dl.href = url;
+      dl.download = name;
+      if (canShareFile(file)) setShotMsg("이미지 공유를 누르면 카톡·문자 등으로 바로 보낼 수 있어요.");
+      else setShotMsg("이 기기는 이미지 직접 공유가 안 돼요. PNG 저장 후 카톡·인스타에 올려 주세요.", "var(--gold-ink)");
+      byId("grpImgModal").classList.add("open");
+      return true;
+    });
+  }
+
+  function shareShotImage() {
+    if (!shotState) return Promise.resolve();
+    if (!canShareFile(shotState.file) || typeof navigator.share !== "function") {
+      setShotMsg("이 기기는 이미지 직접 공유가 안 돼요. 아래 [PNG 저장]을 누른 뒤 카톡·인스타에 올려 주세요.", "var(--gold-ink)");
+      return Promise.resolve();
+    }
+    let ret;
+    try {
+      ret = navigator.share({ files: [shotState.file], title: shotState.title, text: shotState.text });
+    } catch (e) {
+      if (e && e.name === "AbortError") return Promise.resolve();
+      setShotMsg("이미지 공유가 안 됐어요. 아래 [PNG 저장]으로 저장한 뒤 올려 주세요.", "var(--red)");
+      return Promise.resolve();
+    }
+    return Promise.resolve(ret).then(() => {
+      setShotMsg("공유 시트를 열었어요. 카톡·문자로 보내 보세요!");
+    }).catch(e => {
+      if (e && e.name === "AbortError") return;
+      setShotMsg("이미지 공유가 안 됐어요. 아래 [PNG 저장]으로 저장한 뒤 올려 주세요.", "var(--red)");
+    });
   }
 
   function renderHistory() {
@@ -1535,8 +1975,10 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
         <div class="hist-players">${players}</div>
         <div class="hist-btns">
           <button class="hist-btn load" type="button" data-act="load">불러오기</button>
+          <button class="hist-btn share" type="button" data-act="share">공유</button>
+          <button class="hist-btn shot" type="button" data-act="shot">인증샷</button>
           <button class="hist-btn" type="button" data-act="copy">복사</button>
-          <button class="hist-btn del" type="button" data-act="del">삭제</button>
+          <button class="hist-btn del wide" type="button" data-act="del">삭제</button>
         </div>
       </div>`;
     }).join("");
@@ -1544,6 +1986,16 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       const id = card.dataset.id;
       const findRec = () => getHistory().find(r => String(r.id) === id);
       card.querySelector('[data-act="load"]').onclick = () => loadRecord(id);
+      card.querySelector('[data-act="share"]').onclick = () => {
+        const rec = findRec();
+        if (!rec) return;
+        shareScoreText(rec, calcRecord(rec));
+      };
+      card.querySelector('[data-act="shot"]').onclick = () => {
+        const rec = findRec();
+        if (!rec) return;
+        openShotModal(rec);
+      };
       card.querySelector('[data-act="copy"]').onclick = () => {
         const rec = findRec();
         if (!rec) return;
@@ -1626,6 +2078,20 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (!overallStats().any) { flash(copyMsg, "입력된 점수가 아직 없어요.", true); return; }
     showCopy(buildCopyText(snapshotState()));
   };
+
+  byId("grpShareBtn").onclick = () => {
+    const rec = snapshotState();
+    shareScoreText(rec, calcRecord(rec));
+  };
+
+  byId("grpShotBtn").onclick = () => {
+    if (!overallStats().any) { flash(copyMsg, "인증샷으로 만들 점수가 아직 없어요.", true); return; }
+    openShotModal(snapshotState());
+  };
+
+  byId("grpImgCloseBtn").onclick = () => closeShotModal();
+  byId("grpImgModal").onclick = e => { if (e.target && e.target.id === "grpImgModal") closeShotModal(); };
+  byId("grpImgShareBtn").onclick = () => { shareShotImage(); };
 
   byId("grpCsvBtn").onclick = () => {
     if (!overallStats().any) { flash(copyMsg, "저장할 점수가 아직 없어요.", true); return; }
