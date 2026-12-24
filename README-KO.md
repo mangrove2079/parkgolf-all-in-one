@@ -322,6 +322,7 @@ npx cap sync android
 | 아이콘 | `resources/icon.png`(1024), `resources/icon-foreground.png`·`resources/icon-background.png`(적응형), `www/icon-512.png`, `www/icon-192.png`, `www/icon-maskable-512.png` — 딥그린 그라데이션 바탕에 골드 깃발·화이트 골프공·그린 언덕. 48px까지 뭉개짐 없이 식별 확인, `@capacitor/assets` 생성 결과(적응형 원형·스쿼클)도 직접 미리보기로 확인 |
 | Capacitor | `@capacitor/core`·`@capacitor/cli`·`@capacitor/android` **^6.2.4**, `@capacitor/geolocation` **^6.1.1** (Node 20 / Java 17 호환 안정 버전, 2026-12 기준 최신은 9.2.1 · Node 24/Java 21 필요) |
 | 위치 | 기존 `navigator.geolocation` 그대로 사용 + 매니페스트에 `ACCESS_FINE_LOCATION`·`ACCESS_COARSE_LOCATION` 추가 → Android WebView가 시스템 위치 권한 창을 띄움 |
+| 3D 게임 시야 개방·조작(v18.3) | 3D 뒤에서 시점: 하단 거대 블러 게이지 박스 제거 → **오른쪽 가장자리 초슬림 세로 파워 게이지(12px)** + **우하단 원형 샷 버튼(지름 68px, touch-action:none)** + **좌하단 1줄 숫자(예: `81% 충전 중… 떼면 샷!`)**. 조작은 **1회 홀드&릴리즈**(`pointerdown` 꾹 누르면 게이지 0→100% 충전 → `pointerup`/`pointercancel` 떼는 순간 바로 스윙·샷, 아주 짧게 눌러도 최소 10% 파워). 정확도는 미세 랜덤 + **거리 마커(필요 파워) ±3.5% 중앙 보너스 = 완벽 스트레이트**. 3D 캔버스 좌우 드래그 조준(-30°~+30°) 유지. 상단 HUD는 2줄(메인 1줄: 홀·거리·조준 + 아이콘 버튼 📋🗺 / 서브 1줄: 타수·합계·지형)로 다이어트 → 골퍼·공·페어웨이 시야 확보 |
 | GitHub Actions | `.github/workflows/android-build.yml` — `workflow_dispatch`·`main` push 트리거, Node 20 + Java 17(Temurin) + Android SDK 34, `npm install` → `npx cap add android` → 권한 패치 → `npx cap sync android` → `./gradlew assembleDebug` → APK 아티팩트(`parkgolf-all-in-one-debug-apk`, 30일 보관) |
 
 ### 검증 결과 (이 패키지 만들 때 자동 점검)

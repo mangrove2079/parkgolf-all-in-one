@@ -1148,16 +1148,19 @@ details.art summary::-webkit-details-marker { display: none; }
 
 /* ===== 🧊 3D 게임 상단 HUD · 하단 샷 조작 UI (KHS_LAB 딥에메랄드·골드·크림·테라코타) ===== */
 .game-stage.mode3d .game-power { display: none; }
-.game-stage.mode3d .game-toast { top: 92px; }
-.g3-hud { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.game-stage.mode3d .game-toast { top: 90px; }
+.g3-hud { position: absolute; left: 6px; right: 6px; top: 6px; z-index: 5; display: flex; flex-direction: column; gap: 1px; pointer-events: none; }
 .g3-hud.hidden { display: none; }
-.g3-hud-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.g3-badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.1; color: #073120; background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); border: 1px solid var(--gold); white-space: nowrap; box-shadow: 0 2px 6px rgba(7, 49, 32, .18); }
+.g3-hud-row { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; min-width: 0; }
+.g3-hud-sub { padding: 0 3px; gap: 3px; font-size: 9px; font-weight: 800; line-height: 1.15; color: #F8F4E8; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); white-space: nowrap; overflow: hidden; }
+.g3-hud-sub span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g3-hud-dot { color: #F3DD96; flex: 0 0 auto; }
+.g3-badge { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; line-height: 1.1; color: #073120; background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); border: 1px solid var(--gold); white-space: nowrap; box-shadow: 0 2px 6px rgba(7, 49, 32, .18); flex: 0 0 auto; }
 .g3-badge-wide { background: rgba(11, 61, 46, .88); color: #F8F4E8; border-color: rgba(212, 175, 55, .85); }
-.g3-hud-btn { pointer-events: auto; margin-left: auto; min-height: 32px; padding: 0 9px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(11, 61, 46, .88); color: #F8F4E8; font: 800 10.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.g3-hud-btn { pointer-events: auto; margin-left: auto; min-height: 30px; min-width: 30px; padding: 0 6px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(11, 61, 46, .88); color: #F8F4E8; font: 800 12px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
 .g3-hud-btn.active { background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; }
 .g3-hud-btn + .g3-hud-btn { margin-left: 0; }
-#game3dCoursePanel { position: absolute; left: 8px; right: 8px; top: 86px; z-index: 6; max-height: 66%; overflow: auto; padding: 10px 11px 9px; border-radius: 14px; background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold); box-shadow: 0 10px 24px rgba(7, 49, 32, .35); text-align: left; }
+#game3dCoursePanel { position: absolute; left: 8px; right: 8px; top: 56px; z-index: 6; max-height: 72%; overflow: auto; padding: 10px 11px 9px; border-radius: 14px; background: linear-gradient(180deg, #FFFDF6 0%, #FAF4E4 100%); border: 1.5px solid var(--gold); box-shadow: 0 10px 24px rgba(7, 49, 32, .35); text-align: left; }
 #game3dCoursePanel.hidden { display: none; }
 .g3cp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .g3cp-title { font-size: 12px; font-weight: 800; color: var(--key-deep); }
@@ -1191,25 +1194,6 @@ details.art summary::-webkit-details-marker { display: none; }
 .g3-aim-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #D4AF37; border: 2px solid #0B3D2E; }
 .g3-aim-compass { display: flex; align-items: center; justify-content: space-between; font-size: 9px; font-weight: 800; color: var(--quiet); margin-top: -3px; }
 .g3-aim-compass .g3-aim-center { width: 2px; height: 10px; border-radius: 2px; background: var(--gold); }
-.g3-arc-wrap { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0 0 2px; }
-.g3-arc { position: relative; width: 100%; max-width: 330px; margin: 0 auto 4px; padding-bottom: 14px; }
-.g3-arc-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.g3-arc-track { fill: none; stroke: #E4DCC2; stroke-width: 22; stroke-linecap: round; }
-.g3-arc-power { fill: none; stroke: url(#g3ArcGrad); stroke-width: 22; stroke-linecap: round; }
-.g3-arc-zone { fill: none; stroke: rgba(212, 175, 55, .95); stroke-width: 30; stroke-linecap: butt; }
-.g3-arc-needle { stroke: #0B3D2E; stroke-width: 6; stroke-linecap: round; }
-.g3-arc-acc { stroke: #E8CE7A; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(212, 175, 55, .9)); }
-.g3-arc-hub { fill: #0B3D2E; stroke: #D4AF37; stroke-width: 3; }
-.g3-arc-read { position: absolute; left: 50%; top: 31%; transform: translateX(-50%); text-align: center; pointer-events: none; width: 78%; }
-.g3-arc-big { display: block; font: 900 25px/1 Pretendard, system-ui, sans-serif; color: #0B3D2E; letter-spacing: -0.02em; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
-.g3-arc-sub { display: block; margin-top: 3px; font: 800 10.5px/1.2 Pretendard, system-ui, sans-serif; color: var(--gold-ink); white-space: nowrap; }
-.g3-arc[data-stage="accuracy"] .g3-arc-sub { color: #A84A2E; }
-.g3-tap-btn { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); width: 98px; height: 98px; border-radius: 50%; border: 3px solid #D4AF37; background: linear-gradient(160deg, #14543D 0%, #0B3D2E 62%, #072A1F 100%); color: #F8F4E8; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 16px rgba(7, 49, 32, .3), inset 0 0 0 3px rgba(212, 175, 55, .25); touch-action: manipulation; z-index: 2; }
-.g3-tap-btn b { font: 900 21px/1 Pretendard, system-ui, sans-serif; letter-spacing: .05em; color: #F3DD96; }
-.g3-tap-btn small { font: 800 10.5px/1 Pretendard, system-ui, sans-serif; color: #F8F4E8; }
-.g3-tap-btn:active { transform: translateX(-50%) scale(.96); background: linear-gradient(160deg, #0B3D2E 0%, #072A1F 100%); }
-.g3-arc-msg { margin: 10px 0 8px; padding: 7px 9px; border-radius: 10px; background: rgba(11, 61, 46, .07); border: 1px dashed var(--gold-line); font-size: 11px; font-weight: 700; color: var(--key-deep); line-height: 1.45; text-align: center; }
-.g3-arc-msg b { color: var(--gold-ink); }
 .g3-term-card { position: absolute; left: 10px; right: 10px; bottom: 56px; z-index: 6; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 8px 10px; border-radius: 13px; background: rgba(11, 61, 46, .93); border: 1.5px solid var(--gold); box-shadow: 0 6px 18px rgba(7, 49, 32, .35); color: #F8F4E8; pointer-events: none; }
 .g3-term-card.hidden { display: none; }
 .g3-term-tag { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: linear-gradient(160deg, #FBF2D9 0%, #F3DD96 100%); color: #4E3800; font: 800 9.5px/1.2 Pretendard, system-ui, sans-serif; white-space: nowrap; }
@@ -1226,11 +1210,11 @@ details.art summary::-webkit-details-marker { display: none; }
 .g3-legend .lo { background: #3E7C8C; }
 
 /* ===== HC-2 HUD 보정: 3D 모드 음소거 버튼 위치 · 파워 라벨 정렬 ===== */
-.game-stage.mode3d .game-mute { top: auto; bottom: 10px; right: 10px; width: 36px; height: 36px; font-size: 15px; }
+.game-stage.mode3d .game-mute { top: auto; bottom: 42px; right: auto; left: 8px; width: 32px; height: 32px; font-size: 14px; z-index: 8; }
 .g3-power-lbl { gap: 5px; }
 .g3-power-lbl .g3-marker-lbl { margin-left: auto; color: #A84A2E; font-weight: 800; white-space: nowrap; }
 .g3-power-lbl #g3PowerPct { min-width: 32px; text-align: right; }
-.g3-hud-btn { font: 800 10px/1 Pretendard, system-ui, sans-serif; min-height: 30px; padding: 0 8px; }
+.g3-hud-btn { min-width: 30px; min-height: 30px; padding: 0 6px; font-size: 12px; }
 
 /* =====================================================================
    슈퍼앱 — 5탭(홈·구장·플레이·대회·더보기) · 홈 허브 · 큰 글씨 · 지수 · 여권 · 조 편성 · 댓글
@@ -1617,21 +1601,22 @@ body.big-font .home-index-title { font-size: 19px; }
 .notice-t b { flex: 0 0 auto; }
 .notice-t small { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* 3D 캔버스 안쪽 하단 오버레이(다크 에메랄드 글라스) — 슬림 아크 게이지 + 작은 TAP 버튼 */
+/* v18.3: 3D 시야 개방 미니 오버레이 — 오른쪽 가장자리 초슬림 세로 파워 게이지 + 우하단 원형 샷 버튼(꾹 누르다 떼면 샷!) + 좌하단 1줄 숫자 */
 .game-stage:not(.mode3d) .g3-overlay { display: none !important; }
-.g3-overlay { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 7; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-.g3-gauge-glass { pointer-events: auto; width: 100%; max-width: 318px; margin: 0 auto; padding: 5px 10px 7px; border-radius: 16px; background: rgba(11, 61, 46, .72); border: 1.5px solid rgba(212, 175, 55, .9); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
-.g3-overlay .g3-arc { width: 190px; height: 104px; max-width: none; margin: 0 auto 8px; padding-bottom: 0; }
-.g3-overlay .g3-arc-svg { display: block; width: 100%; height: 100%; }
-.g3-overlay .g3-arc-read { top: 25%; width: 88%; }
-.g3-overlay .g3-arc-big { font-size: 20px; color: #F8F4E8; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.g3-overlay .g3-arc-sub { margin-top: 2px; font-size: 9px; color: #F3DD96; text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
-.g3-overlay .g3-arc[data-stage="accuracy"] .g3-arc-sub { color: #FFD9B8; }
-.g3-overlay .g3-tap-btn { bottom: -12px; width: 54px; height: 54px; border-width: 2px; box-shadow: 0 4px 10px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(212, 175, 55, .25); }
-.g3-overlay .g3-tap-btn b { font-size: 13px; }
-.g3-overlay .g3-tap-btn small { font-size: 8px; }
-.g3-overlay .g3-arc-msg { width: 100%; margin: 4px 0 0; padding: 3px 6px; border-radius: 8px; background: rgba(255, 255, 255, .07); border: 1px dashed rgba(212, 175, 55, .55); color: #F8F4E8; font-size: 9.5px; line-height: 1.35; }
-.g3-overlay .g3-arc-msg b { color: #F3DD96; }
+.g3-overlay { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.g3-vgauge { position: absolute; right: 5px; bottom: 84px; width: 24px; height: 46%; max-height: 250px; min-height: 140px; display: flex; flex-direction: column; align-items: center; gap: 3px; pointer-events: none; }
+.g3-vgauge-track { position: relative; width: 12px; flex: 1 1 auto; border-radius: 999px; background: rgba(11, 61, 46, .62); border: 1.5px solid rgba(212, 175, 55, .92); box-shadow: 0 2px 8px rgba(0, 0, 0, .3); overflow: hidden; }
+.g3-vgauge-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; border-radius: 999px 999px 0 0; background: linear-gradient(0deg, #14543D 0%, #2F7A57 38%, #D4AF37 76%, #C9643F 100%); }
+.g3-vgauge-sweet { position: absolute; left: 0; right: 0; bottom: 0%; height: 7%; min-height: 6px; background: rgba(243, 221, 150, .95); box-shadow: 0 0 0 1px rgba(201, 100, 63, .95); }
+.g3-vgauge-tag { font: 800 8.5px/1 Pretendard, system-ui, sans-serif; color: #F3DD96; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); white-space: nowrap; }
+.g3-shot-btn { position: absolute; right: 8px; bottom: 10px; width: 68px; height: 68px; border-radius: 50%; pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border: 3px solid #D4AF37; background: linear-gradient(160deg, #14543D 0%, #0B3D2E 62%, #072A1F 100%); color: #F8F4E8; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; box-shadow: 0 4px 12px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(212, 175, 55, .25); cursor: pointer; }
+.g3-shot-btn b { font: 900 16px/1 Pretendard, system-ui, sans-serif; letter-spacing: .02em; color: #F3DD96; }
+.g3-shot-btn small { font: 800 8.5px/1 Pretendard, system-ui, sans-serif; color: #F8F4E8; }
+.g3-shot-btn.charging { transform: scale(1.06); background: linear-gradient(160deg, #C9643F 0%, #A84A2E 100%); border-color: #F3DD96; }
+.g3-shot-btn[data-stage="shot"] { opacity: .72; }
+.g3-mini-line { position: absolute; left: 8px; bottom: 12px; max-width: calc(100% - 92px); display: flex; align-items: baseline; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(11, 61, 46, .62); border: 1px solid rgba(212, 175, 55, .55); pointer-events: none; white-space: nowrap; }
+.g3-mini-line b { font: 900 12px/1 Pretendard, system-ui, sans-serif; color: #F3DD96; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); flex: 0 0 auto; }
+.g3-mini-line span { font: 800 9.5px/1.1 Pretendard, system-ui, sans-serif; color: #F8F4E8; overflow: hidden; text-overflow: ellipsis; }
 .g3-badge-aim { background: rgba(11, 61, 46, .88); color: #F3DD96; border-color: rgba(212, 175, 55, .85); }
 #game3dCanvas { touch-action: none; }
 #game3dControls { margin: 6px 0 0; padding: 7px 10px 8px; }
@@ -1842,7 +1827,7 @@ body.senior-easy #homeQuickGrid, body.senior-easy .home-notice-strip, body.senio
 .ss-setup-msg.hidden { display: none; }
 
 /* 3D 게임 용어·규칙 1줄 콤팩트 칩 (골퍼·필드·깃발 시야 확보) */
-.game-stage.mode3d .g3-term-card { top: 106px; bottom: auto; left: 10px; right: 10px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; padding: 5px 9px; border-radius: 999px; gap: 5px; align-items: center; }
+.game-stage.mode3d .g3-term-card { top: 58px; bottom: auto; left: 8px; right: 8px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; padding: 4px 9px; border-radius: 999px; gap: 5px; align-items: center; }
 .game-stage.mode3d .g3-term-tag { font-size: 9px; padding: 2px 6px; }
 .game-stage.mode3d .g3-term-title { flex: 0 0 auto; font-size: 10.5px; }
 .game-stage.mode3d .g3-term-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; white-space: nowrap; }
@@ -1870,6 +1855,10 @@ body.sun-mode .ss-diff, body.sun-mode .ss-par-badge, body.sun-mode .ss-measured-
 body.sun-mode .g3-badge, body.sun-mode .g3-hud-btn { background: #000000 !important; color: #FFFFFF !important; border-color: #FFFFFF !important; }
 body.sun-mode .game-stage.mode3d .g3-term-card { background: #000000 !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; }
 body.sun-mode .game-stage.mode3d .g3-term-title, body.sun-mode .game-stage.mode3d .g3-term-text { color: #FFFFFF !important; }
+body.sun-mode .g3-mini-line { background: #000000 !important; border-color: #FFFFFF !important; }
+body.sun-mode .g3-mini-line b, body.sun-mode .g3-mini-line span { color: #FFFFFF !important; }
+body.sun-mode .g3-shot-btn { background: #000000 !important; border-color: #FFFFFF !important; }
+body.sun-mode .g3-shot-btn b, body.sun-mode .g3-shot-btn small { color: #FFFFFF !important; }
 body.sun-mode .home-index-card .home-kicker, body.sun-mode .home-index-card .home-index-title, body.sun-mode .home-index-card .home-index-loc, body.sun-mode .home-index-card .home-index-grade, body.sun-mode .home-index-card .home-index-advice, body.sun-mode .home-index-card .home-index-src { color: #000000 !important; background: #FFFFFF !important; text-shadow: none !important; }
 body.sun-mode .home-index-chip { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #000000 !important; }
 body.sun-mode .home-index-chip b { color: #000000 !important; }
@@ -2865,16 +2854,17 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
         <canvas id="gameCanvas" width="720" height="1000" aria-label="파크골프 미니게임 코스 맵"></canvas>
         <canvas id="game3dCanvas" width="720" height="1000" aria-label="3D 파크골프 게임 화면"></canvas>
         <div class="g3-hud hidden" id="game3dHud">
-          <div class="g3-hud-row">
+          <div class="g3-hud-row g3-hud-main">
             <span class="g3-badge" id="g3Hole">1번 홀 · 파3</span>
-            <span class="g3-badge" id="g3Score">0타 · 합계 E</span>
-            <button class="g3-hud-btn" id="g3CourseBtn" type="button" aria-expanded="false">📋 코스 보기</button>
+            <span class="g3-badge g3-badge-wide" id="g3Dist">홀까지 0.0m</span>
+            <span class="g3-badge g3-badge-aim" id="g3AimTxt" title="3D 화면을 좌우로 드래그해 조준">+0°</span>
+            <button class="g3-hud-btn" id="g3CourseBtn" type="button" aria-expanded="false" aria-label="코스 보기" title="코스 보기">📋</button>
+            <button class="g3-hud-btn" id="g3MapBtn" type="button" aria-label="코스맵(2.5D 전환)" title="코스맵(2.5D 전환)">🗺</button>
           </div>
-          <div class="g3-hud-row">
-            <span class="g3-badge g3-badge-wide" id="g3Dist">홀까지 0.0m · 평지 · 페어웨이</span>
-            <span class="g3-badge" id="g3VenueKind">구릉형</span>
-            <span class="g3-badge g3-badge-aim" id="g3AimTxt" title="3D 화면을 좌우로 드래그해 조준">조준 +0°</span>
-            <button class="g3-hud-btn" id="g3MapBtn" type="button" aria-label="코스맵 2.5D 전환">🗺 코스맵(2.5D 전환)</button>
+          <div class="g3-hud-row g3-hud-sub">
+            <span id="g3Score">0타 · 합계 E</span>
+            <span class="g3-hud-dot">·</span>
+            <span id="g3VenueKind">페어웨이 · 구릉형</span>
           </div>
         </div>
         <div id="game3dCoursePanel" class="hidden" role="region" aria-label="코스 보기"></div>
@@ -2887,31 +2877,15 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
         <div class="game-power hidden" id="gamePower" aria-hidden="true"><div class="game-power-fill" id="gamePowerFill"></div></div>
         <button class="game-mute" id="gameMuteBtn" type="button" aria-label="효과음 음소거" title="효과음 켜기/끄기">🔊</button>
         <div class="g3-overlay" id="g3Overlay">
-          <div class="g3-gauge-glass" id="g3GaugeGlass">
-            <div class="g3-arc" id="g3ArcGauge" data-stage="power" data-power="0" data-acc="0.00">
-              <svg viewBox="0 0 320 188" class="g3-arc-svg" aria-hidden="true">
-                <defs>
-                  <linearGradient id="g3ArcGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#14543D"/>
-                    <stop offset="55%" stop-color="#D4AF37"/>
-                    <stop offset="100%" stop-color="#C9643F"/>
-                  </linearGradient>
-                </defs>
-                <path class="g3-arc-track" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100"/>
-                <path class="g3-arc-power" id="g3ArcPower" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="0 100"/>
-                <path class="g3-arc-zone" d="M 24 168 A 136 136 0 0 1 296 168" pathLength="100" stroke-dasharray="14 86" stroke-dashoffset="-43"/>
-                <line class="g3-arc-needle" id="g3ArcPowerNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(-90 160 168)"/>
-                <line class="g3-arc-acc" id="g3ArcAccNeedle" x1="160" y1="168" x2="160" y2="46" transform="rotate(0 160 168)" style="opacity:0"/>
-                <circle class="g3-arc-hub" cx="160" cy="168" r="7"/>
-              </svg>
-              <div class="g3-arc-read">
-                <span class="g3-arc-big" id="g3PowerTxt">0%</span>
-                <span class="g3-arc-sub" id="g3AccTxt">1탭 — 파워 고정</span>
-              </div>
-              <button class="g3-tap-btn" id="g3TapBtn" type="button" aria-label="2탭 클래식 아크 게이지 — 1탭 파워 고정, 2탭 정확도 고정"><b>TAP</b><small id="g3TapHint">1탭 파워</small></button>
+          <div class="g3-vgauge" id="g3VGauge" data-stage="ready" data-power="0" aria-hidden="true">
+            <div class="g3-vgauge-track">
+              <div class="g3-vgauge-fill" id="g3VGaugeFill"></div>
+              <div class="g3-vgauge-sweet" id="g3VGaugeSweet"></div>
             </div>
-            <div class="g3-arc-msg" id="g3GaugeMsg">화면 드래그로 조준 — <b>1탭</b>으로 파워를 고정하세요!</div>
+            <span class="g3-vgauge-tag">파워</span>
           </div>
+          <button class="g3-shot-btn" id="g3HoldBtn" type="button" data-stage="ready" data-hold-shot="1" aria-label="샷 — 꾹 누르다 떼면 샷! 누르는 동안 오른쪽 세로 게이지가 차올라요"><b>샷</b><small id="g3HoldHint">꾹 눌러</small></button>
+          <div class="g3-mini-line" id="g3MiniLine"><b id="g3PowerTxt">0%</b><span id="g3GaugeMsg" role="status" aria-live="polite">꾹 누르다 떼면 샷!</span></div>
         </div>
       </div>
       <p class="game-3d-note hidden" id="game3dNote" role="status" aria-live="polite"></p>
@@ -2929,7 +2903,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
         </div>
       </div>
       <div class="game-edu" id="gameEdu"><span class="game-edu-tag">📖 용어·규칙</span><b id="gameEduTitle">티샷 · 티잉 그라운드</b><span id="gameEduText"> — 티 위에 공을 올려놓고 치는 첫 샷! 먼저 치는 사람을 '오너'라고 해요.</span><button class="pg-tts-btn game-edu-tts" type="button" data-tts-live="gameEdu" aria-label="용어·규칙 읽어주기">🔊</button></div>
-      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 <b>화면을 좌우로 드래그</b>해 조준(-30°~+30°)하고, 화면 아래 <b>아크 게이지 2탭</b>(1탭 파워 고정 → 2탭 정확도 고정)으로 샷을 날려요!</p>
+      <p class="game-hint" id="gameHint">☝️ <b>공을 뒤로 당겼다 놓으면</b> 반대 방향으로 발사! 조준 점선과 파워 게이지를 보고 힘을 조절하세요. (많이 당길수록 멀리 날아가요)<br>🧊 <b>3D 뒤에서</b>에서는 <b>화면을 좌우로 드래그</b>해 조준(-30°~+30°)하고, 오른쪽 아래 <b>샷 버튼을 꾹 누르다 떼면 샷!</b> (오른쪽 세로 게이지가 차오르고, 거리 마커에 가까울수록 정확해요)</p>
       <div class="game-actions" id="gameMainActions">
         <button class="btn primary" id="gameRetryBtn" type="button">↺ 다시 치기</button>
         <button class="btn gold" id="gameNextBtn" type="button" disabled>다음 홀 ▶</button>
@@ -9963,7 +9937,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   // ================================================================
   const NOTICE_DEFAULT = [
     { no: 1, title: "커뮤니티 이용 수칙", text: "욕설·비방·허위사실·타 업체 홍보 링크는 금지예요. 신고가 누적되거나 수칙을 위반한 글·댓글은 예고 없이 삭제될 수 있어요." },
-    { no: 2, title: "업데이트 안내", text: "최신 기능: 2탭 클래식 3D 파크골프 게임(1탭 파워 → 2탭 정확도) · OB·해저드 말뚝과 홀 번호판 · 엑셀(CSV) 500명 일괄 업로드 · 내 기록·여권 JSON 백업/복원." },
+    { no: 2, title: "업데이트 안내", text: "최신 기능: 3D 파크골프 게임 — 오른쪽 아래 샷 버튼을 꾹 누르다 떼면 샷!(오른쪽 세로 파워 게이지 · 꾹 누르다 떼면 샷!) · 3D 시야 개방 미니 게이지 · OB·해저드 말뚝과 홀 번호판 · 엑셀(CSV) 500명 일괄 업로드 · 내 기록·여권 JSON 백업/복원." },
     { no: 3, title: "대회·구장 정보 안내", text: "실제 운영 시간·우천 휴장·대회 접수 일정은 주최 측과 대한파크골프협회 공식 공지를 꼭 확인해 주세요." },
     { no: 4, title: "기록 보관·백업 팁", text: "이 앱은 회원가입이 없는 앱이에요. 폰을 바꾸거나 앱을 삭제하기 전에 [더보기 > 가이드 > 내 기록·여권 JSON 백업]으로 꼭 백업해 두세요." },
     { no: 5, title: "점검·제휴 문의", text: "khslab@naver.com 으로 오류 제보·구장 정보 수정·대회/협업 문의를 보내 주세요." }
@@ -13909,11 +13883,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   ];
   const CW = 720, CH = 1000;        // 3D 캔버스 논리 크기 (2.5D와 동일 비율)
   const MAX_DRAG_3D = 90;           // (호환용 상수) 2.5D 드래그 최대 거리 기준
-  const POWER_SWEEP_MS = 950;       // 2탭 클래식: 파워 게이지 0→100% 왕복(한 방향) 시간
-  const ACC_SWEEP_MS = 1050;        // 정확도 게이지 -1→+1 왕복(한 방향) 시간
+  const POWER_SWEEP_MS = 950;       // v18.3 1회 홀드&릴리즈: 꾹 누르는 동안 파워 게이지 0→100% 충전 시간(ms)
+  const CHARGE_MS = POWER_SWEEP_MS; // (별칭) 충전 시간
+  const ACC_SWEEP_MS = 1050;        // (호환용) 미사용 — 정확도는 미세 랜덤 + 거리 마커 중앙 보너스
   const MAX_ACC_OFF = 12 * Math.PI / 180;  // 정확도 좌우 최대 편차 ±12° (약한 훅/슬라이스)
   const PERFECT_ACC = 0.12;         // 골드 존(정중앙) = 완벽 스트레이트
-  const IMPACT_MS = 360;            // 2탭 → 임팩트(클럽 헤드가 공을 맞히는 순간) 지연 ms
+  const MIN_HOLD_POWER = 0.10;      // 아주 짧게 눌렀다 떼도 최소 10% 파워 반영
+  const SWEET_BAND = 0.035;         // 거리 마커(필요 파워) ±3.5% = 중앙 보너스(완벽 스트레이트)
+  const IMPACT_MS = 360;            // 떼는 순간 → 임팩트(클럽 헤드가 공을 맞히는 순간) 지연 ms
   const IMPACT_ANGLE = 0.55;        // 임팩트 프레임의 팔 각도(rad)
   const LEAN_RAD = 0.30;            // 어드레스 상체 숙임(rad)
   const AIM_MAX_RAD = 30 * Math.PI / 180;  // 조준 각도 -30°~+30°
@@ -13950,12 +13927,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     camLook: null,
     lastT: 0,
     frames: 0,
-    pending: null,           // 2탭 후 임팩트 대기 샷 { vx, vy, at, power, acc }
+    pending: null,           // 홀드&릴리즈 후 임팩트 대기 샷 { vx, vy, at, power, acc }
+    distCup: 0,              // 현재 홀까지 거리(중앙 보너스 sweet zone 계산용)
     impactFired: false,
     sparkCount: 0,
     termCard: { key: "", title: "", text: "", until: 0 }
   };
-  const GAUGE = { stage: "power", t0: 0, power: 0, acc: 0, lockedPower: 0, lockedAcc: 0, result: "", msg: "" };
+  const GAUGE = { stage: "ready", t0: 0, power: 0, acc: 0, lockedPower: 0, lockedAcc: 0, result: "", msg: "", need: 0 };
 
   function nowMs() {
     return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
@@ -14727,15 +14705,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (pctEl) pctEl.textContent = pct;
   }
   function setMarkerUI(dist) {
-    const g = window.__pgGame;
-    const K = (g && g.MAX_SPEED && g.FRICTION) ? (g.MAX_SPEED * g.MAX_SPEED) / (2 * (g.FRICTION.fairway || 4.2)) : 57.6;
-    const need = Math.min(1, Math.sqrt(Math.max(0, dist || 0) / K));
+    const need = neededPowerFor(dist);
     const el = $("g3PowerMarker");
     if (el) el.style.left = (need * 100).toFixed(1) + "%";
     setText("g3PowerMarkerLbl", "홀까지 " + (Number(dist) || 0).toFixed(1) + "m");
   }
   function diffTxt(d) { if (d === 0) return "E"; return d > 0 ? "+" + d : String(d); }
   function updateHud3d(st, lay, distCup) {
+    S.distCup = distCup;
     setText("g3Hole", (st.holeIdx + 1) + "번 홀 · 파" + lay.par);
     let totTxt = "";
     try {
@@ -14745,8 +14722,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     } catch (e) { totTxt = "E"; }
     setText("g3Score", st.strokes + "타 · 합계 " + totTxt);
     const sl = slopeAt(lay, st.ball.x, st.ball.y);
-    setText("g3Dist", "홀까지 " + distCup.toFixed(1) + "m · " + (sl ? "경사" : "평지") + " · " + terrainLabel(st.terrain));
-    setText("g3VenueKind", venueKindLabel(venueKindOf(st.courseId)));
+    setText("g3Dist", "홀까지 " + distCup.toFixed(1) + "m" + (sl ? " · 경사" : " · 평지"));
+    setText("g3VenueKind", terrainLabel(st.terrain) + " · " + venueKindLabel(venueKindOf(st.courseId)));
     setMarkerUI(distCup);
     syncAimRange();
   }
@@ -14795,7 +14772,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (open) renderCoursePanel();
   }
 
-  // ---- 골퍼 스윙 애니메이션 (2탭 완료 → 백스윙 → 임팩트(360ms) → 팔로우스루) ----
+  // ---- 골퍼 스윙 애니메이션 (샷 버튼 떼기 → 백스윙 → 임팩트(360ms) → 팔로우스루) ----
   function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function swingAngle(now) {
     const ADDR = 0.45, BACK = -1.95, IMPACT = IMPACT_ANGLE, FOLLOW = 1.8;
@@ -14811,79 +14788,117 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return ADDR;
   }
 
-  // ---- 2탭 클래식 반원형 아크 게이지 (1탭 파워 고정 → 2탭 정확도 고정) ----
+  // ---- v18.3 1회 홀드&릴리즈 게이지 (꾹 누르면 파워 충전 → 떼면 바로 스윙·샷!) ----
   function resetGauge(now, keepMsg) {
-    GAUGE.stage = "power"; GAUGE.t0 = (now == null) ? nowMs() : now;
+    GAUGE.stage = "ready"; GAUGE.t0 = (now == null) ? nowMs() : now;
     GAUGE.power = 0; GAUGE.acc = 0; GAUGE.lockedPower = 0; GAUGE.lockedAcc = 0; GAUGE.result = "";
     if (!keepMsg) GAUGE.msg = "";
     S.hudCache = {};
     updateGaugeUI();
   }
-  function gaugeUpdate(now) {
-    if (GAUGE.stage === "power") {
-      const u = (((now - GAUGE.t0) % (POWER_SWEEP_MS * 2)) + POWER_SWEEP_MS * 2) % (POWER_SWEEP_MS * 2) / POWER_SWEEP_MS;
-      GAUGE.power = u <= 1 ? u : 2 - u;
-    } else if (GAUGE.stage === "accuracy") {
-      const u = (((now - GAUGE.t0) % (ACC_SWEEP_MS * 2)) + ACC_SWEEP_MS * 2) % (ACC_SWEEP_MS * 2) / ACC_SWEEP_MS;
-      const w = u <= 1 ? u : 2 - u;
-      GAUGE.acc = w * 2 - 1;
-    }
+  function chargeTrace(now) {
+    const u = (((now - GAUGE.t0) % (CHARGE_MS * 2)) + CHARGE_MS * 2) % (CHARGE_MS * 2) / CHARGE_MS;
+    return u <= 1 ? u : 2 - u;   // 0→100% 상승 후 100→0% 하강 왕복
   }
-  function gaugePowerNow() { return (GAUGE.stage === "power") ? GAUGE.power : GAUGE.lockedPower; }
+  function gaugeUpdate(now) {
+    if (GAUGE.stage === "charging") GAUGE.power = chargeTrace(now);
+  }
+  function gaugePowerNow() {
+    if (GAUGE.stage === "charging") return GAUGE.power;
+    if (GAUGE.stage === "ready") return 0;
+    return GAUGE.lockedPower;
+  }
+  function neededPowerFor(dist) {
+    const g = window.__pgGame;
+    const K = (g && g.MAX_SPEED && g.FRICTION) ? (g.MAX_SPEED * g.MAX_SPEED) / (2 * (g.FRICTION.fairway || 4.2)) : 57.6;
+    return Math.min(1, Math.sqrt(Math.max(0, Number(dist) || 0) / K));
+  }
+  function currentNeedPower() {
+    // 지금 공→홀 거리 기준 필요 파워(중앙 보너스 sweet zone) — 프레임 캐시 없이도 실시간 계산
+    try {
+      const g = window.__pgGame;
+      if (g) {
+        const st = g.getState();
+        const lay = g.getLayout(st.courseId, st.holeIdx);
+        if (lay && lay.cup && st.ball) return neededPowerFor(Math.hypot(lay.cup.x - st.ball.x, lay.cup.y - st.ball.y));
+      }
+    } catch (e) {}
+    return neededPowerFor(S.distCup);
+  }
   function updateGaugeUI() {
     const pow = gaugePowerNow();
     setPowerUI(pow);
-    const arc = $("g3ArcGauge");
-    if (arc) {
-      arc.setAttribute("data-stage", GAUGE.stage);
-      arc.setAttribute("data-power", String(Math.round(pow * 100)));
-      arc.setAttribute("data-acc", GAUGE.acc.toFixed(2));
+    const vg = $("g3VGauge");
+    if (vg) {
+      vg.setAttribute("data-stage", GAUGE.stage);
+      vg.setAttribute("data-power", String(Math.round(pow * 100)));
+      vg.setAttribute("data-acc", GAUGE.acc.toFixed(2));
     }
-    const ap = $("g3ArcPower");
-    if (ap) ap.setAttribute("stroke-dasharray", Math.max(0, Math.min(100, pow * 100)).toFixed(1) + " 100");
-    const pn = $("g3ArcPowerNeedle");
-    if (pn) pn.setAttribute("transform", "rotate(" + (-90 + pow * 180).toFixed(1) + " 160 168)");
-    const an = $("g3ArcAccNeedle");
-    if (an) { an.setAttribute("transform", "rotate(" + (GAUGE.acc * 68).toFixed(1) + " 160 168)"); an.style.opacity = (GAUGE.stage === "accuracy") ? "1" : "0"; }
-    const sub = $("g3AccTxt");
-    if (sub) {
-      if (GAUGE.stage === "power") sub.textContent = "1탭 — 파워 고정";
-      else if (GAUGE.stage === "accuracy") sub.textContent = (Math.abs(GAUGE.acc) <= PERFECT_ACC ? "🎯 골드 존!" : (GAUGE.acc < 0 ? "왼쪽 훅 " : "오른쪽 슬라이스 ")) + Math.round(Math.abs(GAUGE.acc) * 100) + "%";
-      else sub.textContent = GAUGE.result || "샷!";
+    const fill = $("g3VGaugeFill");
+    if (fill) fill.style.height = (clamp01(pow) * 100).toFixed(1) + "%";
+    const need = currentNeedPower();
+    GAUGE.need = need;
+    const sweet = $("g3VGaugeSweet");
+    if (sweet) {
+      sweet.style.bottom = (Math.max(0, need - SWEET_BAND) * 100).toFixed(1) + "%";
+      sweet.style.height = (SWEET_BAND * 2 * 100).toFixed(1) + "%";
     }
-    const hint = $("g3TapHint");
-    if (hint) hint.textContent = GAUGE.stage === "power" ? "1탭 파워" : (GAUGE.stage === "accuracy" ? "2탭 정확도" : "샷 완료");
+    const txt = $("g3PowerTxt");
+    if (txt) txt.textContent = Math.round(pow * 100) + "%";
     const msg = $("g3GaugeMsg");
     if (msg) {
-      if (GAUGE.msg) msg.innerHTML = GAUGE.msg;
-      else if (GAUGE.stage === "power") msg.innerHTML = "화면 드래그로 조준 — <b>1탭</b>으로 파워를 고정하세요!";
-      else if (GAUGE.stage === "accuracy") msg.innerHTML = "정확도 게이지 — <b>2탭</b>을 골드 존(정중앙)에서 누르면 완벽 스트레이트!";
-      else msg.innerHTML = "샷 완료! 공이 멈추면 다시 <b>1탭</b>부터 이어져요.";
+      if (GAUGE.msg) msg.textContent = GAUGE.msg;
+      else if (GAUGE.stage === "charging") msg.textContent = "충전 중… 떼면 샷!";
+      else if (GAUGE.stage === "shot") msg.textContent = GAUGE.result || "스윙!";
+      else msg.textContent = "꾹 누르다 떼면 샷!";
     }
-    const btn = $("g3TapBtn");
-    if (btn) btn.setAttribute("data-stage", GAUGE.stage);
+    const hint = $("g3HoldHint");
+    if (hint) hint.textContent = GAUGE.stage === "charging" ? "떼면 샷!" : (GAUGE.stage === "shot" ? "스윙!" : "꾹 눌러");
+    const btn = $("g3HoldBtn");
+    if (btn) {
+      btn.setAttribute("data-stage", GAUGE.stage);
+      btn.classList.toggle("charging", GAUGE.stage === "charging");
+      btn.setAttribute("aria-pressed", String(GAUGE.stage === "charging"));
+    }
   }
-  function gaugeTap(now) {
+  function gaugeDown(now) {
     now = (now == null) ? nowMs() : now;
     const g = window.__pgGame; if (!g) return null;
     const st = g.getState();
     if (st.phase !== "aim" || S.pending) return null;
+    if (GAUGE.stage === "charging") return "charging";
+    if (GAUGE.stage === "shot") return null;
+    GAUGE.stage = "charging"; GAUGE.t0 = now; GAUGE.power = 0; GAUGE.acc = 0; GAUGE.result = ""; GAUGE.msg = "";
+    updateGaugeUI();
+    return "charging";
+  }
+  function autoAccuracy(power, need) {
+    // 중앙 보너스: 거리 마커(필요 파워) ±3.5% 안에서 떼면 완벽 스트레이트!
+    const off = power - need;
+    if (Math.abs(off) <= SWEET_BAND) return 0;
+    const base = Math.max(-0.55, Math.min(0.55, off / 0.45 * 0.42));
+    const jitter = (Math.random() * 2 - 1) * 0.22;
+    const a = Math.max(-0.7, Math.min(0.7, base + jitter));
+    if (Math.abs(a) <= PERFECT_ACC) return 0;
+    return a;
+  }
+  function gaugeUp(now, accOverride) {
+    now = (now == null) ? nowMs() : now;
+    if (GAUGE.stage !== "charging") return null;
+    const g = window.__pgGame; if (!g) return null;
+    const st = g.getState();
+    if (st.phase !== "aim" || S.pending) { resetGauge(now, true); return null; }
     gaugeUpdate(now);
-    if (GAUGE.stage === "power") {
-      GAUGE.lockedPower = Math.max(0.10, Math.min(1, GAUGE.power));
-      GAUGE.stage = "accuracy"; GAUGE.t0 = now; GAUGE.acc = -1;
-      GAUGE.msg = "파워 " + Math.round(GAUGE.lockedPower * 100) + "% 고정! 이제 <b>2탭</b>으로 정확도를 맞추세요.";
-      updateGaugeUI();
-      return "accuracy";
-    }
-    if (GAUGE.stage === "accuracy") {
-      GAUGE.lockedAcc = GAUGE.acc;
-      GAUGE.stage = "shot";
-      fireShot(now);
-      updateGaugeUI();
-      return "shot";
-    }
-    return null;
+    GAUGE.lockedPower = Math.max(MIN_HOLD_POWER, Math.min(1, GAUGE.power));
+    const need = currentNeedPower();
+    GAUGE.need = need;
+    const acc0 = (accOverride == null) ? autoAccuracy(GAUGE.lockedPower, need) : Math.max(-1, Math.min(1, Number(accOverride) || 0));
+    GAUGE.lockedAcc = (Math.abs(acc0) <= PERFECT_ACC) ? 0 : acc0;
+    GAUGE.acc = GAUGE.lockedAcc;
+    GAUGE.stage = "shot";
+    fireShot(now);
+    updateGaugeUI();
+    return "shot";
   }
   function fireShot(now) {
     const g = window.__pgGame; if (!g) return null;
@@ -14892,10 +14907,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const base = aimDirAt(lay, st.ball.x, st.ball.y);
     const acc = (Math.abs(GAUGE.lockedAcc) <= PERFECT_ACC) ? 0 : GAUGE.lockedAcc;
     const dir = rotateDir(base, acc * MAX_ACC_OFF);
-    const pw = Math.max(0.10, Math.min(1, GAUGE.lockedPower || 0.10));
+    const pw = Math.max(MIN_HOLD_POWER, Math.min(1, GAUGE.lockedPower || MIN_HOLD_POWER));
     const sp = g.MAX_SPEED * pw * (1 - 0.18 * Math.abs(acc));
     GAUGE.result = acc === 0 ? "완벽 스트레이트!" : (acc < 0 ? "약한 훅" : "약한 슬라이스");
-    GAUGE.msg = "파워 " + Math.round(pw * 100) + "% · 정확도 <b>" + GAUGE.result + "</b> — 스윙!";
+    GAUGE.msg = GAUGE.result;   // 좌하단 1줄: 숫자(파워 %)는 #g3PowerTxt 가 따로 표시
     S.swing.t0 = now; S.impactFired = false;
     S.pending = { vx: dir.x * sp, vy: dir.y * sp, at: now + IMPACT_MS, power: pw, acc: acc, dir: dir };
     try { setTimeout(function () { try { checkImpact(nowMs()); } catch (e) {} }, IMPACT_MS + 40); } catch (e) {}
@@ -14993,13 +15008,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (stage && stage.classList.contains("hidden")) return false;
     const now = nowMs();
     const t = now / 1000;
-    // 2탭 완료 후 임팩트(클럽이 공을 맞히는 순간) 처리 — 공 발사 + 스파크 + 타구음
+    // 샷 버튼을 뗀 뒤 임팩트(클럽이 공을 맞히는 순간) 처리 — 공 발사 + 스파크 + 타구음
     checkImpact(now);
     const st = g.getState();
     const lay = g.getLayout(st.courseId, st.holeIdx);
     const key = st.courseId + ":" + st.holeIdx;
     const course = (g.courses && g.courses[st.courseId]) || { name: "" };
-    if (!S.world || S.world.key !== key) { buildWorld(S.three, lay, st.courseId, course.name); resetGauge(now, true); }
+    if (!S.world || S.world.key !== key) { buildWorld(S.three, lay, st.courseId, course.name); resetGauge(now, false); }
     const W = S.world; if (!W) return false;
 
     const bx = st.ball.x, by = st.ball.y;
@@ -15009,11 +15024,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (st.phase === "moving" && S.prevPhase !== "moving") { if (S.swing.t0 < 0) S.swing.t0 = now; }
     if (S.prevPhase === "moving" && st.phase !== "moving") {
       S.aimOff = 0; syncAimRange();
-      resetGauge(now, true);
+      resetGauge(now, false);
     }
     S.prevPhase = st.phase;
 
-    // 2탭 게이지 진행 · UI
+    // v18.3 홀드&릴리즈 게이지 진행 · UI
     gaugeUpdate(now);
     updateGaugeUI();
 
@@ -15048,8 +15063,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       W.scenery.shimmer.position.z = 0.22 * Math.cos(t * 1.3);
     }
 
-    // 조준 3D 점선 아크 — 어드레스(조준) 중이면 항상 표시 (파워·조준각 반영)
-    const previewPower = (GAUGE.stage === "power") ? GAUGE.power : (GAUGE.stage === "accuracy" ? GAUGE.lockedPower : 0.6);
+    // 조준 3D 점선 아크 — 어드레스(조준) 중 대기 시엔 '거리 마커(필요 파워)'만큼, 충전 중엔 현재 파워만큼 미리보기
+    const previewPower = (GAUGE.stage === "charging") ? GAUGE.power : (GAUGE.stage === "ready" ? neededPowerFor(distCup) : 0);
     if (st.phase === "aim" && !S.pending && typeof g.previewPoints === "function" && previewPower >= 0.06) {
       const dirNow = aimDirAt(lay, bx, by);
       const sp = g.MAX_SPEED * previewPower;
@@ -15139,7 +15154,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     S.lastT = 0;
     S.hudCache = {};
     S.pending = null;
-    resetGauge(nowMs(), true);
+    resetGauge(nowMs(), false);
     updateToggleUI();
     setNote("", false);
     try { renderFrame(); } catch (e) {}
@@ -15182,10 +15197,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return S.pending;
   }
 
-  // ---- 3D 조작: 캔버스 좌우 드래그 조준(-30°~+30°) + 2탭 클래식 오버레이 아크 게이지 ----
+  // ---- 3D 조작: 캔버스 좌우 드래그 조준(-30°~+30°) + 우하단 원형 샷 버튼(꾹 누르다 떼면 샷!) ----
   function syncAimRange() {
     const deg = Math.round(S.aimOff * 180 / PI);
-    setText("g3AimTxt", "조준 " + (deg >= 0 ? "+" : "") + deg + "°");
+    setText("g3AimTxt", (deg >= 0 ? "+" : "") + deg + "°");
     return deg;
   }
   function setAimDeg(deg) {
@@ -15267,26 +15282,50 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     S.drag = { start: dragStart, move: dragMove, end: dragEnd };
 
-    // 아크 게이지 글라스 전체가 터치 버튼 — 1탭 파워 고정 → 2탭 정확도 고정
-    const tap = $("g3TapBtn");
-    const glass = $("g3GaugeGlass") || $("g3ArcGauge");
-    let lastPointerTapAt = -100000;
-    function hitGauge(e) {
+    // v18.3: 우하단 원형 샷 버튼 — 꾹 누르면(pointerdown) 게이지 충전 → 떼면(pointerup/pointercancel) 바로 스윙·샷!
+    const hold = $("g3HoldBtn");
+    let holdId = null;
+    function holdStart(e) {
+      const r = gaugeDown(nowMs());
+      if (!r) return null;
+      holdId = (e && e.pointerId != null) ? e.pointerId : "k";
+      try { if (hold && hold.setPointerCapture && e && e.pointerId != null) hold.setPointerCapture(e.pointerId); } catch (err) {}
       try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
-      return gaugeTap(nowMs());
+      try { if (e && e.stopPropagation) e.stopPropagation(); } catch (err) {}
+      return r;
     }
-    if (glass && glass.addEventListener) {
-      glass.addEventListener("pointerdown", function (e) { lastPointerTapAt = nowMs(); hitGauge(e); });
-      glass.addEventListener("click", function (e) {
-        if (nowMs() - lastPointerTapAt < 500) return;   // pointerdown 뒤에 따라오는 click 중복 무시
-        hitGauge(e);
+    function holdEnd(e) {
+      if (GAUGE.stage !== "charging") return null;
+      if (holdId != null && holdId !== "k" && e && e.pointerId != null && e.pointerId !== holdId) return null;
+      holdId = null;
+      try { if (hold && hold.releasePointerCapture && e && e.pointerId != null) hold.releasePointerCapture(e.pointerId); } catch (err) {}
+      try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+      try { if (e && e.stopPropagation) e.stopPropagation(); } catch (err) {}
+      const r = gaugeUp(nowMs());
+      try { renderFrame(); } catch (err) {}
+      return r;
+    }
+    if (hold && hold.addEventListener) {
+      hold.addEventListener("pointerdown", holdStart);
+      hold.addEventListener("pointerup", holdEnd);
+      hold.addEventListener("pointercancel", holdEnd);
+      if (typeof window !== "undefined" && !window.PointerEvent) {
+        hold.addEventListener("mousedown", holdStart);
+        hold.addEventListener("mouseup", holdEnd);
+        hold.addEventListener("touchstart", holdStart, { passive: false });
+        hold.addEventListener("touchend", holdEnd, { passive: false });
+        hold.addEventListener("touchcancel", holdEnd, { passive: false });
+      }
+      hold.addEventListener("contextmenu", function (e) { try { e.preventDefault(); } catch (err) {} });
+      hold.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { try { e.preventDefault(); } catch (err) {} if (!e.repeat) holdStart(e); }
       });
-    } else if (tap && tap.addEventListener) {
-      tap.addEventListener("click", hitGauge);
+      hold.addEventListener("keyup", function (e) {
+        if (e.key === "Enter" || e.key === " ") { try { e.preventDefault(); } catch (err) {} holdEnd(e); }
+      });
+      if (hold.setAttribute) hold.setAttribute("data-hold-shot", "1");
     }
-    if (tap && tap.addEventListener) tap.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { try { e.preventDefault(); } catch (err) {} hitGauge(e); }
-    });
+    S.hold = { start: holdStart, end: holdEnd };
     const gb = $("g3GridBtn"); if (gb) gb.onclick = function () { toggleGrid(); };
     const mb = $("g3MapBtn"); if (mb) mb.onclick = function () { disable3d(); };
     const cb = $("g3CourseBtn"); if (cb) cb.onclick = function () { toggleCoursePanel(); };
@@ -15339,31 +15378,42 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       dist: Math.sqrt(Math.pow(wx - anchor.x, 2) + Math.pow(wy - ballY, 2) + Math.pow(wz + anchor.y, 2))
     };
   }
-  // 테스트용: 게이지 값을 원하는 위치로 맞춘다(파워 0~1 · 정확도 -1~+1)
-  function gaugeSet(power, acc) {
+  // 테스트용: 충전 중인 게이지 파워를 원하는 위치(0~1)로 맞춘다
+  function gaugeSet(power) {
     const now = nowMs();
-    if (GAUGE.stage === "power") { GAUGE.t0 = now - clamp01(power) * POWER_SWEEP_MS; gaugeUpdate(now); }
-    else if (GAUGE.stage === "accuracy") { GAUGE.t0 = now - ((Math.max(-1, Math.min(1, Number(acc) || 0)) + 1) / 2) * ACC_SWEEP_MS; gaugeUpdate(now); }
+    power = clamp01(Number(power) || 0);
+    if (GAUGE.stage === "charging") { GAUGE.t0 = now - power * CHARGE_MS; gaugeUpdate(now); }
+    else { GAUGE.power = power; }
     updateGaugeUI();
     return { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc };
+  }
+  // 검증용: 월드 좌표 → 캔버스 화면 비율(0~1) (THREE.Vector3.project)
+  function projectPoint(x, y, z) {
+    const T = S.three, cam = S.camera; if (!T || !cam) return null;
+    try {
+      const v = new T.Vector3(x, y, z);
+      if (typeof v.project !== "function") return null;
+      v.project(cam);
+      return { px: (v.x + 1) / 2, py: (1 - v.y) / 2, ndcZ: v.z };
+    } catch (e) { return null; }
   }
 
   // ---- 테스트/검증용 훅 ----
   try {
     window.__pgGame3d = {
       url: THREE_URLS[0], urls: THREE_URLS.slice(), CW: CW, CH: CH, MAX_DRAG_3D: MAX_DRAG_3D,
-      POWER_SWEEP_MS: POWER_SWEEP_MS, ACC_SWEEP_MS: ACC_SWEEP_MS, MAX_ACC_OFF: MAX_ACC_OFF, PERFECT_ACC: PERFECT_ACC,
+      POWER_SWEEP_MS: POWER_SWEEP_MS, CHARGE_MS: CHARGE_MS, ACC_SWEEP_MS: ACC_SWEEP_MS, MAX_ACC_OFF: MAX_ACC_OFF, PERFECT_ACC: PERFECT_ACC, SWEET_BAND: SWEET_BAND, MIN_HOLD_POWER: MIN_HOLD_POWER,
       IMPACT_MS: IMPACT_MS, IMPACT_ANGLE: IMPACT_ANGLE, LEAN_RAD: LEAN_RAD, AIM_MAX_RAD: AIM_MAX_RAD,
       PALETTE: COL, venueKindOf: venueKindOf, venueKindLabel: venueKindLabel, buildVenueScenery: buildVenueScenery,
       buildCourseProps: buildCourseProps, buildSparks: buildSparks, TERM_CARDS: TERM_CARDS, IMPACT_RIG: { hitD: IMPACT_RIG.hitD, impactLocal: IMPACT_RIG.impactLocal, headLocalY: IMPACT_RIG.headLocalY, headLocalZ: IMPACT_RIG.headLocalZ },
-      golferClubHeadLocal: golferClubHeadLocal,
+      golferClubHeadLocal: golferClubHeadLocal, nowMs: nowMs, projectPoint: projectPoint,
       enable3d: enable3d, disable3d: disable3d, isRendering: isRendering, renderFrame: renderFrame, onShow: onShow,
       heightAt: heightAt, aimStep: aimStep, setAimDeg: setAimDeg, aimDirAt: aimDirAt, toggleGrid: toggleGrid, toggleCoursePanel: toggleCoursePanel,
       canvasDrag: function () { return S.drag || null; }, isDragging: function () { return !!S.dragging; },
-      gaugeTap: gaugeTap, gaugeSet: gaugeSet, gaugeUpdate: gaugeUpdate, resetGauge: resetGauge, updateGaugeUI: updateGaugeUI, fireShot: fireShot, checkImpact: checkImpact,
+      gaugeDown: gaugeDown, gaugeUp: gaugeUp, gaugeSet: gaugeSet, gaugeUpdate: gaugeUpdate, resetGauge: resetGauge, updateGaugeUI: updateGaugeUI, neededPowerFor: neededPowerFor, currentNeedPower: currentNeedPower, autoAccuracy: autoAccuracy, fireShot: fireShot, checkImpact: checkImpact,
       impactAlignment: impactAlignment, measureImpact: measureImpact, showTermCard: showTermCard, hideTermCard: hideTermCard, updateTermCard: updateTermCard,
       get pending() { return S.pending; },
-      getGAUGE: function () { return { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow() }; },
+      getGAUGE: function () { return { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow(), need: GAUGE.need, charging: GAUGE.stage === "charging" }; },
       getState: function () {
         const card = $("g3TermCard");
         return {
@@ -15374,14 +15424,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
           swing: { t0: S.swing.t0, armAngle: (S.world && S.world.golfer) ? S.world.golfer.arm.rotation.x : null },
           camPos: S.camPos ? { x: S.camPos.x, y: S.camPos.y, z: S.camPos.z } : null,
           worldKey: S.world ? S.world.key : "",
-          gauge: { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow() },
+          gauge: { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow(), need: GAUGE.need, charging: GAUGE.stage === "charging" },
           pending: !!S.pending, impactFired: !!S.impactFired, sparkCount: S.sparkCount || 0,
           pendingInfo: S.pending ? { vx: S.pending.vx, vy: S.pending.vy, acc: S.pending.acc, power: S.pending.power, at: S.pending.at } : null,
           sparksVisible: !!(S.world && S.world.sparks && S.world.sparks.group && S.world.sparks.group.visible),
           props: (S.world && S.world.props) ? { obStakes: S.world.props.obStakes, ropeSegments: S.world.props.ropeSegments, yellowStakes: S.world.props.yellowStakes, teeMarkers: S.world.props.teeMarkers, holeSign: S.world.props.holeSign, holeSignText: S.world.props.holeSignText } : null,
           termCard: { key: S.termCard.key || "", title: S.termCard.title || "", text: S.termCard.text || "", visible: !!(card && !card.classList.contains("hidden")), until: S.termCard.until || 0 },
           hitD: IMPACT_RIG.hitD,
-          hud: { hole: (($("g3Hole") || {}).textContent || ""), score: (($("g3Score") || {}).textContent || ""), dist: (($("g3Dist") || {}).textContent || ""), marker: (($("g3PowerMarker") || {}).style || {}).left || "", aim: (($("g3AimTxt") || {}).textContent || ""), power: (($("g3PowerTxt") || {}).textContent || "") }
+          hud: { hole: (($("g3Hole") || {}).textContent || ""), score: (($("g3Score") || {}).textContent || ""), dist: (($("g3Dist") || {}).textContent || ""), marker: (($("g3PowerMarker") || {}).style || {}).left || "", aim: (($("g3AimTxt") || {}).textContent || ""), power: (($("g3PowerTxt") || {}).textContent || ""), msg: (($("g3GaugeMsg") || {}).textContent || ""), holdHint: (($("g3HoldHint") || {}).textContent || ""), sweetBottom: (($("g3VGaugeSweet") || {}).style || {}).bottom || "", fillHeight: (($("g3VGaugeFill") || {}).style || {}).height || "" }
         };
       }
     };
