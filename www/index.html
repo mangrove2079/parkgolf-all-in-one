@@ -1121,8 +1121,8 @@ details.art summary::-webkit-details-marker { display: none; }
 .adm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .adm-head h3 { margin: 0; }
 .adm-updated { font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
-.adm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 8px 0 10px; }
-.adm-tab { min-height: 40px; border-radius: 10px; border: 1.5px solid var(--gold-line); background: #fff; color: var(--key-deep); font: 800 11.5px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; padding: 0 3px; }
+.adm-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0 10px; }
+.adm-tab { min-height: 42px; border-radius: 10px; border: 1.5px solid var(--gold-line); background: #fff; color: var(--key-deep); font: 800 10.5px/1.18 Pretendard, system-ui, sans-serif; cursor: pointer; padding: 0 2px; word-break: keep-all; }
 .adm-tab.active { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; border-color: var(--key); }
 .adm-pane.hidden { display: none; }
 .adm-pane-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; color: var(--key-deep); margin: 2px 0 7px; }
@@ -1142,6 +1142,16 @@ details.art summary::-webkit-details-marker { display: none; }
 .adm-rank-name { font-size: 12.5px; font-weight: 800; color: var(--key-deep); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .adm-rank-sub { grid-column: 2; font-size: 10.5px; color: var(--quiet); font-weight: 600; }
 .adm-rank-score { grid-row: 1 / span 2; grid-column: 3; font-size: 14px; font-weight: 900; color: var(--key); white-space: nowrap; }
+/* ===== v18.5: 관리자 전체 콘텐츠 숨김·복구 ===== */
+.news-item-wrap { display: grid; gap: 4px; }
+.news-admin-actions, .comp-admin-actions, .shorts-admin-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+.news-admin-actions .comm-del-btn, .comp-admin-actions .comm-del-btn, .shorts-admin-actions .comm-del-btn { min-height: 34px; font-size: 11.5px; padding: 0 10px; }
+.adm-hidden-group { margin-top: 10px; }
+.adm-hidden-group:first-child { margin-top: 0; }
+.adm-restore-btn { min-height: 40px; width: 100%; border-radius: 10px; border: 1px solid var(--emerald-line); background: var(--emerald-tint); color: var(--key); font: 800 12px/1 Pretendard, system-ui, sans-serif; padding: 0 12px; cursor: pointer; }
+.adm-restore-btn:disabled { opacity: .5; }
+.adm-hidden-key { font-size: 10.5px; color: var(--quiet); font-weight: 600; margin-top: 3px; word-break: break-all; }
+.pg-tts-btn.speaking { background: linear-gradient(155deg, #115E3D 0%, #0D4A30 70%); color: #F8EBC4; border-color: var(--gold); }
 
 /* ===== 🧭 7탭 하단 내비게이션 보조 ===== */
 .tab span { white-space: nowrap; }
@@ -2211,6 +2221,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
     <div class="count-row" id="compCount"></div>
     <div class="comp-feed-row"><span class="comp-feed-meta" id="compFeedMeta">내장 대회 일정 사용 중</span><button class="mini-link comp-refresh-btn" id="compRefreshBtn" type="button">🔄 실시간 새로고침</button></div>
     <div class="list" id="compList"></div>
+    <div id="compAdminMsg" class="live-msg hidden"></div>
     <a class="link-btn" href="https://www.kpga7330.com/competitions" target="_blank" rel="noopener" style="margin-top:10px;">대한파크골프협회 공식 대회일정 보기</a>
     <p class="source">자료: 대한파크골프협회(kpga7330.com) 공식 대회 일정 API·공지 + 예정 대회<br>실제 접수 여부·참가 자격·요강은 반드시 주최 측 공식 공지를 확인하세요.</p>
     </div>
@@ -3050,6 +3061,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
         <span class="cert-bank-total" id="certBankTotal">총 814문항</span>
       </div>
       <div class="cert-progress" id="certProgress">문제를 불러오는 중…</div>
+      <button class="pg-tts-btn" id="certSpeakBtn" type="button" data-tts-live="cert" style="margin:0 0 8px;">🔊 문제 읽어주기</button>
 
       <div class="cert-mock-result hidden" id="certMockResultCard">
         <div class="cert-mock-result-title">🏅 모의고사 완료!</div>
@@ -3292,6 +3304,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
       </div>
       <div class="shorts-list" id="khsShortsList"></div>
       <div class="shorts-industry-empty hidden" id="shortsIndustryEmpty">🏭 곧 KHS_LAB 파크골프 산업·경영 쇼츠가 올라옵니다!<small>산업·경영 편이 준비되면 이곳에 자동으로 표시돼요. (관리자 추가 대비)</small></div>
+      <div id="shortsMsg" class="live-msg hidden"></div>
       <div class="shorts-channel-btns">
         <a class="mini-link yt" href="https://www.youtube.com/@KHS_lab" target="_blank" rel="noopener">▶ 유튜브 @KHS_lab 채널</a>
         <a class="mini-link ig" href="https://www.instagram.com/khs_lab/" target="_blank" rel="noopener">📸 인스타 @khs_lab</a>
@@ -3425,6 +3438,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
           <button class="adm-tab active" type="button" role="tab" aria-selected="true" data-admtab="pending">🎥 영상·글 승인</button>
           <button class="adm-tab" type="button" role="tab" aria-selected="false" data-admtab="reviews">💬 한줄평 관리</button>
           <button class="adm-tab" type="button" role="tab" aria-selected="false" data-admtab="rooms">🏆 대회방·랭킹</button>
+          <button class="adm-tab" type="button" role="tab" aria-selected="false" data-admtab="hidden">🙈 숨김 관리</button>
         </div>
 
         <div class="adm-pane" id="admPanePending" data-admpane="pending">
@@ -3448,6 +3462,24 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
           <div id="admRoomsMsg" class="live-msg hidden"></div>
         </div>
 
+        <div class="adm-pane hidden" id="admPaneHidden" data-admpane="hidden">
+          <div class="adm-pane-h"><span>🙈 숨긴 뉴스·대회·쇼츠</span><button class="mini-link" id="admHiddenRefresh" type="button">새로고침</button></div>
+          <div class="adm-hidden-group">
+            <div class="adm-pane-h"><span>📰 숨긴 뉴스 <small id="admHiddenNewsCount">0건</small></span></div>
+            <div class="live-feed" id="admHiddenNewsList"></div>
+          </div>
+          <div class="adm-hidden-group">
+            <div class="adm-pane-h"><span>🏆 숨긴 대회 <small id="admHiddenCompsCount">0건</small></span></div>
+            <div class="live-feed" id="admHiddenCompsList"></div>
+          </div>
+          <div class="adm-hidden-group">
+            <div class="adm-pane-h"><span>🎬 숨긴 쇼츠 <small id="admHiddenShortsCount">0건</small></span></div>
+            <div class="live-feed" id="admHiddenShortsList"></div>
+          </div>
+          <div class="adm-note">숨긴 항목은 모든 사용자 화면에서 <b>즉시 제외</b>돼요. 원문 주소·제목이 같은 항목은 뉴스·대회가 자동 갱신돼도 계속 숨겨져요. <b>↩️ 복구</b>를 누르면 원래 목록으로 돌아옵니다.</div>
+          <div id="admHiddenMsg" class="live-msg hidden"></div>
+        </div>
+
         <button class="comm-admin-open" id="commAdminHideBtn" type="button" style="margin-top:8px;">관리자 화면 닫기</button>
       </div>
     </div>
@@ -3456,16 +3488,19 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
 <div id="infoNewsBox" class="hidden">
     <div class="news-toolbar">
       <div class="news-meta-line" id="newsMeta">내장 뉴스 준비 중…</div>
+      <button class="mini-link tour-btn" id="newsSpeakBtn" type="button" data-tts-live="news" style="font-size:11px;padding:0 9px;">🔊 뉴스 읽어주기</button>
       <button class="mini-link tour-btn" id="newsRefreshBtn" type="button">새로고침</button>
     </div>
     <div class="news-notice">📰 기사 제목·언론사·링크만 제공하며, 클릭 시 원문으로 이동합니다.</div>
     <div class="news-list" id="newsList"></div>
+    <div id="newsMsg" class="live-msg hidden"></div>
     <p class="source">자료: Google 뉴스 '파크골프' 검색 RSS (2026-12-23 수집)<br>기사 본문은 제공하지 않으며, 기사 내용은 각 언론사 원문에서 확인하세요.</p>
     </div>
 <div id="infoGuideBox" class="hidden">
     <div class="card">
       <h2 class="card-h">📖 10초 사용법 — 하단 5개 탭</h2>
       <p class="body-p" style="margin-top:0;">어르신도 쉽게 따라 할 수 있게 큰 글씨로 정리했어요. 하나씩 눌러 보세요.</p>
+      <button class="pg-tts-btn" id="guideSpeakBtn" type="button" data-tts-live="guide" style="margin-bottom:8px;">🔊 사용 가이드 읽어주기</button>
       <div class="guide-list" id="guideTabList">
         <div class="guide-item">
           <span class="guide-num">1</span>
@@ -4814,9 +4849,20 @@ let COMPS = [["2027 밀양아리랑배 전국 포섬대회(혼성팀)","2027-01-
 let compMode = "all";
 let compQuery = "";
 
+function compAdminOnPage() {
+  try {
+    if (window.__pgLive && typeof window.__pgLive.isAdmin === "function") return !!window.__pgLive.isAdmin();
+    return !!(document.body && document.body.classList.contains("admin-on"));
+  } catch (e) { return false; }
+}
+function visibleComps() {
+  const H = window.__pgHide;
+  return COMPS.filter(c => !(H && typeof H.isCompHidden === "function" && H.isCompHidden(c)));
+}
 function renderComps() {
   const q = compQuery.trim().toLowerCase();
-  const rows = COMPS.filter(c => {
+  const adminOn = compAdminOnPage();
+  const rows = visibleComps().filter(c => {
     if (compMode !== "all" && c[4] !== compMode) return false;
     if (q && !(c[0] + " " + c[3] + " " + c[5]).toLowerCase().includes(q)) return false;
     return true;
@@ -4845,6 +4891,7 @@ function renderComps() {
       <div class="kv"><span>장소</span><span>${c[3] || "요강 확인"}</span></div>
       ${c[5] ? `<p class="body-p" style="margin:6px 0 0;font-size:12px;color:var(--quiet);">${c[5]}</p>` : ""}
       ${c[3] && !c[3].includes("스크린") ? `<a class="link-btn" style="margin-top:8px;" href="${mapHref}" target="_blank" rel="noopener">구장 지도 검색</a>` : ""}
+      ${adminOn ? `<div class="comp-admin-actions"><button class="comm-del-btn comp-hide-btn" type="button" data-hide-comp-idx="${idx}">🗑️ 숨기기</button></div>` : ""}
       <button class="comps-detail-btn" type="button" data-comp-toggle="${idx}" aria-expanded="false">상세 보기 ▾</button>
       <div class="comps-detail hidden" id="compDetail-${idx}">
         <div class="kv"><span>상태</span><span>${statusTxt}</span></div>
@@ -4864,6 +4911,13 @@ function renderComps() {
       const open = d.classList.toggle("hidden") === false;
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "상세 닫기 ▴" : "상세 보기 ▾";
+    };
+  });
+  box.querySelectorAll("button[data-hide-comp-idx]").forEach(btn => {
+    btn.onclick = () => {
+      const item = rows[Number(btn.dataset.hideCompIdx)];
+      const H = window.__pgHide;
+      if (item && H && typeof H.hideComp === "function") H.hideComp(item, btn);
     };
   });
 }
@@ -10034,6 +10088,270 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   let commPosts = [];
   let commLoading = false;
   let commAdminUnlocked = false;
+
+  // ================================================================
+  // v18.5 — 관리자 전체 콘텐츠 숨김(서버 동기화) · 숨김 관리/복구
+  //   community_posts 예약 board: news_hide / comp_hide / short_hide (approved=false)
+  //   일반 자유/조인/용품/영상/공지 목록 · 승인 대기 목록에는 절대 섞이지 않는다.
+  // ================================================================
+  const HIDE_BOARD = { news: "news_hide", comp: "comp_hide", short: "short_hide" };
+  const HIDE_BOARDS = ["news_hide", "comp_hide", "short_hide"];
+  // 실서버 community_posts_board_check 제약(free/join/gear/video만 허용) 때문에 예약 board INSERT가 23514로 막히면
+  // board="gear" · approved=false · body="v185hide|<예약board>|<키>" 마커 행으로 자동 우회한다. (새 SQL·테이블 없음)
+  const HIDE_FALLBACK_BOARD = "gear";
+  const HIDE_FALLBACK_PREFIX = "v185hide|";
+  const LS_HIDDEN_CACHE = "pg_hidden_cache_v185";
+  let hiddenRows = [];
+  let hiddenLoaded = false;
+  let hiddenLoading = null;
+  let hiddenNotified = false;
+  function normHiddenText(v) {
+    return String(v == null ? "" : v).toLowerCase().replace(/[\s\u00A0]+/g, " ").replace(/[“”"'‘’·•…\-–—:;,!?.()\[\]{}<>\/\\|]/g, "").trim();
+  }
+  function newsHideKey(a) { return normHiddenText((a && a.title) || ""); }
+  function compHideKey(c) {
+    const row = Array.isArray(c) ? c : [];
+    return normHiddenText(row[0] || "") + "|" + String(row[1] || "").slice(0, 10);
+  }
+  function shortHideKey(s) {
+    if (!s) return "";
+    return String(s.videoId || s.url || ("ep" + (s.ep != null ? s.ep : ""))).trim();
+  }
+  function isHideBoard(b) { return HIDE_BOARDS.indexOf(String(b || "")) >= 0; }
+  function encodeHideFallbackBody(board, key) { return HIDE_FALLBACK_PREFIX + board + "|" + String(key || ""); }
+  function decodeFallbackHideRow(r) {
+    if (!r) return null;
+    const b = String(r.body || "");
+    if (b.indexOf(HIDE_FALLBACK_PREFIX) !== 0) return null;
+    const parts = b.split("|");
+    const board = parts[1];
+    if (!isHideBoard(board)) return null;
+    return Object.assign({}, r, { board: board, body: parts.slice(2).join("|"), storage_board: r.board, storage_body: r.body });
+  }
+  function isFallbackHideRow(r) { return !!(r && String(r.body || "").indexOf(HIDE_FALLBACK_PREFIX) === 0); }
+  function cacheHiddenRows() {
+    try {
+      const slim = hiddenRows.map(r => ({ id: r.id, board: r.board, title: r.title, body: r.body, video_url: r.video_url, approved: false, created_at: r.created_at }));
+      localStorage.setItem(LS_HIDDEN_CACHE, JSON.stringify({ v: 185, rows: slim }));
+    } catch (e) {}
+  }
+  function loadHiddenCache() {
+    try {
+      const j = JSON.parse(localStorage.getItem(LS_HIDDEN_CACHE) || "null");
+      if (j && Array.isArray(j.rows)) hiddenRows = j.rows.filter(r => r && isHideBoard(r.board));
+    } catch (e) {}
+  }
+  loadHiddenCache();
+  function isNewsHidden(a) {
+    if (!a) return false;
+    const k = newsHideKey(a);
+    const link = String(a.link || "").trim();
+    return hiddenRows.some(r => r && r.board === "news_hide" && (
+      (k && (normHiddenText(r.body) === k || normHiddenText(r.title) === k)) ||
+      (!!link && !!r.video_url && String(r.video_url).trim() === link)
+    ));
+  }
+  function isCompHidden(c) {
+    if (!c) return false;
+    const k = compHideKey(c);
+    const titleK = normHiddenText(Array.isArray(c) ? c[0] : "");
+    const start = String(Array.isArray(c) ? (c[1] || "") : "").slice(0, 10);
+    return hiddenRows.some(r => r && r.board === "comp_hide" && (
+      normHiddenText(r.body) === k ||
+      (normHiddenText(r.title) === titleK && String(r.video_url || "").slice(0, 10) === start)
+    ));
+  }
+  function isShortHidden(s) {
+    if (!s) return false;
+    const k = shortHideKey(s);
+    return hiddenRows.some(r => r && r.board === "short_hide" && (
+      String(r.body || "") === k || (!!s.url && r.video_url === s.url)
+    ));
+  }
+  function hiddenRowsByBoard(board) {
+    return hiddenRows.filter(r => r && r.board === board);
+  }
+  function applyAdminChange() {
+    try { if (window.__pgExtras && typeof window.__pgExtras.applyHidden === "function") window.__pgExtras.applyHidden("admin"); } catch (e1) {}
+    try { if (typeof window.renderComps === "function") window.renderComps(); } catch (e2) {}
+    try { if (window.__pgHome && typeof window.__pgHome.refreshHiddenUI === "function") window.__pgHome.refreshHiddenUI(); } catch (e3) {}
+  }
+  function notifyHiddenChange(type) {
+    try { if (window.__pgExtras && typeof window.__pgExtras.applyHidden === "function") window.__pgExtras.applyHidden(type || "all"); } catch (e1) {}
+    try { if (typeof window.renderComps === "function") window.renderComps(); } catch (e2) {}
+    try { if (window.__pgHome && typeof window.__pgHome.refreshHiddenUI === "function") window.__pgHome.refreshHiddenUI(); } catch (e3) {}
+    try { if (commAdminUnlocked && typeof renderDashHidden === "function") renderDashHidden(); } catch (e4) {}
+  }
+  function hiddenSignature() {
+    return hiddenRows.map(r => String(r.board || "") + ":" + String(r.body || "") + ":" + String(r.id || "")).sort().join("|");
+  }
+  async function refreshHidden() {
+    if (hiddenLoading) return hiddenLoading;
+    hiddenLoading = (async () => {
+      const beforeSig = hiddenSignature();
+      try {
+        const rows = await sbSelect("community_posts", { select: "id,board,title,body,video_url,approved,created_at", board: "in.(news_hide,comp_hide,short_hide)", order: "created_at.desc", limit: 300 });
+        let found = Array.isArray(rows) ? rows.filter(r => r && isHideBoard(r.board)) : [];
+        if (!found.length) {
+          // 예약 board 가 DB check constraint 로 막힌 실서버 → gear+마커 우회 행 조회
+          try {
+            const alt = await sbSelect("community_posts", { select: "id,board,title,body,video_url,approved,created_at", board: "eq." + HIDE_FALLBACK_BOARD, approved: "eq.false", order: "created_at.desc", limit: 300 });
+            if (Array.isArray(alt)) found = alt.map(decodeFallbackHideRow).filter(Boolean);
+          } catch (eAlt) { /* 예약 board 조회 성공 시 대체 조회 실패는 무시 */ }
+        }
+        if (Array.isArray(rows)) {
+          // 실서버 응답이 오면 실서버 기준으로 병합(교체)하고 localStorage 캐시를 최신화
+          hiddenRows = found;
+          hiddenLoaded = true;
+          cacheHiddenRows();
+        }
+        if (!hiddenNotified && hiddenRows.length > 0) { hiddenNotified = true; notifyHiddenChange("all"); }
+        else if (hiddenSignature() !== beforeSig) { hiddenNotified = true; notifyHiddenChange("all"); }
+        else hiddenNotified = true;
+        return { ok: true, count: hiddenRows.length };
+      } catch (err) {
+        // 오프라인·네트워크 실패 → localStorage 캐시 유지 (첫 반영이거나 캐시가 바뀐 경우 화면 갱신)
+        if (!hiddenRows.length) {
+          loadHiddenCache();
+        }
+        if (!hiddenNotified && hiddenRows.length > 0) { hiddenNotified = true; notifyHiddenChange("all"); }
+        else if (hiddenSignature() !== beforeSig) { hiddenNotified = true; notifyHiddenChange("all"); }
+        else hiddenNotified = true;
+        return { ok: false, error: errText(err, "숨김 목록을 불러오지 못했어요."), count: hiddenRows.length };
+      } finally { hiddenLoading = null; }
+    })();
+    return hiddenLoading;
+  }
+  async function insertHiddenRow(type, info, btn) {
+    if (!commAdminUnlocked) { showToastSafe("관리자만 숨길 수 있어요."); return { ok: false, reason: "admin" }; }
+    const board = HIDE_BOARD[type];
+    if (!board) return { ok: false };
+    if (btn && btn.disabled) return { ok: false };
+    if (btn) btn.disabled = true;
+    try {
+      const row = { board: board, title: String(info.title || "제목 없음").slice(0, 200), body: String(info.key || ""), video_url: info.link ? String(info.link) : null, author: "운영자", approved: false, likes: 0, reports: 0, created_at: new Date().toISOString() };
+      let saved = null;
+      try {
+        const ins = await sbInsert("community_posts", row);
+        saved = Array.isArray(ins) ? ins[0] : ins;
+      } catch (errIns) {
+        // 실서버 board check constraint(23514) → 허용 board(gear) + 승인대기 아님(approved=false) + 마커 body 로 우회 저장
+        if (errIns && String(errIns.code) === "23514") {
+          const fbBody = encodeHideFallbackBody(board, row.body);
+          const ins2 = await sbInsert("community_posts", Object.assign({}, row, { board: HIDE_FALLBACK_BOARD, body: fbBody }));
+          const saved2 = Array.isArray(ins2) ? ins2[0] : ins2;
+          saved = Object.assign({}, saved2 && typeof saved2 === "object" ? saved2 : {}, { board: board, body: row.body, storage_board: HIDE_FALLBACK_BOARD, storage_body: fbBody });
+        } else { throw errIns; }
+      }
+      const finalRow = Object.assign({}, row, saved && typeof saved === "object" ? saved : {});
+      // 내부 상태는 항상 예약 board(news_hide/comp_hide/short_hide) 로 정규화해 둔다
+      finalRow.board = board; finalRow.body = row.body;
+      hiddenRows = hiddenRows.filter(r => !(r && r.board === board && String(r.body || "") === String(row.body)));
+      hiddenRows.unshift(finalRow);
+      cacheHiddenRows();
+      if (!finalRow.id) { try { await refreshHidden(); } catch (eRH) {} }
+      notifyHiddenChange(type);
+      return { ok: true, row: finalRow, fallback: finalRow.storage_board === HIDE_FALLBACK_BOARD };
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      return { ok: false, error: errText(err, "숨기지 못했어요. 잠시 후 다시 시도해 주세요."), raw: err };
+    }
+  }
+  function showToastSafe(msg) {
+    try { if (typeof window !== "undefined" && typeof window.showToast === "function") { window.showToast(msg); return; } } catch (e) {}
+  }
+  async function hideNews(article, btn) {
+    if (!commAdminUnlocked) return { ok: false, reason: "admin" };
+    if (!article) return { ok: false };
+    if (isNewsHidden(article)) return { ok: true, already: true };
+    if (typeof window.confirm === "function" && !window.confirm("이 뉴스 기사를 숨길까요?\n모든 사용자 화면에서 즉시 사라지고, [관리자 > 숨김 관리]에서 복구할 수 있어요.")) return { ok: false, canceled: true };
+    const link = /^https?:\/\//i.test(String(article.link || "")) ? article.link : null;
+    const r = await insertHiddenRow("news", { title: article.title, key: newsHideKey(article), link: link }, btn);
+    if (r.ok) showMsg($("newsMsg"), "뉴스를 숨겼어요. 숨김 관리에서 ↩️ 복구할 수 있어요.", null);
+    else if (!r.canceled) showMsg($("newsMsg"), r.error || (r.reason === "admin" ? "관리자만 숨길 수 있어요." : "뉴스를 숨기지 못했어요."), "err");
+    return r;
+  }
+  async function hideComp(comp, btn) {
+    if (!commAdminUnlocked) return { ok: false, reason: "admin" };
+    if (!comp) return { ok: false };
+    if (isCompHidden(comp)) return { ok: true, already: true };
+    if (typeof window.confirm === "function" && !window.confirm("이 대회 일정을 숨길까요?\n모든 사용자 화면에서 즉시 사라지고, [관리자 > 숨김 관리]에서 복구할 수 있어요.")) return { ok: false, canceled: true };
+    const r = await insertHiddenRow("comp", { title: Array.isArray(comp) ? comp[0] : "", key: compHideKey(comp), link: String(Array.isArray(comp) ? (comp[1] || "") : "").slice(0, 10) }, btn);
+    if (r.ok) showMsg($("compAdminMsg"), "대회 일정을 숨겼어요. 숨김 관리에서 ↩️ 복구할 수 있어요.", null);
+    else if (!r.canceled) showMsg($("compAdminMsg"), r.error || (r.reason === "admin" ? "관리자만 숨길 수 있어요." : "대회 일정을 숨기지 못했어요."), "err");
+    return r;
+  }
+  async function hideShort(short, btn) {
+    if (!commAdminUnlocked) return { ok: false, reason: "admin" };
+    if (!short) return { ok: false };
+    if (isShortHidden(short)) return { ok: true, already: true };
+    if (typeof window.confirm === "function" && !window.confirm("이 쇼츠를 숨길까요?\n모든 사용자 화면에서 즉시 사라지고, [관리자 > 숨김 관리]에서 복구할 수 있어요.")) return { ok: false, canceled: true };
+    const r = await insertHiddenRow("short", { title: short.title, key: shortHideKey(short), link: short.url || null }, btn);
+    if (r.ok) showMsg($("shortsMsg"), "쇼츠를 숨겼어요. 숨김 관리에서 ↩️ 복구할 수 있어요.", null);
+    else if (!r.canceled) showMsg($("shortsMsg"), r.error || (r.reason === "admin" ? "관리자만 숨길 수 있어요." : "쇼츠를 숨기지 못했어요."), "err");
+    return r;
+  }
+  async function restoreHidden(id, btn) {
+    if (!commAdminUnlocked) return { ok: false, reason: "admin" };
+    if (id == null || (btn && btn.disabled)) return { ok: false };
+    if (btn) btn.disabled = true;
+    try {
+      await sbDeleteChecked("community_posts", { id: "eq." + id });
+      hiddenRows = hiddenRows.filter(r => String(r.id) !== String(id));
+      cacheHiddenRows();
+      notifyHiddenChange("all");
+      showMsg($("admHiddenMsg"), "복구했어요. 원래 목록에 다시 나타나요.", null);
+      return { ok: true, id: id };
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      showMsg($("admHiddenMsg"), delPermText(err), "err");
+      return { ok: false, error: delPermText(err), raw: err };
+    }
+  }
+  function hiddenItemHtml(r) {
+    const board = r.board;
+    const label = board === "news_hide" ? "뉴스 숨김" : board === "comp_hide" ? "대회 숨김" : "쇼츠 숨김";
+    const badgeCls = board === "news_hide" ? "free" : board === "comp_hide" ? "join" : "video";
+    const sub = board === "comp_hide"
+      ? ("일정 " + (r.video_url || "-"))
+      : (String(r.video_url || r.body || "").replace(/^https?:\/\//, "").slice(0, 70) || String(r.body || ""));
+    return `<div class="adm-item" data-hidden-id="${esc(r.id)}" data-hidden-board="${esc(board)}">
+        <div class="adm-item-top">
+          <span class="comm-board-badge ${badgeCls}">${esc(label)}</span>
+          <span class="live-item-time" style="margin-left:auto;">${esc(fmtAgo(r.created_at))}</span>
+        </div>
+        <p class="adm-item-title">${esc(r.title || "제목 없음")}</p>
+        <div class="adm-hidden-key">${esc(sub)}</div>
+        <div class="adm-item-actions" style="grid-template-columns:1fr;">
+          <button class="adm-restore-btn" type="button" data-restore-id="${esc(r.id)}">↩️ 복구</button>
+        </div>
+      </div>`;
+  }
+  function renderDashHidden() {
+    const specs = [
+      { board: "news_hide", list: "admHiddenNewsList", cnt: "admHiddenNewsCount", empty: "숨긴 뉴스가 없어요." },
+      { board: "comp_hide", list: "admHiddenCompsList", cnt: "admHiddenCompsCount", empty: "숨긴 대회 일정이 없어요." },
+      { board: "short_hide", list: "admHiddenShortsList", cnt: "admHiddenShortsCount", empty: "숨긴 쇼츠가 없어요." }
+    ];
+    specs.forEach(sp => {
+      const box = $(sp.list); if (!box) return;
+      const rows = hiddenRowsByBoard(sp.board);
+      const cntEl = $(sp.cnt); if (cntEl) cntEl.textContent = rows.length + "건";
+      box.innerHTML = rows.length ? rows.map(hiddenItemHtml).join("") : `<p class="adm-empty">${esc(sp.empty)}</p>`;
+      box.querySelectorAll("button[data-restore-id]").forEach(btn => {
+        btn.onclick = () => restoreHidden(btn.dataset.restoreId, btn);
+      });
+    });
+  }
+  async function refreshDashHidden() {
+    renderDashHidden();
+    const res = await refreshHidden();
+    renderDashHidden();
+    if (res && res.ok) showMsg($("admHiddenMsg"), "", null);
+    else if (res && !res.ok) showMsg($("admHiddenMsg"), res.error || "숨김 목록을 불러오지 못했어요.", "err");
+    admStamp();
+    return res;
+  }
   // ---- 댓글(post_comments) · 작성자 본인/관리자 삭제 · 조 편성 ----
   let commCommentCounts = {};
   let commComments = {};
@@ -10061,10 +10379,14 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     try {
       const params = { select: "id,board,title,body,video_url,author,approved,likes,reports,created_at", approved: "eq.true", order: "created_at.desc", limit: 50 };
       if (commBoard !== "all") params.board = "eq." + commBoard;
+      else params.board = "not.in.(news_hide,comp_hide,short_hide)";
       const rows = await sbSelect("community_posts", params);
       if (!aliveDoc()) return;
-      commPosts = Array.isArray(rows) ? rows : [];
+      // v18.5: 예약 board(news_hide/comp_hide/short_hide)는 어떤 경우에도 소통 목록에 섞이지 않는다.
+      commPosts = (Array.isArray(rows) ? rows : []).filter(p => p && !isHideBoard(p.board));
       renderCommunity(commPosts);
+      // 관리자 모드 전환 시 이미 펼쳐 둔 댓글 상자에도 🗑 삭제 버튼을 즉시 반영
+      commPosts.forEach(p => { if (commCommentsOpen[String(p.id)] && commComments[String(p.id)]) renderCommentsBox(p.id); });
       showMsg($("commListMsg"), "");
       refreshCommentCounts().then(() => {
         if (!aliveDoc()) return;
@@ -10360,7 +10682,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     try {
       const rows = await sbSelect("community_posts", { select: "id,board,title,body,video_url,author,approved,created_at", approved: "eq.false", board: "eq.video", order: "created_at.desc", limit: 30 });
       if (!aliveDoc()) return;
-      renderPending(Array.isArray(rows) ? rows : []);
+      // v18.5: 숨김 예약 board는 승인 대기 목록·건수에 절대 포함하지 않는다.
+      renderPending((Array.isArray(rows) ? rows : []).filter(p => p && p.board === "video" && !isHideBoard(p.board)));
       showMsg($("commAdminActionMsg"), "");
     } catch (err) {
       if (box) box.innerHTML = "";
@@ -10395,6 +10718,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       try { refreshCommunity(); refreshLiveFeed(); refreshNotices(); } catch (e) {}
       try { renderNoticeCard(); } catch (eNC) {}
       if (typeof document !== "undefined" && document.body) document.body.classList.add("admin-on");
+      try { applyAdminChange(); } catch (eAC) {}
     } else {
       showMsg($("commAdminMsg"), "PIN이 맞지 않아요.", "err");
     }
@@ -10536,14 +10860,14 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
   }
   function setAdmTab(tab, silent) {
-    const t = (tab === "reviews" || tab === "rooms") ? tab : "pending";
+    const t = (tab === "reviews" || tab === "rooms" || tab === "hidden") ? tab : "pending";
     admTab = t;
     document.querySelectorAll("#admTabs .adm-tab").forEach(b => {
       const on = b.dataset.admtab === t;
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    ["pending", "reviews", "rooms"].forEach(k => {
+    ["pending", "reviews", "rooms", "hidden"].forEach(k => {
       const p = $("admPane" + k.charAt(0).toUpperCase() + k.slice(1));
       if (p) p.classList.toggle("hidden", k !== t);
     });
@@ -10551,17 +10875,20 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (t === "pending") { refreshPending(); }
     else if (t === "reviews") { refreshDashReviews(); }
     else if (t === "rooms") { refreshDashRooms(); refreshDashRanking(); }
+    else if (t === "hidden") { refreshDashHidden(); }
   }
   function refreshDashAll() {
     refreshPending();
     refreshDashReviews();
     refreshDashRooms();
     refreshDashRanking();
+    renderDashHidden();
   }
   try {
     document.querySelectorAll("#admTabs .adm-tab").forEach(function (b) { b.onclick = function () { setAdmTab(b.dataset.admtab); }; });
     const admR1 = $("admReviewsRefresh"); if (admR1) admR1.onclick = function () { refreshDashReviews(); };
     const admR2 = $("admRoomsRefresh"); if (admR2) admR2.onclick = function () { refreshDashRooms(); refreshDashRanking(); };
+    const admH = $("admHiddenRefresh"); if (admH) admH.onclick = function () { refreshDashHidden(); };
   } catch (e) {}
 
   // ================================================================
@@ -11096,8 +11423,10 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     commAdminUnlocked = false;
     $("commAdminBox").classList.add("hidden");
     $("commAdminGate").classList.add("hidden");
+    if (typeof document !== "undefined" && document.body) document.body.classList.remove("admin-on");
     try { refreshCommunity(); refreshLiveFeed(); } catch (e) {}
     try { renderNoticeCard(); } catch (eN2) {}
+    try { applyAdminChange(); } catch (eAC2) {}
   };
 
   updateCommHint();
@@ -11142,6 +11471,13 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       fmtWhen: fmtWhen, fmtAbs: fmtAbs,
       refreshCommentCounts: refreshCommentCounts, loadComments: loadComments, toggleComments: toggleComments, submitComment: submitComment, deleteComment: deleteComment,
       deleteLiveReview: deleteLiveReview, myIds: myIds, isMyId: isMyId,
+      isAdmin: () => commAdminUnlocked, applyAdminChange: applyAdminChange,
+      HIDE_BOARD: HIDE_BOARD, HIDE_BOARDS: HIDE_BOARDS, LS_HIDDEN_CACHE: LS_HIDDEN_CACHE,
+      normHiddenText: normHiddenText, newsHideKey: newsHideKey, compHideKey: compHideKey, shortHideKey: shortHideKey,
+      isNewsHidden: isNewsHidden, isCompHidden: isCompHidden, isShortHidden: isShortHidden,
+      hideNews: hideNews, hideComp: hideComp, hideShort: hideShort, restoreHidden: restoreHidden,
+      refreshHidden: refreshHidden, renderDashHidden: renderDashHidden, refreshDashHidden: refreshDashHidden,
+      getHiddenState: () => ({ loaded: hiddenLoaded, count: hiddenRows.length, rows: hiddenRows.map(r => ({ id: r.id, board: r.board, title: r.title, body: r.body, video_url: r.video_url, created_at: r.created_at })) }),
       NOTICE_DEFAULT: NOTICE_DEFAULT, renderNoticeCard: renderNoticeCard, refreshNotices: refreshNotices, submitNotice: submitNotice, deleteNoticePost: deleteNoticePost, setNoticeCollapsed: setNoticeCollapsed,
       getNoticeState: () => ({ collapsed: noticeCollapsed, defaults: NOTICE_DEFAULT.length, loaded: noticeLoaded, live: noticeLive.map(p => ({ id: p.id, title: p.title, body: p.body, author: p.author })) }),
       parseTeamNames: parseTeamNames, drawTeams: drawTeams, showTeamDraw: showTeamDraw, runTeamDraw: runTeamDraw, shareTeamDraw: shareTeamDraw, applyTeamsToRoster: applyTeamsToRoster, teamDrawText: teamDrawText,
@@ -11152,6 +11488,19 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       getState: () => ({ tourCode: tourCode, tourRoom: tourRoom, liveStatus: liveStatus, commBoard: commBoard, commAdminUnlocked: commAdminUnlocked, admTab: admTab, tourPoll: !!tourPoll, livePoll: !!livePoll, rosterHoles: rosterHoles, rosterCount: roster.length, holesJsonOff: holesJsonOff, tourExpanded: Object.keys(tourExpanded), commentCounts: Object.assign({}, commCommentCounts) })
     };
   } catch (e) {}
+  // v18.5: 다른 모듈(뉴스·쇼츠·대회·홈)이 함께 쓰는 숨김 헬퍼
+  try {
+    window.__pgHide = {
+      HIDE_BOARD: HIDE_BOARD, HIDE_BOARDS: HIDE_BOARDS, LS_HIDDEN_CACHE: LS_HIDDEN_CACHE,
+      normHiddenText: normHiddenText, newsHideKey: newsHideKey, compHideKey: compHideKey, shortHideKey: shortHideKey,
+      isNewsHidden: isNewsHidden, isCompHidden: isCompHidden, isShortHidden: isShortHidden,
+      hideNews: hideNews, hideComp: hideComp, hideShort: hideShort, restoreHidden: restoreHidden,
+      refreshHidden: refreshHidden, isAdmin: () => commAdminUnlocked,
+      getHiddenState: () => ({ loaded: hiddenLoaded, count: hiddenRows.length, rows: hiddenRows.map(r => ({ id: r.id, board: r.board, title: r.title, body: r.body, video_url: r.video_url, created_at: r.created_at })) })
+    };
+  } catch (ePH) {}
+  // 시작 시 숨김 목록을 서버에서 불러와 전 유저 화면에 즉시 반영 (실패 시 localStorage 캐시 사용)
+  try { refreshHidden(); } catch (eH0) {}
 })();
 
 // ===== 협회 현황 · KHS_LAB 파크골프 안전교실 쇼츠 · 뉴스(정적 시드) · 이용 가이드 =====
@@ -11176,6 +11525,32 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   let newsSource = "fallback";   // fallback | seed
   let newsItems = [];
   let newsLoading = false;
+  let newsGeneratedAt = "";
+  function extrasAdminOn() {
+    try {
+      if (window.__pgLive && typeof window.__pgLive.isAdmin === "function") return !!window.__pgLive.isAdmin();
+      return !!(document.body && document.body.classList.contains("admin-on"));
+    } catch (e) { return false; }
+  }
+  function extrasShortKey(s) {
+    const H = window.__pgHide;
+    if (H && typeof H.shortHideKey === "function") return H.shortHideKey(s);
+    return String((s && (s.videoId || s.url || ("ep" + s.ep))) || "").trim();
+  }
+  function extrasHiddenShortsCount() {
+    const H = window.__pgHide;
+    if (!H || typeof H.isShortHidden !== "function") return 0;
+    return KHS_PARKGOLF_SHORTS.filter(s => H.isShortHidden(s)).length;
+  }
+  function visibleExtrasNews() {
+    const H = window.__pgHide;
+    return (newsItems || []).filter(a => !(H && typeof H.isNewsHidden === "function" && H.isNewsHidden(a)));
+  }
+  function applyHidden(type) {
+    try { renderNewsCurrent(); } catch (e1) {}
+    try { renderShorts(); } catch (e2) {}
+    return true;
+  }
 
   // ---------------- 1) 대회 > 협회 현황 (대한파크골프협회 공식 시·도 협회 17곳) ----------------
   function parsePhones(text) {
@@ -11274,18 +11649,22 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function shortsItemHtml(s) {
     const cat = s.cat || "health";
     const isLatest = cat === "health" && s.ep === KHS_PARKGOLF_SHORTS[0].ep;
-    return `<div class="shorts-item" data-shorts-ep="${s.ep}" data-shorts-cat="${esc(cat)}">
+    const adminOn = extrasAdminOn();
+    return `<div class="shorts-item" data-shorts-ep="${s.ep}" data-shorts-cat="${esc(cat)}" data-shorts-key="${esc(s._key || "")}">
       <div class="shorts-top"><span class="shorts-ep">${s.ep}편</span>${isLatest ? '<span class="shorts-new">최신</span>' : ""}</div>
       <p class="shorts-title">${esc(s.title)}</p>
       <div class="shorts-links">
         <a class="mini-link yt" href="${esc(s.url)}" target="_blank" rel="noopener">▶ 유튜브 쇼츠 보기</a>
         <a class="mini-link ig" href="${KHS_INSTA_URL}" target="_blank" rel="noopener">📸 인스타 @khs_lab</a>
       </div>
+      ${adminOn ? `<div class="shorts-admin-actions"><button class="comm-del-btn shorts-hide-btn" type="button" data-hide-short-key="${esc(s._key || "")}">🗑️ 숨기기</button></div>` : ""}
     </div>`;
   }
   function shortsItemsFor(cat) {
-    const health = KHS_PARKGOLF_SHORTS.map(s => Object.assign({ cat: "health" }, s));
-    const industry = KHS_PARKGOLF_INDUSTRY_SHORTS.map(s => Object.assign({ cat: "industry" }, s));
+    const H = window.__pgHide;
+    const isHid = (s) => !!(H && typeof H.isShortHidden === "function" && H.isShortHidden(s));
+    const health = KHS_PARKGOLF_SHORTS.map(s => Object.assign({ cat: "health", _key: extrasShortKey(s) }, s)).filter(s => !isHid(s));
+    const industry = KHS_PARKGOLF_INDUSTRY_SHORTS.map(s => Object.assign({ cat: "industry", _key: extrasShortKey(s) }, s)).filter(s => !isHid(s));
     if (cat === "industry") return industry;
     if (cat === "health") return health;
     return health.concat(industry);
@@ -11302,6 +11681,18 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const on = b.getAttribute("data-shorts-cat") === cat;
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const hiddenN = extrasHiddenShortsCount();
+    const msgEl = $("shortsMsg");
+    if (msgEl && !msgEl.textContent && hiddenN > 0 && extrasAdminOn()) msgEl.textContent = "";
+    box.querySelectorAll("button[data-hide-short-key]").forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.hideShortKey;
+        const all = KHS_PARKGOLF_SHORTS.concat(KHS_PARKGOLF_INDUSTRY_SHORTS);
+        const item = all.find(s => extrasShortKey(s) === key);
+        const H = window.__pgHide;
+        if (item && H && typeof H.hideShort === "function") H.hideShort(Object.assign({ cat: "health", _key: key }, item), btn);
+      };
     });
   }
   function setShortsCategory(cat) {
@@ -11320,24 +11711,45 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (isNaN(dt.getTime())) return "";
     return `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, "0")}.${String(dt.getDate()).padStart(2, "0")} ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
   }
-  function newsItemHtml(a) {
+  function newsItemHtml(a, idx) {
     const link = /^https?:\/\//i.test(String(a && a.link || "")) ? a.link : "#";
-    return `<a class="news-item" href="${esc(link)}" target="_blank" rel="noopener">
-      <p class="news-title">${esc(a.title)}</p>
-      <div class="news-meta"><span class="news-press">${esc(a.press || "언론사")}</span><span>${esc(newsDateText(a.date))}</span><span class="news-more">원문 보기 →</span></div>
-    </a>`;
+    const adminOn = extrasAdminOn();
+    return `<div class="news-item-wrap" data-news-idx="${idx}">
+      <a class="news-item" href="${esc(link)}" target="_blank" rel="noopener">
+        <p class="news-title">${esc(a.title)}</p>
+        <div class="news-meta"><span class="news-press">${esc(a.press || "언론사")}</span><span>${esc(newsDateText(a.date))}</span><span class="news-more">원문 보기 →</span></div>
+      </a>
+      ${adminOn ? `<div class="news-admin-actions"><button class="comm-del-btn news-hide-btn" type="button" data-hide-news-idx="${idx}">🗑️ 숨기기</button></div>` : ""}
+    </div>`;
   }
   function renderNews(items) {
     const list = $("newsList");
     if (!list) return;
-    list.innerHTML = (items || []).map(newsItemHtml).join("") || `<p class="tour-empty">표시할 뉴스가 없어요.</p>`;
+    const arr = items || [];
+    list.innerHTML = arr.map((a, i) => newsItemHtml(a, i)).join("") || `<p class="tour-empty">표시할 뉴스가 없어요.</p>`;
+    list.querySelectorAll("button[data-hide-news-idx]").forEach(btn => {
+      btn.onclick = () => {
+        const item = arr[Number(btn.dataset.hideNewsIdx)];
+        const H = window.__pgHide;
+        if (item && H && typeof H.hideNews === "function") H.hideNews(item, btn);
+      };
+    });
+  }
+  function renderNewsCurrent() {
+    const vis = visibleExtrasNews();
+    renderNews(vis);
+    const hiddenN = (newsItems || []).length - vis.length;
+    const hidTxt = hiddenN > 0 ? ` · 숨김 ${hiddenN}건` : "";
+    if (newsSource === "seed") setNewsMeta(`최신 뉴스 ${vis.length}건${hidTxt} · ${newsDateText(newsGeneratedAt)} 기준`);
+    else setNewsMeta(`내장 뉴스 ${vis.length}건${hidTxt} · 최신 뉴스는 인터넷 연결 시 자동으로 불러와요`);
+    return vis;
   }
   function setNewsMeta(text) { const el = $("newsMeta"); if (el) el.textContent = text; }
   function showFallbackNews() {
     newsSource = "fallback";
     newsItems = NEWS_FALLBACK.slice();
-    renderNews(newsItems);
-    setNewsMeta(`내장 뉴스 ${newsItems.length}건 · 최신 뉴스는 인터넷 연결 시 자동으로 불러와요`);
+    newsGeneratedAt = "";
+    renderNewsCurrent();
   }
   async function loadNews() {
     if (newsLoading) return { ok: false, source: newsSource, count: newsItems.length };
@@ -11368,15 +11780,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     newsSource = "seed";
     newsItems = data.articles.slice(0, 30);
-    renderNews(newsItems);
-    setNewsMeta(`최신 뉴스 ${newsItems.length}건 · ${newsDateText(data.generated_at)} 기준`);
+    newsGeneratedAt = data.generated_at || "";
+    renderNewsCurrent();
     try { if (window.__pgHome && typeof window.__pgHome.renderNotices === "function") window.__pgHome.renderNotices(); } catch (eHN) {}
     return { ok: true, source: "seed", count: newsItems.length, url: used };
   }
   function onShowNews() {
     if (newsSource !== "seed" && !newsLoading) loadNews();
   }
-  function latestNews() { return (newsItems && newsItems.length) ? newsItems[0] : null; }
+  function latestNews() { return visibleExtrasNews()[0] || null; }
   function onShowAssoc() { renderAssocChips(); renderAssoc(); }
 
   // ---------------- 이벤트 연결 · 초기 렌더 ----------------
@@ -11418,6 +11830,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       renderAssocChips: renderAssocChips,
       renderShorts: renderShorts,
       renderNews: renderNews,
+      renderNewsCurrent: renderNewsCurrent,
+      visibleExtrasNews: visibleExtrasNews,
+      applyHidden: applyHidden,
       showFallbackNews: showFallbackNews,
       loadNews: loadNews,
       latestNews: latestNews,
@@ -15974,7 +16389,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function renderNotices() {
     const nBox = $("homeNoticeNews");
     if (nBox) {
-      const nf = (window.__pgExtras && Array.isArray(window.__pgExtras.NEWS_FALLBACK)) ? window.__pgExtras.NEWS_FALLBACK : [];
+      const hidN = window.__pgHide;
+      const nf = ((window.__pgExtras && Array.isArray(window.__pgExtras.NEWS_FALLBACK)) ? window.__pgExtras.NEWS_FALLBACK : []).filter(a => !(hidN && typeof hidN.isNewsHidden === "function" && hidN.isNewsHidden(a)));
       const live = (window.__pgExtras && typeof window.__pgExtras.latestNews === "function") ? window.__pgExtras.latestNews() : null;
       const n = live || (nf.length ? nf[0] : null);
       const txt = n ? (n.title + (n.press ? " · " + n.press : "")) : "최신 파크골프 뉴스를 확인해 보세요";
@@ -15983,7 +16399,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     const cBox = $("homeNoticeComp");
     if (cBox) {
-      const list = (typeof COMPS !== "undefined" ? COMPS : []).filter(c => c[4] === "open");
+      const hidC = window.__pgHide;
+      const list = (typeof COMPS !== "undefined" ? COMPS : []).filter(c => c[4] === "open" && !(hidC && typeof hidC.isCompHidden === "function" && hidC.isCompHidden(c)));
       const c = list[0];
       const txt = c ? (c[0] + " · " + (c[5] || c[1])) : "다가오는 전국 대회 일정을 확인해 보세요";
       cBox.innerHTML = `<span class="home-notice-tag">🏆 대회</span><span class="home-notice-text">${escH(txt)}</span><span class="home-notice-arrow">›</span>`;
@@ -16015,7 +16432,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const box = $("homeListRow");
     if (!box) return;
     if (kind === "comps") {
-      const rows = (typeof COMPS !== "undefined" ? COMPS : []).filter(c => c[4] === "open");
+      const hidC = window.__pgHide;
+      const rows = (typeof COMPS !== "undefined" ? COMPS : []).filter(c => c[4] === "open" && !(hidC && typeof hidC.isCompHidden === "function" && hidC.isCompHidden(c)));
       box.innerHTML = rows.length ? rows.map((c, i) =>
         `<button class="home-rank-card${i === 0 ? " top1" : ""}" type="button" data-hlist-act="comps"><span class="home-rank-no">${i + 1}</span><span class="home-rank-body"><p class="home-rank-title">${escH(c[0])}</p><p class="home-rank-sub">${escH(c[1] === c[2] ? c[1] : c[1] + " ~ " + c[2])} · ${escH(c[3] || "")}</p></span></button>`
       ).join("") : `<div class="home-list-empty">다가오는 대회가 없어요.</div>`;
@@ -16027,7 +16445,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         `<button class="home-rank-card${i === 0 ? " top1" : ""}" type="button" data-hlist-act="rank"><span class="home-rank-no">${i + 1}</span><span class="home-rank-body"><p class="home-rank-title">${escH(r.player_name || "골퍼")} · ${Number(r.total_strokes) || 0}점</p><p class="home-rank-sub">종합 · 맞힌 수 ${Number(r.holes_done) || 0} · 내 기기 기록</p></span></button>`
       ).join("") : `<div class="home-list-empty">아직 랭킹 기록이 없어요. 814문항에 도전해 첫 기록의 주인공이 되어 보세요!</div>`;
     } else {
-      const arr = (window.__pgExtras && Array.isArray(window.__pgExtras.KHS_PARKGOLF_SHORTS)) ? window.__pgExtras.KHS_PARKGOLF_SHORTS : [];
+      const hidS = window.__pgHide;
+      const arr = ((window.__pgExtras && Array.isArray(window.__pgExtras.KHS_PARKGOLF_SHORTS)) ? window.__pgExtras.KHS_PARKGOLF_SHORTS : []).filter(s => !(hidS && typeof hidS.isShortHidden === "function" && hidS.isShortHidden(s)));
       box.innerHTML = arr.length ? arr.map((s, i) =>
         `<button class="home-rank-card${i === 0 ? " top1" : ""}" type="button" data-hlist-act="health"><span class="home-rank-no">${i + 1}</span><span class="home-rank-body"><p class="home-rank-title">${escH(s.title || "")}</p><p class="home-rank-sub">1분 파크골프 안전교실 EP.${escH(String(s.ep))}</p></span></button>`
       ).join("") : `<div class="home-list-empty">안전교실 쇼츠를 불러오지 못했어요.</div>`;
@@ -16050,6 +16469,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       LOCS: INDEX_LOCS, INDEX_STATE: INDEX_STATE,
       wmoText: wmoText, scoreHour: scoreHour, computeIndex: computeIndex, fmtIndexStamp: fmtIndexStamp, fetchIndexFor: fetchIndexFor, loadIndex: loadIndex, indexFetchUrl: indexFetchUrl,
       renderIndex: renderIndex, renderHomeList: renderHomeList, renderNotices: renderNotices,
+      refreshHiddenUI: () => { try { renderNotices(); } catch (e1) {} try { renderHomeList(homeListKind); } catch (e2) {} },
       isBigFont: isBigFont, applyBigFont: applyBigFont, toggleBigFont: toggleBigFont,
       LS_FONT: LS_FONT, FONT_SCALES: FONT_SCALES, FONT_LABELS: FONT_LABELS,
       getFontScale: getFontScale, setFontScale: setFontScale, cycleFontScale: cycleFontScale, applyFontScale: applyFontScale, normFontScale: normFontScale,
@@ -16382,25 +16802,132 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   if (sunBtn) sunBtn.onclick = () => setSunMode(!getSunMode());
   applySunMode(getSunMode());
 
-  // ---------- 3) 🔊 읽어주기 (TTS · window.speechSynthesis, 미지원 시 안내 토스트) ----------
+  // ---------- 3) 🔊 읽어주기 (TTS · ① 네이티브 TextToSpeech → ② window.speechSynthesis 폴백 → 미지원 안내) ----------
   function cleanText(t) { return String(t == null ? "" : t).replace(/[\u2022·]/g, " ").replace(/\s+/g, " ").trim(); }
-  function pgSpeak(text) {
-    const msg = cleanText(text);
-    if (!msg) { showToast("읽어드릴 내용이 없어요."); return false; }
+  // v18.5: Android WebView에는 window.speechSynthesis가 없으므로 Capacitor TextToSpeech 플러그인을 최우선 사용
+  //        (파크퀴즈 v2/v3와 동일 · 한국어 ko-KR · rate 0.95 · stop() 지원 · 웹에서는 기존 Web Speech 자동 폴백)
+  let ttsMode = "";        // "" | "native" | "web"
+  let ttsToken = 0;
+  let ttsOwner = null;
+  let ttsRetried = false;
+  function ttsPlugin() {
+    try {
+      const C = (typeof window !== "undefined") ? window.Capacitor : null;
+      const P = C && C.Plugins && C.Plugins.TextToSpeech;
+      return (P && typeof P.speak === "function") ? P : null;
+    } catch (e) { return null; }
+  }
+  function markTtsBtn(btn, on) {
+    try {
+      if (btn && btn.classList) btn.classList.toggle("speaking", !!on);
+      if (btn && btn.setAttribute) btn.setAttribute("aria-pressed", on ? "true" : "false");
+    } catch (e) {}
+  }
+  function finishTts(token) {
+    if (token !== ttsToken) return;
+    const owner = ttsOwner;
+    ttsMode = ""; ttsOwner = null;
+    markTtsBtn(owner, false);
+  }
+  function stopSpeakKo() {
+    ttsToken++;
+    const owner = ttsOwner;
+    ttsMode = ""; ttsOwner = null;
+    markTtsBtn(owner, false);
+    try {
+      const P = ttsPlugin();
+      if (P && typeof P.stop === "function") {
+        const r = P.stop();
+        if (r && typeof r.catch === "function") r.catch(() => {});
+      }
+    } catch (e) {}
+    try {
+      if (typeof window !== "undefined" && window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") window.speechSynthesis.cancel();
+    } catch (e) {}
+    return true;
+  }
+  function startWebSpeakKo(msg, btn) {
     const syn = (typeof window !== "undefined") && (window.speechSynthesis || null);
     const Utter = (typeof window !== "undefined") && (window.SpeechSynthesisUtterance || (typeof SpeechSynthesisUtterance !== "undefined" ? SpeechSynthesisUtterance : null));
-    if (syn && typeof syn.speak === "function" && Utter) {
-      try {
-        if (typeof syn.cancel === "function") syn.cancel();
-        const u = new Utter(msg.slice(0, 900));
-        u.lang = "ko-KR"; u.rate = 0.95; u.pitch = 1;
-        syn.speak(u);
-        showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
-        return true;
-      } catch (e) {}
+    if (!(syn && typeof syn.speak === "function" && Utter)) return false;
+    const token = ++ttsToken;
+    ttsMode = "web"; ttsOwner = btn || null;
+    markTtsBtn(btn, true);
+    try {
+      if (typeof syn.cancel === "function") syn.cancel();
+      const u = new Utter(msg.slice(0, 900));
+      u.lang = "ko-KR"; u.rate = 0.95; u.pitch = 1;
+      u.onend = () => finishTts(token);
+      u.onerror = () => finishTts(token);
+      syn.speak(u);
+      showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
+      return true;
+    } catch (e) {
+      finishTts(token);
+      return false;
     }
+  }
+  // 공용 헬퍼 — 앱 어디서든 speakKo(글) / stopSpeakKo() 로 사용 (window 에도 노출)
+  function speakKo(text, opts) {
+    const msg = cleanText(text);
+    if (!msg) { showToast("읽어드릴 내용이 없어요."); return false; }
+    const btn = (opts && opts.button) ? opts.button : null;
+    stopSpeakKo();
+    // ① Capacitor 안드로이드 네이티브 TTS (실기기 WebView 최우선)
+    const P = ttsPlugin();
+    if (P) {
+      const token = ++ttsToken;
+      ttsMode = "native"; ttsOwner = btn;
+      markTtsBtn(btn, true);
+      const o = { text: msg.slice(0, 4000), lang: "ko-KR", rate: 0.95, pitch: 1.0, volume: 1.0, category: "ambient" };
+      let ret;
+      try { ret = P.speak(o); }
+      catch (e) {
+        ttsMode = ""; ttsOwner = null; markTtsBtn(btn, false);
+        if (startWebSpeakKo(msg, btn)) return true;
+        showToast("읽어주기를 시작하지 못했어요.");
+        return false;
+      }
+      if (ret && typeof ret.then === "function") {
+        ret.then(() => finishTts(token), (err) => {
+          if (token !== ttsToken) return;
+          ttsMode = ""; ttsOwner = null; markTtsBtn(btn, false);
+          const em = String((err && (err.message || err)) || "");
+          // 앱 실행 직후 엔진 초기화 전이면 잠깐 뒤 한 번만 자동 재시도
+          if (!ttsRetried && /not yet initialized|not available/i.test(em)) {
+            ttsRetried = true;
+            setTimeout(() => {
+              ttsRetried = false;
+              const P2 = ttsPlugin();
+              if (P2 && !ttsMode) {
+                try {
+                  const r2 = P2.speak(o);
+                  if (r2 && typeof r2.then === "function") r2.then(() => {}, () => {});
+                  showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
+                } catch (eR) {}
+              }
+            }, 600);
+            return;
+          }
+          ttsRetried = false;
+          // 네이티브 거절(언어 미지원 등) → 웹 브라우저라면 Web Speech로 한 번 더 시도
+          if (startWebSpeakKo(msg, btn)) return;
+          if (/language|not supported/i.test(em)) showToast("기기의 한국어 읽어주기 음성이 준비되지 않았어요. 설정 > 텍스트 음성 변환에서 한국어를 설치해 주세요.");
+          else showToast("이 기기에서는 읽어주기를 지원하지 않아요. 글자 크기를 ‘아주 크게’로 키워 보세요.");
+        });
+      }
+      showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
+      return true;
+    }
+    // ② 웹 브라우저 Web Speech 폴백
+    if (startWebSpeakKo(msg, btn)) return true;
+    // ③ 둘 다 없을 때 안내
     showToast("이 기기에서는 읽어주기를 지원하지 않아요. 글자 크기를 ‘아주 크게’로 키워 보세요.");
     return false;
+  }
+  try { window.speakKo = speakKo; window.stopSpeakKo = stopSpeakKo; } catch (eG) {}
+  function pgSpeak(text) {
+    return speakKo(text);
   }
   function ttsTextFor(el) {
     if (!el) return "";
@@ -16426,6 +16953,33 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (live === "simpleScore") {
       try { if (window.__pgSimpleScore && typeof window.__pgSimpleScore.summaryText === "function") return cleanText(window.__pgSimpleScore.summaryText()); } catch (e) {}
     }
+    if (live === "news") {
+      try {
+        const list = (window.__pgExtras && typeof window.__pgExtras.visibleExtrasNews === "function") ? window.__pgExtras.visibleExtrasNews().slice(0, 3) : [];
+        if (list.length) return cleanText("최신 파크골프 뉴스 " + list.length + "건. " + list.map(a => (a.title || "") + ", " + (a.press || "")).join(". "));
+      } catch (e) {}
+      const nl = $("newsList");
+      return cleanText(nl ? nl.textContent : "");
+    }
+    if (live === "cert") {
+      const qOf = (paneId, qId, tagId) => {
+        const p = $(paneId);
+        if (!p || p.classList.contains("hidden")) return "";
+        const q = ($(qId) || {}).textContent || "";
+        const tag = ($(tagId) || {}).textContent || "";
+        if (!q.trim()) return "";
+        let txt = (tag ? tag + " 문제. " : "문제. ") + q;
+        const fb = p.querySelector(".cert-feedback:not(.hidden)");
+        if (fb) txt += " " + fb.textContent;
+        return cleanText(txt);
+      };
+      const t = qOf("certOxPane", "certOxQ", "certOxTag") || qOf("certShortPane", "certShortQ", "certShortTag") || qOf("certOralPane", "certOralQ", "certOralTag");
+      if (t) return t;
+    }
+    if (live === "guide") {
+      const g = $("infoGuideBox");
+      if (g) return cleanText(g.textContent.replace(/🔊\s*[^\n]{0,20}읽어주기/g, "").slice(0, 1300));
+    }
     const src = el.getAttribute ? (el.getAttribute("data-tts-src") || "") : "";
     if (src) { const t = document.querySelector(src); if (t) return cleanText(t.textContent); }
     const txt = el.getAttribute ? (el.getAttribute("data-tts-text") || "") : "";
@@ -16436,7 +16990,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const btn = t && t.closest ? t.closest("[data-tts-live],[data-tts-src],[data-tts-text]") : null;
     if (!btn) return;
     e.preventDefault();
-    pgSpeak(ttsTextFor(btn));
+    // 읽는 중 같은 버튼을 다시 누르면 중지 (네이티브 stop() / 웹 cancel())
+    if (ttsMode && ttsOwner === btn) { stopSpeakKo(); return; }
+    speakKo(ttsTextFor(btn), { button: btn });
   });
 
   // ---------- 4) 🎤 음성 입력 (SpeechRecognition 지원 기기에서만 표시 · 미지원 시 숨김) ----------
@@ -16806,7 +17362,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       LS_SENIOR: LS_SENIOR, LS_SUN: LS_SUN,
       getSeniorMode: getSeniorMode, setSeniorMode: setSeniorMode, applySeniorMode: applySeniorMode,
       getSunMode: getSunMode, setSunMode: setSunMode, applySunMode: applySunMode,
-      showToast: showToast, pgSpeak: pgSpeak, ttsTextFor: ttsTextFor,
+      showToast: showToast, pgSpeak: pgSpeak, speakKo: speakKo, stopSpeakKo: stopSpeakKo, ttsTextFor: ttsTextFor,
       voiceSupported: () => !!getSR(), startVoiceInput: startVoiceInput,
       openEmergency: openEmergency, closeEmergency: closeEmergency, emergencyCallCount: () => emergencyCallConfirmed
     };
