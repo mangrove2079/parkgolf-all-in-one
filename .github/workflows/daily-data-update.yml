@@ -44,7 +44,10 @@ jobs:
           ]
 
           def get(url):
-              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; parkgolf-live/16)"})
+              req = urllib.request.Request(url, headers={
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                  "Accept-Language": "ko-KR,ko;q=0.9",
+              })
               with urllib.request.urlopen(req, timeout=30) as r:
                   return r.read().decode("utf-8", "replace")
 
@@ -81,7 +84,7 @@ jobs:
               seen.add(key)
               comps.append({"name": c["name"], "start": c["start"], "end": c["end"], "venue": c["venue"],
                             "status": "open" if c["end"] >= today else "closed", "note": c["note"], "area": "", "source_id": "curated"})
-          if comps:
+          if len(comps) >= 5:
               opens = sorted([c for c in comps if c["status"] == "open"], key=lambda c: c["start"])
               closed = sorted([c for c in comps if c["status"] != "open"], key=lambda c: c["start"], reverse=True)
               comps = opens + closed
@@ -119,13 +122,16 @@ jobs:
                   seen2.add(k)
                   out.append(r)
               take = out[:20]
-              ndoc = {"generated_at": datetime.datetime.now(KST).isoformat(timespec="seconds"), "source": RSS_URL,
-                      "provider": "Google 뉴스 RSS", "note": "기사 제목·언론사·날짜·원문 링크만 제공합니다.",
-                      "count": len(take),
-                      "articles": [{"title": r["title"], "press": r["press"], "date": r["dt"].isoformat(timespec="seconds"), "link": r["link"]} for r in take]}
-              (DOCS / "news.json").write_text(json.dumps(ndoc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+              if take:
+                  ndoc = {"generated_at": datetime.datetime.now(KST).isoformat(timespec="seconds"), "source": RSS_URL,
+                          "provider": "Google 뉴스 RSS", "note": "기사 제목·언론사·날짜·원문 링크만 제공합니다.",
+                          "count": len(take),
+                          "articles": [{"title": r["title"], "press": r["press"], "date": r["dt"].isoformat(timespec="seconds"), "link": r["link"]} for r in take]}
+                  (DOCS / "news.json").write_text(json.dumps(ndoc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+              else:
+                  print("RSS 0건 — 기존 news.json 그대로 보호")
           except Exception as e:
-              print("뉴스 RSS 실패:", e)
+              print("뉴스 RSS 실패 — 기존 news.json 보호:", e)
           PY
 
       - name: 4) 변경 있으면 커밋·푸시
