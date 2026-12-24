@@ -78,37 +78,100 @@
   .banner.err { background: rgba(240, 138, 122, .12); border-color: rgba(240, 138, 122, .45); color: #FFD3CB; }
   .banner .banner-sub { display: block; margin-top: 6px; font-size: .72em; font-weight: 600; color: var(--quiet); }
 
-  .table-head { display: grid; grid-template-columns: 0.9fr 4.2fr 1.7fr 1.5fr 1.5fr; gap: clamp(8px, 1vw, 22px); padding: clamp(14px, 1.3vw, 26px) clamp(14px, 1.3vw, 28px) 6px; font-size: clamp(11px, .85vw, 18px); font-weight: 800; color: var(--gold); letter-spacing: .08em; }
-  .list { display: grid; gap: clamp(8px, .75vw, 16px); }
-  .row {
-    display: grid; grid-template-columns: 0.9fr 4.2fr 1.7fr 1.5fr 1.5fr; gap: clamp(8px, 1vw, 22px); align-items: center;
-    padding: clamp(10px, 1vw, 22px) clamp(14px, 1.3vw, 28px); border-radius: clamp(14px, 1.1vw, 22px);
-    background: rgba(255, 255, 255, .045); border: 2px solid rgba(255, 255, 255, .07);
+  /* ===== 대회 스코어카드 표 (조 | 이름 | A | B | (C | D) | 합계 | +/- | 비고) ===== */
+  .sc-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: clamp(10px, 1vw, 20px); }
+  .sc-chip {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--line); background: rgba(255, 255, 255, .05); color: #D8E4DC;
+    font: 800 clamp(13px, 1vw, 22px)/1 Pretendard, system-ui, sans-serif;
   }
-  .row .rank { display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .row .rank .crown { font-size: clamp(22px, 2vw, 44px); line-height: 1; }
-  .row .rank .num { font-size: clamp(28px, 2.6vw, 58px); font-weight: 900; color: var(--quiet); }
-  .row .who { min-width: 0; }
-  .row .name { display: block; font-size: clamp(26px, 2.7vw, 62px); font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row .subline { display: block; margin-top: 4px; font-size: clamp(11px, .82vw, 17px); color: var(--quiet); font-weight: 600; }
-  .row .group { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: .38em; font-weight: 800; vertical-align: middle; background: rgba(212, 175, 55, .16); color: var(--gold-l); border: 1px solid rgba(212, 175, 55, .4); letter-spacing: 0; }
+  .sc-chip small { font-size: .78em; opacity: .8; font-weight: 800; }
+  .sc-chip.active { border-color: var(--gold); background: linear-gradient(160deg, #F6E3A1 0%, #D4AF37 100%); color: #2A1E00; }
+  .sc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .sc-inner { min-width: 660px; }
+  .sc-cols-6 .sc-inner { min-width: 600px; }
+  .sc-cols-8 .sc-inner { min-width: 720px; }
+  .sc-cols-9 .sc-inner { min-width: 780px; }
+  .table-head, .row {
+    display: grid; align-items: center; gap: clamp(6px, .8vw, 18px);
+    padding: clamp(10px, 1vw, 20px) clamp(10px, 1vw, 24px);
+  }
+  .sc-cols-6 .table-head, .sc-cols-6 .row { grid-template-columns: 64px minmax(140px, 2.4fr) minmax(62px, .8fr) minmax(86px, 1fr) minmax(76px, .9fr) minmax(136px, 1.5fr); }
+  .sc-cols-7 .table-head, .sc-cols-7 .row { grid-template-columns: 64px minmax(140px, 2.4fr) repeat(2, minmax(60px, .8fr)) minmax(86px, 1fr) minmax(76px, .9fr) minmax(136px, 1.5fr); }
+  .sc-cols-8 .table-head, .sc-cols-8 .row { grid-template-columns: 64px minmax(140px, 2.4fr) repeat(3, minmax(60px, .8fr)) minmax(86px, 1fr) minmax(76px, .9fr) minmax(136px, 1.5fr); }
+  .sc-cols-9 .table-head, .sc-cols-9 .row { grid-template-columns: 64px minmax(140px, 2.4fr) repeat(4, minmax(58px, .8fr)) minmax(86px, 1fr) minmax(76px, .9fr) minmax(136px, 1.5fr); }
+  .table-head {
+    border-bottom: 2px solid var(--line); border-radius: 0;
+    font-size: clamp(11px, .85vw, 19px); font-weight: 800; color: var(--gold); letter-spacing: .06em;
+    padding-top: 6px; padding-bottom: 8px;
+  }
+  .table-head .th-c { text-align: center; }
+  .table-head .th-r { text-align: right; }
+  .list { display: grid; gap: clamp(7px, .65vw, 14px); margin-top: clamp(7px, .65vw, 14px); }
+  .row {
+    border-radius: clamp(12px, 1vw, 20px); background: rgba(255, 255, 255, .045); border: 2px solid rgba(255, 255, 255, .07);
+    cursor: pointer;
+  }
+  .row .c-grp { display: flex; align-items: center; justify-content: center; }
+  .row .group {
+    display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: clamp(12px, 1vw, 22px); font-weight: 900;
+    background: rgba(212, 175, 55, .16); color: var(--gold-l); border: 1px solid rgba(212, 175, 55, .4); white-space: nowrap;
+  }
+  .row .group.none { background: rgba(255, 255, 255, .07); color: var(--quiet); border-color: rgba(255, 255, 255, .16); }
+  .row .who { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .row .who-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+  .row .name { display: block; font-size: clamp(21px, 2.3vw, 54px); font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; flex: 0 0 auto; }
+  .row .subline { display: block; margin-top: 3px; font-size: clamp(10px, .78vw, 16px); color: var(--quiet); font-weight: 600; white-space: nowrap; }
+  .row .ccell { text-align: center; font-size: clamp(18px, 1.9vw, 44px); font-weight: 900; color: #E9E4D2; white-space: nowrap; }
+  .row .ccell.none { color: rgba(157, 181, 166, .45); font-weight: 700; }
   .row .total { text-align: right; white-space: nowrap; }
-  .row .total b { font-size: clamp(34px, 3.6vw, 86px); font-weight: 900; color: #FFFFFF; line-height: 1; }
-  .row .total small { font-size: clamp(13px, 1.05vw, 24px); font-weight: 700; color: var(--quiet); margin-left: 4px; }
-  .row .diff { text-align: center; font-size: clamp(24px, 2.4vw, 54px); font-weight: 900; white-space: nowrap; }
+  .row .total b { font-size: clamp(26px, 3vw, 72px); font-weight: 900; color: #FFFFFF; line-height: 1; }
+  .row .total small { font-size: clamp(11px, .92vw, 21px); font-weight: 700; color: var(--quiet); margin-left: 3px; }
+  .row .diff { text-align: center; font-size: clamp(20px, 2.1vw, 48px); font-weight: 900; white-space: nowrap; }
   .row .diff.under { color: var(--emerald); }
   .row .diff.over { color: var(--red); }
   .row .diff.even { color: var(--quiet); }
-  .row .holes { text-align: right; font-size: clamp(20px, 1.8vw, 42px); font-weight: 800; color: #E9E4D2; white-space: nowrap; }
-  .row .holes small { font-size: .55em; font-weight: 700; color: var(--quiet); margin-left: 2px; }
+  .row .note { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+  .row .rank-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; font-size: clamp(12px, 1vw, 22px); font-weight: 900; background: rgba(255, 255, 255, .08); color: #F7F4E8; border: 1.5px solid rgba(255, 255, 255, .18); }
+  .row .rank-badge .crown { font-size: 1.05em; line-height: 1; }
+  .row .rank-badge.tie { background: linear-gradient(160deg, #F6E3A1 0%, #D4AF37 100%); color: #2A1E00; border-color: var(--gold-l); }
+  .row .rank-badge.tie small { font-size: .72em; font-weight: 800; opacity: .85; }
+  .row .holes { text-align: right; font-size: clamp(12px, 1.05vw, 22px); font-weight: 800; color: #E9E4D2; white-space: nowrap; }
+  .row .holes small { font-size: .72em; font-weight: 700; color: var(--quiet); margin-left: 2px; }
+  .row .holes .more { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, .45); background: rgba(212, 175, 55, .12); color: var(--gold-l); font: 800 clamp(10px, .72vw, 15px)/1.6 Pretendard, system-ui, sans-serif; vertical-align: middle; }
+  .list .empty-filter { padding: 20px 10px; text-align: center; color: var(--quiet); font-weight: 700; font-size: clamp(14px, 1.1vw, 24px); }
 
   .row.r1 { border-color: rgba(212, 175, 55, .85); background: linear-gradient(90deg, rgba(212, 175, 55, .30) 0%, rgba(212, 175, 55, .09) 55%, rgba(212, 175, 55, .04) 100%); box-shadow: 0 0 44px rgba(212, 175, 55, .30), inset 0 0 0 1px rgba(246, 227, 161, .28); }
-  .row.r1 .rank .num { color: var(--gold-l); }
+  .row.r1 .rank-badge { background: linear-gradient(160deg, #F6E3A1 0%, #D4AF37 100%); color: #2A1E00; border-color: var(--gold-l); }
   .row.r1 .name { color: #FFF6D8; }
   .row.r2 { border-color: rgba(199, 208, 204, .65); background: linear-gradient(90deg, rgba(199, 208, 204, .20) 0%, rgba(199, 208, 204, .05) 60%, rgba(199, 208, 204, .02) 100%); }
-  .row.r2 .rank .num { color: var(--silver); }
+  .row.r2 .rank-badge { background: rgba(199, 208, 204, .22); color: var(--silver); }
   .row.r3 { border-color: rgba(205, 140, 85, .65); background: linear-gradient(90deg, rgba(205, 140, 85, .20) 0%, rgba(205, 140, 85, .05) 60%, rgba(205, 140, 85, .02) 100%); }
-  .row.r3 .rank .num { color: var(--bronze); }
+  .row.r3 .rank-badge { background: rgba(205, 140, 85, .24); color: var(--bronze); }
+  .row .rank-inline { display: none; align-items: center; gap: 3px; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: clamp(11px, .85vw, 17px); font-weight: 900; vertical-align: middle; background: rgba(255, 255, 255, .08); color: #F7F4E8; border: 1.5px solid rgba(255, 255, 255, .18); white-space: nowrap; }
+  .row .rank-inline.tie { background: linear-gradient(160deg, #F6E3A1 0%, #D4AF37 100%); color: #2A1E00; border-color: var(--gold-l); }
+  .sc-hint { display: none; margin: 8px 2px 0; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  @media (max-width: 720px) {
+    .stage { padding: 14px 12px 18px; }
+    .topbar { flex-direction: column; gap: 10px; }
+    .top-right { text-align: left; }
+    .room-title { font-size: 28px; }
+    .sc-chip { min-height: 40px; padding: 0 12px; font-size: 12.5px; }
+    .sc-inner, .sc-cols-6 .sc-inner, .sc-cols-8 .sc-inner, .sc-cols-9 .sc-inner { min-width: 560px; }
+    .table-head, .row { gap: 4px; padding: 9px 8px; }
+    .table-head { padding-top: 4px; padding-bottom: 6px; }
+    .row .name { font-size: 20px; }
+    .row .subline { font-size: 10px; }
+    .row .ccell { font-size: 18px; }
+    .row .total b { font-size: 26px; }
+    .row .total small { font-size: 10px; }
+    .row .diff { font-size: 19px; }
+    .row .holes { font-size: 11px; }
+    .row .group { font-size: 11.5px; padding: 3px 8px; }
+    .row .note .rank-badge { display: none; }
+    .row .rank-inline { display: inline-flex; }
+    .sc-hint { display: block; }
+  }
 
   .empty-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: clamp(24px, 4vw, 90px) 10px; }
   .empty-emoji { font-size: clamp(46px, 5vw, 110px); }
@@ -165,15 +228,16 @@
 
     <div class="banner hidden" id="sbBanner" role="status"></div>
 
-    <div id="sbTableWrap">
-      <div class="table-head">
-        <span>순위</span>
-        <span>참가자</span>
-        <span style="text-align:right;">총타수</span>
-        <span style="text-align:center;">파 대비</span>
-        <span style="text-align:right;">진행 홀수</span>
+    <div class="sc-chips" id="sbGroupChips" role="tablist" aria-label="조 필터"></div>
+
+    <div id="sbTableWrap" class="sc-cols-7">
+      <p class="sc-hint" id="sbScrollHint">→ 표를 옆으로 넘기면 합계 · +/- · 비고(순위)까지 이어집니다</p>
+      <div class="sc-scroll">
+        <div class="sc-inner">
+          <div class="table-head" id="sbHead"></div>
+          <div class="list" id="sbList"></div>
+        </div>
       </div>
-      <div class="list" id="sbList"></div>
     </div>
 
     <div class="empty-box hidden" id="sbEmpty">
@@ -300,7 +364,7 @@
     } else {
       var fullPar = fullParForHoles(roomN);
       if (totalPar > 0 && Math.abs(totalPar - fullPar) < 0.5) {
-        playedPar = holesDone > 0 ? Math.round(totalPar * (holesDone / roomN)) : totalPar;
+        playedPar = holesDone > 0 ? Math.round(totalPar * (holesDone / roomN)) : (strokes > 0 ? totalPar : 0);
         approx = holesDone > 0 && holesDone < roomN;
       } else {
         playedPar = totalPar;
@@ -395,44 +459,125 @@
     $("sbUpdated").textContent = "마지막 갱신 " + t;
   }
 
+  var sbGroupFilter = "";   // "" 전체 · "__none__" 조 없음 · 조 이름
+  var SB_NONE = "__none__";
+  var lastScores = [];
+
+  function coursesOfRoom() {
+    var n = room && room.holes ? clampRoomHoles(room.holes) : 18;
+    var out = [];
+    var cnt = Math.max(1, Math.round(n / 9));
+    for (var i = 0; i < cnt && i < 4; i++) out.push("ABCD"[i]);
+    return out;
+  }
+  function courseOfNo(no) { return "ABCD"[Math.floor((Math.max(1, parseInt(no, 10) || 1) - 1) / 9)] || "A"; }
+  // holes_json 기반 코스별(A·B·C·D) 9홀 소계 — 입력 없는 코스는 null → '-'
+  function courseSums(row) {
+    var courses = coursesOfRoom();
+    var sums = {}, has = {};
+    courses.forEach(function (c) { sums[c] = 0; has[c] = false; });
+    var hj = parseHolesJson(row && row.holes_json);
+    if (hj) hj.holes.forEach(function (h) {
+      var c = (h.course && sums[h.course] !== undefined) ? h.course : courseOfNo(h.no);
+      if (sums[c] === undefined) return;
+      sums[c] += Number(h.strokes) || 0; has[c] = true;
+    });
+    return courses.map(function (c) { return { course: c, total: has[c] ? sums[c] : null }; });
+  }
+  function sbGroupOf(r) { return String((r && r.group_name) || "").trim(); }
+  function sbFilteredRows(rows) {
+    if (!sbGroupFilter) return rows;
+    if (sbGroupFilter === SB_NONE) return rows.filter(function (r) { return !sbGroupOf(r); });
+    return rows.filter(function (r) { return sbGroupOf(r) === sbGroupFilter; });
+  }
+  function renderSbGroupChips(rows) {
+    var box = $("sbGroupChips");
+    if (!box) return;
+    var seen = {}, list = [], none = 0;
+    rows.forEach(function (r) { var g = sbGroupOf(r); if (g) { if (!seen[g]) { seen[g] = 1; list.push(g); } } else none++; });
+    list.sort(function (a, b) { return a.localeCompare(b, "ko", { numeric: true }); });
+    if (sbGroupFilter && sbGroupFilter !== SB_NONE && list.indexOf(sbGroupFilter) < 0) sbGroupFilter = "";
+    if (sbGroupFilter === SB_NONE && !none) sbGroupFilter = "";
+    var cnt = function (g) { return rows.filter(function (r) { return sbGroupOf(r) === g; }).length; };
+    var html = '<button type="button" class="sc-chip' + (sbGroupFilter === "" ? " active" : "") + '" role="tab" aria-selected="' + (sbGroupFilter === "" ? "true" : "false") + '" data-sb-group="">전체 <small>' + rows.length + '</small></button>';
+    list.forEach(function (g) {
+      var on = sbGroupFilter === g;
+      html += '<button type="button" class="sc-chip' + (on ? " active" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-sb-group="' + esc(g) + '">' + esc(g) + ' <small>' + cnt(g) + '</small></button>';
+    });
+    if (none) {
+      var onN = sbGroupFilter === SB_NONE;
+      html += '<button type="button" class="sc-chip' + (onN ? " active" : "") + '" role="tab" aria-selected="' + (onN ? "true" : "false") + '" data-sb-group="' + SB_NONE + '">조 없음 <small>' + none + '</small></button>';
+    }
+    box.innerHTML = html;
+  }
+  function renderSbHead() {
+    var head = $("sbHead");
+    if (!head) return;
+    var html = '<span class="th-c">조</span><span>이름</span>';
+    coursesOfRoom().forEach(function (c) { html += '<span class="th-c">' + c + '코스</span>'; });
+    html += '<span class="th-r">합계</span><span class="th-c">+/-</span><span class="th-r">비고</span>';
+    head.innerHTML = html;
+  }
+
   function renderScores(rows) {
     var list = $("sbList");
     var wrap = $("sbTableWrap");
     var empty = $("sbEmpty");
-    if (!rows || !rows.length) {
+    var chips = $("sbGroupChips");
+    // 방 명단 올리기(초기 0타 등록)로 들어온 0타 행은 순위에서 제외 — 점수가 들어온 선수만 TV 에 표시
+    var allRows = (rows || []).slice();
+    lastScores = allRows;
+    rows = allRows.filter(function (r) { return !((Number(r.total_strokes) || 0) <= 0 && (Number(r.holes_done) || 0) <= 0); });
+    if (!rows.length) {
       list.innerHTML = "";
+      if (chips) chips.innerHTML = "";
       wrap.classList.add("hidden");
       empty.classList.remove("hidden");
       $("sbEmptyTitle").textContent = "아직 등록된 타수가 없어요";
-      $("sbEmptySub").innerHTML = '참가자가 앱 [대회 &gt; 실시간 전광판]에서 코드를 입력하고 타수를 올리면<br>여기에 5초마다 자동으로 순위가 나타나요.';
+      $("sbEmptySub").innerHTML = (allRows.length ? ('명단 ' + allRows.length + '명이 등록됐어요. ') : '') + '참가자가 앱 [대회 &gt; 실시간 전광판]에서 코드를 입력하고 타수를 올리면<br>여기에 5초마다 자동으로 순위가 나타나요.';
       return;
     }
     wrap.classList.remove("hidden");
     empty.classList.add("hidden");
-    var ranked = rankRows(rows, room && room.holes);
+    var courses = coursesOfRoom();
+    wrap.className = "sc-cols-" + (courses.length + 5);
+    renderSbHead();
+    renderSbGroupChips(rows);
+    var shown = sbFilteredRows(rows);
+    var ranked = rankRows(shown, room && room.holes);
+    var rankCount = {};
+    ranked.forEach(function (x) { rankCount[x.rank] = (rankCount[x.rank] || 0) + 1; });
     var holesTotal = room && room.holes ? Number(room.holes) : 0;
+    if (!ranked.length) { list.innerHTML = '<p class="empty-filter">이 조에 표시할 선수가 없어요.</p>'; return; }
     list.innerHTML = ranked.map(function (x) {
       var r = x.raw;
+      var tie = rankCount[x.rank] > 1;
       var cls = x.rank === 1 ? " r1" : (x.rank === 2 ? " r2" : (x.rank === 3 ? " r3" : ""));
       var crown = x.rank === 1 ? "👑" : (x.rank === 2 ? "🥈" : (x.rank === 3 ? "🥉" : ""));
-      var grp = r.group_name ? '<span class="group">' + esc(r.group_name) + "</span>" : "";
+      var g = sbGroupOf(r);
+      var grp = '<span class="group' + (g ? "" : " none") + '">' + esc(g || "조 없음") + '</span>';
       var holesTxt = holesTotal ? (x.holes + '<small>/' + holesTotal + "홀</small>") : (x.holes + "<small>홀</small>");
       var upd = r.updated_at ? hhmmss(new Date(r.updated_at)) : "--:--:--";
       var prog = x.stats.inProgress ? '<span class="prog">진행 중</span>' : "";
       var key = String(r.player_name || "");
       var open = !!expanded[key];
       var more = '<span class="more">' + (open ? "접기 ▴" : "홀별 ▾") + "</span>";
+      var csHtml = courseSums(r).map(function (t) {
+        return '<div class="ccell' + (t.total == null ? " none" : "") + '" data-course="' + t.course + '">' + (t.total == null ? "–" : t.total) + '</div>';
+      }).join("");
+      var rankBadge = '<span class="rank-badge' + (tie ? " tie" : "") + '">' + (crown ? '<span class="crown">' + crown + '</span>' : "") + (tie ? "공동 " + x.rank + "위 <small>동순위</small>" : x.rank + "위") + '</span>';
       return '<div class="item" data-tv-item="1">' +
         '<div class="row' + cls + '" data-rank="' + x.rank + '" data-tv-row="' + esc(key) + '">' +
-        '<div class="rank">' + (crown ? '<span class="crown">' + crown + "</span>" : "") + '<span class="num">' + x.rank + "</span></div>" +
-        '<div class="who"><span class="name">' + esc(r.player_name || "이름 없음") + grp + prog + "</span>" +
-        '<span class="subline">기준파 ' + x.playedPar + (x.stats.approx ? "(추정)" : "") + " · 업데이트 " + esc(upd) + "</span></div>" +
-        '<div class="total"><b>' + x.strokes + "</b><small>타</small></div>" +
-        '<div class="diff ' + diffClassOf(x.diff) + '">' + diffLabel(x.diff) + "</div>" +
-        '<div class="holes">' + holesTxt + more + "</div>" +
-        "</div>" +
+          '<div class="c-grp">' + grp + '</div>' +
+          '<div class="who"><div class="who-top"><span class="name">' + esc(r.player_name || "이름 없음") + '</span><span class="rank-inline' + (tie ? " tie" : "") + '">' + (crown ? crown : "") + (tie ? "공동 " + x.rank + "위" : x.rank + "위") + '</span>' + prog + '</div>' +
+            '<span class="subline">기준파 ' + x.playedPar + (x.stats.approx ? "(추정)" : "") + ' · 업데이트 ' + esc(upd) + '</span></div>' +
+          csHtml +
+          '<div class="total"><b>' + x.strokes + '</b><small>타</small></div>' +
+          '<div class="diff ' + diffClassOf(x.diff) + '">' + diffLabel(x.diff) + '</div>' +
+          '<div class="note">' + rankBadge + '<div class="holes">' + holesTxt + more + '</div></div>' +
+        '</div>' +
         detailHtml(x, open) +
-        "</div>";
+        '</div>';
     }).join("");
   }
 
@@ -510,6 +655,13 @@
   }
 
   // ---- 이벤트 연결 ----
+  var sbChipsEl = $("sbGroupChips");
+  if (sbChipsEl) sbChipsEl.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-sb-group]") : null;
+    if (!t) return;
+    sbGroupFilter = t.getAttribute("data-sb-group") || "";
+    renderScores(lastScores);
+  });
   $("sbList").addEventListener("click", function (e) {
     var row = e.target && e.target.closest ? e.target.closest(".row") : null;
     if (!row) return;
@@ -556,8 +708,10 @@
     normalizeCode: normalizeCode, isValidCode: isValidCode, rankRows: rankRows, diffLabel: diffLabel,
     entryStats: entryStats, parseHolesJson: parseHolesJson, fullParForHoles: fullParForHoles,
     isHolesJsonMissingErr: isHolesJsonMissingErr, fetchScores: fetchScores,
+    courseSums: courseSums, coursesOfRoom: coursesOfRoom,
+    setGroupFilter: function (g) { sbGroupFilter = g || ""; renderScores(lastScores); return sbGroupFilter; },
     openCode: openCode, fetchAll: fetchAll,
-    getState: function () { return { code: code, room: room, loading: loading, lastOk: lastOk, holesJsonOff: holesJsonOff, expanded: Object.keys(expanded) }; }
+    getState: function () { return { code: code, room: room, loading: loading, lastOk: lastOk, holesJsonOff: holesJsonOff, expanded: Object.keys(expanded), groupFilter: sbGroupFilter }; }
   };
 })();
 </script>
