@@ -41,6 +41,60 @@ FEATURES = [
 DEFAULT_PATH = "android/app/src/main/AndroidManifest.xml"
 LAUNCHER_LABEL = "파크올인원"  # 폰 홈 화면 아이콘 밑 이름 (v18.2 · 5자)
 
+# v18.6 — MainActivity.java 에 onPause()/onStop() 오버라이드를 넣어 앱이 백그라운드로 갈 때
+#          WebView JS 의 window.stopSpeakKo() 를 호출한다(읽어주기 TTS 즉시 정지).
+MAIN_ACTIVITY_TEMPLATE = """package __PACKAGE__;
+
+import android.webkit.ValueCallback;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+
+    // v18.6: 앱이 백그라운드로 갈 때(홈 버튼·전원 끄기·다른 앱 전환) 읽어주기(TTS)를 즉시 정지한다.
+    private void pgStopTtsInWebView() {
+        try {
+            if (bridge != null) {
+                bridge.eval("(function(){try{if(window.stopSpeakKo)window.stopSpeakKo();}catch(e){}})();", (ValueCallback<String>) null);
+            }
+        } catch (Exception ignored) {}
+    }
+
+    @Override
+    public void onPause() {
+        pgStopTtsInWebView();
+        super.onPause();
+    }
+
+    @Override
+    public void onStop() {
+        pgStopTtsInWebView();
+        super.onStop();
+    }
+}
+"""
+
+
+def patch_main_activity(root: Path) -> None:
+    """npx cap add android 가 만든 MainActivity.java 에 TTS 자동 정지(onPause/onStop)를 넣는다."""
+    java_dir = root / "android" / "app" / "src" / "main" / "java"
+    candidates = sorted(java_dir.glob("**/MainActivity.java")) if java_dir.is_dir() else []
+    if not candidates:
+        print(f"[patch] MainActivity.java 없음({java_dir}) — 건너뜀")
+        return
+    path = candidates[0]
+    text = path.read_text(encoding="utf-8")
+    if "pgStopTtsInWebView" in text and "public void onPause()" in text and "public void onStop()" in text:
+        print(f"[patch] MainActivity.java 이미 TTS 자동 정지 패치됨: {path}")
+        return
+    m = re.search(r"^\s*package\s+([\w.]+)\s*;", text, re.M)
+    pkg = m.group(1) if m else "com.khslab.parkgolf"
+    path.write_text(MAIN_ACTIVITY_TEMPLATE.replace("__PACKAGE__", pkg), encoding="utf-8")
+    chk = path.read_text(encoding="utf-8")
+    for token in ("pgStopTtsInWebView", "public void onPause()", "public void onStop()", "window.stopSpeakKo"):
+        if token not in chk:
+            raise SystemExit(f"[patch] MainActivity.java TTS 정지 패치 확인 실패: {token}")
+    print(f"[patch] MainActivity.java onPause()/onStop() → window.stopSpeakKo() 연동 완료: {path}")
+
 
 def patch_app_name(manifest_path: Path) -> None:
     """런처 이름(android:label · strings.xml app_name)을 '파크올인원'으로 고정한다.
@@ -477,6 +531,7 @@ def main() -> None:
 
     # 런처 아이콘 교체 (android/app/src/main/res)
     root = Path(__file__).resolve().parent.parent
+    patch_main_activity(root)
     res_dir = manifest_path.resolve().parent / "res"
     patch_launcher_icons(res_dir, root)
 

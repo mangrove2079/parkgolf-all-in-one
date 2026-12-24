@@ -1997,7 +1997,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
       <button class="senior-easy-btn" id="seHealthBtn" type="button" data-se-act="health"><span>🛡️</span><b>건강·안전·산업</b><small>안전 쇼츠 17편 · 곧 산업 쇼츠</small></button>
       <button class="senior-easy-btn" id="seCertBtn" type="button" data-se-act="cert"><span>📚</span><b>자격증 공부</b><small>814문제 · 모의고사</small></button>
       <button class="senior-easy-btn danger" id="seEmergencyBtn" type="button" data-se-act="emergency"><span>🚑</span><b>119 긴급 도움</b><small>야외 응급 행동요령</small></button>
-      <button class="senior-easy-btn" id="seSpeakBtn" type="button" data-se-act="speak"><span>🔊</span><b>쉬운 화면 설명 듣기</b><small>글씨를 소리로 읽어드려요</small></button>
+      <button class="senior-easy-btn" id="seSpeakBtn" type="button" data-se-act="speak" data-tts-idle="🔊 쉬운 화면 설명 듣기"><span>🔊</span><b>쉬운 화면 설명 듣기</b><small>글씨를 소리로 읽어드려요</small></button>
     </div>
 
     <button class="home-notice-strip" id="homeNoticeNews" type="button"></button>
@@ -3488,7 +3488,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
 <div id="infoNewsBox" class="hidden">
     <div class="news-toolbar">
       <div class="news-meta-line" id="newsMeta">내장 뉴스 준비 중…</div>
-      <button class="mini-link tour-btn" id="newsSpeakBtn" type="button" data-tts-live="news" style="font-size:11px;padding:0 9px;">🔊 뉴스 읽어주기</button>
+      <button class="mini-link tour-btn" id="newsSpeakBtn" type="button" data-tts-live="news" data-tts-queue="1" style="font-size:11px;padding:0 9px;">🔊 뉴스 읽어주기</button>
       <button class="mini-link tour-btn" id="newsRefreshBtn" type="button">새로고침</button>
     </div>
     <div class="news-notice">📰 기사 제목·언론사·링크만 제공하며, 클릭 시 원문으로 이동합니다.</div>
@@ -3944,7 +3944,7 @@ function pgEnsureFallbackModal() {
   m.innerHTML = '<div class="pg-fallback-box"><p class="pg-fallback-title" id="pgFileFallbackTitle">파일 저장</p><p class="pg-fallback-sub" id="pgFileFallbackSub">이 기기에서는 자동 저장이 막혀 있어요. 아래 내용을 길게 눌러 전체 선택 → 복사한 뒤 파일로 저장해 주세요.</p><textarea class="pg-fallback-ta" id="pgFileFallbackText" readonly></textarea><button class="pg-fallback-close" id="pgFileFallbackClose" type="button">닫기</button></div>';
   (document.body || document.documentElement).appendChild(m);
   const cl = m.querySelector("#pgFileFallbackClose");
-  if (cl) cl.onclick = function () { try { m.style.display = "none"; } catch (e) {} };
+  if (cl) cl.onclick = function () { pgStopTtsNow(); try { m.style.display = "none"; } catch (e) {} };
   return m;
 }
 function showPgTextFallback(filename, content) {
@@ -4581,6 +4581,7 @@ function renderRules() {
 }
 
 function openSheet(c) {
+  pgStopTtsNow();
   const [id, name, reg, holes, addr, cert, lat, lng] = c;
   document.getElementById("dName").textContent = name;
   document.getElementById("dHoles").textContent = holes ? holes + "홀" : "정보 없음";
@@ -4600,8 +4601,8 @@ function openSheet(c) {
   document.getElementById("backdrop").classList.add("open");
 }
 
-document.getElementById("closeBtn").onclick = () => document.getElementById("backdrop").classList.remove("open");
-document.getElementById("backdrop").onclick = e => { if (e.target.id === "backdrop") e.target.classList.remove("open"); };
+document.getElementById("closeBtn").onclick = () => { pgStopTtsNow(); document.getElementById("backdrop").classList.remove("open"); };
+document.getElementById("backdrop").onclick = e => { if (e.target.id === "backdrop") { pgStopTtsNow(); e.target.classList.remove("open"); } };
 document.getElementById("searchBox").oninput = e => { query = e.target.value; shown = PAGE; renderCourses(); };
 document.getElementById("screenRegionSel").onchange = e => { screenRegion = e.target.value; screenShown = PAGE; exitScreenNear(); renderScreenCourses(); };
 document.getElementById("screenSearchBox").oninput = e => { screenQuery = e.target.value; screenShown = PAGE; exitScreenNear(); renderScreenCourses(); };
@@ -4609,6 +4610,7 @@ document.querySelectorAll("#coursesSubChips .subtab").forEach(b => { b.onclick =
 document.getElementById("ruleSearch").oninput = e => { ruleQuery = e.target.value; renderRules(); };
 document.querySelectorAll("#ruleModeChips .chip").forEach(b => {
   b.onclick = () => {
+    pgStopTtsNow();
     ruleMode = b.dataset.rmode;
     document.querySelectorAll("#ruleModeChips .chip").forEach(x => x.classList.toggle("active", x === b));
     renderRules();
@@ -4639,7 +4641,13 @@ const SUBTAB_GROUPS = {
   }
 };
 const SUB_LAST = { courses: "out", comps: "list", play: "score", cert: "bank", info: "dir" };
+// v18.6: 읽어주기 자동 정지 — 하단 탭·서브탭·쉬운 화면·모달/시트·화면 전환 때마다 즉시 stopSpeakKo()
+function pgStopTtsNow() {
+  try { if (typeof window !== "undefined" && typeof window.stopSpeakKo === "function") window.stopSpeakKo(); } catch (e) {}
+}
+window.__pgStopTtsNow = pgStopTtsNow;
 function showTab(k) {
+  pgStopTtsNow();
   if (!TAB_PANELS.includes(k)) k = "home";
   document.querySelectorAll(".tab").forEach(x => {
     const on = x.dataset.tab === k;
@@ -4661,6 +4669,7 @@ function showTab(k) {
 function setSubTab(group, key) {
   const g = SUBTAB_GROUPS[group];
   if (!g) return "";
+  pgStopTtsNow();
   const keys = Object.keys(g.boxes);
   const k = keys.includes(key) ? key : keys[0];
   SUB_LAST[group] = k;
@@ -5796,6 +5805,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   }
 
   function closeShotModal() {
+    pgStopTtsNow();
     byId("grpImgModal").classList.remove("open");
     if (shotState && shotState.url) { try { URL.revokeObjectURL(shotState.url); } catch (e) {} }
     shotState = null;
@@ -11390,6 +11400,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
 
   document.querySelectorAll("#commBoardChips .chip").forEach(ch => {
     ch.onclick = () => {
+      pgStopTtsNow();
       commBoard = ch.dataset.board;
       document.querySelectorAll("#commBoardChips .chip").forEach(x => x.classList.toggle("active", x === ch));
       refreshCommunity();
@@ -13567,6 +13578,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
   }
   function setMode(mode) {
+    pgStopTtsNow();
     const m = ["ox", "short", "oral", "timeattack"].indexOf(mode) >= 0 ? mode : "ox";
     S.mode = m;
     document.querySelectorAll("#certModes .cert-mode").forEach(function (b) { b.classList.toggle("active", b.dataset.certMode === m); });
@@ -16771,6 +16783,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return mode;
   }
   function setSeniorMode(mode) {
+    stopSpeakKo();
     mode = normSeniorMode(mode) || "normal";
     try { localStorage.setItem(LS_SENIOR, mode); } catch (e) {}
     applySeniorMode(mode);
@@ -16806,10 +16819,18 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function cleanText(t) { return String(t == null ? "" : t).replace(/[\u2022·]/g, " ").replace(/\s+/g, " ").trim(); }
   // v18.5: Android WebView에는 window.speechSynthesis가 없으므로 Capacitor TextToSpeech 플러그인을 최우선 사용
   //        (파크퀴즈 v2/v3와 동일 · 한국어 ko-KR · rate 0.95 · stop() 지원 · 웹에서는 기존 Web Speech 자동 폴백)
+  // v18.6: 탭·서브탭·쉬운 화면·모달·백그라운드 전환 때 즉시 정지. ttsSeq 세대 토큰으로 대기 중인 연속 읽기 큐를 통째로 취소한다.
   let ttsMode = "";        // "" | "native" | "web"
-  let ttsToken = 0;
+  let ttsSeq = 0;          // v18.6: 읽기 세대 토큰 — stopSpeakKo()/새 읽기마다 +1 → 이전 비동기 speak·큐 콜백 전부 무효
+  let ttsToken = 0;        // v18.5 호환 — 항상 ttsSeq 와 같은 값
   let ttsOwner = null;
   let ttsRetried = false;
+  let ttsRetryTimer = null;
+  let ttsQueue = [];       // v18.6: 대기 중인 연속 읽기 문장 큐(정지 시 즉시 비움)
+  const TTS_STOP_LABEL = "⏹ 읽기 중지";
+  const TTS_QUEUE_MIN = 140; // 이보다 긴 글(또는 data-tts-queue="1" 버튼)은 문장 청크로 나눠 연속 읽기
+  const TTS_CHUNK_MAX = 300; // 청크 최대 길이(Android TextToSpeech 4000자 제한·정지 반응성 대비)
+  function nextTtsSeq() { ttsSeq++; ttsToken = ttsSeq; return ttsSeq; }
   function ttsPlugin() {
     try {
       const C = (typeof window !== "undefined") ? window.Capacitor : null;
@@ -16817,23 +16838,74 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       return (P && typeof P.speak === "function") ? P : null;
     } catch (e) { return null; }
   }
+  // v18.6: 버튼 라벨을 정직하게 동기화 — 읽는 동안 "⏹ 읽기 중지", 멈추면 원래 라벨(🔊 뉴스 읽어주기 등)로 복구
+  //        안쪽에 <span>/<b>/<small> 이 있는 구조화 버튼(쉬운 화면 설명 듣기)은 원래 innerHTML 을 저장해 그대로 복원한다.
+  const ttsBtnIdleHtml = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+  function ttsIsStructured(btn) { try { return !!(btn && btn.children && btn.children.length); } catch (e) { return false; } }
+  function ttsIdleLabel(btn) {
+    if (!btn) return "";
+    let idle = "";
+    try { idle = btn.getAttribute ? (btn.getAttribute("data-tts-idle") || "") : ""; } catch (e) {}
+    if (!idle) {
+      idle = String(btn.textContent == null ? "" : btn.textContent).trim() || "🔊 읽어주기";
+      try { if (btn.setAttribute) btn.setAttribute("data-tts-idle", idle); } catch (e) {}
+    }
+    return idle;
+  }
+  function ttsStopLabelFor(btn, idle) {
+    let l = "";
+    try { l = btn && btn.getAttribute ? (btn.getAttribute("data-tts-stop-label") || "") : ""; } catch (e) {}
+    if (l) return l;
+    return /^🔊$/.test(idle) ? "⏹" : TTS_STOP_LABEL;
+  }
+  function ttsSetBtnLabel(btn, on) {
+    if (!btn) return;
+    try {
+      const idle = ttsIdleLabel(btn);
+      const stopLbl = ttsStopLabelFor(btn, idle);
+      const structured = ttsIsStructured(btn);
+      if (on) {
+        if (structured && ttsBtnIdleHtml && !ttsBtnIdleHtml.has(btn)) ttsBtnIdleHtml.set(btn, btn.innerHTML);
+        if (btn.textContent !== stopLbl) btn.textContent = stopLbl;
+      } else {
+        const saved = ttsBtnIdleHtml ? ttsBtnIdleHtml.get(btn) : null;
+        if (saved != null) { if (btn.innerHTML !== saved) btn.innerHTML = saved; }
+        else if (btn.textContent !== idle) btn.textContent = idle;
+      }
+      if (btn.setAttribute) {
+        if (on) {
+          if (btn.getAttribute("aria-label")) btn.setAttribute("data-tts-aria", btn.getAttribute("aria-label"));
+          btn.setAttribute("aria-label", "읽기 중지");
+        } else {
+          const prevAria = btn.getAttribute("data-tts-aria");
+          btn.setAttribute("aria-label", prevAria || idle.replace(/^[^\s]+\s*/, "") || "읽어주기");
+        }
+      }
+    } catch (e) {}
+  }
   function markTtsBtn(btn, on) {
     try {
       if (btn && btn.classList) btn.classList.toggle("speaking", !!on);
       if (btn && btn.setAttribute) btn.setAttribute("aria-pressed", on ? "true" : "false");
+      ttsSetBtnLabel(btn, !!on);
     } catch (e) {}
   }
   function finishTts(token) {
-    if (token !== ttsToken) return;
+    if (token !== ttsSeq) return;
     const owner = ttsOwner;
-    ttsMode = ""; ttsOwner = null;
+    ttsMode = ""; ttsOwner = null; ttsQueue = [];
     markTtsBtn(owner, false);
   }
   function stopSpeakKo() {
-    ttsToken++;
+    // ① 세대 토큰 증가 — 대기 중인 비동기 speak 콜백·연속 읽기 큐가 다음 문장을 절대 이어 읽지 못하게 함
+    nextTtsSeq();
+    ttsQueue = [];
+    ttsRetried = false;
+    if (ttsRetryTimer) { try { clearTimeout(ttsRetryTimer); } catch (e) {} ttsRetryTimer = null; }
     const owner = ttsOwner;
     ttsMode = ""; ttsOwner = null;
     markTtsBtn(owner, false);
+    // ② 네이티브 엔진 즉시 정지 (현재 말하던 문장 + 엔진 큐까지)
     try {
       const P = ttsPlugin();
       if (P && typeof P.stop === "function") {
@@ -16841,16 +16913,38 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         if (r && typeof r.catch === "function") r.catch(() => {});
       }
     } catch (e) {}
+    // ③ 웹 음성 즉시 취소
     try {
       if (typeof window !== "undefined" && window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") window.speechSynthesis.cancel();
     } catch (e) {}
     return true;
   }
+  // v18.6: 글을 문장 단위 청크로 나눠 연속 읽기 — stopSpeakKo() 시 ttsSeq 불일치로 즉시 중단
+  //        한 문장이 LIMIT(300자)를 넘으면 공백 기준으로 더 잘라 Android TextToSpeech 4000자 제한을 피한다.
+  function splitTtsChunks(msg, maxLen) {
+    const LIMIT = maxLen || TTS_CHUNK_MAX;
+    const s = String(msg == null ? "" : msg).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    const parts = s.match(/[^.!?。…]+[.!?。…]*\s*/g) || [s];
+    const out = [];
+    for (let i = 0; i < parts.length; i++) {
+      let rest = String(parts[i] || "").trim();
+      if (!rest) continue;
+      while (rest.length > LIMIT) {
+        let cut = rest.lastIndexOf(" ", LIMIT);
+        if (cut < Math.floor(LIMIT * 0.5)) cut = LIMIT;
+        out.push(rest.slice(0, cut).trim());
+        rest = rest.slice(cut).trim();
+      }
+      if (rest) out.push(rest);
+    }
+    return out;
+  }
   function startWebSpeakKo(msg, btn) {
     const syn = (typeof window !== "undefined") && (window.speechSynthesis || null);
     const Utter = (typeof window !== "undefined") && (window.SpeechSynthesisUtterance || (typeof SpeechSynthesisUtterance !== "undefined" ? SpeechSynthesisUtterance : null));
     if (!(syn && typeof syn.speak === "function" && Utter)) return false;
-    const token = ++ttsToken;
+    const token = nextTtsSeq();
     ttsMode = "web"; ttsOwner = btn || null;
     markTtsBtn(btn, true);
     try {
@@ -16867,6 +16961,60 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       return false;
     }
   }
+  // v18.6: 네이티브 연속 읽기 큐 — 문장 청크를 하나씩 speak() 하고, 정지/새 읽기(ttsSeq 변경) 즉시 루프 종료
+  function startNativeSpeakQueue(chunks, token, btn, em) {
+    let idx = 0;
+    let retriedOnce = false;
+    function fail(err, isSync) {
+      if (token !== ttsSeq) return;
+      const emsg = String((err && (err.message || err)) || em || "");
+      // 앱 실행 직후 엔진 초기화 전이면 잠깐 뒤 같은 문장부터 한 번만 자동 재시도
+      if (!retriedOnce && /not yet initialized|not available/i.test(emsg)) {
+        retriedOnce = true; ttsRetried = true;
+        if (ttsRetryTimer) { try { clearTimeout(ttsRetryTimer); } catch (e) {} }
+        ttsRetryTimer = setTimeout(function () {
+          ttsRetryTimer = null;
+          if (token !== ttsSeq) return;
+          step();
+        }, 600);
+        return;
+      }
+      ttsRetried = false;
+      const rest = chunks.slice(idx).join(" ");
+      // 큐를 무효화한 뒤 웹 브라우저라면 Web Speech로 한 번 더 시도
+      nextTtsSeq();
+      ttsMode = ""; ttsOwner = null; markTtsBtn(btn, false);
+      if (startWebSpeakKo(rest, btn)) return;
+      if (/language|not supported/i.test(emsg)) showToast("기기의 한국어 읽어주기 음성이 준비되지 않았어요. 설정 > 텍스트 음성 변환에서 한국어를 설치해 주세요.");
+      else showToast("이 기기에서는 읽어주기를 지원하지 않아요. 글자 크기를 ‘아주 크게’로 키워 보세요.");
+    }
+    function step() {
+      if (token !== ttsSeq) return; // 정지됨 — 다음 문장 절대 안 나옴
+      if (idx >= chunks.length) { finishTts(token); return; }
+      const P = ttsPlugin();
+      if (!P) { fail(new Error("not available"), false); return; }
+      const chunk = chunks[idx];
+      const o = { text: String(chunk).slice(0, 4000), lang: "ko-KR", rate: 0.95, pitch: 1.0, volume: 1.0, category: "ambient" };
+      let ret;
+      try { ret = P.speak(o); }
+      catch (e) { fail(e, true); return; }
+      if (ret && typeof ret.then === "function") {
+        ret.then(function () {
+          if (token !== ttsSeq) return; // 정지된 뒤 늦게 도착한 resolve — 무시하고 다음 문장 취소
+          retriedOnce = false; ttsRetried = false;
+          idx++;
+          step();
+        }, function (err) {
+          if (token !== ttsSeq) return;
+          fail(err, false);
+        });
+      } else {
+        idx++;
+        step();
+      }
+    }
+    step();
+  }
   // 공용 헬퍼 — 앱 어디서든 speakKo(글) / stopSpeakKo() 로 사용 (window 에도 노출)
   function speakKo(text, opts) {
     const msg = cleanText(text);
@@ -16876,46 +17024,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     // ① Capacitor 안드로이드 네이티브 TTS (실기기 WebView 최우선)
     const P = ttsPlugin();
     if (P) {
-      const token = ++ttsToken;
+      const token = nextTtsSeq();
       ttsMode = "native"; ttsOwner = btn;
+      const queued = (msg.length > TTS_QUEUE_MIN) || !!(btn && btn.getAttribute && btn.getAttribute("data-tts-queue") === "1");
+      ttsQueue = queued ? splitTtsChunks(msg, TTS_CHUNK_MAX) : [msg];
+      if (!ttsQueue.length) ttsQueue = [msg];
       markTtsBtn(btn, true);
-      const o = { text: msg.slice(0, 4000), lang: "ko-KR", rate: 0.95, pitch: 1.0, volume: 1.0, category: "ambient" };
-      let ret;
-      try { ret = P.speak(o); }
-      catch (e) {
-        ttsMode = ""; ttsOwner = null; markTtsBtn(btn, false);
-        if (startWebSpeakKo(msg, btn)) return true;
-        showToast("읽어주기를 시작하지 못했어요.");
-        return false;
-      }
-      if (ret && typeof ret.then === "function") {
-        ret.then(() => finishTts(token), (err) => {
-          if (token !== ttsToken) return;
-          ttsMode = ""; ttsOwner = null; markTtsBtn(btn, false);
-          const em = String((err && (err.message || err)) || "");
-          // 앱 실행 직후 엔진 초기화 전이면 잠깐 뒤 한 번만 자동 재시도
-          if (!ttsRetried && /not yet initialized|not available/i.test(em)) {
-            ttsRetried = true;
-            setTimeout(() => {
-              ttsRetried = false;
-              const P2 = ttsPlugin();
-              if (P2 && !ttsMode) {
-                try {
-                  const r2 = P2.speak(o);
-                  if (r2 && typeof r2.then === "function") r2.then(() => {}, () => {});
-                  showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
-                } catch (eR) {}
-              }
-            }, 600);
-            return;
-          }
-          ttsRetried = false;
-          // 네이티브 거절(언어 미지원 등) → 웹 브라우저라면 Web Speech로 한 번 더 시도
-          if (startWebSpeakKo(msg, btn)) return;
-          if (/language|not supported/i.test(em)) showToast("기기의 한국어 읽어주기 음성이 준비되지 않았어요. 설정 > 텍스트 음성 변환에서 한국어를 설치해 주세요.");
-          else showToast("이 기기에서는 읽어주기를 지원하지 않아요. 글자 크기를 ‘아주 크게’로 키워 보세요.");
-        });
-      }
+      startNativeSpeakQueue(ttsQueue.slice(), token, btn, "");
       showToast("🔊 읽어드려요. 잠시만 들어 보세요.");
       return true;
     }
@@ -16926,6 +17041,23 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return false;
   }
   try { window.speakKo = speakKo; window.stopSpeakKo = stopSpeakKo; } catch (eG) {}
+  // v18.6: 화면·앱을 벗어나면 읽어주기 즉시 정지 — 탭/서브탭/쉬운 화면/모달 전환은 각 핸들러에서도 호출
+  try {
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stopSpeakKo(); });
+    window.addEventListener("pagehide", function () { stopSpeakKo(); });
+    window.addEventListener("blur", function () { stopSpeakKo(); });
+    // Capacitor App 플러그인(appStateChange) — 백그라운드로 내려가면 즉시 정지
+    (function () {
+      try {
+        const C = (typeof window !== "undefined") ? window.Capacitor : null;
+        const AppP = C && C.Plugins && C.Plugins.App;
+        if (AppP && typeof AppP.addListener === "function") {
+          const r = AppP.addListener("appStateChange", function (st) { if (!st || st.isActive === false) stopSpeakKo(); });
+          if (r && typeof r.catch === "function") r.catch(function () {});
+        }
+      } catch (eApp) {}
+    })();
+  } catch (eVis) {}
   function pgSpeak(text) {
     return speakKo(text);
   }
@@ -17026,8 +17158,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
   // ---------- 5) 🚑 119 긴급 도움 ----------
   let emergencyCallConfirmed = 0;
-  function openEmergency() { const m = $("emergencyModal"); if (!m) return false; m.classList.remove("hidden"); return true; }
-  function closeEmergency() { const m = $("emergencyModal"); if (m) m.classList.add("hidden"); return true; }
+  function openEmergency() { stopSpeakKo(); const m = $("emergencyModal"); if (!m) return false; m.classList.remove("hidden"); return true; }
+  function closeEmergency() { stopSpeakKo(); const m = $("emergencyModal"); if (m) m.classList.add("hidden"); return true; }
   ["homeEmergencyBtn", "healthEmergencyBtn"].forEach(id => { const b = $(id); if (b) b.onclick = openEmergency; });
   const emClose = $("emergencyCloseBtn"); if (emClose) emClose.onclick = closeEmergency;
   const emClose2 = $("emergencyCloseBtn2"); if (emClose2) emClose2.onclick = closeEmergency;
@@ -17133,6 +17265,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (on) { const lb = $("logGroupBox"), sb2 = $("logSoloBox"); if (lb) lb.classList.add("hidden"); if (sb2) sb2.classList.add("hidden"); }
   }
   function openSimple() {
+    stopSpeakKo();
     const box = $("simpleScoreBox"); if (!box) return false;
     document.querySelectorAll("#logModeChips .chip").forEach(x => x.classList.remove("active"));
     const lb = $("logGroupBox"), sb2 = $("logSoloBox"); if (lb) lb.classList.add("hidden"); if (sb2) sb2.classList.add("hidden");
@@ -17142,6 +17275,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return true;
   }
   function closeSimple() {
+    stopSpeakKo();
     const box = $("simpleScoreBox"); if (box) box.classList.add("hidden");
     const g = document.querySelector('#logModeChips .chip[data-lmode="group"]');
     if (g && typeof g.click === "function") g.click();
@@ -17349,7 +17483,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (act === "health") { try { window.switchTab("health"); } catch (e) {} return; }
       if (act === "cert") { try { window.switchTab("cert"); } catch (e) {} return; }
       if (act === "emergency") { openEmergency(); return; }
-      if (act === "speak") { pgSpeak("쉬운 화면이에요. 큰 버튼만 누르면 돼요. 초간단 스코어, 구장 찾기, 건강과 안전 산업, 자격증 공부, 119 긴급 도움 순서예요."); return; }
+      if (act === "speak") {
+        if (ttsMode && ttsOwner === b) { stopSpeakKo(); return; }
+        speakKo("쉬운 화면이에요. 큰 버튼만 누르면 돼요. 초간단 스코어, 구장 찾기, 건강과 안전 산업, 자격증 공부, 119 긴급 도움 순서예요.", { button: b });
+        return;
+      }
     };
   });
 
@@ -17363,6 +17501,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       getSeniorMode: getSeniorMode, setSeniorMode: setSeniorMode, applySeniorMode: applySeniorMode,
       getSunMode: getSunMode, setSunMode: setSunMode, applySunMode: applySunMode,
       showToast: showToast, pgSpeak: pgSpeak, speakKo: speakKo, stopSpeakKo: stopSpeakKo, ttsTextFor: ttsTextFor,
+      ttsState: () => ({ mode: ttsMode, seq: ttsSeq, owner: ttsOwner ? (ttsOwner.id || ttsOwner.getAttribute("data-tts-live") || "btn") : null, label: ttsOwner ? String(ttsOwner.textContent || "").trim() : "", queue: ttsQueue.length }),
+      ttsChunks: splitTtsChunks,
       voiceSupported: () => !!getSR(), startVoiceInput: startVoiceInput,
       openEmergency: openEmergency, closeEmergency: closeEmergency, emergencyCallCount: () => emergencyCallConfirmed
     };
