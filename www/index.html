@@ -17054,6 +17054,30 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         if (AppP && typeof AppP.addListener === "function") {
           const r = AppP.addListener("appStateChange", function (st) { if (!st || st.isActive === false) stopSpeakKo(); });
           if (r && typeof r.catch === "function") r.catch(function () {});
+          // v18.6: @capacitor/app 은 Android 뒤로가기를 기본으로 소비한다. 열린 모달·시트를 먼저 닫고,
+          //        그 외에는 기존과 동일하게 앱을 종료하도록 backButton 리스너를 함께 등록해 기존 동작을 보존한다.
+          const rb = AppP.addListener("backButton", function () {
+            try {
+              const em = $("emergencyModal");
+              if (em && !em.classList.contains("hidden")) { closeEmergency(); return; }
+              const bd = $("backdrop");
+              if (bd && bd.classList.contains("open")) { stopSpeakKo(); bd.classList.remove("open"); return; }
+              const sm = $("grpImgModal");
+              if (sm && sm.classList.contains("open")) { stopSpeakKo(); sm.classList.remove("open"); return; }
+              const fb = document.getElementById("pgFileFallbackModal");
+              if (fb && fb.style.display === "flex") { stopSpeakKo(); fb.style.display = "none"; return; }
+              const sb = $("simpleScoreBox");
+              if (sb && !sb.classList.contains("hidden")) { closeSimple(); return; }
+            } catch (e) {}
+            stopSpeakKo();
+            try {
+              if (typeof AppP.exitApp === "function") {
+                const x = AppP.exitApp();
+                if (x && typeof x.catch === "function") x.catch(function () {});
+              }
+            } catch (e2) {}
+          });
+          if (rb && typeof rb.catch === "function") rb.catch(function () {});
         }
       } catch (eApp) {}
     })();
