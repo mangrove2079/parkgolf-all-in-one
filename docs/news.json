@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-24T17:54:40+09:00",
+ "generated_at": "2026-12-24T18:00:53+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
  "count": 83,
  "articles": [
+  {
+   "title": "장흥군, 대덕천에 9홀 파크골프장 조성…민간자본 5억 원 투입",
+   "press": "아주경제",
+   "date": "2026-12-24T17:55:30+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XdEJxeDNuZXVuREk3T1pCVTNPMzR2X3FLcEdKRFB0bG1uSHkyaTdEQUdXX0F0UDdPTDYwampPTWpDanZtSGVXa1NBVHNXMGhwQ2piNTlZWXIzQQ?oc=5"
+  },
   {
    "title": "되돌아보는 2026년 정읍시 주요 뉴스",
    "press": "LG헬로비전",
@@ -84,7 +90,7 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CcEdydUg5YWVoZXJlSTEyTldpcjdmZDNNcGRERTFFa3YtTTctb2d6Q0xJejVTWDFJT0oxRERfWklnNU5fbTBMZzFRZGJya0gzQzc3YTdNaXNXZw?oc=5"
   },
   {
-   "title": "강동대 파크골프창업경영학과 경쟁률 약 8대 1",
+   "title": "강동대 파크골프창업경영학과 경쟁률 약 8대 1…대회 입상·개선 과제",
    "press": "충북뉴스",
    "date": "2026-12-24T11:54:11+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBaMjRFYklaNlhrSUxvLXpJaHlMVUh5T3RrTVF3RTBzblp1OURCcXFyTFkwVEZsTnFwTlpwTnlLcUpCU1VGSndaQnJ5bzdMZkNQMWRBTFFfVnZsQ2s1UE1UY2oxVWxqUQ?oc=5"
@@ -136,12 +142,6 @@
    "press": "화성신문",
    "date": "2026-12-23T19:31:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE81R25sNUVhdlMwRUhIMC1xdlZPSU92Vm1kcG5PU0JmU0tnTkFaZUMxblVyaWhldGJENHNmQkRFMF95dw?oc=5"
-  },
-  {
-   "title": "전주 ‘우아 파크골프장’ 개장 생활체육 참여 확대",
-   "press": "전북중앙",
-   "date": "2026-12-23T19:14:23+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VUGU5azFlNzkweGJhUEk5UERkNmNSQlZSMjlDeDgxU00wbTFKR3BsMXkyZXlMZS1SYUJaV1Q5MVVsMnVPTjVZZ2Exc2lSTlFRSFV5V1Q2aXk4RkhXeXdxcXZrdGU5RlFn0gFrQVVfeXFMTWhDb0lkVng4MENub1ZEdlp2Uk1hQmw4bUdoVlhLZHpscC1KOHpsam5lN3BCZnVxSzFhazNudldjcG5TME5MMnlOX0hHakkwajM4TndPZGFJQTZ2QVhGNUVUbGNVVXlKeUhoeEU?oc=5"
   },
   {
    "title": "체육교사 출신 이찬 대표, 세종 ‘85파크골프 아카데미’로 올바른 파크골프 문화 이끈다",
@@ -330,6 +330,12 @@
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tWWpzX2JnalZCaHhjbzhVS1F3d3I5bjVpaU5uelg3WTQ4UFB5a3B3TlBjWUxHZ0F2SjBjNm5UWjgwQnNIdUlMdktVcW1jSFFjQlR5UWVTQjNJeWZwZXNBY1dGQ0dxcUk?oc=5"
   },
   {
+   "title": "부안 파크골프장 유료화 앞두고 잔디 생육 휴장…노을빛은 유료, 정원은 무료",
+   "press": "프레시안",
+   "date": "2026-12-22T13:21:35+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBFakx3NDlONVZYenAxbjNlNGttcVJrczBhVmlpTHhIM2I0Zm1yeUF4V3JGeTUyRDNnUFpnSXVCZGRkekNyNVhhbzM1TC1JRDhwUmlXaUI1b3hrNFU2NXhpY1ptZHBKQWo1Wl80?oc=5"
+  },
+  {
    "title": "강동대학교 파크골프창업경영학과, 2027학년도 입시 경쟁률 8대 1 기록",
    "press": "음성뉴스",
    "date": "2026-12-22T12:31:00+09:00",
@@ -490,12 +496,6 @@
    "press": "MTN 머니투데이방송",
    "date": "2026-12-21T08:50:26+09:00",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95S0haUVFtQ3RpeVRPRmlITS0wTjUwNGg1clF2VlpDTDlaTGZYU05WUy1DQzBMak9DWWlmbXZsWjVxRWF4VVY0ZzJ3dDN2M280WmVSZk9NNG9iT0RYdXFZ?oc=5"
-  },
-  {
-   "title": "목포시의회 의원연구단체 ‘목포맑음’, 파크골프 스포츠관광 활성화 포럼 개최 > 뉴스",
-   "press": "더코리아",
-   "date": "2026-12-19T14:28:58+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1NaG9KazZ2QkVFSTRBaFVrdWNPb2MxSTJMSVpMWU1HV3RMOURFYVZXNWpIV19HV0dHczRtUFg0d1A1RDhXWWhsNVVzYw?oc=5"
   },
   {
    "title": "[파크골프] 추경호 대구시장, 파크골프협회 송년의 밤 참석…회원 격려와 발전 의지 밝혀",
