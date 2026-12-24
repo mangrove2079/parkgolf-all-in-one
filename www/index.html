@@ -597,6 +597,102 @@ details.art summary::-webkit-details-marker { display: none; }
   margin-top: 10px; background: var(--gold-tint); border: 1px solid var(--gold-line); border-radius: 14px;
   padding: 10px 12px; font-size: 13px; font-weight: 800; color: var(--key-deep); line-height: 1.5; letter-spacing: -0.01em;
 }
+/* ===== v18.8 골프픽스급 파크골프 스윙 분석 (오버레이 레이어 · 4컷 시퀀스 · 스코어카드 · 코칭 · 기록) ===== */
+.ai18-layer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.ai18-layer-lbl { font-size: 11px; font-weight: 800; color: var(--quiet); letter-spacing: .02em; margin-right: 2px; }
+.ai18-layer-chip { min-height: 34px; padding: 0 11px; font-size: 12px; opacity: .55; }
+.ai18-layer-chip.active { opacity: 1; background: var(--emerald-tint); border-color: var(--emerald-line); color: var(--key-deep); font-weight: 800; }
+
+.ai18-seq { margin-top: 12px; }
+.ai18-seq-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .ai18-seq-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ai18-seq-frame { position: relative; display: block; width: 100%; padding: 0; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #0A2E1F; cursor: pointer; text-align: left; }
+.ai18-seq-frame.active { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(212, 175, 55, .35); }
+.ai18-seq-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0A2E1F; }
+.ai18-seq-num { position: absolute; top: 6px; left: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(7, 49, 32, .88); color: #F3DD96; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(212, 175, 55, .85); }
+.ai18-seq-lbl { display: block; padding: 6px 6px 7px; font-size: 11.5px; font-weight: 800; color: var(--key-deep); background: var(--cream); text-align: center; letter-spacing: -.01em; }
+.ai18-seq-frame.nojoint .ai18-seq-lbl { color: var(--quiet); }
+
+.ai18-seq-zoom { margin-top: 10px; border: 1px solid var(--emerald-line); border-radius: 14px; background: var(--emerald-tint); padding: 10px; }
+.ai18-zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ai18-zoom-title { font-size: 12.5px; font-weight: 800; color: var(--key-deep); }
+.ai18-zoom-close { min-height: 34px; padding: 0 12px; font-size: 12px; }
+.ai18-zoom-stage { margin-top: 2px; }
+#ai18ZoomCanvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; background: #0A2E1F; }
+.ai18-zoom-cap { margin: 8px 2px 0; font-size: 12px; font-weight: 700; color: var(--key-deep); line-height: 1.5; }
+.ai18-zoom-ctl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
+.ai18-zoom-ctl .chip { min-height: 36px; padding: 0 11px; font-size: 12px; }
+.ai18-zoom-hint { margin: 6px 2px 0; font-size: 10.5px; color: var(--quiet); text-align: center; }
+
+.ai18-card { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 10px; }
+.ai18-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ai18-kicker { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: var(--gold-ink); }
+.ai18-title { margin: 3px 0 0; font-size: 16px; font-weight: 900; color: var(--key-deep); letter-spacing: -.02em; }
+.ai18-grade-box { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 62px; padding: 4px 10px 5px; border-radius: 14px; background: linear-gradient(135deg, #0D4A30 0%, #115E3D 100%); border: 1.5px solid var(--gold-bright); }
+.ai18-grade { font-size: 26px; font-weight: 900; color: #F8EBC4; line-height: 1.05; letter-spacing: -.02em; }
+.ai18-grade-lbl { font-size: 9.5px; font-weight: 800; color: rgba(243, 221, 150, .9); letter-spacing: .08em; }
+.ai18-card[data-ai18-grade="A+"] .ai18-grade-box { background: linear-gradient(135deg, #9A7415 0%, #6E520E 100%); }
+.ai18-card[data-ai18-grade="A"] .ai18-grade-box { background: linear-gradient(135deg, #15774E 0%, #0B4A30 100%); }
+.ai18-card[data-ai18-grade="B+"] .ai18-grade-box { background: linear-gradient(135deg, #8A6C1E 0%, #5E4A12 100%); }
+.ai18-card[data-ai18-grade="B"] .ai18-grade-box { background: linear-gradient(135deg, #3F6A58 0%, #27483A 100%); }
+.ai18-total-row { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+.ai18-total { font-size: 40px; font-weight: 900; color: var(--key); line-height: 1; font-variant-numeric: tabular-nums; }
+.ai18-total-unit { font-size: 12px; font-weight: 800; color: var(--quiet); }
+.ai18-view { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--quiet); text-align: right; }
+.ai18-grade-desc { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--key-deep); line-height: 1.45; }
+
+.ai18-bars { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+.ai18-bar-row { background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 9px; }
+.ai18-bar-top { display: flex; align-items: baseline; gap: 6px; }
+.ai18-bar-name { font-size: 12.5px; font-weight: 800; color: var(--key-deep); }
+.ai18-basis { font-size: 9.5px; font-weight: 800; color: var(--quiet); background: var(--slate-tint); border: 1px solid var(--slate-line); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.ai18-bar-val { margin-left: auto; font-size: 14px; font-weight: 900; color: var(--key); font-variant-numeric: tabular-nums; }
+.ai18-bar-track { margin-top: 6px; height: 10px; border-radius: 999px; background: var(--slate-tint); overflow: hidden; }
+.ai18-bar-fill { height: 100%; border-radius: 999px; background: var(--emerald-line); transition: width .25s ease; }
+.ai18-bar-row[data-state="good"] .ai18-bar-fill { background: linear-gradient(90deg, #1E7A52, #48B07C); }
+.ai18-bar-row[data-state="warn"] .ai18-bar-fill { background: linear-gradient(90deg, #C9A24B, #E3C06A); }
+.ai18-bar-row[data-state="bad"] .ai18-bar-fill { background: linear-gradient(90deg, #B42318, #D9634F); }
+.ai18-bar-row[data-state="good"] .ai18-bar-val { color: #0B5B3B; }
+.ai18-bar-row[data-state="warn"] .ai18-bar-val { color: var(--gold-ink); }
+.ai18-bar-row[data-state="bad"] .ai18-bar-val { color: var(--red); }
+.ai18-bar-row[data-state="na"] .ai18-bar-val { color: var(--quiet); }
+.ai18-bar-row[data-state="na"] .ai18-bar-fill { background: var(--slate-line); }
+.ai18-bar-sub { margin-top: 5px; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.ai18-honest { margin: 9px 0 0; font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
+
+.ai18-coach { margin-top: 14px; }
+.ai18-coach-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ai18-coach-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--key-deep); letter-spacing: -.02em; }
+.ai18-tts-btn { min-height: 38px; padding: 0 12px; font-size: 12px; white-space: nowrap; }
+.ai18-block { border-radius: 14px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--line); background: var(--cream); }
+.ai18-block-t { font-size: 12.5px; font-weight: 900; color: var(--key-deep); margin-bottom: 4px; }
+.ai18-block-t span { display: inline-block; margin-left: 4px; font-size: 10px; font-weight: 700; color: var(--quiet); }
+.ai18-list { margin: 0; padding-left: 18px; }
+.ai18-list li { font-size: 12.5px; font-weight: 600; color: #24382D; line-height: 1.55; margin-top: 3px; }
+.ai18-good { background: var(--emerald-tint); border-color: var(--emerald-line); }
+.ai18-good .ai18-block-t { color: #0B5B3B; }
+.ai18-fix { background: var(--gold-tint); border-color: var(--gold-line); }
+.ai18-fix .ai18-block-t { color: var(--gold-ink); }
+.ai18-drill { background: #FFFFFF; }
+.ai18-card-actions { margin-top: 12px; }
+
+.ai18-history { margin-top: 14px; border-top: 1px dashed var(--gold-line); padding-top: 10px; }
+.ai18-hist-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ai18-hist-head .cg-sec-lbl { margin: 0; }
+.ai18-hist-clear { min-height: 32px; padding: 0 10px; font-size: 11px; }
+.ai18-hist-list { margin-top: 8px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+.ai18-hist-item { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 7px 9px; }
+.ai18-hist-thumb { flex: 0 0 auto; width: 72px; height: 54px; border-radius: 8px; object-fit: cover; background: #0A2E1F; border: 1px solid var(--emerald-line); }
+.ai18-hist-info { flex: 1 1 auto; min-width: 0; }
+.ai18-hist-top { display: flex; align-items: baseline; gap: 6px; }
+.ai18-hist-score { font-size: 15px; font-weight: 900; color: var(--key); }
+.ai18-hist-grade { font-size: 10.5px; font-weight: 900; color: #073120; background: #F3DD96; border-radius: 999px; padding: 2px 8px; }
+.ai18-hist-meta { font-size: 10.5px; font-weight: 600; color: var(--quiet); margin-top: 2px; }
+.ai18-hist-delta { font-size: 10.5px; font-weight: 800; margin-top: 2px; }
+.ai18-hist-delta.up { color: #0B5B3B; }
+.ai18-hist-delta.down { color: var(--red); }
+.ai18-hist-delta.same { color: var(--quiet); }
+.ai18-hist-empty { margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
 /* ===== 상단 에메랄드 · 골드 서브탭 (분석 · 소개 통합 탭) ===== */
 .subtabs {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
@@ -2678,6 +2774,14 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
         <canvas id="aiCanvas" width="1200" height="900" aria-label="AI 스윙 자세 분석 캔버스"></canvas>
       </div>
 
+      <!-- v18.8: 오버레이 레이어 토글 (골격선 · 궤적 · 중심선) -->
+      <div class="ai18-layer-row" id="aiLayerToggles" role="group" aria-label="오버레이 레이어">
+        <span class="ai18-layer-lbl">오버레이</span>
+        <button class="chip active ai18-layer-chip" type="button" data-ai-layer="skeleton" aria-pressed="true">🦴 골격선</button>
+        <button class="chip active ai18-layer-chip" type="button" data-ai-layer="trail" aria-pressed="true">〰️ 궤적</button>
+        <button class="chip active ai18-layer-chip" type="button" data-ai-layer="center" aria-pressed="true">📏 중심선</button>
+      </div>
+
       <div class="ai-video-box hidden" id="aiFrameBox">
         <div class="cg-sec-lbl">영상 순간 프레임 선택 <span id="aiFrameTime">0.0초</span></div>
         <input type="range" id="aiFrameSlider" class="ai-slider" min="0" max="100" value="12" step="1" aria-label="영상 순간 프레임 위치">
@@ -2740,6 +2844,107 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
           <button class="btn gold" id="aiShareBtn" type="button">💬 카톡 공유</button>
         </div>
         <p class="cg-msg" id="aiMsg"></p>
+      </div>
+
+      <!-- ===== v18.8: 골프픽스급 파크골프 스윙 분석 (4컷 시퀀스 · 5대 지표 스코어카드 · 코칭 · 기록) ===== -->
+      <div class="ai18-seq hidden" id="ai18SeqBox">
+        <div class="cg-sec-lbl">🎞️ 스윙 4컷 시퀀스 <span>어드레스 → 백스윙 탑 → 임팩트 → 팔로스루 · 컷을 누르면 확대</span></div>
+        <div class="ai18-seq-strip" id="ai18SeqStrip" role="group" aria-label="스윙 4컷 시퀀스"></div>
+        <div class="ai18-seq-zoom hidden" id="ai18ZoomBox">
+          <div class="ai18-zoom-head">
+            <span class="ai18-zoom-title" id="ai18ZoomTitle">프레임 확대</span>
+            <button class="chip ai18-zoom-close" id="ai18ZoomClose" type="button">✕ 닫기</button>
+          </div>
+          <div class="cg-stage ai18-zoom-stage">
+            <canvas id="ai18ZoomCanvas" width="1200" height="900" aria-label="스윙 프레임 확대 캔버스"></canvas>
+          </div>
+          <p class="ai18-zoom-cap" id="ai18ZoomCap"></p>
+          <div class="ai18-zoom-ctl hidden" id="ai18ZoomCtl">
+            <button class="chip" id="ai18ZoomPrev" type="button">◀ 0.02초</button>
+            <button class="chip" id="ai18ZoomUse" type="button">📍 현재 화면 위치로 교체</button>
+            <button class="chip" id="ai18ZoomNext" type="button">0.02초 ▶</button>
+          </div>
+          <p class="ai18-zoom-hint" id="ai18ZoomHint">영상 컷은 ◀ ▶ 로 0.02초씩 미세 조정할 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="ai18-card hidden" id="ai18Card" data-ai18-grade="">
+        <div class="ai18-head">
+          <div class="ai18-head-l">
+            <div class="ai18-kicker">PARK GOLF SWING SCORE</div>
+            <h3 class="ai18-title">🏌️ 파크골프 스윙 종합 분석</h3>
+          </div>
+          <div class="ai18-grade-box" id="ai18GradeBox">
+            <span class="ai18-grade" id="ai18Grade">--</span>
+            <span class="ai18-grade-lbl">등급</span>
+          </div>
+        </div>
+        <div class="ai18-total-row">
+          <span class="ai18-total" id="ai18Score">--</span><span class="ai18-total-unit">/ 100점</span>
+          <span class="ai18-view" id="ai18View">촬영 각도: --</span>
+        </div>
+        <p class="ai18-grade-desc" id="ai18GradeDesc">스윙을 분석하면 등급과 한 줄 코칭이 나와요.</p>
+
+        <div class="ai18-bars" id="ai18Bars">
+          <div class="ai18-bar-row" data-ai18-metric="address" data-state="idle">
+            <div class="ai18-bar-top"><span class="ai18-bar-name">① 어드레스 안정성</span><span class="ai18-basis" id="ai18BasisAddress">대기</span><span class="ai18-bar-val" id="ai18ValAddress">--</span></div>
+            <div class="ai18-bar-track"><div class="ai18-bar-fill" id="ai18BarAddress" style="width:0%"></div></div>
+            <div class="ai18-bar-sub" id="ai18SubAddress">무릎·척추·양발 너비</div>
+          </div>
+          <div class="ai18-bar-row" data-ai18-metric="head" data-state="idle">
+            <div class="ai18-bar-top"><span class="ai18-bar-name">② 머리 고정</span><span class="ai18-basis" id="ai18BasisHead">대기</span><span class="ai18-bar-val" id="ai18ValHead">--</span></div>
+            <div class="ai18-bar-track"><div class="ai18-bar-fill" id="ai18BarHead" style="width:0%"></div></div>
+            <div class="ai18-bar-sub" id="ai18SubHead">임팩트 구간 상하·좌우 흔들림</div>
+          </div>
+          <div class="ai18-bar-row" data-ai18-metric="tempo" data-state="idle">
+            <div class="ai18-bar-top"><span class="ai18-bar-name">③ 스윙 템포·리듬</span><span class="ai18-basis" id="ai18BasisTempo">대기</span><span class="ai18-bar-val" id="ai18ValTempo">--</span></div>
+            <div class="ai18-bar-track"><div class="ai18-bar-fill" id="ai18BarTempo" style="width:0%"></div></div>
+            <div class="ai18-bar-sub" id="ai18SubTempo">백스윙:다운스윙 비율 · 파크골프 진자 기준</div>
+          </div>
+          <div class="ai18-bar-row" data-ai18-metric="finish" data-state="idle">
+            <div class="ai18-bar-top"><span class="ai18-bar-name">④ 팔로스루·피니시 균형</span><span class="ai18-basis" id="ai18BasisFinish">대기</span><span class="ai18-bar-val" id="ai18ValFinish">--</span></div>
+            <div class="ai18-bar-track"><div class="ai18-bar-fill" id="ai18BarFinish" style="width:0%"></div></div>
+            <div class="ai18-bar-sub" id="ai18SubFinish">피니시 중심·척추 유지·손 높이</div>
+          </div>
+          <div class="ai18-bar-row" data-ai18-metric="path" data-state="idle">
+            <div class="ai18-bar-top"><span class="ai18-bar-name">⑤ 스윙 궤적 일관성</span><span class="ai18-basis" id="ai18BasisPath">대기</span><span class="ai18-bar-val" id="ai18ValPath">--</span></div>
+            <div class="ai18-bar-track"><div class="ai18-bar-fill" id="ai18BarPath" style="width:0%"></div></div>
+            <div class="ai18-bar-sub" id="ai18SubPath">임팩트 궤적선·백스윙↔팔로스루 대칭</div>
+          </div>
+        </div>
+        <p class="ai18-honest" id="ai18Honest">모든 수치는 기기 내 영상·관절 휴리스틱 참고값이며 공식 레슨·의학적 진단이 아닙니다.</p>
+      </div>
+
+      <div class="ai18-coach hidden" id="ai18Coach">
+        <div class="ai18-coach-head">
+          <h3 class="ai18-coach-title">🎯 원포인트 코칭</h3>
+          <button class="btn gold ai18-tts-btn" id="ai18TtsBtn" type="button" data-tts-queue="1">🔊 코칭 읽어주기</button>
+        </div>
+        <div class="ai18-block ai18-good">
+          <div class="ai18-block-t">✅ 잘한 점</div>
+          <ul class="ai18-list" id="ai18Goods"><li>스윙을 분석하면 잘한 점 2가지를 짚어 드려요.</li></ul>
+        </div>
+        <div class="ai18-block ai18-fix">
+          <div class="ai18-block-t">🛠️ 핵심 교정 포인트 <span>파크골프 우드 클럽·저탄도 굴리기 기준</span></div>
+          <ol class="ai18-list" id="ai18Fixes"><li>분석 후 효과가 가장 큰 교정 포인트 2가지를 알려 드려요.</li></ol>
+        </div>
+        <div class="ai18-block ai18-drill">
+          <div class="ai18-block-t">🏋️ 오늘의 연습 드릴</div>
+          <ol class="ai18-list" id="ai18Drills"><li>분석 결과에 맞춘 연습 드릴을 추천해 드려요.</li></ol>
+        </div>
+        <div class="shot-actions cg-actions ai18-card-actions">
+          <button class="btn primary" id="ai18CardSaveBtn" type="button">🖼️ 결과 카드 저장 (PNG)</button>
+          <button class="btn gold" id="ai18CardShareBtn" type="button">💬 결과 카드 공유</button>
+        </div>
+        <p class="cg-msg" id="ai18Msg"></p>
+      </div>
+
+      <div class="ai18-history" id="ai18HistoryBox">
+        <div class="ai18-hist-head">
+          <div class="cg-sec-lbl">🕘 최근 분석 기록 <span id="ai18HistoryCount">0건 · 이 기기에만 저장</span></div>
+          <button class="chip ai18-hist-clear" id="ai18HistoryClear" type="button">🗑 기록 지우기</button>
+        </div>
+        <div class="ai18-hist-list" id="ai18HistoryList"></div>
       </div>
     </div>
     </div>
@@ -7273,11 +7478,18 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     elbow: { x: 568, y: 470 }, wrist: { x: 545, y: 600 }
   };
 
-  const cloneJoints = j => ({
-    shoulderL: { x: j.shoulderL.x, y: j.shoulderL.y }, shoulderR: { x: j.shoulderR.x, y: j.shoulderR.y },
-    hip: { x: j.hip.x, y: j.hip.y }, knee: { x: j.knee.x, y: j.knee.y }, ankle: { x: j.ankle.x, y: j.ankle.y },
-    elbow: { x: j.elbow.x, y: j.elbow.y }, wrist: { x: j.wrist.x, y: j.wrist.y }
-  });
+  const cloneJoints = j => {
+    const o = {
+      shoulderL: { x: j.shoulderL.x, y: j.shoulderL.y }, shoulderR: { x: j.shoulderR.x, y: j.shoulderR.y },
+      hip: { x: j.hip.x, y: j.hip.y }, knee: { x: j.knee.x, y: j.knee.y }, ankle: { x: j.ankle.x, y: j.ankle.y },
+      elbow: { x: j.elbow.x, y: j.elbow.y }, wrist: { x: j.wrist.x, y: j.wrist.y }
+    };
+    // v18.8: 머리·양발·양골반(선택) — 있으면 함께 복사
+    ["head", "ankleL", "ankleR", "hipL", "hipR"].forEach(k => {
+      if (j[k] && isFinite(j[k].x) && isFinite(j[k].y)) o[k] = { x: j[k].x, y: j[k].y };
+    });
+    return o;
+  };
 
   // ---------- state ----------
   let hasFrame = false;
@@ -7298,6 +7510,15 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   let statusNote = "";
   let poseLandmarker = null;
   let mpLoading = null;
+
+  // ---- v18.8 상태 ----
+  let overlayLayers = { skeleton: true, trail: true, center: true };
+  let seq = null;                 // 4컷 시퀀스 { kind, frames:[{key,label,frac,thumb,joints,...}], picked }
+  let seqZoom = -1;               // 확대 중인 컷 인덱스 (-1 = 닫힘)
+  let seqBusy = false;
+  let seqCapture = false;         // 자동 4컷 캡처 중에는 메인 프레임 seek 콜백을 무시
+  let seqAddressIsMain = false;   // 메인 캔버스 관절 = 시퀀스 0번(어드레스) 컷
+  let v18 = null;                 // 최신 v18.8 종합 분석 결과
 
   const canvas = byId("aiCanvas");
   let ctx = null;
@@ -7377,6 +7598,412 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     return { items: items, total: total, worst: worst, outCount: outCount, tip: tip };
   }
 
+  // ==========================================================================
+  // v18.8 — 골프픽스급 파크골프 스윙 분석 엔진 (100% 기기 내 · 순수 함수 · 서버 전송 없음)
+  //   5대 지표: 어드레스 안정성 · 머리 고정 · 스윙 템포/리듬 · 팔로스루·피니시 균형 · 스윙 궤적 일관성
+  //   4컷 시퀀스: 어드레스 → 백스윙 탑 → 임팩트 → 팔로스루 (영상 자동 추출 · 컷 확대 · 궤적 오버레이)
+  //   촬영 각도(정면/측면/사선) 추정으로 측정 한계를 정직하게 표기, 사진 1컷은 자세 항목만 계산한다.
+  // ==========================================================================
+  const V18_SEQ_KEYS = ["address", "top", "impact", "follow"];
+  const V18_SEQ_LABELS = ["어드레스", "백스윙 탑", "임팩트", "팔로스루"];
+  const V18_SEQ_DEFAULT_FRACS = [0.12, 0.42, 0.55, 0.86];
+  const V18_METRICS = [
+    { key: "address", name: "어드레스 안정성", sub: "무릎·척추·양발 너비", weight: 0.24 },
+    { key: "head", name: "머리 고정", sub: "임팩트 구간 상하·좌우 흔들림", weight: 0.18 },
+    { key: "tempo", name: "스윙 템포·리듬", sub: "백스윙:다운스윙 비율 · 파크골프 진자 기준", weight: 0.20 },
+    { key: "finish", name: "팔로스루·피니시 균형", sub: "피니시 중심·척추 유지·손 높이", weight: 0.20 },
+    { key: "path", name: "스윙 궤적 일관성", sub: "임팩트 궤적선·백스윙↔팔로스루 대칭", weight: 0.18 }
+  ];
+  const V18_BASIS_LABEL = { pose: "자세", motion: "영상 모션", partial: "부분 측정", unavailable: "영상 필요" };
+  const V18_HISTORY_KEY = "pgAi18History";
+  const V18_HISTORY_MAX = 10;
+  const V18_DRILL_FALLBACK = "1m 굴리기 감각 드릴: 1m 앞 마커를 향해 '백스윙 1 : 팔로스루 1' 리듬으로 10번 굴려 봅니다.";
+
+  // 예시 스윙 4컷 시퀀스 (1200×900 캔버스 좌표 · 첫 컷은 DEMO_JOINTS 와 동일)
+  const DEMO_STANCE = { ratio: 1.33, px: 160, ankleL: { x: 535, y: 800 }, ankleR: { x: 695, y: 800 } };
+  const DEMO_SEQ = [
+    { key: "address", label: "어드레스", frac: 0.12, stance: DEMO_STANCE, joints: {
+        shoulderL: { x: 485, y: 322 }, shoulderR: { x: 605, y: 338 }, hip: { x: 625, y: 505 },
+        knee: { x: 563, y: 650 }, ankle: { x: 610, y: 800 }, elbow: { x: 568, y: 470 }, wrist: { x: 545, y: 600 },
+        head: { x: 514, y: 263 } } },
+    { key: "top", label: "백스윙 탑", frac: 0.42, stance: DEMO_STANCE, joints: {
+        shoulderL: { x: 505, y: 326 }, shoulderR: { x: 620, y: 316 }, hip: { x: 625, y: 505 },
+        knee: { x: 563, y: 650 }, ankle: { x: 610, y: 800 }, elbow: { x: 690, y: 400 }, wrist: { x: 740, y: 430 },
+        head: { x: 518, y: 258 } } },
+    { key: "impact", label: "임팩트", frac: 0.55, stance: DEMO_STANCE, joints: {
+        shoulderL: { x: 488, y: 326 }, shoulderR: { x: 606, y: 344 }, hip: { x: 625, y: 505 },
+        knee: { x: 563, y: 650 }, ankle: { x: 610, y: 800 }, elbow: { x: 560, y: 470 }, wrist: { x: 540, y: 596 },
+        head: { x: 513, y: 264 } } },
+    { key: "follow", label: "팔로스루", frac: 0.86, stance: DEMO_STANCE, joints: {
+        shoulderL: { x: 500, y: 300 }, shoulderR: { x: 610, y: 292 }, hip: { x: 630, y: 500 },
+        knee: { x: 563, y: 648 }, ankle: { x: 610, y: 800 }, elbow: { x: 512, y: 378 }, wrist: { x: 445, y: 312 },
+        head: { x: 522, y: 266 } } }
+  ];
+
+  function v18Clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function v18Round1(n) { return Math.round(n * 10) / 10; }
+  function v18GradeFor(total) {
+    if (total === null || total === undefined || total === "") return "--";
+    const t = Number(total);
+    if (!isFinite(t)) return "--";
+    if (t >= 90) return "A+";
+    if (t >= 82) return "A";
+    if (t >= 74) return "B+";
+    if (t >= 66) return "B";
+    if (t >= 58) return "C+";
+    return "C";
+  }
+  function v18GradeDesc(grade) {
+    switch (grade) {
+      case "A+": return "최고 수준 — 지금 리듬 그대로 유지하세요!";
+      case "A": return "아주 좋아요 — 교정 포인트 1~2개만 다듬으면 충분해요.";
+      case "B+": return "좋아요 — 핵심 교정 포인트 2개만 잡아요.";
+      case "B": return "기본기가 잡혔어요 — 오늘의 드릴로 다듬어 봐요.";
+      case "C+": return "조금만 손보면 확 좋아져요.";
+      case "C": return "천천히 기본 자세부터 잡아요.";
+      default: return "스윙을 분석하면 등급과 한 줄 코칭이 나와요.";
+    }
+  }
+  function v18StateFor(score) {
+    if (score == null) return "na";
+    if (score >= 80) return "good";
+    if (score >= 60) return "warn";
+    return "bad";
+  }
+  function v18ShoulderCenter(j) { return { x: (j.shoulderL.x + j.shoulderR.x) / 2, y: (j.shoulderL.y + j.shoulderR.y) / 2 }; }
+  function v18TorsoLen(j) { const sc = v18ShoulderCenter(j); return Math.max(1, Math.hypot(sc.x - j.hip.x, sc.y - j.hip.y)); }
+  function v18HeadDerived(j) {
+    const sc = v18ShoulderCenter(j);
+    const dx = sc.x - j.hip.x, dy = sc.y - j.hip.y, l = Math.hypot(dx, dy) || 1;
+    return { x: sc.x + (dx / l) * 74, y: sc.y + (dy / l) * 74 };
+  }
+  function v18HeadOf(j) {
+    if (j && j.head && isFinite(j.head.x) && isFinite(j.head.y)) return { x: j.head.x, y: j.head.y };
+    return v18HeadDerived(j);
+  }
+  function v18RangeScore(v, lo, hi, perUnit) {
+    if (v == null || !isFinite(v)) return null;
+    let dev = 0;
+    if (v < lo) dev = lo - v; else if (v > hi) dev = v - hi;
+    return v18Clamp(100 - dev * (perUnit || 6), 0, 100);
+  }
+  // 촬영 각도 추정 — 어깨너비/몸통길이 비율로 정면·측면·사선을 구분한다.
+  function v18EstimateView(j) {
+    if (!j) return { view: "angled", ratio: 0, label: "사선(45° 추정)" };
+    const t = v18TorsoLen(j);
+    const sw = Math.abs(j.shoulderL.x - j.shoulderR.x);
+    const r = sw / t;
+    const view = r >= 0.70 ? "face" : (r < 0.42 ? "side" : "angled");
+    return {
+      view: view, ratio: Math.round(r * 100) / 100,
+      label: view === "face" ? "정면(face-on)" : (view === "side" ? "측면(down-the-line)" : "사선(45° 추정)")
+    };
+  }
+  // 양발 너비: 어깨너비 대비 배율(×). 측면 촬영·양발 미인식이면 null 로 두고 UI 에 '영상 필요'로 표기한다.
+  function v18StanceInfo(j, meta, view) {
+    if (view && view.view === "side") return { ratio: null, px: null, ankleL: null, ankleR: null, available: false, sideBlocked: true };
+    const ms = meta && meta.stance;
+    if (ms && isFinite(ms.ratio)) return { ratio: ms.ratio, px: ms.px || null, ankleL: ms.ankleL || null, ankleR: ms.ankleR || null, available: true };
+    if (j && j.ankleL && j.ankleR) {
+      const sw = Math.abs(j.shoulderL.x - j.shoulderR.x);
+      if (sw > 4) {
+        const wpx = Math.abs(j.ankleL.x - j.ankleR.x);
+        return { ratio: wpx / sw, px: wpx, ankleL: j.ankleL, ankleR: j.ankleR, available: true };
+      }
+    }
+    return { ratio: null, px: null, ankleL: null, ankleR: null, available: false };
+  }
+
+  // 영상 샘플(손목 궤적)에서 4대 순간을 자동으로 잡는다: 어드레스 → 백스윙 탑 → 임팩트 → 팔로스루
+  function v18PickMoments(samples) {
+    const list = (samples || []).filter(s => s && s.wrist && isFinite(s.wrist.x) && isFinite(s.wrist.y) && isFinite(s.t));
+    if (list.length < 5) return { ok: false, fracs: V18_SEQ_DEFAULT_FRACS.slice(), reason: "샘플 부족" };
+    const w0 = list[0].wrist;
+    const dist = list.map(s => Math.hypot(s.wrist.x - w0.x, s.wrist.y - w0.y));
+    // 1) 백스윙 탑: 어드레스에서 가장 멀리 벗어난 샘플 (전체의 앞 72% 구간)
+    let topI = -1, topD = -1;
+    for (let i = 1; i < list.length; i++) {
+      if (list[i].t > 0.72) break;
+      if (dist[i] > topD) { topD = dist[i]; topI = i; }
+    }
+    if (topI < 1 || topD < 1) return { ok: false, fracs: V18_SEQ_DEFAULT_FRACS.slice(), reason: "백스윙 탑 없음" };
+    // 2) 임팩트: 백스윙 탑 이후 어드레스 위치로 가장 가깝게 되돌아온 샘플
+    let impI = -1, impD = Infinity;
+    for (let i = topI + 1; i < list.length; i++) {
+      if (dist[i] < impD) { impD = dist[i]; impI = i; }
+    }
+    if (impI < topI + 1 || impD > topD * 0.5) return { ok: false, fracs: V18_SEQ_DEFAULT_FRACS.slice(), reason: "임팩트 없음" };
+    // 3) 팔로스루: 임팩트 이후 가장 멀리 간 샘플 (없으면 마지막 샘플)
+    let folI = impI, folD = -1;
+    for (let i = impI + 1; i < list.length; i++) {
+      if (dist[i] > folD) { folD = dist[i]; folI = i; }
+    }
+    if (folI <= impI || folD < topD * 0.35) folI = list.length - 1;
+    if (folI <= impI) return { ok: false, fracs: V18_SEQ_DEFAULT_FRACS.slice(), reason: "팔로스루 없음" };
+    const fracs = [list[0].t, list[topI].t, list[impI].t, list[folI].t].map(v => Math.round(v * 1000) / 1000);
+    // 순서·간격 보정 (너무 붙지 않게 최소 0.02)
+    for (let i = 1; i < 4; i++) { if (fracs[i] <= fracs[i - 1]) return { ok: false, fracs: V18_SEQ_DEFAULT_FRACS.slice(), reason: "순간 순서 오류" }; }
+    return { ok: true, fracs: fracs, reason: "" };
+  }
+
+  function v18HonestFor(view, hasSeq, detected) {
+    const parts = [];
+    if (view.view === "side") {
+      parts.push("촬영 각도 추정: 측면(down-the-line) — 척추 숙임·상하 흔들림은 잘 보이지만, 좌우 궤적 대칭과 양발 너비는 재지 않았어요.");
+    } else if (view.view === "face") {
+      parts.push("촬영 각도 추정: 정면(face-on) — 좌우 흔들림·궤적 대칭은 잘 보이지만, 척추 숙임(앞뒤)은 정확도가 떨어져요.");
+    } else {
+      parts.push("촬영 각도 추정: 사선(45°) — 모든 항목을 참고용으로 추정해요. 정면 또는 측면 정렬 촬영이 가장 정확해요.");
+    }
+    if (!hasSeq) parts.push("사진 1컷은 어드레스 자세만 측정돼요 — 영상을 올리면 머리 고정·템포·피니시·궤적까지 분석해요.");
+    if (detected === "template" || detected === "nopose") parts.push("AI 관절 인식 전이라 기본 템플릿 관절 기준 참고값이에요 — 캔버스를 눌러 보정하면 더 정확해져요.");
+    if (detected === "demo") parts.push("예시 스윙은 기능 체험용 샘플 데이터예요.");
+    parts.push("기기 내 영상·관절 휴리스틱 참고값이며 공식 레슨·의학적 진단이 아닙니다.");
+    return parts.join(" ");
+  }
+
+  function v18HighlightFor(res, key) {
+    const m = res.metrics[key];
+    if (!m || m.score == null) return "";
+    const s = m.sub || {};
+    if (key === "address") {
+      return "어드레스 " + m.score + "점 — 척추 숙임 " + (s.lean != null ? s.lean.toFixed(1) : "--") + "°·무릎 " + (s.knee != null ? s.knee.toFixed(1) : "--") + "°로 기본 자세가 잡혔어요.";
+    }
+    if (key === "head") {
+      return "머리 고정 " + m.score + "점 — 임팩트 구간 머리 흔들림이 좌우 " + (s.dxPct != null ? s.dxPct.toFixed(1) : "0") + "%·상하 " + (s.dyPct != null ? s.dyPct.toFixed(1) : "0") + "%로 작아요.";
+    }
+    if (key === "tempo") {
+      return "스윙 템포 " + m.score + "점 — 백스윙:다운스윙 " + (s.ratio != null ? s.ratio.toFixed(1) : "-") + ":1로 파크골프 진자 리듬(2~3:1)에 맞아요.";
+    }
+    if (key === "finish") {
+      return "피니시 균형 " + m.score + "점 — 중심 오프셋 " + ((s.off || 0) * 100).toFixed(1) + "%·척추 변화 " + (s.dLean || 0).toFixed(1) + "°로 끝까지 안정적이에요.";
+    }
+    if (key === "path") {
+      return "스윙 궤적 " + m.score + "점 — 임팩트가 목표선에서 " + ((s.devRatio || 0) * 100).toFixed(1) + "% 안에 들어왔어요.";
+    }
+    return "";
+  }
+
+  function v18FixFor(res, key) {
+    const m = res.metrics[key];
+    if (!m) return "";
+    const s = m.sub || {};
+    if (key === "address") {
+      const lean = s.lean != null ? s.lean : 0, knee = s.knee != null ? s.knee : 0, st = s.stance;
+      if (s.kneeS != null && s.kneeS < 70) {
+        return knee < 150
+          ? "무릎 굽힘이 " + knee.toFixed(1) + "°로 깊어요. 파크골프는 우드 클럽으로 낮게 굴리는 스윙이라 무릎이 무너지면 클럽헤드가 먼저 잔디에 닿아요. 무릎을 조금 펴 150~170°를 맞추고 엉덩이를 살짝 뒤로 빼 주세요."
+          : "무릎이 " + knee.toFixed(1) + "°로 펴져 있어요. 150~170°가 되도록 살짝 앉아 엉덩이·허벅지 힘을 쓰세요.";
+      }
+      if (s.leanS != null && s.leanS < 70) {
+        return lean < 20
+          ? "척추 숙임이 " + lean.toFixed(1) + "°로 세워져 있어요. 어깨가 골반보다 앞으로 20~35° 오도록 가슴을 살짝 기울이고, 시선은 공 뒤에 두세요."
+          : "척추 숙임이 " + lean.toFixed(1) + "°로 커요. 허리를 편 채 20~35°만 숙여 어깨와 팔이 진자처럼 움직일 공간을 만드세요.";
+      }
+      if (st != null && s.stanceS != null && s.stanceS < 80) {
+        return "양발 너비가 어깨너비의 ×" + st.toFixed(2) + "예요. 파크골프는 발을 어깨너비(×0.9~1.5)로 벌려야 좌우 흔들림이 줄고 공을 정확히 맞힐 수 있어요.";
+      }
+      return "어드레스 안정성 " + m.score + "점 — 무릎 150~170°·척추 20~35°·양발 어깨너비를 한 번 더 확인해 보세요.";
+    }
+    if (key === "head") {
+      return "머리가 좌우 " + (s.dxPct != null ? s.dxPct.toFixed(1) : "0") + "%·상하 " + (s.dyPct != null ? s.dyPct.toFixed(1) : "0") + "% 흔들렸어요. 파크골프는 공을 맞힌 뒤 굴러가는 것까지 봐야 해서 고개가 먼저 들리면 방향이 틀어져요. '헤드업 금지' — 공을 본 채 진자만 흔드는 연습을 하세요.";
+    }
+    if (key === "tempo") {
+      const r = s.ratio;
+      if (r != null && r < 2) return "백스윙:다운스윙이 " + r.toFixed(1) + ":1로 다운스윙이 빨라요. 파크골프는 강한 클럽이 아니라 우드 클럽으로 부드럽게 굴리니, 백스윙을 조금 더 여유 있게(2~3:1) 가져가세요.";
+      if (r != null && r > 3) return "백스윙:다운스윙이 " + r.toFixed(1) + ":1로 백스윙이 길어요(기준 2~3:1). 진자를 3:1 리듬으로 줄이면 임팩트가 훨씬 안정돼요.";
+      return "스윙 템포 " + m.score + "점 — '원-투-쓰리-포' 리듬을 소리 내어 세며 2~3:1 비율을 유지하세요.";
+    }
+    if (key === "finish") {
+      if (s.balS != null && s.balS < 70) return "피니시에서 무게중심이 " + ((s.off || 0) * 100).toFixed(1) + "% 벗어났어요. 피니시 자세로 3초 버티는 연습으로 균형을 잡고, 발뒤꿈치가 뜨지 않게 하세요.";
+      if (s.spineS != null && s.spineS < 70) return "피니시에서 상체가 어드레스 대비 " + (s.dLean || 0).toFixed(1) + "° 기울었어요. 어깨 회전만으로 공을 보내고 허리 각도는 어드레스 그대로 유지하세요.";
+      return "피니시 손이 " + (s.hRel != null ? (s.hRel * 100).toFixed(0) : "0") + "% 높이예요. 팔로스루 끝에 손이 가슴~어깨 높이까지 오도록 끝까지 휘둘러 주세요.";
+    }
+    if (key === "path") {
+      if (s.sym != null && s.sym > 0.2) {
+        return "백스윙 " + Math.round(Math.abs(s.back || 0)) + "px 대비 팔로스루가 " + Math.round(Math.abs(s.through || 0)) + "px로 짧아요. 파크골프는 '백스윙 1 : 팔로스루 1' 진자가 이상적 — 클럽을 1m 앞 가상의 홀까지 끝까지 보내는 느낌으로 팔로스루를 길게 하세요.";
+      }
+      return "임팩트가 목표선에서 " + ((s.devRatio || 0) * 100).toFixed(1) + "% 벗어났어요. 공 뒤로 클럽을 곧게 빼고, 클럽헤드가 공을 지나가는 동안 어깨·팔뚝 삼각형을 유지하세요.";
+    }
+    return "";
+  }
+
+  function v18DrillsFor(res, badKeys) {
+    const out = [];
+    const add = s => { if (s && out.indexOf(s) < 0) out.push(s); };
+    (badKeys || []).forEach(k => {
+      if (k === "address") add("벽·무릎 드릴: 벽 앞 10cm에 서서 엉덩이를 벽에 살짝 대고 무릎 150~170°·척추 20~35°를 유지하며 하프 스윙 15회 × 2세트.");
+      if (k === "head") add("헤드업 방지 드릴: 어드레스에서 공을 본 채 '1-2-3' 멈춘 뒤 클럽헤드가 공을 지나간 다음에 고개를 들어요. 10회 × 3세트.");
+      if (k === "tempo") add("3:1 리듬 카운트: '원-투-쓰리(백스윙) - 포(다운스윙)'로 소리 내어 세며 5m 굴리기 10회.");
+      if (k === "finish") add("피니시 3초 버티기: 피니시 자세로 3초 정지해 균형을 유지해요. 좌·우 각 10회.");
+      if (k === "path") add("진자 템플릿 드릴: 목표선 위에 클럽을 나란히 두고, 공 뒤로 클럽을 곧게 뺐다가 팔로스루까지 같은 거리로 보내요. 15회 × 2세트.");
+    });
+    add(V18_DRILL_FALLBACK);
+    return out.slice(0, 3);
+  }
+
+  function buildV18Coaching(res) {
+    const keys = V18_METRICS.map(m => m.key);
+    const avail = keys.filter(k => res.metrics[k] && res.metrics[k].score != null);
+    const ranked = avail.map(k => ({ key: k, idx: keys.indexOf(k), score: res.metrics[k].score }));
+    const goodRank = ranked.slice().sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+    const badRank = ranked.slice().sort((a, b) => (a.score - b.score) || (a.idx - b.idx));
+    const highlights = goodRank.slice(0, 2).map(x => v18HighlightFor(res, x.key)).filter(Boolean);
+    const fixes = badRank.slice(0, 2).map(x => v18FixFor(res, x.key)).filter(Boolean);
+    const drills = v18DrillsFor(res, badRank.slice(0, 2).map(x => x.key));
+    if (!highlights.length) highlights.push("관절이 인식되면 잘한 점을 짚어 드려요.");
+    if (!fixes.length) fixes.push("교정 포인트가 없을 만큼 안정적이에요 — 지금 자세를 유지하세요.");
+    const speech = "파크골프 스윙 종합 " + res.total + "점, 등급 " + res.grade + "이에요. " +
+      "잘한 점. " + highlights.join(" ") + " 핵심 교정 포인트. " + fixes.join(" ") + " 오늘의 연습 드릴. " + drills.join(" ");
+    return { highlights: highlights, fixes: fixes, drills: drills, speech: speech };
+  }
+
+  // 파크골프 스윙 종합 분석 — 입력: { joints(현재/어드레스 프레임), armSide, seq(4컷 [{frac, joints, stance}]), dur, detected, source }
+  function computeParkAnalysis(input) {
+    const inp = input || {};
+    const base = inp.joints || null;
+    const side = inp.armSide || "R";
+    if (!base) return null;
+    const seq = Array.isArray(inp.seq) ? inp.seq : null;
+    const seqJ = seq ? seq.map(f => (f && f.joints) ? f.joints : null) : null;
+    const jointsFound = seqJ ? seqJ.filter(Boolean).length : 0;
+    const hasSeq = !!(seqJ && seqJ.length >= 4 && jointsFound >= 2);
+    const view = v18EstimateView(base);
+    const detected = inp.detected || "none";
+    const addrJ = (seqJ && seqJ[0]) ? seqJ[0] : base;
+
+    const mk = (key, score, detail, basis, sub) => ({
+      key: key, name: V18_METRICS.find(m => m.key === key).name,
+      score: score == null ? null : Math.round(score),
+      state: v18StateFor(score == null ? null : Math.round(score)),
+      detail: detail || "", basis: basis || "pose", sub: sub || {}
+    });
+
+    const metrics = {};
+
+    // ① 어드레스 안정성 — 무릎(150~170°)·척추 숙임(20~35°)·양발 너비(어깨너비 ×0.9~1.5)
+    {
+      const m = computeMetrics(addrJ, side);
+      const leanS = v18RangeScore(m.lean, 20, 35, 6);
+      const kneeS = v18RangeScore(m.knee, 150, 170, 6);
+      const st = v18StanceInfo(addrJ, seq ? seq[0] : null, view);
+      const stanceS = st.ratio != null ? v18RangeScore(st.ratio, 0.9, 1.5, 90) : null;
+      let sum = 0, wsum = 0;
+      if (leanS != null) { sum += leanS * 0.35; wsum += 0.35; }
+      if (kneeS != null) { sum += kneeS * 0.40; wsum += 0.40; }
+      if (stanceS != null) { sum += stanceS * 0.25; wsum += 0.25; }
+      const score = wsum ? sum / wsum : null;
+      const detail = "척추 숙임 " + m.lean.toFixed(1) + "° · 무릎 " + m.knee.toFixed(1) + "°" +
+        (st.ratio != null ? (" · 양발 너비 ×" + st.ratio.toFixed(2)) : (st.sideBlocked ? " · 양발 너비 미측정(측면)" : " · 양발 너비 미측정"));
+      metrics.address = mk("address", score, detail, stanceS == null ? "partial" : "pose", {
+        lean: m.lean, knee: m.knee, stance: st.ratio, leanS: leanS, kneeS: kneeS, stanceS: stanceS
+      });
+    }
+
+    // ② 머리 고정 — 4컷의 머리(코/양귀 또는 몸통 연장 추정) 위치 흔들림 (몸통 길이 대비 %)
+    {
+      let score = null, detail = "영상 4컷이 있으면 머리 흔들림을 측정해요", basis = "unavailable", sub = {};
+      if (hasSeq) {
+        const frames = seqJ.filter(Boolean);
+        const allExplicit = frames.every(j => j.head && isFinite(j.head.x) && isFinite(j.head.y));
+        const heads = frames.map(j => allExplicit ? { x: j.head.x, y: j.head.y } : v18HeadDerived(j));
+        const tAvg = frames.reduce((a, j) => a + v18TorsoLen(j), 0) / frames.length || 190;
+        const h0 = heads[0];
+        let dx = 0, dy = 0;
+        heads.forEach(h => { dx = Math.max(dx, Math.abs(h.x - h0.x)); dy = Math.max(dy, Math.abs(h.y - h0.y)); });
+        const norm = Math.hypot(dx, dy) / Math.max(1, tAvg);
+        score = v18Clamp(100 - norm * 260, 0, 100);
+        sub = { dx: dx, dy: dy, dxPct: dx / tAvg * 100, dyPct: dy / tAvg * 100, norm: norm };
+        detail = "좌우 ±" + (dx / tAvg * 100).toFixed(1) + "% · 상하 ±" + (dy / tAvg * 100).toFixed(1) + "% 흔들림 (몸통 길이 대비)";
+        basis = "motion";
+      }
+      metrics.head = mk("head", score, detail, basis, sub);
+    }
+
+    // ③ 스윙 템포·리듬 — 백스윙:다운스윙 비율 (파크골프 진자 2~3:1)
+    {
+      let score = null, detail = "영상 4컷의 어드레스→백스윙 탑→임팩트 시간으로 계산해요", basis = "unavailable", sub = {};
+      if (hasSeq && seq[0] && seq[1] && seq[2] && seqJ[0] && seqJ[1] && seqJ[2]) {
+        const f0 = seq[0].frac, f1 = seq[1].frac, f2 = seq[2].frac;
+        if (isFinite(f0) && isFinite(f1) && isFinite(f2) && f1 > f0 + 0.005 && f2 > f1 + 0.005) {
+          const ratio = (f1 - f0) / (f2 - f1);
+          score = v18Clamp(ratio < 2 ? 100 - (2 - ratio) * 28 : (ratio > 3 ? 100 - (ratio - 3) * 14 : 100), 0, 100);
+          const dur = Number(inp.dur) || 0;
+          const backSec = dur > 0 ? (f1 - f0) * dur : null;
+          const downSec = dur > 0 ? (f2 - f1) * dur : null;
+          const totalSec = dur > 0 ? (f2 - f0) * dur : null;
+          sub = { ratio: ratio, backSec: backSec, downSec: downSec, totalSec: totalSec };
+          detail = "백스윙 : 다운스윙 = " + ratio.toFixed(1) + " : 1" + (totalSec != null ? (" · 어드레스→임팩트 " + totalSec.toFixed(2) + "초") : "") + " (이상 2~3:1)";
+          basis = "motion";
+        }
+      }
+      metrics.tempo = mk("tempo", score, detail, basis, sub);
+    }
+
+    // ④ 팔로스루·피니시 균형 — 중심 오프셋 · 척추 각도 유지 · 피니시 손 높이
+    {
+      let score = null, detail = "영상의 팔로스루 컷으로 피니시 균형을 계산해요", basis = "unavailable", sub = {};
+      const follow = hasSeq ? (seqJ[3] || seqJ[seqJ.length - 1]) : null;
+      if (follow) {
+        const tf = v18TorsoLen(follow);
+        const off = Math.abs(follow.hip.x - follow.ankle.x) / tf;
+        const balS = v18RangeScore(off, 0, 0.12, 400);
+        const lf = computeMetrics(follow, side).lean;
+        const la = computeMetrics(addrJ, side).lean;
+        const dLean = Math.abs(lf - la);
+        const spineS = v18RangeScore(dLean, 0, 8, 10);
+        const sc = v18ShoulderCenter(follow);
+        const hRel = (sc.y - follow.wrist.y) / tf;
+        const heightS = v18RangeScore(hRel, -0.10, 0.45, 220);
+        score = 0.45 * balS + 0.35 * spineS + 0.20 * heightS;
+        sub = { off: off, dLean: dLean, hRel: hRel, balS: balS, spineS: spineS, heightS: heightS, lf: lf, la: la };
+        detail = "중심 오프셋 " + (off * 100).toFixed(1) + "% · 척추 변화 " + dLean.toFixed(1) + "° · 손 높이 " + (hRel >= 0 ? "+" : "−") + Math.abs(hRel * 100).toFixed(0) + "%";
+        basis = "motion";
+      }
+      metrics.finish = mk("finish", score, detail, basis, sub);
+    }
+
+    // ⑤ 스윙 궤적 일관성 — 임팩트의 목표선 이탈 + 백스윙↔팔로스루 좌우 대칭
+    {
+      let score = null, detail = "영상 4컷의 손목 궤적으로 계산해요", basis = "unavailable", sub = {};
+      if (hasSeq && seqJ[0] && seqJ[1] && seqJ[2] && seqJ[3]) {
+        const w0 = seqJ[0].wrist, w1 = seqJ[1].wrist, w2 = seqJ[2].wrist, w3 = seqJ[3].wrist;
+        const t = v18TorsoLen(seqJ[0]);
+        const chord = Math.hypot(w3.x - w0.x, w3.y - w0.y) || 1;
+        const cross = Math.abs((w3.x - w0.x) * (w2.y - w0.y) - (w3.y - w0.y) * (w2.x - w0.x));
+        const devRatio = (cross / chord) / t;
+        const devS = v18Clamp(100 - devRatio * 500, 0, 100);
+        const useX = view.view !== "side";
+        const back = useX ? (w1.x - w0.x) : (w0.y - w1.y);
+        const through = useX ? (w3.x - w0.x) : (w0.y - w3.y);
+        const denom = Math.abs(back) + Math.abs(through) || 1;
+        const sym = Math.abs(Math.abs(back) - Math.abs(through)) / denom;
+        const symS = v18Clamp(100 - sym * 170, 0, 100);
+        score = 0.5 * devS + 0.5 * symS;
+        sub = { devRatio: devRatio, devS: devS, sym: sym, symS: symS, back: back, through: through, useX: useX };
+        detail = "임팩트 궤적 이탈 " + (devRatio * 100).toFixed(1) + "% · " + (useX ? "백스윙 " + Math.round(Math.abs(back)) + "px vs 팔로스루 " + Math.round(Math.abs(through)) + "px" : "상승 높이 백스윙 " + Math.round(Math.abs(back)) + "px vs 팔로스루 " + Math.round(Math.abs(through)) + "px");
+        basis = useX ? "motion" : "partial";
+      }
+      metrics.path = mk("path", score, detail, basis, sub);
+    }
+
+    // 종합 점수 — 측정 가능한 항목만 가중평균(사진 1컷 등 미측정 항목은 제외)
+    let sum = 0, wsum = 0;
+    V18_METRICS.forEach(m => {
+      const met = metrics[m.key];
+      if (met && met.score != null) { sum += met.score * m.weight; wsum += m.weight; }
+    });
+    const total = wsum ? Math.round(sum / wsum) : null;
+    const grade = total == null ? "--" : v18GradeFor(total);
+    const out = {
+      view: view, metrics: metrics, total: total, grade: grade, gradeDesc: v18GradeDesc(grade),
+      hasSeq: hasSeq, detected: detected, source: inp.source || "none", measured: V18_METRICS.filter(m => metrics[m.key] && metrics[m.key].score != null).map(m => m.key)
+    };
+    out.honest = v18HonestFor(view, hasSeq, detected);
+    out.coaching = buildV18Coaching(out);
+    return out;
+  }
+
   // MediaPipe Pose 33 랜드마크 → 우리 7관절 (가시성 0.4 미만이면 미인식 처리)
   function landmarksToJoints(lm) {
     if (!lm || lm.length < 29) return null;
@@ -7396,13 +8023,24 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     const wristP = armSideV === "L" ? lm[15] : lm[16];
     if (!vis(elbowP) || !vis(wristP)) return null;
     const hL = px(lm[23]), hR = px(lm[24]);
+    const jOut = {
+      shoulderL: px(lm[11]), shoulderR: px(lm[12]),
+      hip: { x: (hL.x + hR.x) / 2, y: (hL.y + hR.y) / 2 },
+      knee: px(kneeP), ankle: px(ankleP),
+      elbow: px(elbowP), wrist: px(wristP)
+    };
+    // v18.8: 머리(코 → 양귀 중점 → 없으면 몸통 연장 추정)·양발·양골반 — 있어야 v18.8 지표가 더 정확해진다
+    try {
+      if (vis(lm[0])) jOut.head = px(lm[0]);
+      else if (vis(lm[7]) && vis(lm[8])) {
+        const e1 = px(lm[7]), e2 = px(lm[8]);
+        jOut.head = { x: (e1.x + e2.x) / 2, y: (e1.y + e2.y) / 2 };
+      }
+      if (vis(lm[27]) && vis(lm[28])) { jOut.ankleL = px(lm[27]); jOut.ankleR = px(lm[28]); }
+      if (vis(lm[23]) && vis(lm[24])) { jOut.hipL = px(lm[23]); jOut.hipR = px(lm[24]); }
+    } catch (e) {}
     return {
-      joints: {
-        shoulderL: px(lm[11]), shoulderR: px(lm[12]),
-        hip: { x: (hL.x + hR.x) / 2, y: (hL.y + hR.y) / 2 },
-        knee: px(kneeP), ankle: px(ankleP),
-        elbow: px(elbowP), wrist: px(wristP)
-      },
+      joints: jOut,
       armSide: armSideV
     };
   }
@@ -7597,18 +8235,21 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     c.restore();
   }
 
-  function drawSkeletonOverlay(c, ev) {
-    const jt = joints, side = armSide;
+  function drawSkeletonOverlay(c, ev, jtOpt, sideOpt) {
+    if (!overlayLayers.skeleton) return;
+    const jt = jtOpt || joints, side = sideOpt || armSide;
     const sc = { x: (jt.shoulderL.x + jt.shoulderR.x) / 2, y: (jt.shoulderL.y + jt.shoulderR.y) / 2 };
     const sh = side === "L" ? jt.shoulderL : jt.shoulderR;
     const GOLD = "#F6D46B", MINT = "#7CF0C0", INK = "rgba(7,49,32,.8)";
     c.save();
     c.lineCap = "round"; c.lineJoin = "round";
-    // 기준선 (수직 · 수평)
-    c.setLineDash([12, 12]); c.lineWidth = 4; c.strokeStyle = "rgba(255,255,255,.66)";
-    c.beginPath(); c.moveTo(jt.hip.x, jt.hip.y); c.lineTo(jt.hip.x, Math.max(30, jt.hip.y - 300)); c.stroke();
-    c.beginPath(); c.moveTo(Math.max(10, sc.x - 190), sc.y); c.lineTo(Math.min(W - 10, sc.x + 190), sc.y); c.stroke();
-    c.setLineDash([]);
+    // 기준선 (수직 · 수평) — v18.8 '중심선' 레이어
+    if (overlayLayers.center) {
+      c.setLineDash([12, 12]); c.lineWidth = 4; c.strokeStyle = "rgba(255,255,255,.66)";
+      c.beginPath(); c.moveTo(jt.hip.x, jt.hip.y); c.lineTo(jt.hip.x, Math.max(30, jt.hip.y - 300)); c.stroke();
+      c.beginPath(); c.moveTo(Math.max(10, sc.x - 190), sc.y); c.lineTo(Math.min(W - 10, sc.x + 190), sc.y); c.stroke();
+      c.setLineDash([]);
+    }
     const bone = (pts, color) => {
       c.strokeStyle = INK; c.lineWidth = 18;
       c.beginPath(); c.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y); c.stroke();
@@ -7700,7 +8341,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
           } else if (source === "frame" && (frameImg || videoEl)) {
             drawCoverObj(c, frameImg || videoEl);
           }
-          if (joints && ev) drawSkeletonOverlay(c, ev);
+          if (joints && ev) { drawSkeletonOverlay(c, ev); drawV18Overlay(c, ev); }
+          else if (joints) drawV18Overlay(c, ev);
           else if (hasFrame) {
             aiPill(c, statusNote || "프레임을 고른 뒤 [이 프레임 분석하기]를 눌러 주세요", W / 2, H - 76, { align: "center", size: 26, h: 46, padX: 20, bg: "rgba(7,49,32,.84)", color: "#F3DD96", stroke: "rgba(212,175,55,.85)" });
           }
@@ -7714,6 +8356,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       } catch (e) {}
     }
     updateReport();
+    refreshV18();
   }
 
   function updateReport() {
@@ -7912,6 +8555,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     statusNote = noteText || "기본 템플릿 관절이 놓였어요. 캔버스를 톡톡 눌러 실제 자세에 맞춰 보정해 보세요.";
     aiMsg(msgText, "var(--gold-ink)");
     aiRender();
+    recordV18History();
   }
 
   function analyzeFrame() {
@@ -7940,6 +8584,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       statusNote = "";
       aiMsg("AI가 관절을 자동 인식했어요. 필요하면 아래 수동 관절 포인트 보정으로 미세 조정해 보세요.", "var(--key)");
       aiRender();
+      recordV18History();
     }).catch(() => {
       applyTemplate(FALLBACK_MSG);
     });
@@ -7950,6 +8595,10 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (videoEl) { try { videoEl.pause(); } catch (e) {} try { videoEl.removeAttribute("src"); } catch (e) {} }
     if (videoUrl) { try { URL.revokeObjectURL(videoUrl); } catch (e) {} }
     videoEl = null; videoUrl = null; videoDur = 0; pendingSeek = false;
+    // v18.8: 4컷 시퀀스·확대 초기화
+    try { seqAutoRun++; } catch (e) {}
+    seq = null; seqZoom = -1; seqAddressIsMain = false; seqBusy = false; seqCapture = false;
+    const zb0 = byId("ai18ZoomBox"); if (zb0) zb0.classList.add("hidden");
   }
 
   function loadImageFile(file) {
@@ -7991,6 +8640,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   }
   function showVideoFrame(frac) {
     joints = null; detected = "none"; manualEdited = false; aiLoading = false; busy = false;
+    seqAddressIsMain = false;
     statusNote = "프레임을 선택했어요. [이 프레임 분석하기]를 눌러 주세요.";
     aiMsg("순간 프레임을 골랐어요. [🤖 이 프레임 분석하기]를 누르면 이 프레임을 분석해요.", "var(--gold-ink)");
     aiRender();
@@ -8020,7 +8670,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     if (!v) { aiMsg("이 기기에서는 영상 불러오기를 지원하지 않아요.", "var(--red)"); return; }
     videoEl = v;
     v.muted = true; v.playsInline = true; v.preload = "auto";
-    v.onseeked = () => { if (pendingSeek) { pendingSeek = false; showVideoFrame(Number((byId("aiFrameSlider") || {}).value || 12) / 100); } };
+    v.onseeked = () => { if (seqCapture) return; if (pendingSeek) { pendingSeek = false; showVideoFrame(Number((byId("aiFrameSlider") || {}).value || 12) / 100); } };
     v.onerror = () => aiMsg("영상을 여는 데 실패했어요. 다른 영상으로 다시 시도해 주세요.", "var(--red)");
     v.onloadedmetadata = () => {
       videoDur = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
@@ -8030,6 +8680,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       setMomentChip(0.12);
       seekVideo(0.12);
       aiMsg("영상에서 분석할 순간 프레임을 슬라이더나 [어드레스·백스윙·임팩트·피니시] 칩으로 고른 뒤 [이 프레임 분석하기]를 눌러 주세요.", "var(--gold-ink)");
+      // v18.8: 영상이 열리면 4컷(어드레스→백스윙 탑→임팩트→팔로스루)을 자동으로 뽑고 분석을 시작한다
+      setTimeout(() => { try { startVideoSequence(); } catch (e) {} }, 80);
     };
     v.src = url;
     try { v.load(); } catch (e) {}
@@ -8061,8 +8713,10 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     statusNote = "";
     byId("aiFrameBox").classList.add("hidden");
     setPointMode("shoulder");
+    buildDemoSequence();
     aiMsg("예시 스윙이 준비됐어요. 샘플 관절 데이터로 4가지 각도를 계산했어요 — 캔버스를 톡톡 눌러 포인트도 직접 옮겨 볼 수 있어요.", "var(--key)");
     aiRender();
+    recordV18History();
   };
 
   // ---------- 수동 관절 포인트 보정 (핵심 5포인트) ----------
@@ -8199,6 +8853,837 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
     }
   } catch (e) {}
 
+  // ==========================================================================
+  // v18.8 — 화면 반영 · 4컷 시퀀스 · 컷 확대 · 기록 · 결과 카드
+  // ==========================================================================
+  function ai18Say(txt, color) {
+    const el = byId("ai18Msg");
+    if (el) { el.textContent = txt || ""; el.style.color = color || "var(--key)"; }
+    aiMsg(txt, color);
+  }
+  function v18SetBars(res) {
+    ["address", "head", "tempo", "finish", "path"].forEach(k => {
+      const cap = k.charAt(0).toUpperCase() + k.slice(1);
+      const row = document.querySelector('#ai18Bars .ai18-bar-row[data-ai18-metric="' + k + '"]');
+      const val = byId("ai18Val" + cap), bar = byId("ai18Bar" + cap), sub = byId("ai18Sub" + cap), basis = byId("ai18Basis" + cap);
+      const m = res && res.metrics ? res.metrics[k] : null;
+      const sc = (m && m.score != null) ? m.score : null;
+      if (row) row.dataset.state = m ? m.state : "idle";
+      if (val) val.textContent = sc == null ? "—" : (sc + "점");
+      if (bar) { bar.style.width = (sc == null ? 0 : sc) + "%"; try { bar.dataset.score = sc == null ? "" : String(sc); } catch (e) {} }
+      if (basis) basis.textContent = m ? (V18_BASIS_LABEL[m.basis] || m.basis) : "대기";
+      const fallbackSub = (V18_METRICS.find(x => x.key === k) || {}).sub || "";
+      if (sub) sub.textContent = m ? (m.detail || fallbackSub) : fallbackSub;
+    });
+  }
+
+  function computeV18Now() {
+    if (!hasFrame) return null;
+    const frames = (seq && seq.frames && seq.frames.length) ? seq.frames : null;
+    let baseJ = joints;
+    if (!baseJ && frames) { const f0 = frames.find(f => f && f.joints); if (f0) baseJ = f0.joints; }
+    if (!baseJ) return null;
+    const seqInput = frames ? frames.map((f, i) => {
+      let jj = f.joints || null;
+      if (i === 0 && seqAddressIsMain && joints && manualEdited) jj = joints;
+      return { frac: f.frac, joints: jj, stance: f.stance || null };
+    }) : null;
+    const det = detected === "none" ? "template" : detected;
+    const res = computeParkAnalysis({ joints: baseJ, armSide: armSide, seq: seqInput, dur: videoDur || 0, detected: det, source: source });
+    if (!res) return null;
+    res.hasSeq = !!(seqInput && seqInput.length >= 4 && seqInput.filter(x => x.joints).length >= 2);
+    return res;
+  }
+
+  function refreshV18() {
+    const card = byId("ai18Card"), coach = byId("ai18Coach");
+    let res = null;
+    try { res = computeV18Now(); } catch (e) { res = null; }
+    v18 = res;
+    if (!res) {
+      if (card) card.classList.add("hidden");
+      if (coach) coach.classList.add("hidden");
+      v18SetBars(null);
+      const g0 = byId("ai18Grade"); if (g0) g0.textContent = "--";
+      const sc0 = byId("ai18Score"); if (sc0) sc0.textContent = "--";
+      const gd0 = byId("ai18GradeDesc"); if (gd0) gd0.textContent = "스윙을 분석하면 등급과 한 줄 코칭이 나와요.";
+      const vw0 = byId("ai18View"); if (vw0) vw0.textContent = "촬영 각도: --";
+      const hn0 = byId("ai18Honest"); if (hn0) hn0.textContent = "모든 수치는 기기 내 영상·관절 휴리스틱 참고값이며 공식 레슨·의학적 진단이 아닙니다.";
+      renderV18Strip();
+      return;
+    }
+    if (card) { card.classList.remove("hidden"); card.dataset.ai18Grade = res.grade || ""; }
+    if (coach) coach.classList.remove("hidden");
+    const g = byId("ai18Grade"); if (g) g.textContent = res.grade;
+    const sc = byId("ai18Score"); if (sc) sc.textContent = res.total != null ? String(res.total) : "--";
+    const gd = byId("ai18GradeDesc"); if (gd) gd.textContent = res.gradeDesc + (res.hasSeq ? "" : " (사진 1컷은 자세 항목만 반영했어요)");
+    const vw = byId("ai18View"); if (vw) vw.textContent = "촬영 각도 추정: " + res.view.label;
+    const hn = byId("ai18Honest"); if (hn) hn.textContent = res.honest;
+    v18SetBars(res);
+    const fill = (id, arr) => {
+      const el = byId(id); if (!el) return;
+      while (el.firstChild) el.removeChild(el.firstChild);
+      (arr || []).forEach(t => { const li = document.createElement("li"); li.textContent = t; el.appendChild(li); });
+    };
+    fill("ai18Goods", res.coaching.highlights);
+    fill("ai18Fixes", res.coaching.fixes);
+    fill("ai18Drills", res.coaching.drills);
+    renderV18Strip();
+    if (seqZoom >= 0) updateZoomCaption();
+  }
+
+  function renderV18Strip() {
+    const box = byId("ai18SeqBox"), strip = byId("ai18SeqStrip");
+    if (!box || !strip) return;
+    const has = !!(seq && seq.frames && seq.frames.length);
+    box.classList.toggle("hidden", !has);
+    if (!has) { while (strip.firstChild) strip.removeChild(strip.firstChild); return; }
+    if (strip.children.length !== seq.frames.length) {
+      while (strip.firstChild) strip.removeChild(strip.firstChild);
+      seq.frames.forEach((f, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ai18-seq-frame"; b.dataset.ai18Frame = String(i);
+        const im = document.createElement("img"); im.className = "ai18-seq-img"; im.alt = f.label + " 프레임"; im.id = "ai18SeqImg" + i;
+        const nm = document.createElement("span"); nm.className = "ai18-seq-num"; nm.textContent = String(i + 1);
+        const lb = document.createElement("span"); lb.className = "ai18-seq-lbl"; lb.id = "ai18SeqLbl" + i; lb.textContent = f.label;
+        b.appendChild(im); b.appendChild(nm); b.appendChild(lb);
+        b.onclick = () => openSeqZoom(i);
+        strip.appendChild(b);
+      });
+    }
+    seq.frames.forEach((f, i) => {
+      const b = strip.children[i];
+      if (!b) return;
+      const im = byId("ai18SeqImg" + i), lb = byId("ai18SeqLbl" + i);
+      if (im && f.thumb && im.getAttribute("src") !== f.thumb) im.setAttribute("src", f.thumb);
+      if (lb) lb.textContent = f.label + (seq.kind === "video" ? (" · " + Math.round((f.frac || 0) * 100) + "%") : "");
+      b.classList.toggle("active", seqZoom === i);
+      b.classList.toggle("nojoint", !f.joints);
+      b.setAttribute("aria-pressed", seqZoom === i ? "true" : "false");
+      b.setAttribute("aria-label", (i + 1) + "번 컷 " + f.label + (seq.kind === "video" ? (" " + Math.round((f.frac || 0) * 100) + "%") : "") + " — 누르면 확대");
+    });
+  }
+
+  function openSeqZoom(i) {
+    if (!seq || !seq.frames || !seq.frames[i]) return;
+    seqZoom = (seqZoom === i) ? -1 : i;
+    const zb = byId("ai18ZoomBox");
+    if (zb) zb.classList.toggle("hidden", seqZoom < 0);
+    renderV18Strip();
+    if (seqZoom < 0) return;
+    const f = seq.frames[seqZoom];
+    const tt = byId("ai18ZoomTitle"); if (tt) tt.textContent = "🔍 " + (seqZoom + 1) + "번 컷 · " + f.label + " 확대";
+    const ctl = byId("ai18ZoomCtl"); if (ctl) ctl.classList.toggle("hidden", seq.kind !== "video");
+    const hint = byId("ai18ZoomHint"); if (hint) hint.textContent = seq.kind === "video" ? "◀ ▶ 로 이 컷의 순간을 0.02초씩 미세 조정할 수 있어요." : "예시 스윙 4컷은 고정된 샘플이에요.";
+    updateZoomCaption();
+    drawSeqZoom();
+    try { if (zb && zb.scrollIntoView) zb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  }
+  function closeSeqZoom() {
+    seqZoom = -1;
+    const zb = byId("ai18ZoomBox"); if (zb) zb.classList.add("hidden");
+    renderV18Strip();
+  }
+  function updateZoomCaption() {
+    const cap = byId("ai18ZoomCap"); if (!cap) return;
+    if (seqZoom < 0 || !seq || !seq.frames[seqZoom]) { cap.textContent = ""; return; }
+    const f = seq.frames[seqZoom];
+    const posTxt = "위치 " + Math.round((f.frac || 0) * 100) + "%";
+    if (!f.joints) { cap.textContent = f.label + " · " + posTxt + " — 이 컷은 관절을 인식하지 못했어요. [🔄 AI 관절 인식 다시 시도] 후 다시 봐 주세요."; return; }
+    const m = computeMetrics(f.joints, f.armSide || armSide);
+    cap.textContent = f.label + " · " + posTxt + " · 척추 숙임 " + m.lean.toFixed(1) + "° · 무릎 " + m.knee.toFixed(1) + "° · 팔꿈치 " + m.elbow.toFixed(1) + "° · 어깨 기울기 " + m.tilt.toFixed(1) + "°";
+  }
+
+  function drawCoverTo(c, obj, cw, ch) {
+    const iw = (obj && (obj.naturalWidth || obj.videoWidth || obj.width)) || cw;
+    const ih = (obj && (obj.naturalHeight || obj.videoHeight || obj.height)) || ch;
+    const s = Math.max(cw / iw, ch / ih);
+    const dw = iw * s, dh = ih * s;
+    try { c.drawImage(obj, (cw - dw) / 2, (ch - dh) / 2, dw, dh); } catch (e) {}
+  }
+  function drawCoverInto(c, obj, x, y, w, h) {
+    const iw = (obj && (obj.naturalWidth || obj.videoWidth || obj.width)) || w;
+    const ih = (obj && (obj.naturalHeight || obj.videoHeight || obj.height)) || h;
+    const s = Math.max(w / iw, h / ih);
+    const dw = iw * s, dh = ih * s;
+    try { c.drawImage(obj, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); } catch (e) {}
+  }
+
+  // v18.8 오버레이: 중심선(머리 고정 원·어깨/골반 기울기·양발 너비 바) + 궤적(손목 스윙 패스)
+  function drawV18Overlay(c, ev, opt) {
+    const o = opt || {};
+    const jt = o.joints || joints;
+    if (!jt) return;
+    const framesSrc = o.frames || (seq && seq.frames) || null;
+    const sc = v18ShoulderCenter(jt);
+    const head = v18HeadOf(jt);
+    const torso = v18TorsoLen(jt);
+    if (overlayLayers.center) {
+      c.save();
+      c.lineCap = "round"; c.lineJoin = "round";
+      // 머리 고정 원 + 십자선
+      const hr = Math.max(40, torso * 0.42);
+      c.setLineDash([10, 8]); c.lineWidth = 4; c.strokeStyle = "rgba(255,255,255,.92)";
+      c.beginPath(); c.arc(head.x, head.y, hr, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.moveTo(head.x - hr - 16, head.y); c.lineTo(head.x + hr + 16, head.y);
+      c.moveTo(head.x, head.y - hr - 16); c.lineTo(head.x, head.y + hr + 16); c.stroke();
+      c.setLineDash([]);
+      // 어깨 기준 수평선 + 어깨 기울기선(민트)
+      const midY = (jt.shoulderL.y + jt.shoulderR.y) / 2;
+      c.setLineDash([8, 8]); c.lineWidth = 3; c.strokeStyle = "rgba(124,240,192,.9)";
+      c.beginPath(); c.moveTo(sc.x - 200, midY); c.lineTo(sc.x + 200, midY); c.stroke();
+      c.setLineDash([]);
+      // 골반 기울기선(골드) — 양쪽 골반 랜드마크가 있을 때만
+      if (jt.hipL && jt.hipR) {
+        c.lineWidth = 5; c.strokeStyle = "rgba(246,212,107,.95)";
+        c.beginPath(); c.moveTo(jt.hipL.x, jt.hipL.y); c.lineTo(jt.hipR.x, jt.hipR.y); c.stroke();
+        c.beginPath(); c.moveTo(jt.hipL.x, jt.hipL.y); c.lineTo(jt.hipR.x, jt.hipR.y); c.stroke();
+      }
+      // 양발 너비 바
+      const st = v18StanceInfo(jt, framesSrc && framesSrc[0], v18EstimateView(jt));
+      const aL = st.ankleL || (st.px ? { x: jt.ankle.x - st.px / 2, y: jt.ankle.y } : null);
+      const aR = st.ankleR || (st.px ? { x: jt.ankle.x + st.px / 2, y: jt.ankle.y } : null);
+      if (aL && aR) {
+        const fy = Math.min(H - 70, Math.max(aL.y, aR.y) + 46);
+        c.lineWidth = 6; c.strokeStyle = "#F6D46B";
+        c.beginPath(); c.moveTo(aL.x, fy); c.lineTo(aR.x, fy); c.stroke();
+        c.beginPath(); c.moveTo(aL.x, fy - 14); c.lineTo(aL.x, fy + 14); c.moveTo(aR.x, fy - 14); c.lineTo(aR.x, fy + 14); c.stroke();
+        if (st.ratio != null) aiPill(c, "양발 너비 ×" + st.ratio.toFixed(2), (aL.x + aR.x) / 2, Math.min(H - 40, fy + 22), { align: "center", size: 25, h: 42, padX: 14, bg: "rgba(7,49,32,.88)", color: "#F3DD96", stroke: "rgba(212,175,55,.85)" });
+      }
+      aiPill(c, "머리 고정 원", head.x, Math.max(84, head.y - hr - 54), { align: "center", size: 25, h: 42, padX: 14, bg: "rgba(7,49,32,.84)", color: "#FFFFFF", stroke: "rgba(124,240,192,.8)" });
+      c.restore();
+    }
+    if (overlayLayers.trail && framesSrc && framesSrc.length >= 2) {
+      const pts = framesSrc.map(f => (f && f.joints) ? f.joints.wrist : null).filter(Boolean);
+      if (pts.length >= 2) {
+        c.save();
+        c.lineCap = "round"; c.lineJoin = "round";
+        c.strokeStyle = "rgba(7,49,32,.85)"; c.lineWidth = 16;
+        c.beginPath(); c.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+        c.stroke();
+        c.strokeStyle = "rgba(124,240,192,.95)"; c.lineWidth = 7; c.setLineDash([16, 12]);
+        c.beginPath(); c.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+        c.stroke(); c.setLineDash([]);
+        pts.forEach((p, i) => {
+          c.beginPath(); c.arc(p.x, p.y, 15, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
+          c.lineWidth = 4; c.strokeStyle = "rgba(7,49,32,.9)"; c.stroke();
+          c.fillStyle = "#0D4A30"; c.font = aiFont(900, 17); c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText(String(i + 1), p.x, p.y + 1);
+          const lbl = (i + 1) + " " + (V18_SEQ_LABELS[i] || "");
+          let lx = p.x, ly = p.y - 54, al = "center";
+          if (i === 0) { lx = p.x - 24; ly = p.y - 78; al = "right"; }
+          else if (i === 2) { lx = p.x + 32; ly = p.y - 18; al = "left"; }
+          else if (i === 3) { lx = p.x - 22; ly = p.y + 2; al = "right"; }
+          aiPill(c, lbl, lx, ly, { align: al, size: 25, h: 42, padX: 13, bg: i === 2 ? "rgba(122,84,6,.95)" : "rgba(7,49,32,.88)", color: i === 2 ? "#FFE9A8" : "#FFFFFF", stroke: i === 2 ? "rgba(246,226,160,.95)" : "rgba(212,175,55,.75)" });
+        });
+        c.restore();
+      }
+    }
+  }
+
+  function drawSeqZoomOverlay(c, f) {
+    if (f && f.joints) {
+      try {
+        const evF = evaluatePose(computeMetrics(f.joints, f.armSide || armSide));
+        if (overlayLayers.skeleton) drawSkeletonOverlay(c, evF, f.joints, f.armSide || armSide);
+        drawV18Overlay(c, evF, { joints: f.joints, frames: seq.frames });
+      } catch (e) {}
+    }
+    try { drawWatermark(c); } catch (e) {}
+    try {
+      aiPill(c, (seqZoom + 1) + " · " + f.label + (seq.kind === "video" ? (" · " + Math.round((f.frac || 0) * 100) + "%") : ""), 24, 24, { align: "left", size: 26, h: 46, padX: 18, bg: "rgba(7,49,32,.86)", color: "#F3DD96", stroke: "rgba(212,175,55,.9)" });
+    } catch (e) {}
+  }
+
+  function drawSeqZoom() {
+    if (seqZoom < 0 || !seq || !seq.frames || !seq.frames[seqZoom]) return;
+    const zc = byId("ai18ZoomCanvas");
+    if (!zc) return;
+    let c = null;
+    try { c = zc.getContext("2d"); } catch (e) { c = null; }
+    if (!c) return;
+    const f = seq.frames[seqZoom];
+    const paint = bgImg => {
+      try { c.save(); } catch (e) {}
+      try { c.clearRect(0, 0, W, H); c.fillStyle = "#0A2E1F"; c.fillRect(0, 0, W, H); } catch (e) {}
+      if (bgImg) { try { drawCoverTo(c, bgImg, W, H); } catch (e) {} }
+      else if (seq.kind === "demo" && f.joints) {
+        try { drawDemoBackground(c); drawSilhouette(c, f.joints, DEMO_ARM); } catch (e) {}
+      }
+      drawSeqZoomOverlay(c, f);
+      try { c.restore(); } catch (e) {}
+    };
+    if (seq.kind === "video" && f.thumb) {
+      try {
+        const im = new Image();
+        im.onload = () => paint(im);
+        im.onerror = () => paint(null);
+        im.src = f.thumb;
+      } catch (e) { paint(null); }
+    } else paint(null);
+  }
+
+  function seqFrameThumbDemo(idx) {
+    const f = DEMO_SEQ[idx];
+    if (!f) return "";
+    try {
+      const c = document.createElement("canvas");
+      c.width = 480; c.height = 360;
+      const cx = c.getContext("2d");
+      if (!cx) return "";
+      cx.save();
+      cx.scale(480 / W, 360 / H);
+      drawDemoBackground(cx);
+      drawSilhouette(cx, f.joints, DEMO_ARM);
+      cx.restore();
+      try { return c.toDataURL("image/jpeg", 0.82); } catch (e) { return ""; }
+    } catch (e) { return ""; }
+  }
+
+  function buildDemoSequence() {
+    const frames = DEMO_SEQ.map((f, i) => ({
+      key: f.key, label: f.label, frac: f.frac, stance: f.stance,
+      joints: cloneJoints(f.joints), armSide: DEMO_ARM,
+      thumb: "", detected: "demo"
+    }));
+    seq = { kind: "demo", frames: frames, active: 0, auto: true, picked: false };
+    seqZoom = -1;
+    seq.frames.forEach((f, i) => { f.thumb = seqFrameThumbDemo(i); });
+    seqAddressIsMain = true;
+    const zb = byId("ai18ZoomBox"); if (zb) zb.classList.add("hidden");
+    renderV18Strip();
+  }
+
+  // ---------- 영상 4컷 자동 추출 (기기 내) ----------
+  let seqAutoRun = 0;
+  function v18SeekWait(v, frac) {
+    return new Promise(resolve => {
+      if (!v || !(videoDur > 0)) { resolve(); return; }
+      const target = Math.max(0, Math.min(videoDur - 0.03, frac * videoDur));
+      let settled = false, tm = null;
+      const fin = () => {
+        if (settled) return; settled = true;
+        if (tm) { try { clearTimeout(tm); } catch (e) {} }
+        try { v.removeEventListener("seeked", fin); } catch (e) {}
+        resolve();
+      };
+      try { v.addEventListener("seeked", fin); } catch (e) { resolve(); return; }
+      tm = setTimeout(fin, 800);
+      try { if (Math.abs(v.currentTime - target) < 0.001) setTimeout(fin, 24); else v.currentTime = target; } catch (e) { fin(); }
+    });
+  }
+  function captureVideoFrame(v, frac) {
+    return new Promise(resolve => {
+      if (!v || !(videoDur > 0)) { resolve(null); return; }
+      const target = Math.max(0, Math.min(videoDur - 0.03, frac * videoDur));
+      let settled = false, tm = null;
+      const fin = () => {
+        if (settled) return; settled = true;
+        if (tm) { try { clearTimeout(tm); } catch (e) {} }
+        try { v.removeEventListener("seeked", fin); } catch (e) {}
+        let thumb = "", cv = null;
+        try {
+          cv = document.createElement("canvas");
+          cv.width = 480; cv.height = 360;
+          const cx = cv.getContext("2d");
+          if (cx) drawCoverTo(cx, v, 480, 360);
+          try { thumb = cv.toDataURL("image/jpeg", 0.82); } catch (e) { thumb = ""; }
+        } catch (e) { cv = null; }
+        resolve(cv ? { thumb: thumb, canvas: cv, frac: frac } : null);
+      };
+      try { v.addEventListener("seeked", fin); } catch (e) { fin(); return; }
+      tm = setTimeout(fin, 900);
+      try {
+        if (Math.abs(v.currentTime - target) < 0.001) setTimeout(fin, 24);
+        else v.currentTime = target;
+      } catch (e) { fin(); }
+    });
+  }
+
+  async function recaptureSeqFrame(i) {
+    if (!seq || seq.kind !== "video" || !videoEl || !(videoDur > 0)) return;
+    const f = seq.frames && seq.frames[i];
+    if (!f) return;
+    if (seqBusy) return;
+    seqBusy = true; seqCapture = true;
+    try {
+      const cap = await captureVideoFrame(videoEl, f.frac);
+      if (cap) { f.thumb = cap.thumb; f.canvas = cap.canvas; f.joints = null; }
+      try {
+        let lm = poseLandmarker;
+        if (!lm) { try { lm = await loadPoseLandmarker(); } catch (e) { lm = null; } }
+        if (lm && f.canvas) {
+          const r = lm.detect(f.canvas);
+          const mapped = landmarksToJoints(r && r.landmarks && r.landmarks[0]);
+          if (mapped) { f.joints = mapped.joints; f.armSide = mapped.armSide; }
+        }
+      } catch (e) {}
+      if (i === 0 && f.joints) {
+        joints = cloneJoints(f.joints); armSide = f.armSide || armSide; seqAddressIsMain = true;
+        if (detected !== "ai") { detected = "ai"; manualEdited = false; }
+      }
+      renderV18Strip();
+      if (seqZoom === i) { updateZoomCaption(); drawSeqZoom(); }
+      // 메인 캔버스는 어드레스 컷 위치로 되돌려 둔다
+      try { await v18SeekWait(videoEl, seq.frames[0].frac); } catch (e) {}
+      const sl = byId("aiFrameSlider"); if (sl) sl.value = String(Math.round(seq.frames[0].frac * 100));
+      updateFrameTime(seq.frames[0].frac);
+      aiRender();
+    } finally {
+      seqCapture = false; seqBusy = false;
+    }
+  }
+  function v18ShiftZoomFrame(delta) {
+    if (!seq || seq.kind !== "video" || seqZoom < 0 || !seq.frames[seqZoom]) return;
+    const f = seq.frames[seqZoom];
+    f.frac = Math.max(0, Math.min(0.98, Math.round((f.frac + delta) * 100) / 100));
+    recaptureSeqFrame(seqZoom);
+  }
+
+  async function startVideoSequence() {
+    if (!videoEl || !(videoDur > 0) || seqBusy) return;
+    const runId = ++seqAutoRun;
+    seqBusy = true; seqCapture = true;
+    const frames = V18_SEQ_KEYS.map((key, i) => ({ key: key, label: V18_SEQ_LABELS[i], frac: V18_SEQ_DEFAULT_FRACS[i], thumb: "", canvas: null, joints: null, armSide: armSide, detected: "none", stance: null }));
+    seq = { kind: "video", frames: frames, active: 0, auto: true, picked: false };
+    seqZoom = -1; seqAddressIsMain = false;
+    const zb = byId("ai18ZoomBox"); if (zb) zb.classList.add("hidden");
+    renderV18Strip();
+    try {
+      for (let i = 0; i < 4; i++) {
+        if (runId !== seqAutoRun) { seqBusy = false; seqCapture = false; return; }
+        const cap = await captureVideoFrame(videoEl, frames[i].frac);
+        if (cap) { frames[i].thumb = cap.thumb; frames[i].canvas = cap.canvas; }
+        renderV18Strip();
+      }
+    } catch (e) {}
+    seqCapture = false;
+
+    // 4대 순간 자동 재선정 + 관절 인식 (기기 내 MediaPipe Pose)
+    let lm = null;
+    try { lm = await loadPoseLandmarker(); } catch (e) { lm = null; }
+    if (runId !== seqAutoRun) { seqBusy = false; seqCapture = false; return; }
+    let pickedFracs = null;
+    if (lm) {
+      try {
+        const sampleT = [0.06, 0.16, 0.26, 0.36, 0.44, 0.52, 0.60, 0.72, 0.86];
+        const samples = [];
+        seqCapture = true;
+        for (let i = 0; i < sampleT.length; i++) {
+          const cap = await captureVideoFrame(videoEl, sampleT[i]);
+          let wrist = null;
+          if (cap && cap.canvas) {
+            try {
+              const r = lm.detect(cap.canvas);
+              const mapped = landmarksToJoints(r && r.landmarks && r.landmarks[0]);
+              if (mapped) wrist = mapped.joints.wrist;
+            } catch (e) {}
+          }
+          samples.push({ t: sampleT[i], wrist: wrist });
+        }
+        seqCapture = false;
+        const pick = v18PickMoments(samples);
+        if (pick && pick.ok) { pickedFracs = pick.fracs; seq.picked = true; }
+      } catch (e) { seqCapture = false; pickedFracs = null; }
+    }
+    if (pickedFracs) {
+      seqCapture = true;
+      for (let i = 0; i < 4; i++) {
+        frames[i].frac = pickedFracs[i];
+        frames[i].joints = null;
+        const cap = await captureVideoFrame(videoEl, frames[i].frac);
+        if (cap) { frames[i].thumb = cap.thumb; frames[i].canvas = cap.canvas; }
+      }
+      seqCapture = false;
+    }
+    if (lm) {
+      for (let i = 0; i < 4; i++) {
+        const f = frames[i];
+        if (!f.canvas) continue;
+        try {
+          const r = lm.detect(f.canvas);
+          const mapped = landmarksToJoints(r && r.landmarks && r.landmarks[0]);
+          if (mapped) { f.joints = mapped.joints; f.armSide = mapped.armSide; f.detected = "ai"; }
+        } catch (e) {}
+      }
+    }
+    renderV18Strip();
+    const found = frames.filter(f => f.joints).length;
+    const addrFrame = frames[0].joints ? frames[0] : (frames.find(f => f.joints) || null);
+    if (found > 0 && addrFrame) {
+      lastAiJoints = { joints: cloneJoints(addrFrame.joints), armSide: addrFrame.armSide };
+      joints = cloneJoints(addrFrame.joints); armSide = addrFrame.armSide;
+      source = "frame"; detected = "ai"; manualEdited = false; aiLoading = false; busy = false;
+      seqAddressIsMain = (addrFrame === frames[0]);
+      statusNote = "";
+      ai18Say("영상에서 4컷(" + V18_SEQ_LABELS.join("·") + ")을 자동으로 뽑아 분석했어요. 컷을 누르면 확대돼요." + (seq.picked ? " 궤적에서 스윙 순간을 자동으로 잡았어요." : ""), "var(--key)");
+      try {
+        seqCapture = true;
+        await v18SeekWait(videoEl, frames[0].frac);
+        seqCapture = false;
+        const sl = byId("aiFrameSlider"); if (sl) sl.value = String(Math.round(frames[0].frac * 100));
+        updateFrameTime(frames[0].frac);
+      } catch (e) { seqCapture = false; }
+      aiRender();
+      recordV18History();
+    } else {
+      seqCapture = false;
+      applyTemplate(FALLBACK_MSG, null, "template");
+    }
+    seqBusy = false;
+  }
+
+  // ---------- 최근 분석 기록 (localStorage 최대 10건 · 이 기기에만) ----------
+  function v18HistoryRead() {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) return [];
+      const raw = window.localStorage.getItem(V18_HISTORY_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function v18HistoryWrite(arr) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) return false;
+      window.localStorage.setItem(V18_HISTORY_KEY, JSON.stringify(arr));
+      return true;
+    } catch (e) {
+      try {
+        const slim = arr.map(x => Object.assign({}, x, { thumb: "" }));
+        window.localStorage.setItem(V18_HISTORY_KEY, JSON.stringify(slim));
+        return true;
+      } catch (e2) { return false; }
+    }
+  }
+  function v18HistoryThumb() {
+    try {
+      const c = document.createElement("canvas");
+      c.width = 160; c.height = 120;
+      const cx = c.getContext("2d");
+      if (!cx || !canvas) return "";
+      try { cx.drawImage(canvas, 0, 0, 160, 120); } catch (e) {}
+      try { return c.toDataURL("image/jpeg", 0.55); } catch (e) { return ""; }
+    } catch (e) { return ""; }
+  }
+  function recordV18History() {
+    const res = v18 || computeV18Now();
+    if (!res || res.total == null) return;
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const entry = {
+      id: String(now.getTime()) + "-" + Math.floor(Math.random() * 1000),
+      ts: now.getTime(),
+      date: now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()),
+      time: pad(now.getHours()) + ":" + pad(now.getMinutes()),
+      source: source, detected: detected, view: res.view.view,
+      total: res.total, grade: res.grade,
+      scores: {
+        address: res.metrics.address.score, head: res.metrics.head.score, tempo: res.metrics.tempo.score,
+        finish: res.metrics.finish.score, path: res.metrics.path.score
+      },
+      thumb: v18HistoryThumb()
+    };
+    const arr = v18HistoryRead();
+    arr.unshift(entry);
+    v18HistoryWrite(arr.slice(0, V18_HISTORY_MAX));
+    renderV18History();
+  }
+  function renderV18History() {
+    const list = byId("ai18HistoryList"); if (!list) return;
+    const arr = v18HistoryRead();
+    const cnt = byId("ai18HistoryCount");
+    if (cnt) cnt.textContent = arr.length ? ("최근 " + arr.length + "건 · 최대 " + V18_HISTORY_MAX + "건 · 이 기기에만 저장") : ("0건 · 최대 " + V18_HISTORY_MAX + "건 · 이 기기에만 저장");
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!arr.length) {
+      const p = document.createElement("p");
+      p.className = "ai18-hist-empty";
+      p.textContent = "아직 분석 기록이 없어요 — 첫 스윙을 분석하면 여기에 쌓여요.";
+      list.appendChild(p);
+      return;
+    }
+    arr.forEach((it, i) => {
+      const prev = arr[i + 1];
+      const row = document.createElement("div");
+      row.className = "ai18-hist-item"; row.dataset.ai18Grade = it.grade || "";
+      const im = document.createElement("img"); im.className = "ai18-hist-thumb"; im.alt = "분석 기록 썸네일";
+      if (it.thumb) im.src = it.thumb;
+      const info = document.createElement("div"); info.className = "ai18-hist-info";
+      const top = document.createElement("div"); top.className = "ai18-hist-top";
+      const sc = document.createElement("span"); sc.className = "ai18-hist-score"; sc.textContent = (it.total != null ? it.total : "--") + "점";
+      const gb = document.createElement("span"); gb.className = "ai18-hist-grade"; gb.textContent = it.grade || "--";
+      top.appendChild(sc); top.appendChild(gb);
+      const meta = document.createElement("div"); meta.className = "ai18-hist-meta";
+      meta.textContent = (it.date || "") + " " + (it.time || "") + (it.source === "demo" ? " · 예시 체험" : (it.detected === "ai" ? " · AI 인식" : " · 수동/템플릿"));
+      info.appendChild(top); info.appendChild(meta);
+      if (prev && prev.total != null && it.total != null) {
+        const d = it.total - prev.total;
+        const dl = document.createElement("div");
+        dl.className = "ai18-hist-delta " + (d > 0 ? "up" : (d < 0 ? "down" : "same"));
+        dl.textContent = (d > 0 ? "▲ +" + d : (d < 0 ? "▼ " + d : "– 0")) + "점 (직전 " + prev.total + "점)";
+        info.appendChild(dl);
+      }
+      row.appendChild(im); row.appendChild(info);
+      list.appendChild(row);
+    });
+  }
+
+  // ---------- 결과 카드 (고해상도 PNG · 저장/공유) ----------
+  function v18WrapLines(c, text, maxW) {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    const lines = []; let cur = "";
+    words.forEach(w => {
+      const tst = cur ? (cur + " " + w) : w;
+      if (!cur || aiTw(c, tst) <= maxW) cur = tst; else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawV18Card(res, imgs) {
+    const CW = 1080, MAXH = 2800;
+    const loaded = (imgs || []).filter(Boolean);
+    const seqMode = !!(res.hasSeq && loaded.length >= 2);
+    const singleMode = !seqMode && loaded.length >= 1;
+    const tmp = document.createElement("canvas");
+    tmp.width = CW; tmp.height = MAXH;
+    const c = tmp.getContext("2d");
+    if (!c) return null;
+    const EM = "#0D4A30", EM3 = "#062A1B", GOLD = "#D4AF37", GOLD_L = "#F3DD96", CREAM = "#FBFAF5", INK = "#073120";
+    c.fillStyle = CREAM; c.fillRect(0, 0, CW, MAXH);
+    // 1) 헤더
+    const hg = c.createLinearGradient(0, 0, CW, 156);
+    hg.addColorStop(0, EM); hg.addColorStop(1, EM3);
+    c.fillStyle = hg; c.fillRect(0, 0, CW, 156);
+    c.fillStyle = GOLD; c.fillRect(0, 156, CW, 5);
+    c.textBaseline = "middle"; c.textAlign = "left";
+    c.fillStyle = GOLD_L; c.font = aiFont(800, 22);
+    c.fillText("PARK GOLF SWING REPORT", 56, 42);
+    c.fillStyle = "#F8EBC4"; c.font = aiFont(900, 44);
+    c.fillText("🏌️ 파크골프 스윙 분석 카드", 56, 98);
+    c.textAlign = "right"; c.fillStyle = "rgba(255,255,255,.86)"; c.font = aiFont(700, 24);
+    c.fillText(aiToday(), CW - 56, 44);
+    aiPill(c, "파크올인원", CW - 56, 76, { align: "right", size: 22, h: 40, padX: 14, bg: "rgba(7,49,32,.85)", color: GOLD_L, stroke: "rgba(212,175,55,.85)" });
+
+    // 2) 점수 · 등급
+    let y = 186;
+    c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillStyle = INK; c.font = aiFont(900, 118);
+    const totalStr = res.total != null ? String(res.total) : "--";
+    c.fillText(totalStr, 56, y + 58);
+    const tw = aiTw(c, totalStr);
+    c.fillStyle = "#6C7A71"; c.font = aiFont(700, 30);
+    c.fillText("/ 100점", 56 + tw + 14, y + 82);
+    const gbW = 200, gbH = 118, gbX = CW - 56 - gbW, gbY = y - 4;
+    c.fillStyle = res.grade === "A+" ? "#9A7415" : (res.grade === "A" ? "#15774E" : (res.grade === "B+" ? "#8A6C1E" : (res.grade === "B" ? "#3F6A58" : "#8A5A1E")));
+    aiRR(c, gbX, gbY, gbW, gbH, 24); c.fill();
+    c.lineWidth = 4; c.strokeStyle = GOLD; c.stroke();
+    c.textAlign = "center"; c.fillStyle = "#F8EBC4"; c.font = aiFont(900, 70);
+    c.fillText(res.grade || "--", gbX + gbW / 2, gbY + 48);
+    c.fillStyle = GOLD_L; c.font = aiFont(800, 20);
+    c.fillText("등급", gbX + gbW / 2, gbY + 96);
+    c.textAlign = "left"; c.fillStyle = INK; c.font = aiFont(800, 25);
+    c.fillText(res.gradeDesc || "", 56, y + 144);
+    c.fillStyle = "#6C7A71"; c.font = aiFont(700, 20);
+    c.fillText("촬영 각도 추정: " + res.view.label + (res.hasSeq ? "" : " · 사진 1컷(자세 항목만 반영)"), 56, y + 180);
+    y = 390;
+
+    // 3) 4컷 스트립 또는 단일 분석 사진
+    if (seqMode) {
+      const gap = 12, cellW = (CW - 112 - gap * 3) / 4, cellH = Math.round(cellW * 0.75);
+      for (let i = 0; i < 4; i++) {
+        const cx = 56 + i * (cellW + gap), cy = y;
+        aiRR(c, cx, cy, cellW, cellH, 16); c.fillStyle = "#0A2E1F"; c.fill();
+        c.save(); aiRR(c, cx, cy, cellW, cellH, 16); c.clip();
+        if (imgs[i]) drawCoverInto(c, imgs[i], cx, cy, cellW, cellH);
+        c.restore();
+        c.lineWidth = 3; c.strokeStyle = "rgba(201,162,75,.8)"; aiRR(c, cx, cy, cellW, cellH, 16); c.stroke();
+        c.textAlign = "center"; c.fillStyle = INK; c.font = aiFont(800, 20);
+        c.fillText((i + 1) + ". " + V18_SEQ_LABELS[i], cx + cellW / 2, cy + cellH + 22);
+      }
+      y += cellH + 46;
+    } else if (singleMode) {
+      const cellW = CW - 112, cellH = 430;
+      aiRR(c, 56, y, cellW, cellH, 18); c.fillStyle = "#0A2E1F"; c.fill();
+      c.save(); aiRR(c, 56, y, cellW, cellH, 18); c.clip();
+      drawCoverInto(c, loaded[0], 56, y, cellW, cellH);
+      c.restore();
+      c.lineWidth = 3; c.strokeStyle = "rgba(201,162,75,.8)"; aiRR(c, 56, y, cellW, cellH, 18); c.stroke();
+      y += cellH + 16;
+    }
+
+    // 4) 5대 지표
+    y += 18;
+    c.textAlign = "left"; c.fillStyle = INK; c.font = aiFont(900, 28);
+    c.fillText("파크골프 5대 지표", 56, y + 14);
+    y += 44;
+    V18_METRICS.forEach((m, i) => {
+      const met = res.metrics[m.key] || {};
+      const sc = met.score;
+      const col = sc == null ? "#8A958D" : (met.state === "good" ? "#1E7A52" : (met.state === "warn" ? "#B8860B" : "#B42318"));
+      c.textAlign = "left"; c.fillStyle = INK; c.font = aiFont(800, 22);
+      c.fillText((i + 1) + ". " + m.name, 56, y + 18);
+      const tx = 470, tw2 = 446, th = 16;
+      c.textAlign = "right"; c.fillStyle = "#8A958D"; c.font = aiFont(700, 16);
+      c.fillText("(" + (V18_BASIS_LABEL[met.basis] || met.basis || "대기") + ")", tx - 12, y + 19);
+      aiRR(c, tx, y + 10, tw2, th, 8); c.fillStyle = "#EDE7D8"; c.fill();
+      if (sc != null) { aiRR(c, tx, y + 10, Math.max(14, tw2 * sc / 100), th, 8); c.fillStyle = col; c.fill(); }
+      c.textAlign = "right"; c.fillStyle = col; c.font = aiFont(900, 24);
+      c.fillText(sc == null ? "영상 필요" : (sc + "점"), CW - 56, y + 18);
+      y += 48;
+    });
+    // 5) 안내문 (정직 표기)
+    c.textAlign = "left"; c.fillStyle = "#6C7A71"; c.font = aiFont(600, 17);
+    const hnLines = v18WrapLines(c, res.honest, CW - 112).slice(0, 3);
+    hnLines.forEach((ln, i) => c.fillText(ln, 56, y + 10 + i * 24));
+    y += 10 + hnLines.length * 24 + 12;
+
+    // 6) 코칭 블록들
+    const block = (title, text, maxLines, tint, stroke, ink) => {
+      const lines = v18WrapLines(c, text || "", CW - 152).slice(0, maxLines);
+      const lh = 30, h = 50 + lines.length * lh;
+      aiRR(c, 56, y, CW - 112, h, 18); c.fillStyle = tint; c.fill();
+      c.lineWidth = 2; c.strokeStyle = stroke; c.stroke();
+      c.textAlign = "left"; c.fillStyle = ink; c.font = aiFont(900, 23);
+      c.fillText(title, 76, y + 28);
+      c.fillStyle = "#24382D"; c.font = aiFont(600, 20);
+      lines.forEach((ln, i) => c.fillText(ln, 76, y + 60 + i * lh));
+      y += h + 12;
+    };
+    block("✅ 잘한 점", res.coaching.highlights[0] || "", 2, "#E6F4EC", "#BFE0CE", "#0B5B3B");
+    block("🛠️ 핵심 교정 포인트", res.coaching.fixes[0] || "", 3, "#FAF4E4", "#E7D7AA", "#80621C");
+    block("🏋️ 오늘의 연습 드릴", res.coaching.drills[0] || "", 2, "#FFFFFF", "#EAE4D4", INK);
+
+    // 7) 최종 캔버스로 크롭 + 푸터
+    const CH = Math.max(1260, y + 12 + 108 + 16);
+    const out = document.createElement("canvas");
+    out.width = CW; out.height = CH;
+    const f = out.getContext("2d");
+    if (!f) return null;
+    try { f.drawImage(tmp, 0, 0); } catch (e) {}
+    const fy = CH - 108;
+    const fg = f.createLinearGradient(0, fy, CW, CH);
+    fg.addColorStop(0, EM); fg.addColorStop(1, EM3);
+    f.fillStyle = fg; f.fillRect(0, fy, CW, 108);
+    f.fillStyle = GOLD; f.fillRect(0, fy, CW, 4);
+    f.textBaseline = "middle"; f.textAlign = "left";
+    f.fillStyle = GOLD_L; f.font = aiFont(900, 24);
+    f.fillText("파크올인원 · 파크골프의 모든 것", 56, fy + 32);
+    f.fillStyle = "rgba(255,255,255,.82)"; f.font = aiFont(600, 17);
+    f.fillText(PLAY_STORE_URL, 56, fy + 64);
+    f.textAlign = "right"; f.fillStyle = "rgba(255,255,255,.7)"; f.font = aiFont(600, 15);
+    f.fillText("기기 내 영상 분석 참고용 · 공식 레슨/의학 진단 아님", CW - 56, fy + 32);
+    f.fillText("※ " + res.view.label + " 기준 · " + (res.hasSeq ? "4컷 시퀀스" : "사진 1컷") + " 분석", CW - 56, fy + 64);
+    return out;
+  }
+  function v18LoadImg(src) {
+    return new Promise(resolve => {
+      if (!src) { resolve(null); return; }
+      try {
+        const im = new Image();
+        let done = false;
+        const fin = ok => { if (done) return; done = true; resolve(ok ? im : null); };
+        im.onload = () => fin(true);
+        im.onerror = () => fin(false);
+        setTimeout(() => fin(false), 500);
+        im.src = src;
+      } catch (e) { resolve(null); }
+    });
+  }
+  function buildV18Card() {
+    const res = v18 || computeV18Now();
+    if (!res) return Promise.resolve(null);
+    let jobs = [];
+    if (res.hasSeq && seq && seq.frames) {
+      jobs = seq.frames.map(f => v18LoadImg(f && f.thumb ? f.thumb : ""));
+    } else if (frameImg && frameImg.src) {
+      jobs = [v18LoadImg(frameImg.src)];
+    } else if (source === "demo") {
+      jobs = [v18LoadImg(seqFrameThumbDemo(0))];
+    } else {
+      jobs = [Promise.resolve(null)];
+    }
+    return Promise.all(jobs).then(imgs => {
+      const cv = drawV18Card(res, imgs);
+      if (!cv) return null;
+      return aiCanvasToBlob(cv).then(blob => {
+        if (!blob) return null;
+        let dataUrl = "";
+        try { dataUrl = cv.toDataURL("image/png"); } catch (e) { dataUrl = ""; }
+        return { blob: blob, dataUrl: dataUrl, name: "parkgolf-swing-card-" + aiToday() + ".png", res: res, canvas: cv };
+      });
+    });
+  }
+
+  // ---------- v18.8 UI 핸들러 ----------
+  document.querySelectorAll("#aiLayerToggles [data-ai-layer]").forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.aiLayer;
+      if (!(k in overlayLayers)) return;
+      overlayLayers[k] = !overlayLayers[k];
+      btn.classList.toggle("active", overlayLayers[k]);
+      btn.setAttribute("aria-pressed", overlayLayers[k] ? "true" : "false");
+      ai18Say("오버레이 레이어: 골격선 " + (overlayLayers.skeleton ? "ON" : "OFF") + " · 궤적 " + (overlayLayers.trail ? "ON" : "OFF") + " · 중심선 " + (overlayLayers.center ? "ON" : "OFF"), "var(--key)");
+      aiRender();
+    };
+  });
+  byId("ai18ZoomClose").onclick = () => closeSeqZoom();
+  byId("ai18ZoomPrev").onclick = () => v18ShiftZoomFrame(-0.02);
+  byId("ai18ZoomNext").onclick = () => v18ShiftZoomFrame(0.02);
+  byId("ai18ZoomUse").onclick = () => {
+    if (!seq || seq.kind !== "video" || seqZoom < 0 || !seq.frames[seqZoom]) return;
+    const sl = byId("aiFrameSlider");
+    const v = sl ? Number(sl.value) / 100 : seq.frames[seqZoom].frac;
+    seq.frames[seqZoom].frac = Math.max(0, Math.min(0.98, Math.round(v * 100) / 100));
+    recaptureSeqFrame(seqZoom);
+  };
+  byId("ai18TtsBtn").onclick = () => {
+    const btn = byId("ai18TtsBtn");
+    try { if (btn && btn.classList.contains("speaking") && typeof window.stopSpeakKo === "function") { window.stopSpeakKo(); return; } } catch (e) {}
+    const res = v18 || computeV18Now();
+    if (!res) { ai18Say("먼저 스윙을 분석해 주세요.", "var(--gold-ink)"); return; }
+    if (typeof window.speakKo !== "function") { ai18Say("이 기기에서는 읽어주기를 지원하지 않아요.", "var(--gold-ink)"); return; }
+    const ok = window.speakKo(res.coaching.speech, { button: btn });
+    if (ok) ai18Say("코칭을 읽어드려요. 다른 탭으로 이동하면 자동으로 멈춰요.", "var(--key)");
+  };
+  byId("ai18CardSaveBtn").onclick = () => {
+    if (!hasFrame || !v18) { ai18Say("먼저 스윙을 분석해 주세요.", "var(--gold-ink)"); return; }
+    buildV18Card().then(res => {
+      if (!res) { ai18Say("이 브라우저에서는 결과 카드 저장을 지원하지 않아요.", "var(--red)"); return; }
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = res.name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 1200);
+      ai18Say("결과 카드를 PNG로 저장했어요! (" + res.name + ")", "var(--key)");
+    });
+  };
+  byId("ai18CardShareBtn").onclick = () => {
+    if (!hasFrame || !v18) { ai18Say("먼저 스윙을 분석해 주세요.", "var(--gold-ink)"); return; }
+    buildV18Card().then(res => {
+      if (!res) { ai18Say("결과 카드를 만들지 못했어요.", "var(--red)"); return; }
+      let file = null;
+      try { file = new File([res.blob], res.name, { type: "image/png" }); } catch (e) { file = null; }
+      const shareText = "파크골프 스윙 종합 " + res.res.total + "점 · 등급 " + res.res.grade + " — " + (res.res.coaching.fixes[0] || res.res.coaching.highlights[0] || "") + "\n\n" + APP_SHARE_LINE + "\n" + PLAY_STORE_URL;
+      if (!hasNativeFileShare() && !kakaoShareReady() && (!file || !canSharePng(file))) {
+        ai18Say("이 기기는 이미지 직접 공유가 안 돼요. [결과 카드 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
+        return;
+      }
+      nativeSharePng(res.name, res.dataUrl, "파크골프 AI 스윙 분석 카드", shareText).then(ok => {
+        if (ok) { ai18Say("공유 시트를 열었어요. 카톡으로 보내 보세요!", "var(--key)"); return; }
+        if (!file || !canSharePng(file)) ai18Say("이 기기는 이미지 직접 공유가 안 돼요. [결과 카드 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--gold-ink)");
+        else ai18Say("공유가 안 됐어요. [결과 카드 저장 (PNG)] 후 카톡에 올려 주세요.", "var(--red)");
+      });
+    });
+  };
+  byId("ai18HistoryClear").onclick = () => {
+    try {
+      if (typeof window.confirm === "function" && !window.confirm("최근 분석 기록을 모두 지울까요?")) return;
+    } catch (e) {}
+    v18HistoryWrite([]);
+    renderV18History();
+  };
+
   // 테스트용 읽기 전용 훅 (화면에 보이지 않음)
   try {
     window.__pgAiPose = {
@@ -8214,13 +9699,44 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       state: () => ({
         hasFrame: hasFrame, source: source, detected: detected, manualEdited: manualEdited,
         aiLoading: aiLoading, armSide: armSide, pointMode: pointMode, kind: modeKind(),
-        joints: joints ? cloneJoints(joints) : null
-      })
+        joints: joints ? cloneJoints(joints) : null,
+        layers: Object.assign({}, overlayLayers),
+        seqZoom: seqZoom,
+        seqLen: (seq && seq.frames) ? seq.frames.length : 0
+      }),
+      v18: {
+        historyKey: V18_HISTORY_KEY,
+        seqLabels: V18_SEQ_LABELS.slice(),
+        seqDefaultFracs: V18_SEQ_DEFAULT_FRACS.slice(),
+        metricDefs: V18_METRICS.map(m => ({ key: m.key, name: m.name, weight: m.weight })),
+        gradeFor: v18GradeFor,
+        gradeDesc: v18GradeDesc,
+        estimateView: v18EstimateView,
+        stanceInfo: v18StanceInfo,
+        pickMoments: v18PickMoments,
+        highlightFor: v18HighlightFor,
+        fixFor: v18FixFor,
+        coachingFor: (res) => buildV18Coaching(res),
+        computeParkAnalysis: computeParkAnalysis,
+        computeNow: computeV18Now,
+        demoSeq: () => JSON.parse(JSON.stringify(DEMO_SEQ)),
+        historyRead: v18HistoryRead,
+        analysis: () => v18,
+        seqInfo: () => (seq && seq.frames ? {
+          kind: seq.kind, active: seq.active, zoom: seqZoom, picked: !!seq.picked,
+          frames: seq.frames.map(f => ({ key: f.key, label: f.label, frac: f.frac, hasThumb: !!f.thumb, hasJoints: !!f.joints }))
+        } : null),
+        layers: () => Object.assign({}, overlayLayers),
+        speechText: () => (v18 && v18.coaching ? v18.coaching.speech : ""),
+        cardCanvas: (res, imgs) => drawV18Card(res || v18, imgs || [])
+      }
     };
   } catch (e) {}
 
   setPointMode("shoulder");
   updateReport();
+  refreshV18();
+  renderV18History();
 })();
 // ===== 실시간 클라우드: 대회 전광판 · 구장 한줄평 · 소통 게시판 =====
 (function initCloudLive() {
