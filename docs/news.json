@@ -1,15 +1,21 @@
 {
- "generated_at": "2026-12-25T01:39:19+09:00",
+ "generated_at": "2026-12-25T03:34:24+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 85,
+ "count": 84,
  "articles": [
   {
    "title": "한양대 파크골프 최고위과정 2기 수료… 3기는 2027년 3월 10일 개강 예정",
    "press": "정안뉴스",
    "date": "2026-12-24T21:33:20+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKaTM4OTFRWEtySVl2M3hpTjZlTHd0NlllZV9CMllGc0RPeTlSaHlYRTZyUTBpek40Z29NLWM5bnRZQVI3ODBrSEdNeXZVQkNGXzdhNDVhcWJIR3dhUWc4WHp2ZkM?oc=5"
+  },
+  {
+   "title": "화순군문화관광재단, ACC 윈터페스타서 관광 홍보관 ‘인기’",
+   "press": "일등방송",
+   "date": "2026-12-24T19:24:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5Xdmp3WFl6clFHZGlNV0Q0d3BjaGZqZmd6NzBqekVWckE2SFRjSWd0OWN6S3BnTnVFMDVFMHlBaG04eHZh?oc=5"
   },
   {
    "title": "부안군, 체육시설 관리 및 운영 조례 개정",
@@ -150,28 +156,10 @@
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCZkszSE1PbTY2ZHZMbks2V2hYMXR6RERuSURDVkc2RHJQbHItaE9PSTd3MWhHSGo2d0hXSzVGMFJvVFdWREFfbkRaN1Q2WGtIMko3clpWN2JwbzNQUkphUWk0VVdubGUzUjk4X3FvaHhIN1HSAXdBVV95cUxPQTNkalBRQmhneGVfZ1NRb1dOOERXblJ0YXk5cUx1T0V6TVZnU2FEM0pUcHZmanlQcmZ3SVJPeUZsQ3pmYXVaTHFsN3JjckZtQ3pjbFgyaFlvMVJsNEI4c3dHTjBaZU1BRk5uSUEyTHJDdEhFMWpxTQ?oc=5"
   },
   {
-   "title": "고창에 90억원 규모 54홀 파크골프장 들어선다…심원 테마파크 일원",
-   "press": "주간해피데이",
-   "date": "2026-12-24T07:25:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRTZibUhSYnFjcFpCb0RpR2V6OVliUVVKaUR5X2F5Qm55OFBhS1lvWW9MUUo4R3lCcDZkUWN3cHJQd1AyU2czVi1iVWJFQzhZb2tLRHozcVJsaXM0cWZwS1gyaVBwUlk1SGlTTHM0TktDNVhnRFhWSnhqc0hYbGJSdVJrQQ?oc=5"
-  },
-  {
    "title": "고성 읍·면 6곳 실내파크골프장 9개 타석 조성",
    "press": "경남매일",
    "date": "2026-12-23T22:50:11+09:00",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8xQnFiVlE3aEZoWXFzaUpNWTZVUlVoS3M2ZEhOaWR1aDMtVWRTSUh1U1FYY0dEV015TDY2aUJFX0RjR1VJWFRCV1NOWVRSNk1JNk1PQXZJTUMwZmozY3AzWGl4QlprQTNxSGc?oc=5"
-  },
-  {
-   "title": "장안대-정림초, 파크골프 활용한 교육협력 체계 구축",
-   "press": "화성신문",
-   "date": "2026-12-23T19:31:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE81R25sNUVhdlMwRUhIMC1xdlZPSU92Vm1kcG5PU0JmU0tnTkFaZUMxblVyaWhldGJENHNmQkRFMF95dw?oc=5"
-  },
-  {
-   "title": "체육교사 출신 이찬 대표, 세종 ‘85파크골프 아카데미’로 올바른 파크골프 문화 이끈다",
-   "press": "정안뉴스",
-   "date": "2026-12-23T19:00:46+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBOdzVtUnYxQWxEeXd1ZmpFdGFPYllaUmlUZTN3V3QyUWliRHBOTmZUUUpvWWV0S0xaeXlzRnpxWGRiZUVLb2U3RGNwTjRJajJFSEttd29SYUtTOEtKNmZuRWN6NzM?oc=5"
   },
   {
    "title": "전주 동부권 첫 파크골프장 금상동에 문 열어",
@@ -472,6 +460,12 @@
    "press": "강원일보",
    "date": "2026-12-21T11:13:23+09:00",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBiRWVYdmJKOXBpOTJaMDFFUlV5UWJNRXRxT2xsdXZqS3ZOUHJhejFJSmRVeS1wMDN6VFRjZWZRNXM1UTJoUGt6cENUbzJYSFV5RVN2U1JPdjd5ZEU?oc=5"
+  },
+  {
+   "title": "완주군, 전북 ‘명품 파크골프장’ 공모 선정",
+   "press": "전북제일신문",
+   "date": "2026-12-21T11:13:14+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5nV3dVOWdfaDQ2a1RuZ0o1Y3lmaFMydVlZQ1ZIampkejdEZ0VGNDJ1Wm4tQ3VlMU1YSzhYZVJJcUZEQkctYzFicy1HTnJxM0RWell1TVprNjhqRW5hQllxX19lZml3OTk2bVE?oc=5"
   },
   {
    "title": "속초시, 내달부터 파크골프장 휴장",
