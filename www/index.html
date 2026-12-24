@@ -286,6 +286,8 @@ details.art summary::-webkit-details-marker { display: none; }
 .fact { background: var(--gold-tint); border: 1px solid #EFE3C4; border-radius: 12px; padding: 11px; }
 .fact-k { font-size: 11px; color: var(--gold-ink); font-weight: 700; margin-bottom: 3px; }
 .fact-v { font-size: 14px; font-weight: 700; color: var(--key-deep); }
+.addr-map-link { display: flex; align-items: center; justify-content: center; width: fit-content; min-height: 36px; margin: 6px auto 0; padding: 0 10px; border-radius: 10px; border: 1px dashed var(--emerald-line, var(--line)); background: transparent; color: var(--key); font: 700 12px/1.2 Pretendard, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 2px; }
+.addr-map-link.hidden { display: none !important; }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .btn-full { width: 100%; margin-top: 8px; }
 .btn {
@@ -3543,7 +3545,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
       <h2 class="card-h">🙋 자주 묻는 질문 3가지</h2>
       <details class="guide-faq">
         <summary><span class="guide-q">Q.</span> 지도 버튼이 이상해요</summary>
-        <p class="guide-a">구장 카드의 「네이버 지도」나 「카카오맵」 버튼을 누르면 지도 앱이나 브라우저로 열려요. 인터넷이 연결돼 있어야 지도가 열리고, 구장 이름은 괄호 주소를 뺀 깔끔한 이름으로 검색돼요. 잠시 후 다시 눌러도 안 되면 지도 앱을 한 번 완전히 닫았다가 다시 열어 보세요.</p>
+        <p class="guide-a">구장 카드의 「네이버 지도」나 「카카오맵」 버튼을 누르면 지도 앱이나 브라우저로 열려요. 인터넷이 연결돼 있어야 지도가 열리고, 구장 이름만으로 검색되고 주소·도로명은 붙이지 않아요. 그래도 검색 결과가 안 나오면 구장 상세 시트 맨 아래의 「📍 주소로 찾기 (네이버 지도)」를 눌러 주소로 찾아보세요. 잠시 후 다시 눌러도 안 되면 지도 앱을 한 번 완전히 닫았다가 다시 열어 보세요.</p>
       </details>
       <details class="guide-faq">
         <summary><span class="guide-q">Q.</span> 카톡 공유는 어떻게 해요</summary>
@@ -3695,6 +3697,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
       <a class="btn" id="btnMap" target="_blank" rel="noopener">네이버 지도</a>
     </div>
     <a class="btn btn-full" id="btnMapKakao" target="_blank" rel="noopener">카카오맵에서 찾기</a>
+    <a class="addr-map-link" id="btnMapAddr" target="_blank" rel="noopener">📍 주소로 찾기 (네이버 지도)</a>
     <a class="btn primary btn-full" id="btnAsk" href="https://search.naver.com/search.naver?query=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EC%9E%A5%20%EC%9A%B4%EC%98%81%EC%8B%9C%EA%B0%84%20%EC%98%88%EC%95%BD%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener">운영시간·예약·날씨 검색하기</a>
   </div>
 </div>
@@ -4088,21 +4091,61 @@ function fmtPhone(raw) {
   if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
   return d;
 }
-// 지도/길찾기 링크: 네이버 지도 검색(구장명+주소) · 카카오맵(좌표 있으면 핀으로 바로 길찾기, 없으면 검색)
-// 구장명/매장명 뒤에 붙은 괄호 주소(예: "군위 삼국유사파크골프장(대구광역시 군위군 ...)")는 지도 앱에서 '검색 결과 없음'을 일으키므로, 검색어에서는 괄호 내용을 떼어낸다.
+// 지도/길찾기 링크 (v18.7)
+// - 네이버 지도: '짧은 구장명'만으로 검색(긴 주소·도로명·번지·층수·괄호 부가설명을 붙이면 지도가 0건을 돌려줌)
+// - 카카오맵: 좌표가 있으면 핀으로 바로 길찾기(/link/to/이름,위도,경도), 없으면 이름 검색
+// - 구장명/매장명 뒤에 붙은 괄호 주소(예: "군위 삼국유사파크골프장(대구광역시 군위군 ...)")는 검색어에서 떼어낸다.
 function cleanPlaceName(name) {
   const raw = String(name == null ? "" : name).trim();
-  return raw.replace(/\s*\([^)]*\)/g, "").trim() || raw;
+  return raw.replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim() || raw;
 }
-function naverMapSearchHref(name, addrText) {
+// 주소에서 번지·도로명·층수를 모두 뺀 '주소로 찾기' 검색어 (괄호 부가설명만 정리)
+function addressMapQuery(addr) {
+  return String(addr == null ? "" : addr).replace(/\s*\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+}
+// 네이버 지도에 구장명 그대로는 '검색 결과 없음'(0건)이 떠서, 네이버 지도에 실제 등록된 짧은 이름으로 검색해야 하는 곳 (실측 확인)
+const NAVER_QUERY_OVERRIDES = {
+  "c12": "기린국민체육센터",       // "기린국민체육센터 파크골프장" → 0건 · "기린국민체육센터" → 인제군 기린면 대내로 34-18
+  "c125": "산청군 시천파크골프장",  // "시천(덕산)파크골프장" 정리명 → 0건 · "산청군 시천파크골프장" → 산청군파크골프장(산청군 시천면)
+  "c357": "금정구 스포원",         // "스포원 파크골프장" → 0건 · "금정구 스포원" → 스포원파크 금정체육공원
+  "c389": "마포구 난지천공원",      // "난지천공원 파크골프장연습장" → 0건 · "마포구 난지천공원" → 난지천공원(마포구 상암동)
+  "s284": "아고스타 무선파크골프스크린&용품" // "클럽아고스타 스크린파크골프 무선센터" → 다른 지점(광주센터)만 표시 · 네이버 등록명 → 여수시 성산1길 6 2층(061-691-9001)
+};
+// 네이버 지도 검색어 = 구장명 단독(괄호 부가설명 제거).
+// 실측: 주소·도로명·번지·층수는 물론이고 '시/군/구'를 앞에 덧붙이기만 해도 0건이 되는 곳이 있어 덧붙이지 않는다.
+// (예: "목포시 부주산국제파크골프장" 0건 ↔ "부주산국제파크골프장" → 목포국제파크골프장(부주로 159))
+// 이름이 없는 구장("미명명")만 주소로 검색한다.
+function naverMapQuery(name, addr, reg, id) {
+  if (id && Object.prototype.hasOwnProperty.call(NAVER_QUERY_OVERRIDES, id)) return NAVER_QUERY_OVERRIDES[id];
   const clean = cleanPlaceName(name);
-  return `https://map.naver.com/p/search/${encodeURIComponent((clean + " " + String(addrText || "")).trim())}`;
+  if (!clean || clean === "미명명") {
+    return addressMapQuery(addr) || String(reg == null ? "" : reg).trim();
+  }
+  return clean;
 }
+// 네이버 지도 검색 링크 — 구장명(짧은 검색어)만
+function naverMapSearchHref(name, addrText, reg, id) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(naverMapQuery(name, addrText, reg, id))}`;
+}
+// 네이버 지도 '주소로 찾기' 보조 링크 — 주소만 단독 검색(이름이 바뀐 신설 구장도 잡힘)
+function naverAddressHref(addrText) {
+  const q = addressMapQuery(addrText);
+  return q ? `https://map.naver.com/p/search/${encodeURIComponent(q)}` : "";
+}
+// 카카오맵 — 좌표가 있으면 핀 길찾기, 없으면 이름 검색
 function kakaoMapHref(name, lat, lng) {
   const clean = cleanPlaceName(name);
   if (lat && lng) return `https://map.kakao.com/link/to/${encodeURIComponent(clean)},${lat},${lng}`;
   return `https://map.kakao.com/link/search/${encodeURIComponent(clean)}`;
 }
+// v18.7 지도 링크 테스트용 읽기 전용 훅 (화면에 보이지 않음)
+try {
+  window.__pgMap = {
+    cleanPlaceName: cleanPlaceName, addressMapQuery: addressMapQuery, naverMapQuery: naverMapQuery,
+    naverMapSearchHref: naverMapSearchHref, naverAddressHref: naverAddressHref, kakaoMapHref: kakaoMapHref,
+    NAVER_QUERY_OVERRIDES: NAVER_QUERY_OVERRIDES
+  };
+} catch (e) {}
 // 테스트용 읽기 전용 훅 (화면에 보이지 않음)
 try {
   window.__pgScreen = { courses: SCREEN_COURSES, brands: SCREEN_BRANDS, regions: SCREEN_REGIONS };
@@ -4414,7 +4457,7 @@ function renderCourses() {
         <p class="addr">${isSaved(id) ? '★ ' : ''}${reg} · ${addr || '주소 미기재'}</p>
       </div>
       <div class="item-links">
-        <a class="mini-link" href="${naverMapSearchHref(name, addr || reg)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="mini-link" href="${naverMapSearchHref(name, addr, reg, id)}" target="_blank" rel="noopener">네이버 지도</a>
         <a class="mini-link" href="${kakaoMapHref(name, lat, lng)}" target="_blank" rel="noopener">${(lat && lng) ? "카카오맵 길찾기" : "카카오맵"}</a>
       </div>
       ${/부주산/.test(name) ? BUJU_STRATEGY_HTML : ""}${pgVenueStrategyHtmlFor(name)}
@@ -4491,7 +4534,7 @@ function screenCardEl(c, distText) {
     <p class="addr">${escHtmlText(addr || "주소 확인 필요")}</p>
     <div class="item-links">
       ${ph ? `<a class="mini-link tel" href="tel:${phone}">📞 ${ph}</a>` : ""}
-      <a class="mini-link" href="${naverMapSearchHref(name, addr)}" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="mini-link" href="${naverMapSearchHref(name, addr, reg, id)}" target="_blank" rel="noopener">네이버 지도</a>
       <a class="mini-link" href="${kakaoMapHref(name, lat, lng)}" target="_blank" rel="noopener">${(lat && lng) ? "카카오맵 길찾기" : "카카오맵"}</a>
     </div>
   `;
@@ -4589,10 +4632,16 @@ function openSheet(c) {
   document.getElementById("dRegion").textContent = reg;
   document.getElementById("dCoord").textContent = (lat && lng) ? `${lat.toFixed(4)}, ${lng.toFixed(4)}` : "없음";
   document.getElementById("dAddr").textContent = `주소: ${addr || '미기재'}`;
-  document.getElementById("btnMap").href = naverMapSearchHref(name, addr || reg);
+  document.getElementById("btnMap").href = naverMapSearchHref(name, addr, reg, id);
   const kakaoBtn = document.getElementById("btnMapKakao");
   kakaoBtn.href = kakaoMapHref(name, lat, lng);
   kakaoBtn.textContent = (lat && lng) ? "카카오맵 길찾기" : "카카오맵에서 찾기";
+  const addrBtn = document.getElementById("btnMapAddr");
+  if (addrBtn) {
+    const addrHref = naverAddressHref(addr);
+    if (addrHref) { addrBtn.href = addrHref; addrBtn.classList.remove("hidden"); }
+    else { addrBtn.removeAttribute("href"); addrBtn.classList.add("hidden"); }
+  }
   document.getElementById("btnAsk").href = `https://search.naver.com/search.naver?query=${encodeURIComponent(name + " 운영시간 예약 날씨")}`;
   const btn = document.getElementById("btnSave");
   const sync = () => { btn.textContent = isSaved(id) ? "찜 해제" : "찜하기"; };
@@ -6186,7 +6235,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
       moreBtn.classList.add("hidden");
       listEl.innerHTML = withDist.map(({c, d}, i) => {
         const km = d < 1 ? `${Math.round(d*1000)}m` : `${d.toFixed(1)}km`;
-        const naverHref = naverMapSearchHref(c[1], c[4] || c[2]);
+        const naverHref = naverMapSearchHref(c[1], c[4], c[2], c[0]);
         const kakaoHref = kakaoMapHref(c[1], c[6], c[7]);
         return `<div class="card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
