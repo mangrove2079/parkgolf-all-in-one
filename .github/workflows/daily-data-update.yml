@@ -25,7 +25,8 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import re, html, json, datetime, email.utils, urllib.request
+          import re, json, datetime, email.utils, urllib.request
+          import xml.etree.ElementTree as ET
           from pathlib import Path
 
           DOCS = Path("docs")
@@ -43,13 +44,13 @@ jobs:
                "venue": "태국 파타야 타이시암 파크골프장", "note": "해외 원정 · 본경기 1/29~30 · 총상금 1,420만 원"},
           ]
 
-          def get(url):
+          def get_bytes(url):
               req = urllib.request.Request(url, headers={
                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                   "Accept-Language": "ko-KR,ko;q=0.9",
               })
               with urllib.request.urlopen(req, timeout=30) as r:
-                  return r.read().decode("utf-8", "replace")
+                  return r.read()
 
           now = datetime.datetime.now(KST)
           today = now.date().isoformat()
@@ -57,7 +58,7 @@ jobs:
 
           comps, seen = [], set()
           try:
-              raw = json.loads(get(KPGA_URL))
+              raw = json.loads(get_bytes(KPGA_URL).decode("utf-8", "replace"))
               data = raw.get("data") if isinstance(raw, dict) else raw
               if not isinstance(data, list):
                   data = []
@@ -98,25 +99,24 @@ jobs:
               (DOCS / "competitions.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
           try:
-              x = get(RSS_URL)
+              root = ET.fromstring(get_bytes(RSS_URL))
               rows = []
-              for it in re.findall(r"(.*?)", x, re.S):
-                  mt = re.search(r"(.*?)", it, re.S)
-                  ml = re.search(r"(.*?)", it, re.S)
-                  mp = re.search(r"(.*?)", it, re.S)
-                  ms = re.search(r"]*>(.*?)", it, re.S)
-                  if not (mt and ml and mp and ms):
+              for it in root.findall(".//item"):
+                  t = (it.findtext("title") or "").strip()
+                  link = (it.findtext("link") or "").strip()
+                  pub = (it.findtext("pubDate") or "").strip()
+                  src_el = it.find("source")
+                  src = (src_el.text or "").strip() if src_el is not None else ""
+                  if not (t and link and pub and src):
                       continue
-                  t = html.unescape(mt.group(1)).strip()
-                  src = html.unescape(ms.group(1)).strip()
                   try:
-                      dt = email.utils.parsedate_to_datetime(mp.group(1).strip()).astimezone(KST)
+                      dt = email.utils.parsedate_to_datetime(pub).astimezone(KST)
                   except Exception:
                       continue
                   if dt < cutoff:
                       continue
                   title = t[:-len(" - " + src)].strip() if t.endswith(" - " + src) else t
-                  rows.append({"title": title, "press": src, "dt": dt, "link": html.unescape(ml.group(1)).strip()})
+                  rows.append({"title": title, "press": src, "dt": dt, "link": link})
               rows = [r for r in rows if r["press"] != "toss.im" and not (re.search(r"\d{1,3},\d{3}", r["title"]) and re.search(r"(원$|개$|세트$)", r["title"]))]
               rows.sort(key=lambda r: -r["dt"].timestamp())
               seen2, out = set(), []
@@ -127,6 +127,7 @@ jobs:
                   seen2.add(k)
                   out.append(r)
               take = out[:100]
+              print("RSS 수집 건수:", len(take))
               if take:
                   ndoc = {"generated_at": now.isoformat(timespec="seconds"), "source": RSS_URL,
                           "provider": "Google 뉴스 RSS", "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
