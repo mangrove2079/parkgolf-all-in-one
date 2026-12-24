@@ -39,6 +39,51 @@ FEATURES = [
 ]
 
 DEFAULT_PATH = "android/app/src/main/AndroidManifest.xml"
+LAUNCHER_LABEL = "파크올인원"  # 폰 홈 화면 아이콘 밑 이름 (v18.2 · 5자)
+
+
+def patch_app_name(manifest_path: Path) -> None:
+    """런처 이름(android:label · strings.xml app_name)을 '파크올인원'으로 고정한다.
+
+    스토어 공식 이름·앱 내부 헤더는 「파크올인원 · 파크골프의 모든 것」이지만,
+    갤럭시 런처에서 '...' 없이 한 줄로 보이도록 런처 label 만 5자로 줄인다.
+    """
+    text = manifest_path.read_text(encoding="utf-8")
+    # <application ... android:label="..."> 값을 LAUNCHER_LABEL 로 교체
+    def _label_sub(m):
+        return m.group(1) + f'android:label="{LAUNCHER_LABEL}"'
+    new_text, n = re.subn(r'(<application\b[^>]*?\s)android:label="[^"]*"', _label_sub, text)
+    if n == 0:
+        # label 속성이 없으면 <application 여는 태그에 추가
+        new_text, n = re.subn(r'<application\b', f'<application android:label="{LAUNCHER_LABEL}"', text, count=1)
+    if n == 0:
+        raise SystemExit("AndroidManifest.xml 에 <application> 태그가 없습니다.")
+    if new_text != text:
+        manifest_path.write_text(new_text, encoding="utf-8")
+    print(f"[patch] 런처 이름 android:label = {LAUNCHER_LABEL} ({n}곳)")
+
+    strings_path = manifest_path.resolve().parent / "res" / "values" / "strings.xml"
+    if strings_path.is_file():
+        sx = strings_path.read_text(encoding="utf-8")
+        new_sx, sn = re.subn(
+            r'(<string\s+name="app_name"[^>]*>)[^<]*(</string>)',
+            lambda mm: mm.group(1) + LAUNCHER_LABEL + mm.group(2),
+            sx,
+        )
+        if sn == 0:
+            if "</resources>" in sx:
+                new_sx = sx.replace("</resources>", f'    <string name="app_name">{LAUNCHER_LABEL}</string>\n</resources>')
+            else:
+                raise SystemExit("strings.xml 에 </resources> 가 없습니다.")
+        if new_sx != sx:
+            strings_path.write_text(new_sx, encoding="utf-8")
+        print(f"[patch] strings.xml app_name = {LAUNCHER_LABEL}")
+    else:
+        print(f"[patch] strings.xml 없음({strings_path}) — AndroidManifest android:label 로 적용됨")
+
+    chk = manifest_path.read_text(encoding="utf-8")
+    if f'android:label="{LAUNCHER_LABEL}"' not in chk:
+        raise SystemExit("런처 이름(android:label) 적용을 확인하지 못했습니다.")
 
 # ---------------------------------------------------------------------------
 # 런처 아이콘 설정
@@ -416,6 +461,7 @@ def main() -> None:
     if not manifest_path.exists():
         raise SystemExit(f"파일을 찾을 수 없습니다: {manifest_path} (먼저 npx cap add android 를 실행하세요)")
     patch(manifest_path)
+    patch_app_name(manifest_path)
 
     # 결과 확인 출력
     text = manifest_path.read_text(encoding="utf-8")
