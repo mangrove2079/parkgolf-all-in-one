@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-26T03:36:05+09:00",
+ "generated_at": "2026-12-26T05:29:28+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 56,
+ "count": 49,
  "articles": [
   {
    "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
@@ -120,6 +120,12 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90b3AxR1RyTVhIakNjRlNoam5malUzN09zZXE0ckFMbE9Tanc2dkZoZTVleHVYV291cE9vQ1JxRjVQX05qb3c3T2c1X2I?oc=5"
   },
   {
+   "title": "읍·면 실내스크린파크골프장에서 사시사철 파크골프 즐긴다!",
+   "press": "고성미래신문",
+   "date": "2026-12-24T09:12:59+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9lRDFMQWJ0Tk1SUGpHOWJuenpReTZCR3d0NlE5Uko5VnFieERKb2lfZkc4eGVObnpsRDUyeEFIY0V1WV8ySXRkOWZYaFF4MlYyQkJvV2VZdmgzS2NVUHQ2bzg0RWdLS3RL?oc=5"
+  },
+  {
    "title": "성탄절 골프업계···캘러웨이·볼빅 ‘실속’, 테일러메이드 ‘숨 고르기’",
    "press": "뉴스프리존",
    "date": "2026-12-24T08:33:05+09:00",
@@ -192,12 +198,6 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QNUYzVU54ZXBWM1pkdDJ4UW1pd3Q4bC0wTktyejkwSkxTRXpaXzJyZ3Nkcjg5THg0LTgxUVExYjNNN3BGa0tNOVRFVENRUWRkb094VEs1ZzNuUQ?oc=5"
   },
   {
-   "title": "[기고] 중국이 뛴다…한국 파크골프의 승부처는 ‘코스’다",
-   "press": "파크골프투데이",
-   "date": "2026-12-22T15:27:51+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nQTJXRUJHUVRKempqSEdhYW9NbGsycVpIUFlkWS1FYVNwWVJ6a1hCc2tFa1l5Nm5jNnpwa3kwSjZFd3FwMV9sbGVRVlczNFZRTDA0akFuZFlEbHhmZHhwT2k4Tlp4Q3k2Vm0ySWRZZw?oc=5"
-  },
-  {
    "title": "[칼럼] 순천은 76홀에 운영 혁신까지… 여수시민은 왜 경남까지 가야 하나",
    "press": "전남타임스",
    "date": "2026-12-22T15:19:56+09:00",
@@ -214,12 +214,6 @@
    "press": "서울경제",
    "date": "2026-12-22T14:07:43+09:00",
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9YTFNqdTBxUFV1MW1PZFZpb2V2bEhBNlZhbC12UG5yYTVDUTlyNUFSY0N4NEJrT1BzMnc3djZ2dGd1QU9SNHdHb0ZMN0RBYTFTOXfSAVNBVV95cUxOeEV3R3dkM0xYOXNVWHpRQ19PRXduSnRHUTRNTHZseVZSMjh4ZTJReTJ2U2p5YnN3Znl0Zk9ZV2k1OEs5aVB0U1hDTUt1NFREV0gtNA?oc=5"
-  },
-  {
-   "title": "[오피니언 칼럼] 파크골프 세계화, 이제 한국이 주도할 때다",
-   "press": "지이코노미",
-   "date": "2026-12-22T14:03:42+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tWWpzX2JnalZCaHhjbzhVS1F3d3I5bjVpaU5uelg3WTQ4UFB5a3B3TlBjWUxHZ0F2SjBjNm5UWjgwQnNIdUlMdktVcW1jSFFjQlR5UWVTQjNJeWZwZXNBY1dGQ0dxcUk?oc=5"
   },
   {
    "title": "부안 파크골프장 유료화 앞두고 잔디 생육 휴장…노을빛은 유료, 정원은 무료",
@@ -246,30 +240,6 @@
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBOcHg0WHlzWEJSU1dGTTVXZHBELWxTWG42dmg1V3lVb3lGRVlIRnhfLTNfU2FmNWJQa1UzTUpHQmp6ZlAtTm01NlQwMjlhbkRPcjR2SjlVNFVWcU1CWEFKQUFmWEV1RV9RZmRTa9IBcEFVX3lxTFBscEIyMTNTNWMtN293ck5SX3JUel82emhjNnlhQ3ZndExFOHhZMnBlSTFnNzE5QThOMWpvLW5PRjEzVTJicmxkd0xQdnExTTVPWnVfemtzVVVBUHBZdWM3T0xZX3M4TTA1QjA5MWVuOWM?oc=5"
   },
   {
-   "title": "박기덕 교수 “대구 지역에 파크골프장 50~60곳… ‘성지’ 맞다”",
-   "press": "게임톡",
-   "date": "2026-12-22T08:28:42+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82cHNaWUZuSWJBemdZTm1fdVVNSlE1NDFWMXFKMm9nM2dGT1hmUXpHb3Y1WjhPWWZneXcxY2puZHVRYnZJZi1PcVAySkhhMFNNSk44R0I1WE95UXhRZGx6WnZSRzd3TVFqSFA4OQ?oc=5"
-  },
-  {
-   "title": "박준홍 대표 “필드와 똑같은 물리·지형 구현…스크린 파크골프 기준 바꾼다”",
-   "press": "게임톡",
-   "date": "2026-12-22T07:58:38+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tNFMxbVRDalJLcXYtUnJ3Y1JGQVpBaDQwdllCVkRkODZXV1djcm9LN0MybmMxRWhBQVlhUGZVaW9wUTVPQmJGS2c3N0pySTJ2eDg4MHJ6RGZPM3ZaQlV6SFk0RDdoMzAyaExqNQ?oc=5"
-  },
-  {
-   "title": "3대가 함께 즐기는 파크골프…관리권 이관 급선무",
-   "press": "경상일보",
-   "date": "2026-12-22T00:00:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UNWpVdGxET1VkMzdXRUhxdnFveVVXQ0hBQ21IYnh2ZjUyTWViRWpuNVE4RWdqT1pHUGRWemdUdmdNeEZfVUZzQlk1R3lYZTdDTFFaODlCX1pJckdBQk9yYV90eGVlRExQNU9DUQ?oc=5"
-  },
-  {
-   "title": "울산 파크골프 이용자 1만명 추산…안전교육은 뒷전",
-   "press": "울산매일 - 울산최초, 최고의 조간신문",
-   "date": "2026-12-21T20:10:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9HZUdfWEx2SGRrQXg0eE5lQVRyRENJNUhaN1hlMHdINUlnRzV6MHJZNk9HcXd0LWdvMXFaZmh5VFkwR28zRmJYamxYd1F1dTBrb0xYa3Q4RkVZRS1GbXU2UkcxdTlOT2t6c3fSAW5BVV95cUxQdU82d182SUVkay1iYWxpX1JDQUN3NTlZeU11SENzWjIwREktSmRWa1phNG9DYy1lSGxGZkZXWlJ6Ymtzd1Jhd0dCOFhBSU9LTXVOSGFNb25aQ3I3NjhTM0tMS09kMWZUWnFYTXZCUQ?oc=5"
-  },
-  {
    "title": "곡성 석곡농협, ‘백세미 파크골프대회’ 개최",
    "press": "농민신문",
    "date": "2026-12-21T17:00:00+09:00",
@@ -286,18 +256,6 @@
    "press": "파크골프투데이",
    "date": "2026-12-21T13:58:01+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5XYzZRaUM4Z0VwRjJlaGR1clo5SEZwQWlZVkFDNVdUWWo2WWNZMjFiZFAyQkdEbk12ZG1QVFI1WWdIbVZGcTdiUHZXRDc3QmlvcWlZSGY2OTFURlByazA2MG94WXRnNF93MVhwLURLdw?oc=5"
-  },
-  {
-   "title": "파크골프장 이용객 급증…시 조례까지 바꿔",
-   "press": "SBS 뉴스",
-   "date": "2026-12-21T12:37:27+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9lajRSajRTbS1WNjZFUFlaT0J3UXUta01oRW5lTE9QZ29WZ3Y1QU03aDFhLXFDUm81LW5oMHpWNTRaZFA1Z0dlb1EtSTU4TTJIVXk0WGFOVW1LWU1TTnJTcmZDSHBrNG9tMkHSAWZBVV95cUxOODF0V004TmNmN3pXa2dUdFU5aXRJbTJYSm92T2poYW5aa0Z5Z2JxZzdyNXhIa215NTJQdHJ5MzBJbGtvUl9FeHZJWlR4bHoyc2Naa2RwWFNyMXowQUdpeE9oYVN5Zmc?oc=5"
-  },
-  {
-   "title": "등산화 벗고 클럽 잡자…월산동 GTR, 파크골프 열기 폭발!",
-   "press": "한국생활체육뉴스",
-   "date": "2026-12-21T12:21:56+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE56aWlhd0x0a2xVcmR0QWd5SVB3bktOOUVzblIxZExpSWVsRmxheU9Lcm9HVXVrVVRkLXV1eF9Bbzd5R3dUY05CbWxIZDhQRUlYZ3Bwc2l0LWZMUEFnc0Z5WXFrSHpHTFZMaEE?oc=5"
   },
   {
    "title": "속초시 파크골프장, 내년 1월 1일~4월 20일 휴장",
