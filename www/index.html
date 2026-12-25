@@ -2250,6 +2250,73 @@ body.sun-mode .ez-loc-chip-act, body.sun-mode .ez-loc-chip-sep { color: #000000 
 body.sun-mode .ez-tile.ez-tile-key, body.sun-mode .ez-voice-btn, body.sun-mode .ez-mic-btn, body.sun-mode .ez-loc-sheet .ez-loc-gps-btn { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
 body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { color: #FFFFFF !important; }
 
+/* ============================================================
+   v1.0.5 — ⚙️ 내 메뉴 고르기 (핸드폰 홈 화면처럼 자주 쓰는 버튼만 남기기)
+   ============================================================ */
+#easyCategoryGrid { grid-auto-flow: row dense; }
+.ez-customize-btn { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 68px; margin: 10px 0 0; padding: 10px 14px; border-radius: 18px; border: 2px solid var(--ez-gold); background: linear-gradient(180deg, #FBF6E8 0%, var(--ez-cream) 100%); color: var(--ez-emerald); font-family: inherit; cursor: pointer; text-align: left; box-shadow: 0 4px 14px rgba(14, 59, 46, .08); }
+.ez-customize-btn:active { transform: scale(.985); }
+.ez-customize-ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #0E3B2E 0%, #0A2E23 100%); color: #F3DD96; font-size: 22px; border: 1.5px solid var(--ez-gold); }
+.ez-customize-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ez-customize-t b { font-size: 17.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.ez-customize-t small { font-size: 12.5px; font-weight: 800; color: #6B4E12; line-height: 1.25; }
+.ez-customize-arrow { flex: 0 0 auto; font-size: 24px; font-weight: 900; color: var(--ez-gold); line-height: 1; }
+.ez-empty-home { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 8px 0 0; padding: 22px 14px 14px; border-radius: 20px; border: 2px dashed var(--ez-gold); background: #FFFDF6; text-align: center; }
+.ez-empty-home.hidden { display: none !important; }
+.ez-empty-ico { font-size: 40px; line-height: 1; }
+.ez-empty-home > b { font-size: 19px; font-weight: 900; color: var(--ez-emerald); }
+.ez-empty-home > small { font-size: 13px; font-weight: 700; color: #6B7A70; line-height: 1.4; margin-bottom: 8px; }
+/* 2열 그리드에서 남은 타일이 홀수면 마지막 1장은 가로 꽉 찬 카드로 균형 유지 */
+.ez-tile.ez-tile-wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; min-height: 96px; padding: 12px 46px 10px 20px; }
+.ez-tile.ez-tile-wide svg { grid-row: 1 / span 2; width: 34px; height: 34px; }
+.ez-tile.ez-tile-wide b { grid-column: 2; font-size: 19px; }
+.ez-tile.ez-tile-wide small { grid-column: 2; }
+.ez-tile.ez-tile-wide .ez-tile-no { top: 10px; right: 14px; left: auto; }
+.ez-mc-card { padding-bottom: 0; }
+.ez-mc-desc { margin: 0 0 8px; }
+.ez-mc-safe { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--ez-tint); border: 1px solid #CFE0D5; color: var(--ez-emerald); font-size: 12.5px; font-weight: 800; line-height: 1.4; }
+.ez-mc-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; padding: 10px 12px; border-radius: 16px; border: 1.5px solid var(--ez-gold); background: #FFFDF6; }
+.ez-mc-count { font-size: 14.5px; font-weight: 800; color: #5E6E64; white-space: nowrap; }
+.ez-mc-count b { font-size: 21px; font-weight: 900; color: var(--ez-emerald); }
+.ez-mc-count span { font-weight: 800; color: #6B7A70; }
+.ez-mc-quick { display: flex; gap: 6px; }
+.ez-mc-quick-btn { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--ez-emerald); background: var(--ez-emerald); color: #fff; font: 800 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.ez-mc-quick-btn.reset { border-color: var(--ez-gold); background: #FBF6E8; color: #6B4E12; }
+.ez-mc-groups { display: grid; gap: 10px; }
+.ez-mc-group { border-radius: 18px; border: 1.5px solid var(--ez-line); background: #fff; overflow: hidden; box-shadow: 0 2px 8px rgba(14, 59, 46, .04); }
+.ez-mc-group.is-cat-off { background: #F3F1EA; }
+.ez-mc-ghead { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 6px 10px 6px 12px; background: linear-gradient(180deg, #FFFFFF 0%, #FBF8EF 100%); border-bottom: 1.5px solid var(--ez-line); }
+.ez-mc-group.is-cat-off .ez-mc-ghead { background: #F3F1EA; }
+.ez-mc-group-home .ez-mc-ghead { background: linear-gradient(180deg, #FBF6E8 0%, #F3EAD3 100%); }
+.ez-mc-cat-lbl { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 9px; min-height: 48px; cursor: pointer; }
+.ez-mc-card-lbl { cursor: default; }
+.ez-mc-cat-no { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: var(--ez-gold); letter-spacing: 0.04em; }
+.ez-mc-cat-title { font-size: 16.5px; font-weight: 900; color: var(--ez-emerald); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ez-mc-cat-count { flex: 0 0 auto; font-size: 12.5px; font-weight: 900; color: #8A7A55; padding: 3px 8px; border-radius: 999px; background: #FBF6E8; border: 1px solid var(--ez-line); }
+.ez-mc-fold { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--ez-line); background: #fff; color: var(--ez-emerald); font-size: 18px; font-weight: 900; cursor: pointer; }
+.ez-mc-check { flex: 0 0 auto; -webkit-appearance: none; appearance: none; width: 30px; height: 30px; margin: 0; border-radius: 9px; border: 2.5px solid #9AAFA2; background: #fff; cursor: pointer; }
+.ez-mc-check:checked { border-color: var(--ez-emerald); background: var(--ez-emerald) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23F3DD96' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat; }
+.ez-mc-check:indeterminate { border-color: var(--ez-gold); background: #FBF6E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12h12' fill='none' stroke='%23C89A2E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat; }
+.ez-mc-check-cat { width: 34px; height: 34px; border-radius: 10px; }
+.ez-mc-items { display: grid; }
+.ez-mc-items.hidden { display: none !important; }
+.ez-mc-row { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 14px; border-bottom: 1px dashed var(--ez-line); cursor: pointer; }
+.ez-mc-row:last-child { border-bottom: 0; }
+.ez-mc-row:active { background: #F4F8F5; }
+.ez-mc-row.is-off { background: #FAF8F3; }
+.ez-mc-row.is-off .ez-mc-row-t b, .ez-mc-row.is-off .ez-mc-row-t small { color: #9AA39D; }
+.ez-mc-row-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ez-mc-row-t b { font-size: 15.5px; font-weight: 800; color: var(--ez-emerald); line-height: 1.25; }
+.ez-mc-row-t small { font-size: 11.5px; font-weight: 700; color: #6B7A70; line-height: 1.25; }
+.ez-mc-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; margin: 2px 0 0; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ez-gold); background: linear-gradient(180deg, #FBF6E8 0%, var(--ez-cream) 100%); color: var(--ez-emerald); font: 900 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.ez-mc-foot { position: sticky; bottom: 0; z-index: 3; margin: 12px -16px 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(247, 244, 236, .88) 0%, var(--ez-cream) 38%); }
+.ez-mc-save-btn { width: 100%; min-height: 58px; border-radius: 18px; border: 2px solid var(--ez-gold); background: linear-gradient(135deg, #0E3B2E 0%, #124C3A 100%); color: #fff; font: 900 18px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(14, 59, 46, .24); }
+.ez-mc-save-btn:active { transform: scale(.99); }
+body.sun-mode .ez-customize-btn, body.sun-mode .ez-mc-pill, body.sun-mode .ez-mc-quick-btn.reset, body.sun-mode .ez-mc-summary, body.sun-mode .ez-mc-group, body.sun-mode .ez-mc-fold, body.sun-mode .ez-empty-home, body.sun-mode .ez-mc-safe { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+body.sun-mode .ez-mc-save-btn, body.sun-mode .ez-mc-quick-btn, body.sun-mode .ez-customize-ico { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
+body.sun-mode .ez-mc-row-t b, body.sun-mode .ez-mc-cat-title, body.sun-mode .ez-mc-count b { color: #000000 !important; }
+body.sun-mode .ez-mc-check { border-color: #000000 !important; }
+
 </style>
 </head>
 <body>
@@ -2334,6 +2401,25 @@ body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { colo
       <button type="button" class="ez-wide-btn" id="easyNewsBtn"><span aria-hidden="true">📰</span><b>파크골프 최신 소식</b><i aria-hidden="true">›</i></button>
       <button type="button" class="ez-wide-btn" id="easyRecordBtn"><span aria-hidden="true">📝</span><b>내 파크골프 기록</b><i aria-hidden="true">›</i></button>
     </div>
+
+    <!-- v1.0.5: 홈이 비었을 때 복구 안내 (안전장치) -->
+    <div class="ez-empty-home hidden" id="easyHomeEmpty">
+      <span class="ez-empty-ico" aria-hidden="true">📱</span>
+      <b>홈이 비었어요</b>
+      <small>보여 줄 메뉴가 하나도 없어요. 버튼을 눌러 다시 골라 주세요.</small>
+      <button type="button" class="ez-customize-btn" id="easyHomeEmptyBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal">
+        <span class="ez-customize-ico" aria-hidden="true">⚙️</span>
+        <span class="ez-customize-t"><b>내 메뉴 고르기</b><small>(내가 쓰는 기능만 남기기)</small></span>
+        <span class="ez-customize-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <!-- v1.0.5: ⚙️ 내 메뉴 고르기 — 홈 하단(내 파크골프 기록 아래 · 5탭 위) -->
+    <button type="button" class="ez-customize-btn" id="easyMenuCustomizeBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal" title="내 메뉴 고르기 (내가 쓰는 기능만 남기기)">
+      <span class="ez-customize-ico" aria-hidden="true">⚙️</span>
+      <span class="ez-customize-t"><b>내 메뉴 고르기</b><small>(내가 쓰는 기능만 남기기)</small></span>
+      <span class="ez-customize-arrow" aria-hidden="true">›</span>
+    </button>
   </main>
 
   <main class="ez-main ez-sub-wrap hidden" id="easySubView">
@@ -2424,6 +2510,29 @@ body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { colo
     </button>
     <div class="ez-loc-grid" id="easyLocGrid" role="group" aria-label="전국 주요 시·도 지역"></div>
     <p class="ez-loc-cur" id="easyLocCurTxt">지금 지역: <b id="easyLocCur">확인 중…</b></p>
+  </div>
+</div>
+
+<!-- v1.0.5: ⚙️ 내 메뉴 고르기 체크리스트 모달 (핸드폰 홈 화면처럼 자주 쓰는 기능만 남기기) -->
+<div class="ez-modal hidden" id="easyMenuCustomModal" role="dialog" aria-modal="true" aria-labelledby="easyMenuCustomTitle">
+  <div class="ez-modal-card ez-mc-card">
+    <div class="ez-modal-head ez-mc-head">
+      <h2 id="easyMenuCustomTitle">⚙️ 내 메뉴 고르기</h2>
+      <button type="button" class="ez-modal-close" id="easyMenuCustomCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <p class="ez-voice-desc ez-mc-desc">핸드폰 홈 화면처럼 자주 쓰는 버튼만 골라 두세요. 뺀 버튼은 언제든 다시 넣을 수 있어요.</p>
+    <p class="ez-voice-desc ez-mc-desc ez-mc-safe">숨겨도 내 기록과 점수는 절대 지워지지 않아요. 언제든 다시 켤 수 있어요.</p>
+    <div class="ez-mc-summary" id="easyMenuSummary">
+      <div class="ez-mc-count">보이는 메뉴 <b id="easyMenuVisibleCount">42</b> <span>/ 42개</span></div>
+      <div class="ez-mc-quick">
+        <button type="button" class="ez-mc-quick-btn" id="easyMenuAllOnBtn">전체 켜기</button>
+        <button type="button" class="ez-mc-quick-btn reset" id="easyMenuResetBtn">기본값 되돌리기</button>
+      </div>
+    </div>
+    <div class="ez-mc-groups" id="easyMenuGroups"></div>
+    <div class="ez-mc-foot">
+      <button type="button" class="ez-mc-save-btn" id="easyMenuSaveBtn">저장하고 홈 보기</button>
+    </div>
   </div>
 </div>
 
@@ -20490,6 +20599,240 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   };
   const CAT_ORDER = ["course", "score", "comps", "skill", "learn", "together"];
 
+  // ---------- v1.0.5: ⚙️ 내 메뉴 고르기 (핸드폰 홈 화면처럼 자주 쓰는 버튼만 남기기) ----------
+  // 표시 여부만 localStorage(pg_custom_menu_v1)에 저장한다. 기록·점수·지역 등 다른 데이터는 절대 건드리지 않는다.
+  const LS_MENU_CUSTOM = "pg_custom_menu_v1";
+  const HOME_CARDS = [
+    { key: "weather", id: "easyWeatherCard", label: "오늘의 파크골프 날씨", sub: "날씨·파크지수 카드" },
+    { key: "news", id: "easyNewsBtn", label: "파크골프 최신 소식", sub: "뉴스·기사 바로가기" },
+    { key: "record", id: "easyRecordBtn", label: "내 파크골프 기록", sub: "지난 경기 기록·통계" }
+  ];
+  const ALL_ITEM_IDS = [];
+  CAT_ORDER.forEach(k => CATS[k].items.forEach(it => ALL_ITEM_IDS.push(it.id)));
+  const TOTAL_ITEMS = ALL_ITEM_IDS.length; // 42
+  const MSG_KEEP_ONE = "최소 1개 메뉴는 남겨 주세요";
+  const MSG_SAVED = "내 메뉴 설정이 저장됐어요!";
+  const MSG_ALL_ON = "모든 메뉴를 켰어요!";
+  const MSG_RESET = "기본 메뉴로 되돌렸어요!";
+  const MC_DESC = "핸드폰 홈 화면처럼 자주 쓰는 버튼만 골라 두세요. 뺀 버튼은 언제든 다시 넣을 수 있어요.";
+  const MC_SAFE_DESC = "숨겨도 내 기록과 점수는 절대 지워지지 않아요. 언제든 다시 켤 수 있어요.";
+
+  function defaultCustom() { return { hidden: [], cards: { weather: true, news: true, record: true } }; }
+  function cloneCustom(st) {
+    st = st || defaultCustom();
+    return { hidden: (st.hidden || []).slice(), cards: { weather: !!(st.cards && st.cards.weather), news: !!(st.cards && st.cards.news), record: !!(st.cards && st.cards.record) } };
+  }
+  function normCustom(o) {
+    const d = defaultCustom();
+    if (!o || typeof o !== "object") return d;
+    const seen = {};
+    if (Array.isArray(o.hidden)) o.hidden.forEach(id => { if (ALL_ITEM_IDS.indexOf(id) >= 0) seen[id] = true; });
+    d.hidden = Object.keys(seen);
+    if (o.cards && typeof o.cards === "object") HOME_CARDS.forEach(c => { if (typeof o.cards[c.key] === "boolean") d.cards[c.key] = o.cards[c.key]; });
+    return d;
+  }
+  function loadCustom() {
+    try { const raw = localStorage.getItem(LS_MENU_CUSTOM); if (!raw) return defaultCustom(); return normCustom(JSON.parse(raw)); }
+    catch (e) { return defaultCustom(); }
+  }
+  function saveCustom(st) {
+    try { localStorage.setItem(LS_MENU_CUSTOM, JSON.stringify({ v: 1, hidden: st.hidden.slice(), cards: { weather: !!st.cards.weather, news: !!st.cards.news, record: !!st.cards.record } })); } catch (e) {}
+  }
+  let custom = loadCustom();
+  let mcDraft = null;
+  function mcHiddenMap(st) { const h = {}; (st && st.hidden ? st.hidden : []).forEach(id => { h[id] = true; }); return h; }
+  function isItemHidden(st, id) { return !!(st && st.hidden && st.hidden.indexOf(id) >= 0); }
+  function visibleItemsOf(st, key) { const c = CATS[key]; if (!c) return []; return c.items.filter(it => !isItemHidden(st, it.id)); }
+  function countVisible(st) { const h = mcHiddenMap(st); return ALL_ITEM_IDS.filter(id => !h[id]).length; }
+
+  // 홈·분류 화면에 표시 여부만 반영 (데이터 삭제 없음)
+  function applyCustomMenu(st) {
+    st = st || custom;
+    const grid = $("easyCategoryGrid");
+    const visTiles = [];
+    CAT_ORDER.forEach(k => {
+      const tile = grid ? grid.querySelector('[data-easy-cat="' + k + '"]') : null;
+      if (!tile) return;
+      const vis = visibleItemsOf(st, k), total = CATS[k].items.length;
+      const small = tile.querySelector("small");
+      if (small && !small.hasAttribute("data-ez-sub-default")) small.setAttribute("data-ez-sub-default", small.textContent);
+      tile.classList.remove("ez-tile-wide");
+      const hide = vis.length === 0;
+      tile.classList.toggle("hidden", hide);
+      if (hide) { tile.setAttribute("aria-hidden", "true"); tile.setAttribute("tabindex", "-1"); }
+      else { tile.removeAttribute("aria-hidden"); tile.removeAttribute("tabindex"); visTiles.push(tile); }
+      if (small) small.textContent = (vis.length === total) ? (small.getAttribute("data-ez-sub-default") || small.textContent) : (vis.length + "개 메뉴 사용 중");
+    });
+    // 홀수 개가 남으면 마지막 1장을 가로 꽉 찬 카드로 만들어 2열 그리드 균형 유지
+    if (visTiles.length % 2 === 1) visTiles[visTiles.length - 1].classList.add("ez-tile-wide");
+    HOME_CARDS.forEach(c => { const el = $(c.id); if (el) el.classList.toggle("hidden", !st.cards[c.key]); });
+    const wide = document.querySelector("#easyHomeView .ez-wide-list");
+    if (wide) wide.classList.toggle("hidden", !(st.cards.news || st.cards.record));
+    const wxC = $("easyWeatherCard");
+    if (wxC) wxC.classList.toggle("hidden", !st.cards.weather);
+    const visN = countVisible(st);
+    const empty = $("easyHomeEmpty"); if (empty) empty.classList.toggle("hidden", visN > 0);
+    if (grid) grid.classList.toggle("hidden", visN === 0);
+    const mainBtn = $("easyMenuCustomizeBtn"); if (mainBtn) mainBtn.classList.toggle("hidden", visN === 0);
+    return visN;
+  }
+
+  function buildMenuCustomGroups() {
+    const box = $("easyMenuGroups"); if (!box) return false;
+    const catsHtml = CAT_ORDER.map(k => {
+      const c = CATS[k];
+      return '<section class="ez-mc-group" data-mc-cat="' + k + '">' +
+        '<div class="ez-mc-ghead">' +
+          '<label class="ez-mc-cat-lbl" for="mcCat_' + k + '">' +
+            '<input type="checkbox" class="ez-mc-check ez-mc-check-cat" id="mcCat_' + k + '" data-mc-cat-toggle="' + k + '" checked aria-label="' + escE(c.no + ". " + c.title + " 전체 켜기/끄기") + '">' +
+            '<span class="ez-mc-cat-no">' + c.no + '</span>' +
+            '<span class="ez-mc-cat-title">' + escE(c.title) + '</span>' +
+          '</label>' +
+          '<span class="ez-mc-cat-count" id="mcCatCount_' + k + '">' + c.items.length + '/' + c.items.length + '</span>' +
+          '<button type="button" class="ez-mc-fold" data-mc-fold="' + k + '" aria-expanded="true" aria-controls="mcItems_' + k + '" aria-label="' + escE(c.title) + ' 메뉴 접기/펼치기">▾</button>' +
+        '</div>' +
+        '<div class="ez-mc-items" id="mcItems_' + k + '">' +
+          c.items.map(it => '<label class="ez-mc-row" for="mcItem_' + escE(it.id) + '">' +
+            '<input type="checkbox" class="ez-mc-check ez-mc-check-item" id="mcItem_' + escE(it.id) + '" data-mc-item="' + escE(it.id) + '" checked>' +
+            '<span class="ez-mc-row-t"><b>' + escE(it.label) + '</b>' + (it.sub ? '<small>' + escE(it.sub) + '</small>' : '') + '</span>' +
+          '</label>').join("") +
+        '</div>' +
+      '</section>';
+    }).join("");
+    const cardsHtml = '<section class="ez-mc-group ez-mc-group-home" data-mc-cardgroup="home">' +
+      '<div class="ez-mc-ghead ez-mc-ghead-home">' +
+        '<span class="ez-mc-cat-lbl ez-mc-card-lbl"><span class="ez-mc-cat-no" aria-hidden="true">🏠</span><span class="ez-mc-cat-title">홈 카드 표시</span></span>' +
+        '<span class="ez-mc-cat-count" id="mcCardCount">' + HOME_CARDS.length + '/' + HOME_CARDS.length + '</span>' +
+      '</div>' +
+      '<div class="ez-mc-items" id="mcCardItems">' +
+        HOME_CARDS.map(hc => '<label class="ez-mc-row" for="mcCard_' + hc.key + '">' +
+          '<input type="checkbox" class="ez-mc-check ez-mc-check-card" id="mcCard_' + hc.key + '" data-mc-card="' + hc.key + '" checked>' +
+          '<span class="ez-mc-row-t"><b>' + escE(hc.label) + '</b><small>' + escE(hc.sub) + '</small></span>' +
+        '</label>').join("") +
+      '</div>' +
+    '</section>';
+    box.innerHTML = catsHtml + cardsHtml;
+    box.querySelectorAll("[data-mc-item]").forEach(cb => { cb.onchange = () => onMcItemToggle(cb.getAttribute("data-mc-item"), cb.checked); });
+    box.querySelectorAll("[data-mc-cat-toggle]").forEach(cb => { cb.onchange = () => onMcCatToggle(cb.getAttribute("data-mc-cat-toggle"), cb.checked); });
+    box.querySelectorAll("[data-mc-card]").forEach(cb => { cb.onchange = () => onMcCardToggle(cb.getAttribute("data-mc-card"), cb.checked); });
+    box.querySelectorAll("[data-mc-fold]").forEach(btn => { btn.onclick = () => toggleMcFold(btn.getAttribute("data-mc-fold")); });
+    return true;
+  }
+
+  function onMcItemToggle(id, checked) {
+    if (!mcDraft || ALL_ITEM_IDS.indexOf(id) < 0) return false;
+    if (checked) { mcDraft.hidden = mcDraft.hidden.filter(x => x !== id); }
+    else {
+      if (mcDraft.hidden.indexOf(id) < 0) mcDraft.hidden.push(id);
+      if (countVisible(mcDraft) < 1) {
+        mcDraft.hidden = mcDraft.hidden.filter(x => x !== id);
+        toast(MSG_KEEP_ONE);
+        syncMenuCustomUI();
+        return false;
+      }
+    }
+    syncMenuCustomUI();
+    return true;
+  }
+  function onMcCatToggle(key, checked) {
+    if (!mcDraft || !CATS[key]) return false;
+    const ids = CATS[key].items.map(it => it.id);
+    if (checked) { mcDraft.hidden = mcDraft.hidden.filter(x => ids.indexOf(x) < 0); }
+    else {
+      const nextHidden = mcDraft.hidden.slice();
+      ids.forEach(id => { if (nextHidden.indexOf(id) < 0) nextHidden.push(id); });
+      if (countVisible({ hidden: nextHidden, cards: mcDraft.cards }) < 1) {
+        toast(MSG_KEEP_ONE);
+        syncMenuCustomUI();
+        return false;
+      }
+      mcDraft.hidden = nextHidden;
+    }
+    syncMenuCustomUI();
+    return true;
+  }
+  function onMcCardToggle(key, checked) {
+    if (!mcDraft || !HOME_CARDS.some(c => c.key === key)) return false;
+    mcDraft.cards[key] = !!checked;
+    syncMenuCustomUI();
+    return true;
+  }
+  function toggleMcFold(key) {
+    const items = $("mcItems_" + key), btn = document.querySelector('[data-mc-fold="' + key + '"]');
+    if (!items) return false;
+    const fold = !items.classList.contains("hidden");
+    items.classList.toggle("hidden", fold);
+    if (btn) { btn.setAttribute("aria-expanded", fold ? "false" : "true"); btn.textContent = fold ? "▸" : "▾"; }
+    return !fold;
+  }
+  function syncMenuCustomUI() {
+    if (!mcDraft) return false;
+    const h = mcHiddenMap(mcDraft);
+    CAT_ORDER.forEach(k => {
+      const c = CATS[k]; let on = 0;
+      c.items.forEach(it => {
+        const vis = !h[it.id]; if (vis) on++;
+        const cb = $("mcItem_" + it.id);
+        if (cb) { cb.checked = vis; const lab = cb.closest(".ez-mc-row"); if (lab) lab.classList.toggle("is-off", !vis); }
+      });
+      const catCb = $("mcCat_" + k);
+      if (catCb) { catCb.checked = on === c.items.length; catCb.indeterminate = on > 0 && on < c.items.length; }
+      const cnt = $("mcCatCount_" + k); if (cnt) cnt.textContent = on + "/" + c.items.length;
+      const grp = document.querySelector('.ez-mc-group[data-mc-cat="' + k + '"]');
+      if (grp) { grp.classList.toggle("is-cat-off", on === 0); grp.classList.toggle("is-cat-partial", on > 0 && on < c.items.length); }
+    });
+    let cardsOn = 0;
+    HOME_CARDS.forEach(hc => {
+      const on = !!mcDraft.cards[hc.key]; if (on) cardsOn++;
+      const cb = $("mcCard_" + hc.key);
+      if (cb) { cb.checked = on; const lab = cb.closest(".ez-mc-row"); if (lab) lab.classList.toggle("is-off", !on); }
+    });
+    const cc = $("mcCardCount"); if (cc) cc.textContent = cardsOn + "/" + HOME_CARDS.length;
+    const vc = $("easyMenuVisibleCount"); if (vc) vc.textContent = String(countVisible(mcDraft));
+    return true;
+  }
+
+  function openMenuCustom() {
+    const m = $("easyMenuCustomModal"); if (!m) return false;
+    const box = $("easyMenuGroups");
+    if (!box || !box.children.length) buildMenuCustomGroups();
+    mcDraft = cloneCustom(custom);
+    syncMenuCustomUI();
+    m.classList.remove("hidden");
+    try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
+    return true;
+  }
+  function closeMenuCustom() {
+    const m = $("easyMenuCustomModal"); if (m) m.classList.add("hidden");
+    mcDraft = null;
+    return true;
+  }
+  function saveMenuCustom() {
+    if (!mcDraft) return false;
+    custom = cloneCustom(mcDraft);
+    saveCustom(custom);
+    applyCustomMenu(custom);
+    closeMenuCustom();
+    enterEasyHome();
+    toast(MSG_SAVED);
+    return true;
+  }
+  function mcAllOn() {
+    if (!mcDraft) return false;
+    mcDraft.hidden = [];
+    syncMenuCustomUI();
+    return true;
+  }
+  function mcResetDefault() {
+    const st = defaultCustom();
+    mcDraft = st;
+    custom = cloneCustom(st);
+    try { localStorage.removeItem(LS_MENU_CUSTOM); } catch (e) {}
+    syncMenuCustomUI();
+    applyCustomMenu(custom);
+    return true;
+  }
+
   function pillGrid(items) {
     return '<div class="ez-pill-grid">' + items.map(it =>
       '<button type="button" class="ez-pill" id="' + escE(it.id) + '" data-easy-item="' + escE(it.id) + '">' + escE(it.label) +
@@ -20509,9 +20852,18 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const c = CATS[key]; if (!c) return false;
     const sv = $("easySubView"), sb = $("easySubBody");
     if (!sv || !sb) return false;
+    const items = visibleItemsOf(custom, key); // v1.0.5: 체크 해제된 기능은 분류 화면에서도 숨김
+    if (!items.length) {
+      sb.innerHTML = '<div class="ez-sub-card"><div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">0개 메뉴</span></div>' +
+        '<p class="ez-voice-desc" style="margin:0 0 10px;">이 분류의 메뉴가 모두 숨겨져 있어요. ⚙️ 내 메뉴 고르기에서 다시 켤 수 있어요.</p>' +
+        '<button type="button" class="ez-mc-pill" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal"><span aria-hidden="true">⚙️</span> 내 메뉴 고르기</button></div>';
+      showHomeView(false);
+      scrollTop();
+      return true;
+    }
     sb.innerHTML = '<div class="ez-sub-card">' +
-      '<div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">' + c.items.length + '개 메뉴</span></div>' +
-      pillGrid(c.items) + '</div>';
+      '<div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">' + items.length + '개 메뉴' + (items.length !== c.items.length ? ' (전체 ' + c.items.length + '개)' : '') + '</span></div>' +
+      pillGrid(items) + '</div>';
     bindPills(sb);
     showHomeView(false);
     scrollTop();
@@ -20520,11 +20872,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function renderAllMenu() {
     const sv = $("easySubView"), sb = $("easySubBody");
     if (!sv || !sb) return false;
-    sb.innerHTML = '<div class="ez-sub-card"><div class="ez-sub-headrow"><h2 class="ez-sub-title">전체 메뉴</h2><span class="ez-sub-count">6개 영역 · 모든 기능</span></div>' +
-      '<p class="ez-voice-desc" style="margin:0;">하고 싶은 일을 찾아 누르면 바로 그 화면으로 가요. 큰 카테고리부터 눌러도 돼요.</p></div>' +
+    const visAll = countVisible(custom);
+    sb.innerHTML = '<div class="ez-sub-card"><div class="ez-sub-headrow"><h2 class="ez-sub-title">전체 메뉴</h2><span class="ez-sub-count">' + visAll + '개 메뉴' + (visAll !== TOTAL_ITEMS ? ' / 전체 ' + TOTAL_ITEMS + '개' : '') + '</span></div>' +
+      '<button type="button" class="ez-mc-pill" id="easyAllCustomizeBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal"><span aria-hidden="true">⚙️</span> 내 메뉴 고르기</button>' +
+      '<p class="ez-voice-desc" style="margin:8px 0 0;">하고 싶은 일을 찾아 누르면 바로 그 화면으로 가요. 큰 카테고리부터 눌러도 돼요.</p></div>' +
       CAT_ORDER.map(k => {
         const c = CATS[k];
-        return '<div class="ez-sub-card" data-easy-allcat="' + k + '"><div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">' + c.items.length + '개 메뉴</span></div>' + pillGrid(c.items) + '</div>';
+        const items = visibleItemsOf(custom, k); // v1.0.5: 숨긴 기능은 전체메뉴에서도 숨김
+        if (!items.length) return "";
+        return '<div class="ez-sub-card" data-easy-allcat="' + k + '"><div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">' + items.length + '개 메뉴</span></div>' + pillGrid(items) + '</div>';
       }).join("");
     bindPills(sb);
     showHomeView(false);
@@ -20766,7 +21122,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (!chips.length || !isFinite(scoreN)) adv.textContent = "날씨를 불러오는 중이에요. 잠시만 기다려 주세요.";
       else adv.textContent = adviceFromWeather(feel, prob, wind, scoreN);
     }
-    card.className = "ez-weather" + (!isFinite(scoreN) ? "" : scoreN >= 75 ? " tone-good" : scoreN < 40 ? " tone-bad" : " tone-ok");
+    card.className = "ez-weather" + (!isFinite(scoreN) ? "" : scoreN >= 75 ? " tone-good" : scoreN < 40 ? " tone-bad" : " tone-ok") + (custom && custom.cards && custom.cards.weather === false ? " hidden" : "");
     syncLocChip();
   }
 
@@ -20852,6 +21208,23 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     setInterval(syncWeather, 3000);
   } catch (e) {}
   syncWeather();
+
+  // ---------- v1.0.5: 모달 바인딩 · 초기 적용 ----------
+  buildMenuCustomGroups();
+  applyCustomMenu(custom);
+  const mcModalEl = $("easyMenuCustomModal");
+  if (mcModalEl) mcModalEl.addEventListener("click", e => { if (e.target === mcModalEl) closeMenuCustom(); });
+  const mcCloseBtn = $("easyMenuCustomCloseBtn"); if (mcCloseBtn) mcCloseBtn.onclick = closeMenuCustom;
+  const mcSaveBtn = $("easyMenuSaveBtn"); if (mcSaveBtn) mcSaveBtn.onclick = saveMenuCustom;
+  const mcAllOnBtn = $("easyMenuAllOnBtn"); if (mcAllOnBtn) mcAllOnBtn.onclick = () => { mcAllOn(); toast(MSG_ALL_ON); };
+  const mcResetBtn = $("easyMenuResetBtn"); if (mcResetBtn) mcResetBtn.onclick = () => { mcResetDefault(); toast(MSG_RESET); };
+  // 홈 · 전체메뉴 · 빈 화면 안내의 모든 '⚙️ 내 메뉴 고르기' 버튼이 같은 모달을 연다
+  document.addEventListener("click", e => {
+    let t = e.target;
+    if (t && t.closest) t = t.closest("[data-easy-custom-open]");
+    if (t && t.getAttribute && t.getAttribute("data-easy-custom-open") !== null) { e.preventDefault(); openMenuCustom(); }
+  });
+  try { document.addEventListener("keydown", e => { if (e.key === "Escape") { const m = $("easyMenuCustomModal"); if (m && !m.classList.contains("hidden")) closeMenuCustom(); } }); } catch (e) {}
 
   // ---------- 말로 찾기 ----------
   const VOICE_EXAMPLES = [
@@ -21065,6 +21438,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       openVoice: openVoice, closeVoice: closeVoice, matchVoiceIntent: matchVoiceIntent, handleVoiceText: handleVoiceText,
       syncWeather: syncWeather, openClubRegModal: openClubRegModal, closeClubRegModal: closeClubRegModal, goClubRegBoard: goClubRegBoard,
       openLocModal: openLocModal, closeLocModal: closeLocModal, chooseLoc: chooseLoc, cleanLocName: cleanLocName, syncLocChip: syncLocChip, updateLocPickerActive: updateLocPickerActive,
+      LS_MENU_CUSTOM: LS_MENU_CUSTOM, TOTAL_ITEMS: TOTAL_ITEMS, ALL_ITEM_IDS: ALL_ITEM_IDS, HOME_CARDS: HOME_CARDS,
+      MSG_KEEP_ONE: MSG_KEEP_ONE, MSG_SAVED: MSG_SAVED, MC_DESC: MC_DESC, MC_SAFE_DESC: MC_SAFE_DESC,
+      openMenuCustom: openMenuCustom, closeMenuCustom: closeMenuCustom, saveMenuCustom: saveMenuCustom,
+      mcAllOn: mcAllOn, mcResetDefault: mcResetDefault, applyCustomMenu: applyCustomMenu,
+      countVisible: () => countVisible(custom), getCustomState: () => cloneCustom(custom),
+      getCustomDraft: () => (mcDraft ? cloneCustom(mcDraft) : null),
+      visibleItemIds: () => ALL_ITEM_IDS.filter(id => !isItemHidden(custom, id)),
+      isMenuModalOpen: () => { const m = $("easyMenuCustomModal"); return !!m && !m.classList.contains("hidden"); },
       inEasyScreen: inEasyScreen,
       getState: () => ({ easy: hasEasy(), inScreen: inEasyScreen(), homeHidden: !!($("easyHomeView") && $("easyHomeView").classList.contains("hidden")), subHidden: !!($("easySubView") && $("easySubView").classList.contains("hidden")), history: history.length, screenOrigin: screenOrigin })
     };
