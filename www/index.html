@@ -2317,6 +2317,21 @@ body.sun-mode .ez-mc-save-btn, body.sun-mode .ez-mc-quick-btn, body.sun-mode .ez
 body.sun-mode .ez-mc-row-t b, body.sun-mode .ez-mc-cat-title, body.sun-mode .ez-mc-count b { color: #000000 !important; }
 body.sun-mode .ez-mc-check { border-color: #000000 !important; }
 
+/* ============================================================
+   v1.0.6 — 일반 화면에도 ⚙️ 내 메뉴 (쉬운 화면·일반 화면 같은 숨김 설정 공유)
+   ============================================================ */
+.pg-menu-bar { display: flex; margin: 0 0 10px; }
+body.senior-easy .pg-menu-bar { display: none !important; }
+.pg-menu-btn { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border-radius: 16px; border: 1.5px solid var(--ez-gold); background: linear-gradient(180deg, #FFFDF6 0%, var(--ez-cream) 100%); color: var(--ez-emerald); font-family: inherit; cursor: pointer; text-align: left; box-shadow: 0 2px 10px rgba(14, 59, 46, .07); }
+.pg-menu-btn:active { transform: scale(.985); }
+.pg-menu-ico { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #0E3B2E 0%, #0A2E23 100%); color: #F3DD96; font-size: 19px; border: 1.5px solid var(--ez-gold); }
+.pg-menu-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pg-menu-t b { font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.pg-menu-t small { font-size: 11px; font-weight: 800; color: #6B4E12; line-height: 1.25; }
+.pg-menu-arrow { flex: 0 0 auto; font-size: 22px; font-weight: 900; color: var(--ez-gold); line-height: 1; }
+body.sun-mode .pg-menu-btn { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !important; border-color: #000000 !important; }
+
 </style>
 </head>
 <body>
@@ -2555,6 +2570,14 @@ body.sun-mode .ez-mc-check { border-color: #000000 !important; }
     </div>
     <button class="a11y-sun" id="sunModeBtn" type="button" aria-pressed="false">☀️ 햇빛 모드</button>
   </div>
+  <!-- v1.0.6: 일반 화면에서도 ⚙️ 내 메뉴(쉬운 화면과 같은 pg_custom_menu_v1 숨김 설정을 연다) -->
+  <div class="pg-menu-bar" id="normalMenuBar" role="group" aria-label="내 메뉴 설정">
+    <button type="button" class="pg-menu-btn" id="normalMenuCustomizeBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal" title="내 메뉴 고르기 — 쉬운 화면과 일반 화면에 함께 적용">
+      <span class="pg-menu-ico" aria-hidden="true">⚙️</span>
+      <span class="pg-menu-t"><b>내 메뉴</b><small>숨길 기능 고르기 · 쉬운 화면과 함께 적용</small></span>
+      <span class="pg-menu-arrow" aria-hidden="true">›</span>
+    </button>
+  </div>
   <datalist id="courseDatalist"></datalist>
   <datalist id="liveCourseDatalist"></datalist>
 
@@ -2734,7 +2757,7 @@ body.sun-mode .ez-mc-check { border-color: #000000 !important; }
     </div>
     <div class="home-venue-grid" id="homeVenueGrid"></div>
 
-    <div class="home-sec-head">
+    <div class="home-sec-head" id="homeListHead">
       <h2 class="home-sec-title">🔥 지금 많이 보는</h2>
     </div>
     <div class="home-list-chips" id="homeListChips" role="tablist" aria-label="홈 리스트 종류">
@@ -2882,7 +2905,7 @@ body.sun-mode .ez-mc-check { border-color: #000000 !important; }
     </div>
 
     <div id="compsLiveBox" class="hidden">
-    <div class="card">
+    <div class="card" id="tourCreateCard">
       <div class="live-kicker">REAL-TIME LEADERBOARD</div>
       <h2 class="card-h">📡 실시간 전광판</h2>
       <p class="body-p" style="margin-top:0;">대회방을 만들면 <b>6자리 코드</b>와 <b>본부석 대형 TV 전광판 링크</b>가 자동으로 생겨요. 참가자가 코드로 타수를 올리면 <b>5초마다</b> 자동으로 순위가 바뀌어요.</p>
@@ -2979,12 +3002,12 @@ body.sun-mode .ez-mc-check { border-color: #000000 !important; }
         </div>
       </div>
       <div class="tour-mini-info" id="tourRoomMini">대회방을 만들거나 6자리 코드를 불러오면 그 홀수(9/18/27/36홀)에 맞춰 입력 칸이 바뀌어요.</div>
-      <div class="bulk-tools">
+      <div class="bulk-tools" id="tourExcelTools">
         <label class="mini-link bulk-btn" for="tourRosterCsvFile">📂 엑셀(CSV) 불러오기</label>
         <input class="bulk-file" id="tourRosterCsvFile" type="file" accept=".csv,.tsv,.txt" aria-label="전광판 로스터 CSV·엑셀 파일">
         <button class="mini-link bulk-btn" id="tourRosterTemplateBtn" type="button">📥 전용 양식 다운로드</button>
       </div>
-      <div class="bulk-paste-row">
+      <div class="bulk-paste-row" id="tourExcelPaste">
         <textarea class="ta bulk-paste" id="tourRosterPaste" rows="2" placeholder="엑셀에서 명단(이름 열)을 복사해 여기에 붙여넣으면 바로 자동 등록돼요. (쉼표·탭·줄바꿈 자동 인식)" aria-label="전광판 로스터 명단 붙여넣기"></textarea>
         <button class="mini-link bulk-btn" id="tourRosterBulkApplyBtn" type="button">📋 명단 채우기</button>
       </div>
@@ -3269,7 +3292,7 @@ body.sun-mode .ez-mc-check { border-color: #000000 !important; }
         </div>
         <div class="kv"><span>최다 방문 구장</span><span id="stTopPlace">-</span></div>
       </div>
-    <div class="card">
+    <div class="card" id="logDiaryCard">
       <h2 class="card-h">라운딩 일지 기록하기</h2>
       <div class="form-grid">
         <div>
@@ -5285,10 +5308,11 @@ function renderCourses() {
   tc.innerHTML = "";
   TYPES.forEach(tp => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "chip" + (activeType === tp ? " active" : ""); b.textContent = tp;
+    b.type = "button"; b.className = "chip" + (activeType === tp ? " active" : ""); b.textContent = tp; b.setAttribute("data-tchip", tp);
     b.onclick = () => { activeType = tp; shown = PAGE; localStorage.setItem("pg_type", tp); renderCourses(); };
     tc.appendChild(b);
   });
+  try { if (typeof window.__pgMenuNormalTick === "function") window.__pgMenuNormalTick(); } catch (e) {}
   const q = query.trim().toLowerCase();
   const filtered = COURSES.filter(c => {
     const [id, name, reg, holes, addr, cert] = c;
@@ -20640,6 +20664,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
   let custom = loadCustom();
   let mcDraft = null;
+  let mcOpenedFromNormal = false; // v1.0.6: 일반 화면의 ⚙️ 내 메뉴로 열었는지
   function mcHiddenMap(st) { const h = {}; (st && st.hidden ? st.hidden : []).forEach(id => { h[id] = true; }); return h; }
   function isItemHidden(st, id) { return !!(st && st.hidden && st.hidden.indexOf(id) >= 0); }
   function visibleItemsOf(st, key) { const c = CATS[key]; if (!c) return []; return c.items.filter(it => !isItemHidden(st, it.id)); }
@@ -20674,8 +20699,212 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const empty = $("easyHomeEmpty"); if (empty) empty.classList.toggle("hidden", visN > 0);
     if (grid) grid.classList.toggle("hidden", visN === 0);
     const mainBtn = $("easyMenuCustomizeBtn"); if (mainBtn) mainBtn.classList.toggle("hidden", visN === 0);
+    try { applyNormalMenu(st); } catch (e) {}
     return visN;
   }
+
+  // ---------- v1.0.6: 일반 화면(5탭·서브탭·카드·버튼) 연동 ----------
+  // 42개 메뉴 각각이 일반 화면의 어느 탭·서브탭·카드·버튼을 담당하는지 전수 매핑한다.
+  // 숨김은 표시 여부(.hidden)만 제어한다 — 점수·기록·지역·여권 등 저장 데이터는 절대 건드리지 않는다.
+  const ALWAYS = "__always__";
+  const COURSE_IDS = ["v-near", "v-out", "v-screen", "v-certified", "v-map", "v-hours", "v-reviews"];
+  const SCORE_IDS = ["s-simple", "s-solo", "s-group", "s-past", "s-stats", "s-photo", "s-share"];
+  const COMPS_IDS = ["c-list", "c-room", "c-live", "c-team", "c-roster", "c-excel", "c-assoc"];
+  const PLAY_IDS = SCORE_IDS.concat(["k-pose", "k-aim", "k-swing", "k-change", "t-game2d", "t-game3d"]);
+  const LEARN_IDS = ["l-intro", "l-rules", "l-gear", "l-certguide", "l-cert", "l-life", "l-safety", "l-industry", "l-news"];
+  const MORE_IDS = LEARN_IDS.concat(["t-meet", "t-talk", "t-gear", "t-club", "k-guide"]);
+  const HEALTH_IDS = ["l-safety", "l-industry"];
+  const CERT_IDS = ["l-cert", "l-life"];
+  const GAME_IDS = ["t-game2d", "t-game3d"];
+  const COMM_IDS = ["t-meet", "t-talk", "t-gear", "t-club"];
+  const DIARY_IDS = ["s-solo", "s-past", "s-stats"];
+
+  // [카드·버튼·위젯] by 안의 메뉴가 모두 숨겨지거나 cards 중 하나라도 꺼지면 숨김
+  const NORMAL_TARGETS = [
+    { sel: "#indexCard", by: [], cards: ["weather"], label: "홈 오늘의 파크골프 지수(날씨) 카드" },
+    { sel: "#homeNoticeNews", by: ["l-news"], cards: ["news"], label: "홈 소식 띠" },
+    { sel: "#homeNoticeComp", by: ["c-list"], label: "홈 대회 띠" },
+    { sel: '#homeQuickGrid [data-quick="out"]', by: ["v-out"], label: "홈 빠른 메뉴 · 야외구장" },
+    { sel: '#homeQuickGrid [data-quick="cert"]', by: CERT_IDS, label: "홈 빠른 메뉴 · 자격증" },
+    { sel: '#homeQuickGrid [data-quick="screen"]', by: ["v-screen"], label: "홈 빠른 메뉴 · 스크린" },
+    { sel: '#homeQuickGrid [data-quick="game"]', by: GAME_IDS, label: "홈 빠른 메뉴 · 3D게임" },
+    { sel: '#homeQuickGrid [data-quick="score"]', by: SCORE_IDS.concat(["k-change"]), label: "홈 빠른 메뉴 · 스코어" },
+    { sel: '#homeQuickGrid [data-quick="health"]', by: HEALTH_IDS, label: "홈 빠른 메뉴 · 안전·산업" },
+    { sel: '#homeQuickGrid [data-quick="live"]', by: ["c-live"], label: "홈 빠른 메뉴 · 전광판" },
+    { sel: '#homeQuickGrid [data-quick="passport"]', by: ["t-stamp"], label: "홈 빠른 메뉴 · 여권" },
+    { sel: '#homeQuickGrid [data-quick="teamdraw"]', by: ["c-team"], label: "홈 빠른 메뉴 · 조편성" },
+    { sel: '#homeQuickGrid [data-quick="community"]', by: COMM_IDS, label: "홈 빠른 메뉴 · 소통" },
+    { sel: '#homeQuickGrid [data-quick="news"]', by: ["l-news"], cards: ["news"], label: "홈 빠른 메뉴 · 뉴스" },
+    { sel: "#passportCard", by: ["t-stamp"], label: "홈 골프장 방문 도장(여권) 카드" },
+    { sel: "#homeGameBtn", by: GAME_IDS, label: "홈 3D 게임 큰 카드" },
+    { sel: "#homeCertBtn", by: CERT_IDS, label: "홈 자격증 큰 카드" },
+    { sel: "#homeLiveBtn", by: ["c-live"], label: "홈 실시간 전광판 큰 카드" },
+    { sel: "#homeAiBtn", by: ["k-pose"], label: "홈 내 자세 확인 큰 카드" },
+    { sel: "#homeVenueMoreBtn", by: ["v-out"], label: "홈 야외 575곳 전체 버튼" },
+    { sel: '#homeListChips [data-hlist="comps"]', by: ["c-list"], label: "홈 지금 많이 보는 · 다가오는 대회" },
+    { sel: '#homeListChips [data-hlist="rank"]', by: CERT_IDS, label: "홈 지금 많이 보는 · 자격증 랭킹" },
+    { sel: '#homeListChips [data-hlist="shorts"]', by: HEALTH_IDS, label: "홈 지금 많이 보는 · 안전교실 쇼츠" },
+    { sel: "#homeListChips", by: ["c-list"].concat(CERT_IDS, HEALTH_IDS), label: "홈 지금 많이 보는 칩 줄" },
+    { sel: "#homeListHead", by: ["c-list"].concat(CERT_IDS, HEALTH_IDS), label: "홈 '지금 많이 보는' 제목" },
+    { sel: "#homeListRow", by: ["c-list"].concat(CERT_IDS, HEALTH_IDS), label: "홈 '지금 많이 보는' 목록" },
+    { sel: "#nearBtn", by: ["v-near"], label: "구장 · 내 주변 가까운 구장 TOP 10" },
+    { sel: '#typeChips .chip[data-tchip="KPGA 공인"]', by: ["v-certified"], label: "구장 · KPGA 공인 필터 칩" },
+    { sel: "#btnMap", by: ["v-map"], label: "구장 상세 · 네이버 지도 길찾기" },
+    { sel: "#btnMapKakao", by: ["v-map"], label: "구장 상세 · 카카오맵 길찾기" },
+    { sel: "#btnMapAddr", by: ["v-map"], label: "구장 상세 · 주소로 찾기" },
+    { sel: "#btnAsk", by: ["v-hours"], label: "구장 상세 · 운영시간·예약·날씨 검색" },
+    { sel: "#simpleScoreLaunchCard", by: ["s-simple"], label: "초간단 스코어 실행 카드" },
+    { sel: "#grpShotBtn", by: ["s-photo"], label: "4인 · 📸 인증샷 만들기" },
+    { sel: "#grpShareBtn", by: ["s-share"], label: "4인 · 📤 카톡·문자 공유" },
+    { sel: "#grpHistoryCard", by: ["s-past"], cards: ["record"], label: "지난 라운딩 기록 카드" },
+    { sel: "#logDiaryCard", by: ["s-solo"], label: "라운딩 일지 기록하기 카드" },
+    { sel: "#logStatsCard", by: ["s-stats", "k-change"], label: "내 라운딩 통계 카드" },
+    { sel: "#logCountRow", by: ["s-past"], cards: ["record"], label: "저장된 일지 개수" },
+    { sel: "#logList", by: ["s-past"], cards: ["record"], label: "지난 경기 일지 목록" },
+    { sel: "#gameView2dBtn", by: ["t-game2d"], label: "게임 · 2.5D 시점 버튼" },
+    { sel: "#gameView3dBtn", by: ["t-game3d"], label: "게임 · 3D 시점 버튼" },
+    { sel: "#tourCreateCard", by: ["c-room"], label: "실시간 전광판 · 대회방 만들기 카드" },
+    { sel: "#tourBoardCard", by: ["c-live"], label: "🏆 실시간 순위표 카드" },
+    { sel: "#teamDrawCard", by: ["c-team"], label: "🎲 조 편성 자동 뽑기 카드" },
+    { sel: "#tourEntryCard", by: ["c-roster"], label: "🏌️ 참가자 명단·타수 입력 카드" },
+    { sel: "#tourScoreSheetCard", by: ["c-roster"], label: "📝 대회 명단 세로 스코어표 카드" },
+    { sel: "#tourExcelTools", by: ["c-excel"], label: "엑셀(CSV) 불러오기·양식 도구" },
+    { sel: "#tourExcelPaste", by: ["c-excel"], label: "엑셀 명단 붙여넣기 도구" },
+    { sel: "#assocClubRegBtn", by: ["t-club"], label: "협회 화면 · 동호회·클럽 무료 등록 신청" },
+    { sel: '#infoDirBox [data-more-act="out"]', by: ["v-out"], label: "더보기 · 야외 575곳" },
+    { sel: '#infoDirBox [data-more-act="screen"]', by: ["v-screen"], label: "더보기 · 스크린 328곳" },
+    { sel: '#infoDirBox [data-more-act="near"]', by: ["v-near"], label: "더보기 · 내 주변 TOP 10" },
+    { sel: '#infoDirBox [data-more-act="reviews"]', by: ["v-reviews"], label: "더보기 · 실시간 한줄평" },
+    { sel: '#infoDirBox [data-more-act="score"]', by: ["s-group"], label: "더보기 · 4인 점수 기록" },
+    { sel: '#infoDirBox [data-more-act="comps"]', by: ["c-list"], label: "더보기 · 대회 일정" },
+    { sel: '#infoDirBox [data-more-act="live"]', by: ["c-live"], label: "더보기 · 실시간 전광판" },
+    { sel: '#infoDirBox [data-more-act="teamdraw"]', by: ["c-team"], label: "더보기 · 조 편성 자동 뽑기" },
+    { sel: '#infoDirBox [data-more-act="assoc"]', by: ["c-assoc"], label: "더보기 · 시·도 협회 17곳" },
+    { sel: '#infoDirBox [data-more-act="game"]', by: GAME_IDS, label: "더보기 · 3D 파크골프 게임" },
+    { sel: '#infoDirBox [data-more-act="ai"]', by: ["k-pose"], label: "더보기 · 내 자세 확인" },
+    { sel: '#infoDirBox [data-more-act="cg"]', by: ["k-aim"], label: "더보기 · 어디로 칠까요?" },
+    { sel: '#infoDirBox [data-more-act="diary"]', by: DIARY_IDS, label: "더보기 · 라운딩 일지·통계" },
+    { sel: '#infoDirBox [data-more-act="cert"]', by: ["l-cert"], label: "더보기 · 자격증 문제 풀기" },
+    { sel: '#infoDirBox [data-more-act="rank"]', by: ["l-cert"], label: "더보기 · 전국 실시간 랭킹" },
+    { sel: '#infoDirBox [data-more-act="certguide"]', by: ["l-certguide"], label: "더보기 · 자격증 안내" },
+    { sel: '#infoDirBox [data-more-act="health"]', by: HEALTH_IDS, label: "더보기 · 안전 쇼츠 17편" },
+    { sel: '#infoDirBox [data-more-act="community"]', by: ["t-meet", "t-talk", "t-gear"], label: "더보기 · 이야기 나누기 게시판" },
+    { sel: '#infoDirBox [data-more-act="news"]', by: ["l-news"], label: "더보기 · 실시간 뉴스" },
+    { sel: '#infoDirBox [data-more-act="guide"]', by: ["k-guide"], label: "더보기 · 이용 가이드" }
+  ];
+
+  // [탭·서브탭·모드 칩] served 안의 메뉴가 모두 숨겨지면 버튼 숨김 + 활성 버튼이면 첫 번째 보이는 버튼으로 안전 이동
+  const NORMAL_CONTROLS = [
+    { name: "tabs", container: ".wrap > .tabs", btnSel: ".tab", attr: "data-tab",
+      served: { home: ALWAYS, courses: COURSE_IDS, play: PLAY_IDS, comps: COMPS_IDS, more: MORE_IDS } },
+    { name: "coursesSub", container: "#coursesSubChips", btnSel: ".subtab", attr: "data-comode",
+      served: { out: ["v-near", "v-out", "v-certified", "v-map", "v-hours"], screen: ["v-screen"], live: ["v-reviews"] } },
+    { name: "playSub", container: "#playSubChips", btnSel: ".subtab", attr: "data-plmode",
+      served: { score: SCORE_IDS.concat(["k-change"]), ai: ["k-pose", "k-swing"], cg: ["k-aim"], game: GAME_IDS } },
+    { name: "compsSub", container: "#compsSubChips", btnSel: ".subtab", attr: "data-cpmode",
+      served: { list: ["c-list"], live: ["c-room", "c-live", "c-team", "c-roster", "c-excel"], assoc: ["c-assoc"] } },
+    { name: "infoSub", container: "#infoSubChips", btnSel: ".subtab", attr: "data-inmode",
+      served: { dir: ALWAYS, intro: ["l-intro"], rules: ["l-rules"], gear: ["l-gear"], cert: ["l-cert", "l-certguide", "l-life"], health: HEALTH_IDS, news: ["l-news"], community: COMM_IDS, guide: ["k-guide"] } },
+    { name: "certSub", container: "#certSubChips", btnSel: ".subtab", attr: "data-cemode",
+      served: { bank: CERT_IDS, rank: ["l-cert"], guide: ["l-certguide"] } },
+    { name: "logMode", container: "#logModeChips", btnSel: ".chip", attr: "data-lmode",
+      served: { group: ["s-group"], solo: DIARY_IDS } },
+    { name: "homeList", container: "#homeListChips", btnSel: ".chip", attr: "data-hlist",
+      served: { comps: ["c-list"], rank: CERT_IDS, shorts: HEALTH_IDS } },
+    { name: "commBoard", container: "#commBoardChips", btnSel: ".chip", attr: "data-board",
+      served: { all: ALWAYS, free: ["t-talk"], join: ["t-meet"], gear: ["t-gear"], video: ALWAYS } },
+    { name: "gameView", container: "#gameViewRow", btnSel: ".game-view-btn", attr: "id", noFallback: true,
+      served: { gameView2dBtn: ["t-game2d"], gameView3dBtn: ["t-game3d"] } }
+  ];
+
+  function cmHideEl(el, hide) {
+    if (!el) return false;
+    if (hide) {
+      if (!el.classList.contains("hidden")) { el.classList.add("hidden"); el.setAttribute("data-cm-hide", "1"); return true; }
+      return false;
+    }
+    if (el.getAttribute("data-cm-hide") === "1") { el.classList.remove("hidden"); el.removeAttribute("data-cm-hide"); return true; }
+    return false;
+  }
+  function normalRuleHidden(rule, h, cards) {
+    const by = rule.by || [], cs = rule.cards || [];
+    const byHide = by.length > 0 && by.every(id => !!h[id]);
+    const cardHide = cs.length > 0 && cs.some(k => cards[k] === false);
+    return byHide || cardHide;
+  }
+  function servedAllHidden(served, h) {
+    if (!served || served === ALWAYS || !Array.isArray(served) || !served.length) return false;
+    return served.every(id => !!h[id]);
+  }
+  function applyNormalMenuCore(st) {
+    const h = mcHiddenMap(st), cards = (st && st.cards) || {};
+    let targetsHidden = 0, controlsHidden = 0, fallen = 0;
+    NORMAL_TARGETS.forEach(r => {
+      const hide = normalRuleHidden(r, h, cards);
+      document.querySelectorAll(r.sel).forEach(el => { if (cmHideEl(el, hide)) targetsHidden++; });
+    });
+    // 더보기 디렉토리에서 버튼이 모두 숨겨진 그룹 카드도 함께 숨김
+    document.querySelectorAll("#infoDirBox .more-group-card").forEach(cardEl => {
+      const items = Array.prototype.slice.call(cardEl.querySelectorAll("[data-more-act]"));
+      cmHideEl(cardEl, items.length > 0 && items.every(b => b.classList.contains("hidden")));
+    });
+    NORMAL_CONTROLS.forEach(g => {
+      const box = document.querySelector(g.container); if (!box) return;
+      const btns = Array.prototype.slice.call(box.querySelectorAll(g.btnSel));
+      let firstVisible = null;
+      btns.forEach(b => {
+        const key = g.attr === "id" ? b.id : b.getAttribute(g.attr);
+        const hide = servedAllHidden(g.served[key], h);
+        if (cmHideEl(b, hide)) controlsHidden++;
+        if (!hide && !firstVisible) firstVisible = b;
+      });
+      const active = btns.filter(b => b.classList.contains("active"))[0];
+      if (active && active.classList.contains("hidden") && !g.noFallback && firstVisible && firstVisible !== active) {
+        if (g.name === "tabs" && typeof window.showTab === "function") {
+          window.showTab(g.attr === "id" ? firstVisible.id : firstVisible.getAttribute(g.attr));
+        } else if (typeof firstVisible.click === "function") {
+          firstVisible.click();
+        }
+        fallen++;
+      }
+    });
+    // KPGA 공인 필터 칩이 숨겨진 채 선택돼 있으면 '전체'로 안전 복귀
+    const certChip = document.querySelector('#typeChips .chip[data-tchip="KPGA 공인"]');
+    if (certChip && certChip.classList.contains("hidden") && certChip.classList.contains("active")) {
+      const allChip = document.querySelector('#typeChips .chip[data-tchip="전체"]');
+      if (allChip && typeof allChip.click === "function") allChip.click();
+      fallen++;
+    }
+    // 하단 탭이 줄어들면 남은 탭 수만큼 균등 배치(빈 칸 없이)
+    const tabsEl = document.querySelector(".wrap > .tabs");
+    if (tabsEl) {
+      const visTabN = Array.prototype.slice.call(tabsEl.querySelectorAll(".tab")).filter(b => !b.classList.contains("hidden")).length;
+      if (visTabN > 0) tabsEl.style.gridTemplateColumns = "repeat(" + visTabN + ", 1fr)";
+    }
+    return { targetsHidden: targetsHidden, controlsHidden: controlsHidden, fallen: fallen };
+  }
+  let normalApplying = false, normalApplyAgain = false;
+  function applyNormalMenu(st) {
+    if (normalApplying) { normalApplyAgain = true; return { targetsHidden: 0, controlsHidden: 0, fallen: 0 }; }
+    const use = st || custom;
+    normalApplying = true;
+    let res = { targetsHidden: 0, controlsHidden: 0, fallen: 0 };
+    try { res = applyNormalMenuCore(use); }
+    catch (e) { try { console.warn("normal menu apply", e); } catch (e2) {} }
+    finally { normalApplying = false; }
+    if (normalApplyAgain) { normalApplyAgain = false; try { res = applyNormalMenuCore(use); } catch (e) {} }
+    return res;
+  }
+  function normalRulesFor(id) {
+    const targets = NORMAL_TARGETS.filter(r => (r.by || []).indexOf(id) >= 0).map(r => ({ sel: r.sel, by: r.by.slice(), cards: (r.cards || []).slice(), label: r.label || "" }));
+    const controls = [];
+    NORMAL_CONTROLS.forEach(g => Object.keys(g.served).forEach(k => {
+      const s = g.served[k];
+      if (Array.isArray(s) && s.indexOf(id) >= 0) controls.push({ name: g.name, key: k, container: g.container, btnSel: g.btnSel, attr: g.attr, served: s.slice() });
+    }));
+    return { targets: targets, controls: controls };
+  }
+  window.__pgMenuNormalTick = function () { try { applyNormalMenu(custom); } catch (e) {} };
 
   function buildMenuCustomGroups() {
     const box = $("easyMenuGroups"); if (!box) return false;
@@ -20797,6 +21026,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const box = $("easyMenuGroups");
     if (!box || !box.children.length) buildMenuCustomGroups();
     mcDraft = cloneCustom(custom);
+    mcOpenedFromNormal = !hasEasy(); // v1.0.6: 일반 화면에서 열면 저장 후에도 일반 화면 유지
     syncMenuCustomUI();
     m.classList.remove("hidden");
     try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
@@ -20805,6 +21035,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function closeMenuCustom() {
     const m = $("easyMenuCustomModal"); if (m) m.classList.add("hidden");
     mcDraft = null;
+    mcOpenedFromNormal = false;
     return true;
   }
   function saveMenuCustom() {
@@ -20812,8 +21043,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     custom = cloneCustom(mcDraft);
     saveCustom(custom);
     applyCustomMenu(custom);
+    const fromNormal = mcOpenedFromNormal; // v1.0.6: 일반 화면에서 열었으면 일반 화면 유지
+    mcOpenedFromNormal = false;
     closeMenuCustom();
-    enterEasyHome();
+    if (!fromNormal) enterEasyHome();
     toast(MSG_SAVED);
     return true;
   }
@@ -21442,6 +21675,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       MSG_KEEP_ONE: MSG_KEEP_ONE, MSG_SAVED: MSG_SAVED, MC_DESC: MC_DESC, MC_SAFE_DESC: MC_SAFE_DESC,
       openMenuCustom: openMenuCustom, closeMenuCustom: closeMenuCustom, saveMenuCustom: saveMenuCustom,
       mcAllOn: mcAllOn, mcResetDefault: mcResetDefault, applyCustomMenu: applyCustomMenu,
+      NORMAL_TARGETS: NORMAL_TARGETS, NORMAL_CONTROLS: NORMAL_CONTROLS, applyNormalMenu: applyNormalMenu, normalRulesFor: normalRulesFor,
+      isNormalCustomModal: () => mcOpenedFromNormal,
       countVisible: () => countVisible(custom), getCustomState: () => cloneCustom(custom),
       getCustomDraft: () => (mcDraft ? cloneCustom(mcDraft) : null),
       visibleItemIds: () => ALL_ITEM_IDS.filter(id => !isItemHidden(custom, id)),
