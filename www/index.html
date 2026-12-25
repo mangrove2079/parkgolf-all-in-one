@@ -1926,8 +1926,6 @@ body.senior-easy-old #homeQuickGrid, body.senior-easy-old .home-notice-strip, bo
 .pg-tts-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--gold-line); background: #FFFDF6; color: var(--key-deep); font: 800 11.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .pg-tts-btn:active { transform: scale(.98); }
 .pg-tts-btn.big { min-height: 48px; padding: 0 14px; font-size: 14px; }
-.mic-btn { min-height: 44px; width: 100%; margin: 0 0 8px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--emerald-line); background: var(--emerald-tint); color: var(--key-deep); font: 800 13px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
-.mic-btn.hidden { display: none; }
 #pgToast { position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 1200; max-width: 88%; padding: 10px 16px; border-radius: 999px; background: rgba(7, 49, 32, .94); color: #F8EBC4; font: 800 13px/1.35 Pretendard, system-ui, sans-serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); pointer-events: none; }
 #pgToast.hidden { display: none; }
 
@@ -1953,7 +1951,7 @@ body.senior-easy-old #homeQuickGrid, body.senior-easy-old .home-notice-strip, bo
 .pg-appinfo-ver { font-size: 14px; font-weight: 900; color: var(--key-deep); }
 #pgUpdateCheckBtn { min-height: 52px; padding: 0 18px; border-radius: 999px; border: 2px solid #C9A24B; background: #FFFDF6; color: #0B3D2E; font: 900 15px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 #pgUpdateCheckBtn:active { transform: scale(.98); }
-/* v1.0.9: 전체 메뉴 상단 현재 버전 배지 (v1.0.9 (vc11)) */
+/* v1.0.10: 전체 메뉴 상단 현재 버전 배지 (v1.0.10 (vc12)) */
 .pg-version-badge-wrap { display: flex; justify-content: flex-end; margin: 2px 2px 8px; }
 .pg-version-badge { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 4px 12px; border-radius: 999px; background: #0B3D2E; color: #F8EBC4; border: 1.5px solid #D4AF37; font: 900 13px/1.2 Pretendard, system-ui, sans-serif; letter-spacing: -0.01em; box-shadow: 0 2px 8px rgba(7, 49, 32, .22); }
 .game-edu-tts { margin-left: auto; min-height: 30px; padding: 0 8px; font-size: 10.5px; flex: 0 0 auto; }
@@ -2063,7 +2061,7 @@ body.big-font header h1 { font-size: 10.4px; line-height: 1.15; }
 body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
 
 /* ============================================================
-   v1.0.2 — 쉬운 화면 6분류 · 말로 찾기 · 에메랄드/골드/크림 브랜드
+   v1.0.2 — 쉬운 화면 6분류 · 에메랄드/골드/크림 브랜드
    (파스텔 6색 미사용. 딥 에메랄드 #0E3B2E · 웜 골드 #C89A2E · 크림 #F7F4EC)
    ============================================================ */
 :root {
@@ -2147,14 +2145,6 @@ body.senior-easy { -webkit-overflow-scrolling: touch; overscroll-behavior-y: aut
 .ez-loc-cur { margin: 10px 0 0; font-size: 12px; font-weight: 700; color: #5E6E64; text-align: center; }
 .ez-loc-cur b { color: var(--ez-emerald); }
 
-/* 말로 찾기 큰 버튼 */
-.ez-voice-btn { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 58px; margin: 0 0 8px; padding: 8px 14px; border-radius: 18px; border: 2px solid var(--ez-gold); background: linear-gradient(135deg, #0E3B2E 0%, #124C3A 100%); color: #fff; cursor: pointer; text-align: left; box-shadow: 0 6px 18px rgba(14, 59, 46, .22); }
-.ez-voice-ico { font-size: 23px; flex: 0 0 auto; }
-.ez-voice-t { flex: 1 1 auto; display: flex; flex-direction: column; }
-.ez-voice-t b { font-size: 17px; font-weight: 900; }
-.ez-voice-t small { font-size: 11px; font-weight: 700; color: #E9D79B; }
-.ez-voice-arrow { font-size: 22px; color: var(--ez-gold-soft); }
-
 /* 2×3 카테고리 타일 */
 .ez-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ez-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 112px; padding: 12px 6px 8px; border-radius: 20px; border: 1.5px solid var(--ez-line); background: #fff; color: var(--ez-emerald); font-family: inherit; cursor: pointer; text-align: center; box-shadow: 0 3px 12px rgba(14, 59, 46, .05); }
@@ -2178,8 +2168,7 @@ body.senior-easy { -webkit-overflow-scrolling: touch; overscroll-behavior-y: aut
 .ez-sub-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 10px; }
 .ez-nav-btn { min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--ez-line); background: #fff; color: var(--ez-emerald); font: 900 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
 .ez-nav-btn.home { border-color: var(--ez-gold); background: #FBF6E8; color: #6B4E12; }
-.ez-nav-btn.voice { border-color: var(--ez-emerald); background: var(--ez-tint); color: var(--ez-emerald); }
-.ez-sub-head .ez-nav-btn { padding: 0 11px; font-size: 13px; }
+.ez-sub-head .ez-nav-btn { flex: 1 1 0; padding: 0 11px; font-size: 13px; }
 .ez-sub-card { background: #fff; border: 1.5px solid var(--ez-line); border-radius: 22px; padding: 16px; margin-bottom: 12px; }
 .ez-sub-headrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1.5px solid var(--ez-line); margin-bottom: 12px; }
 .ez-sub-title { margin: 0; font-size: 22px; font-weight: 900; color: var(--ez-emerald); letter-spacing: -0.02em; }
@@ -2204,7 +2193,7 @@ body.senior-easy { -webkit-overflow-scrolling: touch; overscroll-behavior-y: aut
 .ez-screen-bar .ez-nav-btn { min-height: 44px; padding: 0 10px; font-size: 13px; }
 body.senior-easy.easy-screen .wrap { padding-top: 10px; }
 
-/* 모달 (말로 찾기 · 동호회 등록) */
+/* 모달 (동호회 등록 · 지역 선택 · 내 메뉴 고르기) */
 .ez-modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgba(7, 49, 32, .55); }
 .ez-modal.hidden { display: none !important; }
 .ez-modal-card { width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; background: var(--ez-cream); border-radius: 26px 26px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 40px rgba(0, 0, 0, .25); }
@@ -2213,13 +2202,6 @@ body.senior-easy.easy-screen .wrap { padding-top: 10px; }
 .ez-modal-close { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ez-line); background: #fff; font-size: 22px; color: var(--ez-emerald); cursor: pointer; }
 .ez-voice-desc { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #5E6E64; line-height: 1.5; }
 .ez-mic-btn { width: 100%; min-height: 84px; border-radius: 22px; border: 2px solid var(--ez-gold); background: linear-gradient(135deg, #0E3B2E, #124C3A); color: #fff; font: 900 20px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.ez-mic-btn.listening { background: linear-gradient(135deg, #C89A2E, #A97C1B); }
-.ez-mic-status { margin: 8px 0 12px; font-size: 13.5px; font-weight: 800; color: #8A5A12; text-align: center; min-height: 20px; line-height: 1.4; }
-.ez-voice-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-.ez-ex-chip { min-height: 50px; padding: 6px 10px; border-radius: 14px; border: 1.5px solid var(--ez-line); background: #fff; color: var(--ez-emerald); font: 800 13px/1.3 Pretendard, system-ui, sans-serif; cursor: pointer; text-align: left; }
-.ez-voice-input-row { display: flex; gap: 6px; }
-.ez-voice-input-row input { flex: 1 1 auto; min-width: 0; min-height: 50px; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--ez-line); background: #fff; font: 700 15px/1.2 Pretendard, system-ui, sans-serif; color: var(--ez-emerald); }
-.ez-voice-input-row button { flex: 0 0 auto; min-height: 50px; padding: 0 14px; border-radius: 14px; border: 0; background: var(--ez-emerald); color: #fff; font: 900 14px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
 .ez-club-form .field-lbl { margin-top: 4px; }
 .ez-club-form .inp, .ez-club-form .ta { margin-bottom: 6px; }
 
@@ -2270,11 +2252,11 @@ body.senior-easy .cert-qual-btn, body.senior-easy .cert-type-seg .cert-mode, bod
 @keyframes pgspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 button.is-loading { opacity: .92; cursor: progress; }
 
-body.sun-mode .ez-weather, body.sun-mode .ez-tile, body.sun-mode .ez-wide-btn, body.sun-mode .ez-sub-card, body.sun-mode .ez-pill, body.sun-mode .ez-nav-btn, body.sun-mode .ez-tabbar, body.sun-mode .ez-ex-chip, body.sun-mode .ez-voice-input-row input { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+body.sun-mode .ez-weather, body.sun-mode .ez-tile, body.sun-mode .ez-wide-btn, body.sun-mode .ez-sub-card, body.sun-mode .ez-pill, body.sun-mode .ez-nav-btn, body.sun-mode .ez-tabbar { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
 body.sun-mode .ez-loc-chip, body.sun-mode .ez-loc-opt { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
 body.sun-mode .ez-loc-chip-act, body.sun-mode .ez-loc-chip-sep { color: #000000 !important; }
-body.sun-mode .ez-tile.ez-tile-key, body.sun-mode .ez-voice-btn, body.sun-mode .ez-mic-btn, body.sun-mode .ez-loc-sheet .ez-loc-gps-btn { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
-body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { color: #FFFFFF !important; }
+body.sun-mode .ez-tile.ez-tile-key, body.sun-mode .ez-mic-btn, body.sun-mode .ez-loc-sheet .ez-loc-gps-btn { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
+body.sun-mode .ez-tile.ez-tile-key small { color: #FFFFFF !important; }
 
 /* ============================================================
    v1.0.5 — ⚙️ 내 메뉴 고르기 (핸드폰 홈 화면처럼 자주 쓰는 버튼만 남기기)
@@ -2475,7 +2457,6 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
   <main class="ez-main ez-sub-wrap hidden" id="easySubView">
     <div class="ez-sub-head">
       <button type="button" class="ez-nav-btn" id="easySubBackBtn">← 뒤로가기</button>
-      <button type="button" class="ez-nav-btn voice" id="easySubVoiceBtn" aria-haspopup="dialog">🎤 말로 찾기</button>
       <button type="button" class="ez-nav-btn home" id="easySubHomeBtn">🏠 홈</button>
     </div>
     <div id="easySubBody"></div>
@@ -2504,24 +2485,6 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
     <span>전체메뉴</span>
   </button>
 </nav>
-
-<!-- 말로 찾기 모달 -->
-<div class="ez-modal hidden" id="easyVoiceModal" role="dialog" aria-modal="true" aria-labelledby="easyVoiceTitle">
-  <div class="ez-modal-card">
-    <div class="ez-modal-head">
-      <h2 id="easyVoiceTitle">🎤 말로 찾기</h2>
-      <button type="button" class="ez-modal-close" id="easyVoiceCloseBtn" aria-label="닫기">×</button>
-    </div>
-    <p class="ez-voice-desc">하고 싶은 일을 말해 보세요. 예: “가까운 파크골프장”, “점수 기록”, “대회”, “규칙”. 아래 예시를 눌러도 바로 찾아드려요.</p>
-    <button type="button" class="ez-mic-btn" id="easyVoiceMicBtn"><span aria-hidden="true">🎙</span><span>말로 찾기 시작</span></button>
-    <div class="ez-mic-status" id="easyVoiceStatus" role="status" aria-live="polite"></div>
-    <div class="ez-voice-examples" id="easyVoiceExamples"></div>
-    <div class="ez-voice-input-row">
-      <input type="text" id="easyVoiceText" maxlength="60" placeholder="직접 입력해도 돼요 (예: 가까운 골프장)" aria-label="찾을 메뉴 직접 입력">
-      <button type="button" id="easyVoiceGoBtn">찾기</button>
-    </div>
-  </div>
-</div>
 
 <!-- 동호회·클럽 무료 등록 모달 -->
 <div class="ez-modal hidden" id="clubRegModal" role="dialog" aria-modal="true" aria-labelledby="clubRegTitle">
@@ -2767,7 +2730,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
       <button class="home-big-btn" id="homeGameBtn" type="button" data-quick="game">
         <span class="home-big-ico">🎮</span>
         <span class="home-big-t">3D 게임</span>
-        <span class="home-big-d">6개 구장 22코스 · 3D/2.5D</span>
+        <span class="home-big-d">초급·중급·고급 3코스 · 3D/2.5D</span>
       </button>
       <button class="home-big-btn gold" id="homeCertBtn" type="button" data-quick="cert">
         <span class="home-big-ico">📚</span>
@@ -2830,7 +2793,6 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
     </div>
     <div id="nearStatus" class="hidden" style="font-size:12px;color:var(--quiet);margin:-2px 2px 8px;"></div>
     <input class="search" id="searchBox" type="search" placeholder="구장명·시군구·주소 검색 (예: 목포, 화천, 대산, 송도)">
-    <button class="mic-btn hidden" id="searchMicBtn" type="button" data-mic-target="searchBox">🎤 말로 구장 찾기</button>
     <div class="chips" id="regionChips"></div>
     <div class="chips" id="typeChips"></div>
     <div class="count-row" id="countRow"></div>
@@ -3170,7 +3132,6 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
             <span class="sel-arrow" aria-hidden="true">▼</span>
           </div>
           <input class="search" id="ssVenueSearch" type="search" placeholder="구장 이름·지역·주소 검색 (예: 부주산, 목포, 화천)" autocomplete="off" aria-label="초간단 스코어 구장 검색">
-          <button class="mic-btn hidden" id="ssVenueMicBtn" type="button" data-mic-target="ssVenueSearch">🎤 말로 구장 찾기</button>
           <div class="count-row" id="ssVenueCount">불러오는 중…</div>
           <div class="ss-venue-list" id="ssVenueList"></div>
         </div>
@@ -3623,48 +3584,17 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
 <div id="analysisGameBox" class="hidden">
     <div class="card cg-card game-card" id="gameCard">
       <div class="cg-head">
-        <div class="cg-kicker">PARKGOLF SLINGSHOT · 전국 6개 구장 22코스</div>
+        <div class="cg-kicker">PARKGOLF SLINGSHOT · 초급 · 중급 · 고급 3코스</div>
         <h2 class="cg-title">🎮 파크골프 미니게임</h2>
-        <p class="cg-sub">공을 손가락으로 <b>뒤로 당겼다 놓아</b> 슬링샷처럼 샷을 날려 보세요! <b>목포 부주산국제·구미 고아·밀양·이천 장호원·광주 북구·세종 금강</b> 공개 9홀 거리·파로 9홀을 완주합니다. 위에서 <b>2.5D 위에서 ↔ 3D 뒤에서</b> 시점을 바꿀 수 있어요.</p>
+        <p class="cg-sub">공을 손가락으로 <b>뒤로 당겼다 놓아</b> 슬링샷처럼 샷을 날려 보세요! <b>초급(봄 공원) · 중급(강변·바닷가) · 고급(가을 산악)</b> 난이도 코스로 9홀을 완주합니다. 위에서 <b>2.5D 위에서 ↔ 3D 뒤에서</b> 시점을 바꿀 수 있어요.</p>
       </div>
       <div class="game-course-row">
         <label class="field-lbl" for="gameCourseSel">코스 선택</label>
         <div class="sel-wrap">
           <select class="search sel" id="gameCourseSel" aria-label="게임 코스 선택">
-            <optgroup label="목포 부주산국제 파크골프장 (27홀)">
-              <option value="A">부주산 A코스 · 9홀 · 608m · Par 33</option>
-              <option value="B">부주산 B코스 · 9홀 · 593m · Par 33</option>
-              <option value="C">부주산 C코스 · 9홀 · 558m · Par 33</option>
-            </optgroup>
-            <optgroup label="구미 고아 파크골프장 (36홀 · 경북)">
-              <option value="goa_A">구미 고아 A코스 · 605m · Par 33</option>
-              <option value="goa_B">구미 고아 B코스 · 690m · Par 33</option>
-              <option value="goa_C">구미 고아 C코스 · 665m · Par 33</option>
-              <option value="goa_D">구미 고아 D코스 · 670m · Par 33</option>
-            </optgroup>
-            <optgroup label="밀양 파크골프장 (45홀 · 경남)">
-              <option value="my_A">밀양 A코스 · 632m · Par 33</option>
-              <option value="my_B">밀양 B코스 · 655m · Par 33</option>
-              <option value="my_C">밀양 C코스 · 573m · Par 33</option>
-              <option value="my_D">밀양 D코스 · 607m · Par 33</option>
-              <option value="my_E">밀양 E코스 · 585m · Par 33</option>
-            </optgroup>
-            <optgroup label="이천 장호원 파크골프장 (18홀 · 경기)">
-              <option value="jhw_A">이천 장호원 A코스 · 644m · Par 33</option>
-              <option value="jhw_B">이천 장호원 B코스 · 606m · Par 33</option>
-            </optgroup>
-            <optgroup label="광주 북구 파크골프장 (36홀 · 광주)">
-              <option value="gj_A">광주 북구 A코스 · 595m · Par 33</option>
-              <option value="gj_B">광주 북구 B코스 · 645m · Par 33</option>
-              <option value="gj_C">광주 북구 C코스 · 650m · Par 33</option>
-              <option value="gj_D">광주 북구 D코스 · 600m · Par 33</option>
-            </optgroup>
-            <optgroup label="세종 금강 파크골프장 (36홀 · 세종)">
-              <option value="sj_A">세종 금강 A코스 · 594m · Par 33</option>
-              <option value="sj_B">세종 금강 B코스 · 728m · Par 33</option>
-              <option value="sj_C">세종 금강 C코스 · 662m · Par 33</option>
-              <option value="sj_D">세종 금강 D코스 · 578m · Par 33</option>
-            </optgroup>
+            <option value="A">초급 코스 · 9홀 · 608m · Par 33</option>
+            <option value="B">중급 코스 · 9홀 · 593m · Par 33</option>
+            <option value="C">고급 코스 · 9홀 · 558m · Par 33</option>
           </select>
           <span class="sel-arrow" aria-hidden="true">▼</span>
         </div>
@@ -3697,7 +3627,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
           <div class="g3-hud-row g3-hud-sub">
             <span id="g3Score">0타 · 합계 E</span>
             <span class="g3-hud-dot">·</span>
-            <span id="g3VenueKind">페어웨이 · 구릉형</span>
+            <span id="g3VenueKind">페어웨이 · 봄 공원</span>
           </div>
         </div>
         <div id="game3dCoursePanel" class="hidden" role="region" aria-label="코스 보기"></div>
@@ -3749,7 +3679,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
       <p class="cg-msg" id="gameNotice"></p>
 
       <div class="game-summary hidden" id="gameSummary">
-        <div class="game-summary-kicker">ROUND COMPLETE · BUJUSAN PARK GOLF</div>
+        <div class="game-summary-kicker">ROUND COMPLETE · PARKGOLF COURSE</div>
         <h3 class="game-summary-title">🏁 9홀 완주 결과</h3>
         <div class="game-summary-score" id="gameSummaryScore"></div>
         <div class="game-summary-best" id="gameSummaryBest"></div>
@@ -3783,7 +3713,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
 
     <div id="infoDirBox">
       <!-- v1.0.9: 현재 버전 즉시 확인 배지 (전체 메뉴 상단 · 0.5초 확인용) -->
-      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.0.9 (vc11)</span></div>
+      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.0.10 (vc12)</span></div>
       <div class="more-search-wrap">
         <input class="search more-search" id="moreSearchBox" type="search" placeholder="구장 · 대회 · 메뉴 검색 (예: 부주산, 밀양, 스코어, 자격증)" autocomplete="off" aria-label="통합 검색">
         <div class="more-search-results hidden" id="moreSearchResults"></div>
@@ -3814,7 +3744,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
       <div class="more-group-card">
         <div class="more-group-head"><span class="more-group-ico">🎯</span><h3>실력 · 재미</h3></div>
         <div class="more-dir-grid">
-          <button class="more-dir-item" type="button" data-more-act="game"><b>3D 파크골프 게임</b><small>6개 구장 22코스</small></button>
+          <button class="more-dir-item" type="button" data-more-act="game"><b>3D 파크골프 게임</b><small>초급·중급·고급 3코스</small></button>
           <button class="more-dir-item" type="button" data-more-act="ai"><b>내 자세 확인</b><small>스윙 사진·영상 체크</small></button>
           <button class="more-dir-item" type="button" data-more-act="cg"><b>어디로 칠까요? 공략 라인</b><small>공략선 그리기</small></button>
           <button class="more-dir-item" type="button" data-more-act="diary"><b>라운딩 일지·통계</b><small>개인 9홀 기록·평균</small></button>
@@ -4492,7 +4422,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
     <div class="card" id="pgAppInfoCard">
       <h2 class="card-h">📱 앱 정보 · 버전</h2>
       <div class="pg-appinfo-row">
-        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.0.9 (vc11)</span>
+        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.0.10 (vc12)</span>
         <button class="pg-update-check-btn" id="pgUpdateCheckBtn" type="button">업데이트 확인</button>
       </div>
       <p class="source">새 버전이 나오면 앱을 열 때 큰 알림으로 알려드려요. 「업데이트 확인」을 누르면 지금 바로 확인할 수 있어요.</p>
@@ -4661,7 +4591,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
     <div class="pg-update-icon" aria-hidden="true">🎉</div>
     <span class="pg-update-kicker">파크올인원 · 새 버전</span>
     <h2 class="pg-update-title" id="pgUpdateTitle">새 버전이 나왔어요!</h2>
-    <p class="pg-update-ver" id="pgUpdateVer">v1.0.9</p>
+    <p class="pg-update-ver" id="pgUpdateVer">v1.0.10</p>
     <p class="pg-update-notes" id="pgUpdateNotes">더 선명하고 쓰기 편하게 업그레이드했어요.</p>
     <p class="pg-update-keep" id="pgUpdateKeep">기존 점수·기록은 <b>그대로 유지</b>돼요!</p>
     <div class="pg-update-actions">
@@ -14310,9 +14240,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---- 실제 목포 부주산국제 파크골프장 A·B·C 27홀 (golfrail.com 코스 안내 · 2026-12-23 확인) ----
   const GAME_VENUE = { name: "목포 부주산국제 파크골프장", addr: "전라남도 목포시 부주로 159", phone: "061-281-6961", hours: "08:00~18:00", closed: "매주 월요일", fee: "관내 무료 · 타지역 4,000원" };
   const GAME_COURSES = {
-    A: { id: "A", venueKey: "buju", venueName: "목포 부주산국제 파크골프장", kicker: "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", name: "부주산 A코스", total: 608, par: 33, holes: [[49, 3], [80, 4], [50, 3], [43, 3], [49, 3], [61, 4], [78, 4], [73, 4], [125, 5]] },
-    B: { id: "B", venueKey: "buju", venueName: "목포 부주산국제 파크골프장", kicker: "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", name: "부주산 B코스", total: 593, par: 33, holes: [[55, 3], [55, 3], [70, 4], [52, 3], [71, 4], [65, 4], [64, 4], [61, 3], [100, 5]] },
-    C: { id: "C", venueKey: "buju", venueName: "목포 부주산국제 파크골프장", kicker: "MOKPO BUJUSAN INTERNATIONAL PARK GOLF", name: "부주산 C코스", total: 558, par: 33, holes: [[64, 4], [41, 3], [102, 5], [56, 3], [62, 4], [44, 3], [61, 4], [52, 3], [76, 4]] }
+    /* v1.0.10: 게임 코스 선택은 초급·중급·고급 3개 난이도만 — 홀 거리·Par 데이터는 그대로 재사용 (실제 구장 이름은 게임 UI에 표시하지 않음) */
+    A: { id: "A", level: "초급", levelEn: "BEGINNER", venueKey: "buju", venueName: "봄 공원 코스", kicker: "SPRING PARK COURSE", name: "초급 코스", total: 608, par: 33, holes: [[49, 3], [80, 4], [50, 3], [43, 3], [49, 3], [61, 4], [78, 4], [73, 4], [125, 5]] },
+    B: { id: "B", level: "중급", levelEn: "INTERMEDIATE", venueKey: "buju", venueName: "강변·바닷가 코스", kicker: "COAST COURSE", name: "중급 코스", total: 593, par: 33, holes: [[55, 3], [55, 3], [70, 4], [52, 3], [71, 4], [65, 4], [64, 4], [61, 3], [100, 5]] },
+    C: { id: "C", level: "고급", levelEn: "ADVANCED", venueKey: "buju", venueName: "가을 산악 코스", kicker: "AUTUMN MOUNTAIN COURSE", name: "고급 코스", total: 558, par: 33, holes: [[64, 4], [41, 3], [102, 5], [56, 3], [62, 4], [44, 3], [61, 4], [52, 3], [76, 4]] }
   };
   const GAME_SEQ = ["A", "B", "C"];
   // 🗺️ 전국 공개 주요 구장(구장 탭 코스 전략과 같은 PG_VENUES 데이터)을 게임 코스로 연결
@@ -14322,7 +14253,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         Object.keys(v.courses).forEach(function (cid) {
           const cc = v.courses[cid];
           const kid = v.key + "_" + cid;
-          GAME_COURSES[kid] = { id: kid, venueKey: v.key, venueName: v.name, kicker: v.kicker, name: v.short + " " + cid + "코스", total: cc.total, par: cc.par, holes: cc.holes };
+          GAME_COURSES[kid] = { id: kid, level: (v.key === "gj" ? "초급" : "중급"), levelEn: (v.key === "gj" ? "BEGINNER" : "INTERMEDIATE"), venueKey: v.key, venueName: v.name, kicker: v.kicker, name: v.short + " " + cid + "코스", total: cc.total, par: cc.par, holes: cc.holes };
         });
       });
     }
@@ -14330,6 +14261,21 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function gameVenueOf(courseId) {
     const c = GAME_COURSES[courseId] || GAME_COURSES.A;
     return { key: c.venueKey || "buju", name: c.venueName || GAME_VENUE.name, kicker: c.kicker || "MOKPO BUJUSAN INTERNATIONAL PARK GOLF" };
+  }
+  // v1.0.10: 난이도 코스 — 선택 드롭다운은 초급(A)·중급(B)·고급(C) 3개만. 다른 코스로 열어도 표시는 난이도로만.
+  const GAME_LEVEL_IDS = ["A", "B", "C"];
+  function gameLevelOf(courseId) {
+    const c = GAME_COURSES[courseId];
+    if (c && c.level) return c.level;
+    const pfx = String(courseId || "").split("_")[0];
+    if (pfx === "gj") return "초급";
+    if (pfx === "goa" || pfx === "my" || pfx === "jhw" || pfx === "sj") return "중급";
+    return "고급";
+  }
+  function gameSelectIdFor(courseId) {
+    if (GAME_LEVEL_IDS.indexOf(courseId) >= 0) return courseId;
+    const lv = gameLevelOf(courseId);
+    return lv === "고급" ? "C" : (lv === "중급" ? "B" : "A");
   }
 
   // ---- 물리 상수 ----
@@ -14689,7 +14635,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     renderHoleChips();
     const nb = $("gameNextBtn"); if (nb) nb.disabled = G.phase !== "holed";
-    const cv = $("gameCourseSel"); if (cv && cv.value !== G.courseId) cv.value = G.courseId;
+    const cv = $("gameCourseSel"); if (cv) { const sv = gameSelectIdFor(G.courseId); if (cv.value !== sv) cv.value = sv; }
   }
   function setGameMsg(txt, isWarn) {
     const m = $("gameMsg"); if (!m) return;
@@ -14731,7 +14677,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     G.courseId = cid;
     G.holeScores = [null, null, null, null, null, null, null, null, null];
     G.summary = null;
-    const sel = $("gameCourseSel"); if (sel) sel.value = cid;
+    const sel = $("gameCourseSel"); if (sel) sel.value = gameSelectIdFor(cid);
     return loadHole(holeIdx || 0);
   }
   function resetHole() {
@@ -14914,7 +14860,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const date = todayStr();
     const vn = gameVenueOf(G.courseId);
     G.summary = { courseId: G.courseId, venueKey: vn.key, venueName: vn.name, venueKicker: vn.kicker, courseName: c.name, strokes: tot.strokes, par: tot.par, diff: tot.diff, holes: G.holeScores.slice(), date: date };
-    try { const kEl = document.querySelector("#gameSummary .game-summary-kicker"); if (kEl) kEl.textContent = "ROUND COMPLETE · " + (vn.key === "buju" ? "BUJUSAN PARK GOLF" : vn.kicker); } catch (e) {}
+    try { const kEl = document.querySelector("#gameSummary .game-summary-kicker"); if (kEl) kEl.textContent = "ROUND COMPLETE · " + (c.levelEn || "PARKGOLF COURSE"); } catch (e) {}
     const best = readBest();
     const prev = best[G.courseId];
     let isNew = false;
@@ -15022,8 +14968,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       c.fillText(`버디 이하 ${under}홀 · 파 ${parCnt}홀 · 보기 이상 ${over}홀`, W / 2, 1000);
 
       c.fillStyle = "rgba(255,255,255,0.72)"; c.font = `600 24px ${F}`;
-      const isBuju = sm.courseId === "A" || sm.courseId === "B" || sm.courseId === "C";
-      const venueLine = isBuju ? "실제 코스: 목포 부주산국제 파크골프장 A·B·C 27홀 (총 1,759m · Par 99)" : ("실제 코스: " + sm.venueName + " " + sm.courseName + " (공개 안내 golfrail.com)");
+      const venueLine = "난이도 코스: " + sm.courseName + " · 9홀 · " + c.total + "m · Par " + sm.par;   // v1.0.10: 결과 이미지에도 난이도만
       fitFont(c, venueLine, 600, 24, W - 120, 14);
       c.fillText(venueLine, W / 2, 1064);
 
@@ -17215,8 +17160,64 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     green: 0x86D890, sand: 0xEAD9A8, flag: 0xC9643F, cup: 0x07160F
   };
 
+  // ===== v1.0.10: 코스 분위기 테마 — 초급(A)=봄 공원 · 중급(B)=강변·바닷가 · 고급(C)=가을 산악 =====
+  const COURSE_THEMES = {
+    spring: {
+      key: "spring", label: "봄 공원", en: "SPRING PARK",
+      bgColor: 0x8fcdf5, fogColor: 0xe8f6fc, fogNear: 80, fogFar: 460,
+      hemiSky: 0xe8f5ff, hemiGround: 0x5c8c4e, hemiI: 1.05, sunColor: 0xfff8e2, sunI: 2.8, ambI: 0.30,
+      skyStops: [[0, "#1a63bf"], [0.45, "#3a8fdc"], [0.74, "#6fb8ee"], [0.87, "#a5d8f7"], [0.945, "#d6eefb"], [1, "#f2fbff"]],
+      horizon: ["#f2fbff", "#dff0dd", "#b4d6b8"], cloudColor: "255,255,255", cloudCount: 10, cloudAlpha: 0.9,
+      skyGlow: 0.72, skyGlowColor: 0xfffbe8,
+      farGround: 0x8ec893, ridges: [[0x4f9d5c, 0x3a7d4a], [0x79b795, 0x5f967a], [0xafd3e2, 0x93b9cb]],
+      sea: false, seaColor: 0x3f8fc8, seaSparkle: 0.65,
+      tintFairway: 0xfff8ea, tintRough: 0xf4fbef, tintGround: 0xecf7e8, lawnTint: 0xdcf4d8,
+      treeMats: { pine: [0x2e7a4c, 0x3c8c5a, 0x276a42, 0x4a9c66], leaf: [0x6cc063, 0x84d274, 0x57ad58, 0x9adf86], cherry: [0xffb3c9, 0xffd0de, 0xf291b2, 0xffe0ea], maple: [0x8ac96a, 0x9dd67a, 0x74b85a, 0xa9de88] },
+      kinds: { real: ["cherry", "cherry", "broadleaf", "cherry"], scenic: ["cherry", "broadleaf", "cherry", "cherry"], far: ["broadleaf", "cherry", "broadleaf"], fence: ["cherry", "broadleaf", "cherry"] },
+      sceneryTrees: ["cherry", "cherry", "broadleaf"], hillScale: 0.40
+    },
+    coast: {
+      key: "coast", label: "강변·바닷가", en: "COAST COURSE",
+      bgColor: 0x7cc9ef, fogColor: 0xd6eff5, fogNear: 75, fogFar: 440,
+      hemiSky: 0xd6f3ff, hemiGround: 0x3f7a62, hemiI: 1.04, sunColor: 0xfff4d6, sunI: 2.72, ambI: 0.28,
+      skyStops: [[0, "#0b6f96"], [0.45, "#1e99b8"], [0.74, "#48bcd4"], [0.87, "#8ddfe9"], [0.945, "#c9f2f4"], [1, "#effcfc"]],
+      horizon: ["#effcfc", "#d2efe2", "#9fd2c0"], cloudColor: "255,255,255", cloudCount: 6, cloudAlpha: 0.78,
+      skyGlow: 0.9, skyGlowColor: 0xfff6e0,
+      farGround: 0x77b596, ridges: [[0x2f8a6a, 0x1f6a50], [0x4aa890, 0x347f6c], [0x8cc9c8, 0x6aa8aa]],
+      sea: true, seaColor: 0x1fa7bd, seaSparkle: 0.98,
+      tintFairway: 0xeaf9ff, tintRough: 0xe6f6f2, tintGround: 0xe2f1ec, lawnTint: 0xd6f1ee,
+      treeMats: { pine: [0x1b5a45, 0x256a52, 0x144d3a, 0x2f7a60], leaf: [0x3d8e6a, 0x4c9e78, 0x2f7d5b, 0x5cae86], cherry: [0xffc2d4, 0xffd8e4, 0xf0a4b8, 0xffe6ee], maple: [0x5aa87e, 0x6ab68a, 0x4a9670, 0x7cc49a] },
+      kinds: { real: ["pine", "pine", "broadleaf", "pine"], scenic: ["pine", "pine", "broadleaf", "pine"], far: ["pine", "pine", "broadleaf"], fence: ["pine", "pine", "broadleaf"] },
+      sceneryTrees: ["pine", "pine", "broadleaf"], hillScale: 0.62
+    },
+    autumn: {
+      key: "autumn", label: "가을 산악", en: "AUTUMN MOUNTAIN",
+      bgColor: 0xf2c184, fogColor: 0xf7dfc0, fogNear: 55, fogFar: 380,
+      hemiSky: 0xffe2b4, hemiGround: 0x6b5237, hemiI: 0.96, sunColor: 0xffbf79, sunI: 2.65, ambI: 0.26,
+      skyStops: [[0, "#8a4a8e"], [0.3, "#c8683f"], [0.56, "#e8924a"], [0.74, "#f4b45e"], [0.87, "#fbd28a"], [0.945, "#fde7bd"], [1, "#fff4dc"]],
+      horizon: ["#fff4dc", "#f3d7b0", "#d2ac7a"], cloudColor: "255,225,170", cloudCount: 8, cloudAlpha: 0.72,
+      skyGlow: 0.98, skyGlowColor: 0xffc06a,
+      farGround: 0xbfa066, ridges: [[0xb8783c, 0x8c5627], [0xcd945a, 0x9e6c3b], [0xdcb98c, 0xb28d64]],
+      sea: false, seaColor: 0x3f8fc8, seaSparkle: 0.65,
+      tintFairway: 0xffedc6, tintRough: 0xfbebc8, tintGround: 0xf5e3bd, lawnTint: 0xf2dfb4,
+      treeMats: { pine: [0x1d4a33, 0x285a3c, 0x163e2b, 0x33704a], leaf: [0xd98a2b, 0xe8a33a, 0xc56a22, 0xf0b84a], cherry: [0xe8a33a, 0xf0b84a, 0xd98a2b, 0xf3c25c], maple: [0xc94a2a, 0xdd5f2a, 0xb33b22, 0xea7a2e] },
+      kinds: { real: ["maple", "pine", "maple", "broadleaf"], scenic: ["maple", "pine", "maple", "broadleaf"], far: ["maple", "pine", "maple"], fence: ["maple", "pine", "maple"] },
+      sceneryTrees: ["maple", "pine", "maple"], hillScale: 1.22
+    }
+  };
+  function courseThemeOf(courseId) {
+    const id = String(courseId || "");
+    if (id === "A") return "spring";   // 초급 — 봄 공원
+    if (id === "B") return "coast";    // 중급 — 강변·바닷가
+    if (id === "C") return "autumn";   // 고급 — 가을 산악
+    const k = venueKindOf(id);
+    return k === "river" ? "coast" : (k === "park" ? "spring" : "autumn");
+  }
+  function courseThemeLabel(theme) { const th = COURSE_THEMES[theme]; return th ? th.label : ""; }
+
   const S = {
     mode: "2d",              // "2d" | "3d"
+    courseTheme: null,       // v1.0.10: 현재 3D 월드 코스 테마 (spring | coast | autumn)
     threeState: "idle",      // idle | loading | ready | failed
     pending: null,
     three: null,
@@ -17278,9 +17279,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     const vk = (lay && lay.courseId) ? venueKindOf(lay.courseId) : "park";
     if (vk === "hill") {
-      // 구릉형: 부드러운 언덕 기복 + 높낮이 둔덕
-      h += 0.5 * Math.sin(x * 0.085 + 0.7) * Math.cos(y * 0.07 + 0.3) + 0.28 * Math.sin(x * 0.2) * Math.sin(y * 0.17);
-      h += 0.46 * Math.sin(x * 0.17) * Math.cos(y * 0.13);
+      // 구릉형: 부드러운 언덕 기복 + 높낮이 둔덕 (v1.0.10: 코스 테마별 기복 세기 — 초급 평평 · 고급 언덕 강조)
+      const thH = (lay && lay.courseId) ? COURSE_THEMES[courseThemeOf(lay.courseId)] : null;
+      const hs = (thH && thH.hillScale != null) ? thH.hillScale : 1;
+      h += hs * (0.5 * Math.sin(x * 0.085 + 0.7) * Math.cos(y * 0.07 + 0.3) + 0.28 * Math.sin(x * 0.2) * Math.sin(y * 0.17));
+      h += hs * 0.46 * Math.sin(x * 0.17) * Math.cos(y * 0.13);
     } else if (vk === "river") {
       // 강변형: 평지형 시원한 페어웨이
       h += 0.07 * Math.sin(x * 0.12) * Math.cos(y * 0.10);
@@ -17405,6 +17408,16 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (!hits || !hits.length) return null;
       return hits[0].point.y;           // 가장 위(카메라에 보이는) 잔디·모래 표면
     } catch (e) { return null; }
+  }
+  // v1.0.10 (실기기 버그): 골퍼 발바닥 높이 — 공과 같은 Raycaster 로 실제 렌더링 메시 표면을 재서 "정확히 그 표면"에 붙인다.
+  //  (기존 getTerrainHeight 는 경사 구역 해석적 높이까지 더해 실제 잔디 리본 메시와 최대 ~0.9m 차이 → 리본이 솟은 구간에선 골퍼가 땅속으로,
+  //   꺼진 구간에선 공중으로 떠 보였다. 메시 히트가 없을 때(월드 없음·바깥)만 해석적 표면 fallback → 침하 0 · 공중부양 0)
+  function sampleGroundY(lay, x, y) {
+    const analytic = getTerrainHeight(lay, x, y);
+    const meshY = meshSurfaceYAt(lay, x, y);
+    const groundY = (meshY == null) ? analytic : meshY;
+    S.lastGroundSample = { analytic: analytic, meshY: meshY, groundY: groundY, mode: (meshY == null ? "analytic" : "mesh") };
+    return groundY;
   }
   // 골퍼 발밑 중심(코스 2D 좌표) — 공은 골퍼의 앞(+X_F = 진행 방향의 오른쪽) 타깃 라인 위로 lead 만큼
   function golferCenterAt(anchor, gf) {
@@ -17731,7 +17744,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
   // ---- 구장별 실제 지형 특징 참고 오리지널 3D 조형 (순수 3D 절차 생성) ----
   function buildVenueScenery(T, scene, lay, kind, MatL, MatB, DS, treeMats) {
-    const out = { kind: kind, river: null, shimmer: null, mounds: 0, broadleaf: 0, flowerBeds: 0 };
+    const themeV = courseThemeOf(lay.courseId);
+    const THV = COURSE_THEMES[themeV] || null;
+    // v1.0.10: 코스 테마 조형 — 초급(봄 공원: 넓은 잔디·벚꽃 가로수·화단) · 중급(강변·바닷가: 반짝이는 강물) · 고급(가을 산악: 언덕·단풍)
+    if (themeV === "spring") kind = "park";
+    else if (themeV === "coast") kind = "river";
+    else if (themeV === "autumn") kind = "hill";
+    const out = { kind: kind, theme: themeV, river: null, shimmer: null, mounds: 0, broadleaf: 0, flowerBeds: 0 };
     const b = lay.bounds;
     const cx = (b.xMin + b.xMax) / 2, cy = (b.yMin + b.yMax) / 2;
     const N = lay.N, pts = lay.pts;
@@ -17759,7 +17778,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const lat = p.corr + 3.0 + (i % 4) * 1.5;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
         if (x < b.xMin || x > b.xMax || y < b.yMin || y > b.yMax) continue;
-        const g2 = buildTreeReal(T, MatL, i % 3 === 0 ? "pine" : (i % 3 === 1 ? "broadleaf" : "pine"), 1.05 + (i % 4) * 0.16, 2100 + i * 23, tm);
+        const tkHill = (THV && THV.sceneryTrees) ? THV.sceneryTrees : ["pine", "broadleaf", "pine"];
+        const g2 = buildTreeReal(T, MatL, tkHill[i % tkHill.length], 1.05 + (i % 4) * 0.16, 2100 + i * 23, tm);
         g2.position.set(x, heightAt(lay, x, y) - 0.06, -y);
         g2.rotation.y = i * 1.3;
         scene.add(g2);
@@ -17786,7 +17806,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       rg.setAttribute("position", new T.Float32BufferAttribute(arr, 3));
       rg.setIndex(idx);
       rg.computeVertexNormals();
-      const river = new T.Mesh(rg, new MatL({ color: 0x3d90bb, roughness: 0.14, metalness: 0.35, emissive: 0x123c55, emissiveIntensity: 0.25, side: DS }));
+      const river = new T.Mesh(rg, new MatL({ color: (THV && THV.seaColor) ? THV.seaColor : 0x3d90bb, roughness: 0.14, metalness: 0.35, emissive: 0x123c55, emissiveIntensity: 0.25, side: DS }));
       scene.add(river);
       out.river = river;
       const sPos = [];
@@ -17808,7 +17828,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const p = pts[Math.min(N, Math.round(((i + 0.5) / 8) * N))];
         const lat = p.corr + 3.0 + (i % 3) * 1.2;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
-        const g2 = buildTreeReal(T, MatL, i % 2 ? "cherry" : "broadleaf", 1.05 + (i % 3) * 0.22, 2300 + i * 19, tm);
+        const tkRiver = (THV && THV.sceneryTrees) ? THV.sceneryTrees : ["cherry", "broadleaf"];
+        const g2 = buildTreeReal(T, MatL, tkRiver[i % tkRiver.length], 1.05 + (i % 3) * 0.22, 2300 + i * 19, tm);
         g2.position.set(x, heightAt(lay, x, y) - 0.06, -y);
         g2.rotation.y = i * 1.1;
         scene.add(g2);
@@ -17820,7 +17841,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const lawnGeo = new T.CircleGeometry(span * 0.62, 24);
       _scaleUv(lawnGeo, span * 0.62 * 2 / 5.0, span * 0.62 * 2 / 5.0);
       const lawnTex = groundTexture(T);
-      const lawn = new T.Mesh(lawnGeo, new MatL({ map: lawnTex || null, color: lawnTex ? 0xffffff : 0x3F8C5C, roughness: 0.96 }));
+      const lawn = new T.Mesh(lawnGeo, new MatL({ map: lawnTex || null, color: lawnTex ? ((THV && THV.lawnTint) ? THV.lawnTint : 0xffffff) : 0x3F8C5C, roughness: 0.96 }));
       lawn.rotation.x = -PI / 2;
       lawn.position.set(cx, heightAt(lay, cx, cy) - 0.16, -cy);
       scene.add(lawn);
@@ -17829,13 +17850,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const side = (i % 2 === 0) ? 1 : -1;
         const lat = p.corr + 2.4;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
-        const g2 = buildTreeReal(T, MatL, i % 3 === 0 ? "cherry" : (i % 3 === 1 ? "broadleaf" : "pine"), 1.0 + (i % 3) * 0.2, 2500 + i * 13, tm);
+        const tkPark = (THV && THV.sceneryTrees) ? THV.sceneryTrees : ["cherry", "broadleaf", "pine"];
+        const g2 = buildTreeReal(T, MatL, tkPark[i % tkPark.length], 1.0 + (i % 3) * 0.2, 2500 + i * 13, tm);
         g2.position.set(x, heightAt(lay, x, y) - 0.06, -y);
         g2.rotation.y = i * 1.9;
         scene.add(g2);
         out.broadleaf++;
       }
-      [0.25, 0.72].forEach(function (t, i) {
+      const bedTs = (themeV === "spring") ? [0.16, 0.38, 0.62, 0.86] : [0.25, 0.72];
+      bedTs.forEach(function (t, i) {
         const p = pts[Math.round(t * N)];
         const side = i === 0 ? 1 : -1;
         const lat = p.fw + 3.0;
@@ -18191,6 +18214,40 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       c.fillStyle = hz; c.fillRect(0, H * 0.475, W, H * 0.035);
     }, { clampY: true, aniso: 2 });
   }
+  // v1.0.10: 코스 테마별 하늘 텍스처 — 초급(봄: 밝은 파란 하늘·흰 구름) · 중급(강변·바다: 청록 하늘) · 고급(가을: 노을 그라데이션)
+  function skyTextureTheme(T, theme) {
+    const TH = COURSE_THEMES[theme]; if (!TH || !TH.skyStops) return null;
+    return _canvasTex(T, "sky:" + theme, 1024, 512, function (c, W, H) {
+      const rnd = _rnd(7717 + (theme === "coast" ? 137 : theme === "autumn" ? 271 : 0));
+      const g = c.createLinearGradient(0, 0, 0, H * 0.52);
+      TH.skyStops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
+      c.fillStyle = g; c.fillRect(0, 0, W, H * 0.52);
+      const g2 = c.createLinearGradient(0, H * 0.51, 0, H);
+      g2.addColorStop(0, TH.horizon[0]); g2.addColorStop(0.1, TH.horizon[1]); g2.addColorStop(1, TH.horizon[2]);
+      c.fillStyle = g2; c.fillRect(0, H * 0.51, W, H * 0.49);
+      function puff(cx, cy, rx, ry, a) {
+        c.save(); c.translate(cx, cy); c.scale(rx, ry);
+        const gg = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        gg.addColorStop(0, "rgba(" + TH.cloudColor + "," + a.toFixed(3) + ")");
+        gg.addColorStop(0.55, "rgba(" + TH.cloudColor + "," + (a * 0.72).toFixed(3) + ")");
+        gg.addColorStop(1, "rgba(" + TH.cloudColor + ",0)");
+        c.fillStyle = gg; c.beginPath(); c.arc(0, 0, 1, 0, 6.2832); c.fill(); c.restore();
+      }
+      const nCloud = TH.cloudCount || 7;
+      for (let i = 0; i < nCloud; i++) {
+        const cy = H * (0.395 + rnd() * 0.075);
+        const base = 14 + rnd() * 20;
+        const cx = (i + 0.5) / nCloud * W + (rnd() - 0.5) * 80;
+        const n = 3 + ((rnd() * 3) | 0);
+        for (let k = 0; k < n; k++) {
+          puff(cx + (rnd() - 0.5) * base * 2.4, cy + (rnd() - 0.5) * base * 0.34, base * (0.7 + rnd() * 0.5), base * (0.22 + rnd() * 0.16), (TH.cloudAlpha || 0.7) * (0.55 + rnd() * 0.35));
+        }
+      }
+      const hz = c.createLinearGradient(0, H * 0.475, 0, H * 0.51);
+      hz.addColorStop(0, "rgba(" + TH.cloudColor + ",0)"); hz.addColorStop(1, "rgba(" + TH.cloudColor + ",0.8)");
+      c.fillStyle = hz; c.fillRect(0, H * 0.475, W, H * 0.035);
+    }, { clampY: true, aniso: 2 });
+  }
   function sunGlowTexture(T) {
     return _canvasTex(T, "sunglow", 256, 256, function (c, W, H) {
       const g = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W / 2);
@@ -18218,13 +18275,17 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
 
   // ---- 입체 나무: 한국 소나무(우산형 수관) · 벚꽃 · 활엽수 (공용 지오메트리 + 재질 팔레트) ----
-  function makeTreeMats(T, MatL) {
+  function makeTreeMats(T, MatL, theme) {
     const std = function (c, r) { return new MatL({ color: c, roughness: r == null ? 0.93 : r }); };
+    // v1.0.10: 코스 테마별 나무 팔레트 (봄: 벚꽃·연두 / 강변·바다: 짙은 소나무 / 가을: 단풍)
+    const TH = (theme && COURSE_THEMES[theme]) ? COURSE_THEMES[theme] : null;
+    const pal = function (k, fb) { const src = (TH && TH.treeMats && TH.treeMats[k]) ? TH.treeMats[k] : fb; return src.map(function (c) { return std(c); }); };
     return {
       trunk: std(0x6b4a2c, 0.95), trunkDark: std(0x4f3620, 0.95),
-      pine: [std(0x1f5e3c), std(0x2a6e47), std(0x1a5233), std(0x347a51)],
-      leaf: [std(0x3f9155), std(0x4fa964), std(0x2f7d47), std(0x5cb46d)],
-      cherry: [std(0xf4a8c0), std(0xffc4d6), std(0xea8fb0), std(0xffd6e2)],
+      pine: pal("pine", [0x1f5e3c, 0x2a6e47, 0x1a5233, 0x347a51]),
+      leaf: pal("leaf", [0x3f9155, 0x4fa964, 0x2f7d47, 0x5cb46d]),
+      cherry: pal("cherry", [0xf4a8c0, 0xffc4d6, 0xea8fb0, 0xffd6e2]),
+      maple: pal("maple", [0xc94a2a, 0xdd5f2a, 0xb33b22, 0xea7a2e]),
       geoBlob: new T.SphereGeometry(1, 10, 8),
       geoTrunk: new T.CylinderGeometry(0.62, 1, 1, 8)
     };
@@ -18242,7 +18303,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     trunk.position.y = hi * s * 0.5;
     trunk.castShadow = true;
     g.add(trunk);
-    const pal = kind === "pine" ? m.pine : (isBlossom ? m.cherry : m.leaf);
+    const pal = kind === "pine" ? m.pine : (isBlossom ? m.cherry : ((kind === "maple" && m.maple) ? m.maple : m.leaf));
     let blobs;
     if (kind === "pine") {
       blobs = [[0, hi + 0.1, 1.95, 0.8, 1.9, 0], [0.7, hi + 0.55, 1.45, 0.62, 1.3, 1], [-0.68, hi + 0.72, 1.45, 0.6, 1.28, 2], [0.08, hi + 1.32, 1.15, 0.62, 1.1, 3], [-0.15, hi + 0.92, 1.1, 0.55, 1.05, 1]];
@@ -18263,7 +18324,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
   // 충돌 나무(lay.trees) + 코스 양옆·먼 숲·그린 뒤편 풍경 나무를 입체 나무로 배치
   function buildTreesReal(T, scene, lay, vKind, MatL, mats) {
-    const out = { real: 0, scenic: 0, kinds: { pine: 0, cherry: 0, broadleaf: 0 } };
+    const out = { real: 0, scenic: 0, kinds: { pine: 0, cherry: 0, broadleaf: 0, maple: 0 }, theme: courseThemeOf(lay.courseId) };
+    const THT = COURSE_THEMES[out.theme] || null;
+    const TK = (THT && THT.kinds) ? THT.kinds : null;
     const pts = lay.pts, N = lay.N, b = lay.bounds;
     function place(kind, x, y, s, seed) {
       // 바깥 바닥(지형 + 90m) 안쪽이면 배치 — OB 밖 풍경 나무가 들판 위에 자연스럽게 선다
@@ -18278,7 +18341,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     // 1) 기존 충돌 나무 — 위치·반지름(tr.r) 100% 그대로, 시각만 실사 입체 나무로
     lay.trees.forEach(function (tr, ti) {
       const kinds = vKind === "hill" ? ["pine", "broadleaf", "pine"] : ["cherry", "broadleaf", "pine"];
-      const kind = kinds[ti % kinds.length];
+      const tkReal = (TK && TK.real) ? TK.real : kinds;
+      const kind = tkReal[ti % tkReal.length];
       if (place(kind, tr.x, tr.y, Math.max(0.82, tr.r / 1.55), 100 + ti * 37)) out.real++;
     });
     // 2) 코스 양옆 풍경 나무 (OB 밖 → 공·카메라 시야를 가리지 않는다)
@@ -18291,7 +18355,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const lat = p.corr + 2.4 + rnd() * 9.5;
         const x = p.x + p.nx * sd * lat, y = p.y + p.ny * sd * lat;
         const kinds = vKind === "hill" ? ["pine", "pine", "broadleaf", "cherry"] : (vKind === "river" ? ["cherry", "broadleaf", "cherry", "pine"] : ["broadleaf", "cherry", "pine", "broadleaf"]);
-        const kind = kinds[(rnd() * kinds.length) | 0];
+        const tkSc = (TK && TK.scenic) ? TK.scenic : kinds;
+        const kind = tkSc[(rnd() * tkSc.length) | 0];
         if (place(kind, x, y, 1.05 + rnd() * 0.75, 500 + i * 31 + (sd + 2) * 7)) out.scenic++;
       }
     }
@@ -18302,7 +18367,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const p = pts[i];
         const lat = p.corr + 12 + rnd() * 10;
         const x = p.x + p.nx * sd * lat, y = p.y + p.ny * sd * lat;
-        if (place(rnd() < 0.55 ? "pine" : "broadleaf", x, y, 1.3 + rnd() * 0.8, 900 + i * 17 + (sd + 2) * 5)) out.scenic++;
+        const tkFar = (TK && TK.far) ? TK.far : ["pine", "broadleaf"];
+        if (place(tkFar[(rnd() * tkFar.length) | 0], x, y, 1.3 + rnd() * 0.8, 900 + i * 17 + (sd + 2) * 5)) out.scenic++;
       }
     }
     // 4) 그린 뒤편 나무 울타리 (홀컵 배경)
@@ -18313,7 +18379,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const v = rotateDir(back, k * 0.32);
       const rr = lay.greenR + 5.0 + rnd() * 5.0;
       const x = lay.cup.x + v.x * rr, y = lay.cup.y + v.y * rr;
-      if (place(k % 2 ? "pine" : "broadleaf", x, y, 1.15 + rnd() * 0.5, 1300 + k * 29 + (k > 0 ? 0 : 400))) out.scenic++;
+      const tkFence = (TK && TK.fence) ? TK.fence : ["broadleaf", "pine"];
+      if (place(tkFence[Math.abs(k) % tkFence.length], x, y, 1.15 + rnd() * 0.5, 1300 + k * 29 + (k > 0 ? 0 : 400))) out.scenic++;
     }
     return out;
   }
@@ -18321,8 +18388,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---- 맑은 한국 아침 하늘 돔 + 태양 글로우 ----
   function buildRealSky(T) {
     const grp = new T.Group();
-    const tex = skyTexture(T);
-    const mat = new T.MeshBasicMaterial({ color: tex ? 0xffffff : 0x9fd0f0, side: T.BackSide, fog: false, depthWrite: false });
+    const themeSky = S.courseTheme || null;
+    const THS = themeSky ? COURSE_THEMES[themeSky] : null;
+    const tex = (THS ? skyTextureTheme(T, themeSky) : null) || skyTexture(T);   // v1.0.10: 코스 테마별 하늘 그라데이션
+    const mat = new T.MeshBasicMaterial({ color: tex ? 0xffffff : (THS ? THS.bgColor : 0x9fd0f0), side: T.BackSide, fog: false, depthWrite: false });
     if (tex) mat.map = tex;
     try { mat.toneMapped = false; } catch (e) {}
     const dome = new T.Mesh(new T.SphereGeometry(380, 40, 24), mat);
@@ -18331,8 +18400,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     grp.add(dome);
     const sg = sunGlowTexture(T);
     if (sg) {
-      const sm = new T.SpriteMaterial({ map: sg, blending: T.AdditiveBlending, depthWrite: false, depthTest: true, transparent: true, opacity: 0.8, fog: false });
+      const sm = new T.SpriteMaterial({ map: sg, blending: T.AdditiveBlending, depthWrite: false, depthTest: true, transparent: true, opacity: (THS ? THS.skyGlow : 0.8), fog: false });
       try { sm.toneMapped = false; } catch (e) {}
+      try { if (THS && THS.skyGlowColor && sm.color && sm.color.set) sm.color.set(THS.skyGlowColor); } catch (e) {}
       const sp = new T.Sprite(sm);
       const L = Math.hypot(SUN_OFF.x, SUN_OFF.y, SUN_OFF.z) || 1;
       sp.position.set(SUN_OFF.x / L * 344, SUN_OFF.y / L * 344, SUN_OFF.z / L * 344);
@@ -18345,17 +18415,20 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---- 멀리 보이는 입체 풍경: 원경 잔디 들판 + 3겹 완만한 산 능선 + (구릉형) 반짝이는 바다 ----
   function buildRealBackdrop(T, scene, lay, vKind) {
     const grp = new T.Group();
+    const themeB = courseThemeOf(lay.courseId);
+    const THB = COURSE_THEMES[themeB] || null;   // v1.0.10: 코스 테마 원경 (봄 공원 / 강변·바닷가 / 가을 산악)
     const b = lay.bounds;
     const cx = (b.xMin + b.xMax) / 2, cy = (b.yMin + b.yMax) / 2;
     grp.position.set(cx, 0, -cy);
     scene.add(grp);
     // 0) 먼 들판 (지평선까지 이어지는 완만한 초원 — 안개 색으로 멀어짐)
-    const farGround = new T.Mesh(new T.CircleGeometry(520, 48), new T.MeshBasicMaterial({ color: 0x7fae88, fog: true }));
+    const farGround = new T.Mesh(new T.CircleGeometry(520, 48), new T.MeshBasicMaterial({ color: (THB && THB.farGround) ? THB.farGround : 0x7fae88, fog: true }));
     farGround.rotation.x = -PI / 2;
     farGround.position.y = -1.7;
     grp.add(farGround);
     // 1) 산 능선 레이어 (각도별 높이 함수 · 꼭짓점 색: 위 = 밝은 능선, 아래 = 짙은 산허리)
     function ridgeLayer(R, baseH, amp, seed, topHex, botHex, gaps) {
+      if (THB && THB.ridges) { const rc = (R <= 150) ? THB.ridges[0] : (R <= 240 ? THB.ridges[1] : THB.ridges[2]); if (rc) { topHex = rc[0]; botHex = rc[1]; } }
       const n = 132;
       const pos = [], col = [], idx = [];
       const rnd = _rnd(seed);
@@ -18383,7 +18456,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       return m;
     }
     // 구릉형(부주산): 앞-오른쪽에 동해안 바다 띠 → 그 구간 산 능선을 낮춰 바다가 보이게
-    const hasSea = (vKind === "hill");
+    let hasSea = (vKind === "hill");
+    if (THB) hasSea = !!THB.sea;   // v1.0.10: 테마 — 중급(강변·바닷가)만 바다, 초급(봄 공원)·고급(가을 산악)은 산 능선
     const SEA_MID = -0.42 * PI, SEA_HALF = 0.34 * PI, SEA_K = 0.12;
     const gaps = hasSea ? [[SEA_MID, SEA_HALF, SEA_K]] : null;
     ridgeLayer(150, 7, 7, 11, 0x3f8054, 0x2c6344, gaps);
@@ -18394,7 +18468,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       // 바다 (RingGeometry 안쪽 반지름 180 → 520) — theta 0 = +X(오른쪽), θ 증가 = 앞(-Z) 쪽
       const th0 = 0.06 * PI, thLen = 0.50 * PI;   // 오른쪽 ~ 앞 왼쪽 구간
       const seaGeo = new T.RingGeometry(180, 500, 48, 1, th0, thLen);
-      const seaMat = new T.MeshStandardMaterial({ color: 0x3f8fc8, roughness: 0.16, metalness: 0.35, emissive: 0x16405e, emissiveIntensity: 0.25 });
+      const seaMat = new T.MeshStandardMaterial({ color: (THB && THB.seaColor) ? THB.seaColor : 0x3f8fc8, roughness: 0.16, metalness: 0.35, emissive: 0x16405e, emissiveIntensity: 0.25 });
       const seaMesh = new T.Mesh(seaGeo, seaMat);
       seaMesh.rotation.x = -PI / 2;
       seaMesh.position.y = -1.55;
@@ -18412,7 +18486,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       }
       const spGeo = new T.BufferGeometry();
       spGeo.setAttribute("position", new T.Float32BufferAttribute(spPos, 3));
-      const sparkle = new T.LineSegments(spGeo, new T.LineBasicMaterial({ color: 0xfffbe8, transparent: true, opacity: 0.65, fog: true }));
+      const sparkle = new T.LineSegments(spGeo, new T.LineBasicMaterial({ color: 0xfffbe8, transparent: true, opacity: (THB && THB.seaSparkle) ? THB.seaSparkle : 0.65, fog: true }));
       grp.add(sparkle);
       sea = { mesh: seaMesh, sparkle: sparkle };
     }
@@ -18450,6 +18524,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     // v1.0.8 실사풍 3D: 맑은 한국 아침 하늘(스카이 돔) + 하늘빛 대기 원근 안개 + 3점 조명(태양 그림자)
     scene.background = new T.Color(0x9ccbe8);
     scene.fog = new T.Fog(0xd9eaf5, 70, 420);
+    // v1.0.10: 코스 테마 — 초급(봄 공원) · 중급(강변·바닷가) · 고급(가을 산악)
+    const theme = courseThemeOf(courseId);
+    S.courseTheme = theme;
+    const TH = COURSE_THEMES[theme] || null;
+    if (TH) { scene.background.set(TH.bgColor); scene.fog.color.set(TH.fogColor); scene.fog.near = TH.fogNear; scene.fog.far = TH.fogFar; }
     const b0 = lay.bounds;
     const ccx = (b0.xMin + b0.xMax) / 2, ccy = (b0.yMin + b0.yMax) / 2;
     const hemi = new T.HemisphereLight(0xcfe8ff, 0x3f6b36, 0.92);
@@ -18458,6 +18537,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     sun.position.set(ccx + SUN_OFF.x, heightAt(lay, ccx, ccy) + SUN_OFF.y, -ccy + SUN_OFF.z);
     sun.target.position.set(ccx, heightAt(lay, ccx, ccy), -ccy);
     scene.add(sun); scene.add(sun.target);
+    if (TH) { hemi.color.set(TH.hemiSky); hemi.groundColor.set(TH.hemiGround); hemi.intensity = TH.hemiI; sun.color.set(TH.sunColor); sun.intensity = TH.sunI; }
     try {
       sun.castShadow = true;
       if (sun.shadow && sun.shadow.mapSize && sun.shadow.mapSize.set) sun.shadow.mapSize.set(1024, 1024);
@@ -18465,7 +18545,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       if (sc) { sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 6; sc.far = 220; if (sc.updateProjectionMatrix) sc.updateProjectionMatrix(); }
       if (sun.shadow) { sun.shadow.bias = -0.0007; sun.shadow.normalBias = 0.05; }
     } catch (e) {}
-    scene.add(new T.AmbientLight(0xdfeeff, 0.22));
+    const ambLight = new T.AmbientLight(0xdfeeff, 0.22);
+    if (TH) ambLight.intensity = TH.ambI;
+    scene.add(ambLight);
 
     const MatL = T.MeshStandardMaterial, MatB = T.MeshBasicMaterial, DS = T.DoubleSide;
 
@@ -18475,13 +18557,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
     // 바닥(러프 바깥 포함) · 러프 · 에메랄드 페어웨이 — v1.0.8: 잔디 깎은 줄무늬·잔디결 텍스처 적용
     // v1.0.7: 실제 렌더링되는 잔디 메시를 surfaces 로 보관 — 공·그림자 높이를 Raycaster 로 "보이는 잔디 표면"에 맞춘다
-    const groundMesh = new T.Mesh(groundGeo(T, lay), new MatL({ map: texGround || null, color: texGround ? 0xffffff : COL.ground, roughness: 0.97 }));
+    const groundMesh = new T.Mesh(groundGeo(T, lay), new MatL({ map: texGround || null, color: texGround ? ((TH && TH.tintGround) ? TH.tintGround : 0xffffff) : COL.ground, roughness: 0.97 }));
     groundMesh.receiveShadow = true;
     scene.add(groundMesh);
-    const roughMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03, 4.0), new MatL({ map: texRough || null, color: texRough ? 0xffffff : COL.rough, side: DS, roughness: 0.96 }));
+    const roughMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03, 4.0), new MatL({ map: texRough || null, color: texRough ? ((TH && TH.tintRough) ? TH.tintRough : 0xffffff) : COL.rough, side: DS, roughness: 0.96 }));
     roughMesh.receiveShadow = true;
     scene.add(roughMesh);
-    const fairwayMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07, 3.0), new MatL({ map: texFairway || null, color: texFairway ? 0xffffff : COL.fairway, side: DS, roughness: 0.9 }));
+    const fairwayMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07, 3.0), new MatL({ map: texFairway || null, color: texFairway ? ((TH && TH.tintFairway) ? TH.tintFairway : 0xffffff) : COL.fairway, side: DS, roughness: 0.9 }));
     fairwayMesh.receiveShadow = true;
     scene.add(fairwayMesh);
 
@@ -18524,7 +18606,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
     // v1.0.8: 입체 한국 소나무 · 벚꽃 · 활엽수 나무들 — 충돌 나무(lay.trees) + 코스 양옆 풍경 나무
     const vKind = venueKindOf(courseId);
-    const treeMats = makeTreeMats(T, MatL);
+    const treeMats = makeTreeMats(T, MatL, theme);
     const treeInfo = buildTreesReal(T, scene, lay, vKind, MatL, treeMats);
 
     // 구장별 지형 특징 (구릉형·강변형·공원형) — 순수 3D 절차 조형
@@ -18653,7 +18735,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     setText("g3Score", st.strokes + "타 · 합계 " + totTxt);
     const sl = slopeAt(lay, st.ball.x, st.ball.y);
     setText("g3Dist", "홀까지 " + distCup.toFixed(1) + "m" + (sl ? " · 경사" : " · 평지"));
-    setText("g3VenueKind", terrainLabel(st.terrain) + " · " + venueKindLabel(venueKindOf(st.courseId)));
+    setText("g3VenueKind", terrainLabel(st.terrain) + " · " + (courseThemeLabel(courseThemeOf(st.courseId)) || venueKindLabel(venueKindOf(st.courseId))));
     setMarkerUI(distCup);
     syncAimRange();
   }
@@ -18683,7 +18765,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }).join("");
     const tips = venueTipsFor(st.courseId).map(function (t) { return `<p class="g3cp-tip">· ${t}</p>`; }).join("");
     box.innerHTML = `<div class="g3cp-head">
-        <b class="g3cp-title">📋 ${vn.name} · ${c.name}</b>
+        <b class="g3cp-title">📋 ${c.name} · 9홀 · ${c.total}m · Par ${c.par}</b>
         <button class="g3cp-close" id="g3cpCloseBtn" type="button" aria-label="코스 보기 닫기">✕</button>
       </div>
       <p class="g3cp-sub">9홀 · 총 ${c.total}m · Par ${c.par} · 지금 <b>${st.holeIdx + 1}번 홀(${c.holes[st.holeIdx][0]}m · Par ${c.holes[st.holeIdx][1]})</b></p>
@@ -19015,7 +19097,12 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const th = Math.atan2(-gf.x, gf.y);
     const gp = golferCenterAt(anchor, gf);
     const gx = gp.x, gz3 = -gp.y;
-    W.golfer.group.position.set(gx, getTerrainHeight(lay, gx, gp.y) + SURFACE_CLEAR, gz3);
+    // v1.0.10: 골퍼 발바닥(그룹 원점)도 공과 같은 Raycaster 실제 메쉬 표면 위에 — 침하 0 · 발바닥을 지면에 딱 붙임
+    const gGroundY = sampleGroundY(lay, gx, gp.y);
+    W.golfer.group.position.set(gx, gGroundY, gz3);
+    W.golferFootY = gGroundY;
+    W.golferMeshY = S.lastGroundSample ? S.lastGroundSample.meshY : null;
+    W.golferAnalyticY = S.lastGroundSample ? S.lastGroundSample.analytic : null;
     W.golfer.group.rotation.y = th;
     const swAng = swingAngle(now);
     W.golfer.arm.rotation.z = swAng;   // 어깨 중심 Z축 스윙(클럽이 타깃 라인을 따라 수직 평면으로 회전)
@@ -19382,13 +19469,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       url: THREE_URLS[0], urls: THREE_URLS.slice(), CW: CW, CH: CH, MAX_DRAG_3D: MAX_DRAG_3D,
       POWER_SWEEP_MS: POWER_SWEEP_MS, CHARGE_MS: CHARGE_MS, ACC_SWEEP_MS: ACC_SWEEP_MS, MAX_ACC_OFF: MAX_ACC_OFF, PERFECT_ACC: PERFECT_ACC, SWEET_BAND: SWEET_BAND, MIN_HOLD_POWER: MIN_HOLD_POWER,
       IMPACT_MS: IMPACT_MS, IMPACT_ANGLE: IMPACT_ANGLE, LEAN_RAD: LEAN_RAD, AIM_MAX_RAD: AIM_MAX_RAD, BALL_R: BALL_R, SURFACE_CLEAR: SURFACE_CLEAR,
-      SURFACE_MARGIN: SURFACE_MARGIN, meshSurfaceYAt: meshSurfaceYAt, getSurfaces: function () { return (S.world && S.world.surfaces) ? S.world.surfaces.slice() : []; },
+      SURFACE_MARGIN: SURFACE_MARGIN, meshSurfaceYAt: meshSurfaceYAt, sampleGroundY: sampleGroundY, getSurfaces: function () { return (S.world && S.world.surfaces) ? S.world.surfaces.slice() : []; },
       GOLFER_RIG: GOLFER_RIG, GOLF_STANCE: GOLF_STANCE, STANCE_BALL: STANCE_BALL, STANCE_HAND: STANCE_HAND, swingPointLocal: swingPointLocal,
       // v1.0.8 실사풍 3D 검증용: 씬·카메라·월드(하늘 돔·태양 그림자·원경·나무 수) 접근
       getSceneObj: function () { return { scene: S.scene, camera: S.camera, renderer: S.renderer, world: S.world }; },
       DOT_R: DOT_R, SUN_OFF: SUN_OFF, TEX_CACHE: TEX_CACHE,
       getTerrainHeight: getTerrainHeight, ballGroundYAt: ballGroundYAt, ballCenterYAt: ballCenterYAt, golferCenterAt: golferCenterAt, swingAngle: swingAngle,
       PALETTE: COL, venueKindOf: venueKindOf, venueKindLabel: venueKindLabel, buildVenueScenery: buildVenueScenery,
+      COURSE_THEMES: COURSE_THEMES, courseThemeOf: courseThemeOf, courseThemeLabel: courseThemeLabel,
       buildCourseProps: buildCourseProps, buildSparks: buildSparks, TERM_CARDS: TERM_CARDS,
       nowMs: nowMs, projectPoint: projectPoint,
       enable3d: enable3d, disable3d: disable3d, isRendering: isRendering, renderFrame: renderFrame, onShow: onShow,
@@ -19410,10 +19498,12 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
           golfer3d: (S.world && S.world.golfer) ? (function () {
             const p = S.world.golfer.group.position, ry = S.world.golfer.group.rotation.y;
             const yawBody = ry + GOLF_STANCE.yaw;
-            return { x: p.x, y: p.y, z: p.z, rotY: ry, targetDir: { x: -Math.sin(ry), z: -Math.cos(ry) }, bodyFacing: { x: -Math.sin(yawBody), z: -Math.cos(yawBody) }, stanceYawDeg: GOLF_STANCE.yaw * 180 / PI, armAngleZ: S.world.golfer.arm.rotation.z, clubHead: (function () { const v = (S.world.golfer.clubHead && S.world.golfer.clubHead.position) || null; return v ? { x: v.x, y: v.y, z: v.z } : null; })() };
+            return { x: p.x, y: p.y, z: p.z, rotY: ry, targetDir: { x: -Math.sin(ry), z: -Math.cos(ry) }, bodyFacing: { x: -Math.sin(yawBody), z: -Math.cos(yawBody) }, stanceYawDeg: GOLF_STANCE.yaw * 180 / PI, armAngleZ: S.world.golfer.arm.rotation.z, clubHead: (function () { const v = (S.world.golfer.clubHead && S.world.golfer.clubHead.position) || null; return v ? { x: v.x, y: v.y, z: v.z } : null; })(),
+              footY: p.y, meshY: (S.world.golferMeshY == null ? null : S.world.golferMeshY), analyticY: (S.world.golferAnalyticY == null ? null : S.world.golferAnalyticY), clearance: (S.world.golferMeshY == null ? null : p.y - S.world.golferMeshY), theme: S.courseTheme || "", themeLabel: courseThemeLabel(S.courseTheme) };
           })() : null,
           camPos: S.camPos ? { x: S.camPos.x, y: S.camPos.y, z: S.camPos.z } : null,
           worldKey: S.world ? S.world.key : "",
+          courseTheme: S.courseTheme || "", courseThemeLabel: courseThemeLabel(S.courseTheme),
           gauge: { stage: GAUGE.stage, power: GAUGE.power, acc: GAUGE.acc, lockedPower: GAUGE.lockedPower, lockedAcc: GAUGE.lockedAcc, result: GAUGE.result, powerNow: gaugePowerNow(), need: GAUGE.need, charging: GAUGE.stage === "charging" },
           pending: !!S.pending, impactFired: !!S.impactFired, sparkCount: S.sparkCount || 0,
           pendingInfo: S.pending ? { vx: S.pending.vx, vy: S.pending.vy, acc: S.pending.acc, power: S.pending.power, at: S.pending.at } : null,
@@ -20799,35 +20889,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     speakKo(ttsTextFor(btn), { button: btn });
   });
 
-  // ---------- 4) 🎤 음성 입력 (SpeechRecognition 지원 기기에서만 표시 · 미지원 시 숨김) ----------
-  function getSR() { try { return (typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition)) || null; } catch (e) { return null; } }
-  function startVoiceInput(targetId, btn) {
-    const SR = getSR();
-    const input = $(targetId);
-    if (!SR || !input) { showToast("이 기기에서는 음성 입력을 지원하지 않아요. 검색어를 직접 입력해 주세요."); return false; }
-    try {
-      const rec = new SR();
-      rec.lang = "ko-KR"; rec.interimResults = false; rec.maxAlternatives = 1;
-      if (btn) { btn.classList.add("listening"); btn.textContent = "🎙 듣는 중…"; }
-      const done = () => { if (btn) { btn.classList.remove("listening"); btn.textContent = "🎤 말로 구장 찾기"; } };
-      rec.onresult = ev => {
-        try {
-          const res = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-          if (res) { input.value = res; input.dispatchEvent(new Event("input", { bubbles: true })); showToast("🎤 \"" + res + "\" 로 찾았어요!"); }
-        } catch (e) {}
-      };
-      rec.onerror = () => { done(); showToast("음성을 잘 못 들었어요. 다시 한 번 눌러 주세요."); };
-      rec.onend = done;
-      rec.start();
-      showToast("🎤 말씀해 주세요. 구장 이름을 듣고 있어요.");
-      return true;
-    } catch (e) { showToast("음성 입력을 시작하지 못했어요."); return false; }
-  }
-  document.querySelectorAll("[data-mic-target]").forEach(btn => {
-    if (getSR()) btn.classList.remove("hidden"); else btn.classList.add("hidden");
-    btn.onclick = () => startVoiceInput(btn.getAttribute("data-mic-target"), btn);
-  });
-
   // ---------- 5) 🚑 119 긴급 도움 ----------
   let emergencyCallConfirmed = 0;
   function openEmergency() { stopSpeakKo(); const m = $("emergencyModal"); if (!m) return false; m.classList.remove("hidden"); return true; }
@@ -21176,7 +21237,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       showToast: showToast, pgSpeak: pgSpeak, speakKo: speakKo, stopSpeakKo: stopSpeakKo, ttsTextFor: ttsTextFor,
       ttsState: () => ({ mode: ttsMode, seq: ttsSeq, owner: ttsOwner ? (ttsOwner.id || ttsOwner.getAttribute("data-tts-live") || "btn") : null, label: ttsOwner ? String(ttsOwner.textContent || "").trim() : "", queue: ttsQueue.length }),
       ttsChunks: splitTtsChunks,
-      voiceSupported: () => !!getSR(), startVoiceInput: startVoiceInput,
       openEmergency: openEmergency, closeEmergency: closeEmergency, emergencyCallCount: () => emergencyCallConfirmed
     };
     window.__pgSpeak = pgSpeak;
@@ -21197,7 +21257,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 </script>
 
 <script>
-// ===== v1.0.2: 쉬운 화면(6분류) · 말로 찾기 · 동호회 등록 모달 · 날씨 카드 =====
+// ===== v1.0.2: 쉬운 화면(6분류) · 동호회 등록 모달 · 날씨 카드 =====
 (function initEasyV102() {
   const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
   const body = () => document.body;
@@ -21304,7 +21364,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const HOME_CARDS = [
     { key: "weather", id: "easyWeatherCard", label: "오늘의 파크골프 날씨", sub: "날씨·파크지수 카드" },
     { key: "news", id: "easyNewsBtn", label: "파크골프 최신 소식", sub: "뉴스·기사 바로가기" },
-    { key: "record", id: "easyRecordBtn", label: "내 파크골프 기록", sub: "지난 경기 기록·통계" }
+    { key: "record", id: "easyRecordBtn", label: "내 파크골프 기록", sub: "지난 경기 기록·통계" },
+    /* v1.0.10: 일반 화면 홈 위젯 3종 — 기본 ON · 끄면 일반 화면 홈에서도 즉시 숨김 (pg_custom_menu_v1 저장) */
+    { key: "venue", id: null, label: "추천·공인 구장 코스 전략", sub: "홈 '코스 전략' 6곳 카드" },
+    { key: "emergency", id: null, label: "긴급 도움 (119)", sub: "일반 화면 홈 🚑 빨간 버튼" },
+    { key: "bigfont", id: null, label: "글자 크기 조절", sub: "가 글자 크기 4단계 카드" }
   ];
   const ALL_ITEM_IDS = [];
   CAT_ORDER.forEach(k => CATS[k].items.forEach(it => ALL_ITEM_IDS.push(it.id)));
@@ -21316,10 +21380,12 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const MC_DESC = "핸드폰 홈 화면처럼 자주 쓰는 버튼만 골라 두세요. 뺀 버튼은 언제든 다시 넣을 수 있어요.";
   const MC_SAFE_DESC = "숨겨도 내 기록과 점수는 절대 지워지지 않아요. 언제든 다시 켤 수 있어요.";
 
-  function defaultCustom() { return { hidden: [], cards: { weather: true, news: true, record: true } }; }
+  function defaultCustom() { return { hidden: [], cards: { weather: true, news: true, record: true, venue: true, emergency: true, bigfont: true } }; }
   function cloneCustom(st) {
     st = st || defaultCustom();
-    return { hidden: (st.hidden || []).slice(), cards: { weather: !!(st.cards && st.cards.weather), news: !!(st.cards && st.cards.news), record: !!(st.cards && st.cards.record) } };
+    const cs = st.cards || {};
+    const g = k => (typeof cs[k] === "boolean" ? cs[k] : true);   // v1.0.10: 새 토글(venue/emergency/bigfont) 누락 시 기본 ON
+    return { hidden: (st.hidden || []).slice(), cards: { weather: g("weather"), news: g("news"), record: g("record"), venue: g("venue"), emergency: g("emergency"), bigfont: g("bigfont") } };
   }
   function normCustom(o) {
     const d = defaultCustom();
@@ -21335,7 +21401,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     catch (e) { return defaultCustom(); }
   }
   function saveCustom(st) {
-    try { localStorage.setItem(LS_MENU_CUSTOM, JSON.stringify({ v: 1, hidden: st.hidden.slice(), cards: { weather: !!st.cards.weather, news: !!st.cards.news, record: !!st.cards.record } })); } catch (e) {}
+    try { localStorage.setItem(LS_MENU_CUSTOM, JSON.stringify({ v: 2, hidden: st.hidden.slice(), cards: { weather: !!st.cards.weather, news: !!st.cards.news, record: !!st.cards.record, venue: st.cards.venue !== false, emergency: st.cards.emergency !== false, bigfont: st.cards.bigfont !== false } })); } catch (e) {}
   }
   let custom = loadCustom();
   let mcDraft = null;
@@ -21365,7 +21431,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     });
     // 홀수 개가 남으면 마지막 1장을 가로 꽉 찬 카드로 만들어 2열 그리드 균형 유지
     if (visTiles.length % 2 === 1) visTiles[visTiles.length - 1].classList.add("ez-tile-wide");
-    HOME_CARDS.forEach(c => { const el = $(c.id); if (el) el.classList.toggle("hidden", !st.cards[c.key]); });
+    HOME_CARDS.forEach(c => { if (!c.id) return; const el = $(c.id); if (el) el.classList.toggle("hidden", !st.cards[c.key]); });   // v1.0.10: id 없는 위젯(venue·emergency·bigfont)은 NORMAL_TARGETS cards 규칙으로 숨김
     const wide = document.querySelector("#easyHomeView .ez-wide-list");
     if (wide) wide.classList.toggle("hidden", !(st.cards.news || st.cards.record));
     const wxC = $("easyWeatherCard");
@@ -21485,8 +21551,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     /* ---- v1.0.7: 일반 화면 홈 #panel-home 누락 섹션 전수 보완 ---- */
     { sel: "#homeQuickGrid", by: QUICK_ALL_IDS, label: "홈 빠른 메뉴 줄(남은 아이콘 0개면 숨김)" },
     { sel: "#homeQuickGrid2", by: GAME_IDS.concat(CERT_IDS, ["c-live", "k-pose"]), label: "홈 2×2 큰 카드 묶음(4장 모두 숨김)" },
-    { sel: "#homeVenueHead", by: COURSE_IDS, label: "홈 '📍 추천·공인 구장 코스 전략' 제목 줄" },
-    { sel: "#homeVenueGrid", by: COURSE_IDS, label: "홈 추천·공인 구장 코스 전략 6곳 카드 그리드" }
+    /* ---- v1.0.10: '코스 전략' · '119 긴급 도움' · '글자 크기' — 홈 카드 표시 토글로 독립 ON/OFF (일반 화면 홈) ---- */
+    { sel: "#homeVenueHead", by: [], cards: ["venue"], label: "홈 '📍 추천·공인 구장 코스 전략' 제목 줄" },
+    { sel: "#homeVenueGrid", by: [], cards: ["venue"], label: "홈 추천·공인 구장 코스 전략 6곳 카드 그리드" },
+    { sel: "#homeEmergencyBtn", by: [], cards: ["emergency"], label: "홈 🚑 119 긴급 도움 버튼" },
+    { sel: "#homeBigFontBtn", by: [], cards: ["bigfont"], label: "홈 '가 글자 크기' 4단계 카드" }
   ];
 
   // [탭·서브탭·모드 칩] served 안의 메뉴가 모두 숨겨지면 버튼 숨김 + 활성 버튼이면 첫 번째 보이는 버튼으로 안전 이동
@@ -22207,142 +22276,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   });
   try { document.addEventListener("keydown", e => { if (e.key === "Escape") { const m = $("easyMenuCustomModal"); if (m && !m.classList.contains("hidden")) closeMenuCustom(); } }); } catch (e) {}
 
-  // ---------- 말로 찾기 ----------
-  const VOICE_EXAMPLES = [
-    { t: "가까운 파크골프장 찾아줘", k: "course.near" },
-    { t: "오늘 점수 기록할래", k: "score" },
-    { t: "이번 달 대회 알려줘", k: "comps.list" },
-    { t: "파크골프 규칙 알려줘", k: "rules" },
-    { t: "자격증 문제 풀고 싶어", k: "cert" },
-    { t: "내 자세 확인하고 싶어", k: "ai" },
-    { t: "파크골프 소식 알려줘", k: "news" },
-    { t: "3D 게임 할래", k: "game3d" }
-  ];
-  function matchVoiceIntent(text) {
-    const raw = String(text == null ? "" : text).trim();
-    const t = raw.toLowerCase().replace(/\s+/g, " ");
-    const has = (...ws) => ws.some(w => t.indexOf(w) >= 0);
-    const R = (key, label, run) => ({ key: key, label: label, input: raw, run: run });
-    if (!t) return null;
-    // 날씨
-    if (has("날씨", "파크지수", "운동하기 좋은", "오늘 지수", "공기")) return R("weather", "오늘의 파크골프 날씨", () => { enterEasyHome(); try { if (window.__pgA11y && window.__pgA11y.pgSpeak) window.__pgA11y.pgSpeak((function () { const c = $("easyWeatherCard"); return c ? c.textContent.replace(/🔊\s*소리로 읽어주기/g, " ") : "오늘의 파크골프 날씨"; })()); } catch (e) {} });
-    // 뉴스
-    if (has("뉴스", "소식", "기사")) return R("news", "파크골프 최신 소식", () => { screenOrigin = { kind: "tab" }; goQuick("news", "파크골프 최신 소식"); });
-    // 게임
-    if (has("게임", "미니게임", "놀이")) {
-      if (has("2.5", "2d", "위에서", "탑뷰")) return R("game2d", "2.5D 파크골프 게임", () => goTogether("game2d"));
-      return R("game3d", "3D 파크골프 게임", () => goTogether("game3d"));
-    }
-    // 여권·도장 (골프장 단어보다 먼저!)
-    if (has("여권", "도장", "방문", "스탬프")) return R("together.stamp", "골프장 방문 도장", () => goTogether("stamp"));
-    // 골프장
-    if (has("한줄평", "혼잡", "제보", "붐비", "사람 많")) return R("course.reviews", "실시간 혼잡도 및 한 줄 평", () => goQuickCat("course", "reviews", "실시간 혼잡도 및 한 줄 평"));
-    if (has("스크린")) return R("course.screen", "전국 스크린 파크골프장", () => goQuickCat("course", "screen", "전국 스크린 파크골프장"));
-    if (has("공인구장", "공인 구장", "공인")) return R("course.certified", "공인구장 찾기", () => goCertified());
-    if (has("가까운", "주변", "근처", "가장 가까", "내 위치")) return R("course.near", "내 주변 파크골프장", () => goQuickCat("course", "near", "내 주변 파크골프장"));
-    if (has("길 안내", "지도", "길찾기", "길 찾기", "오시는")) return R("course.map", "지도 및 길 안내", () => goMapGuide());
-    if (has("운영시간", "휴장", "쉬는 날", "예약")) return R("course.hours", "운영시간·휴장 정보", () => goHours());
-    if (has("골프장", "구장", "파크골프장")) return R("course.out", "전국 야외 파크골프장", () => goQuickCat("course", "out", "전국 야외 파크골프장"));
-    // 대회
-    if (has("전광판", "순위표", "리더보드", "순위")) return R("comps.live", "실시간 순위표", () => goComps("live"));
-    if (has("조 편성", "조편성", "팀 나누기", "팀 편성", "편성")) return R("comps.teamdraw", "자동 조 편성", () => goComps("teamdraw"));
-    if (has("협회")) return R("comps.assoc", "협회 및 대회 관련 정보", () => goQuickCat("comps", "assoc", "협회 및 대회 관련 정보"));
-    if (has("명단", "참가자")) return R("comps.roster", "참가자 명단 관리", () => goComps("roster"));
-    if (has("엑셀", "csv")) return R("comps.excel", "엑셀 명단 등록", () => goComps("excel"));
-    if (has("대회방", "방 만들기", "대회 만들")) return R("comps.room", "대회방 만들기", () => goComps("room"));
-    if (has("대회", "경기 일정", "일정", "시합")) return R("comps.list", "전국 대회 일정", () => goQuickCat("comps", "comps", "전국 대회 일정"));
-    // 배우기
-    if (has("자격증", "문제", "퀴즈", "시험", "공부", "기출")) return R("cert", "자격증 문제 풀기", () => { screenOrigin = { kind: "tab" }; openCert(); });
-    if (has("생활스포츠", "지도사")) return R("cert.life", "생활스포츠지도사 문제은행", () => goLifeCert());
-    if (has("안전", "산업")) return R("health", "파크골프 안전·산업교육", () => goQuickCat("learn", "health", "파크골프 안전교육"));
-    if (has("용품", "장비", "클럽", "공인용품")) return R("gear", "장비 및 공인용품", () => goQuickCat("learn", "gear", "장비 및 공인용품"));
-    if (has("규칙", "용어", "규정", "반칙", "벌타")) return R("rules", "경기 규칙 및 용어", () => goQuickCat("learn", "rules", "경기 규칙 및 용어"));
-    if (has("파크골프란", "소개", "역사", "무엇")) return R("intro", "파크골프란?", () => goQuickCat("learn", "intro", "파크골프란?"));
-    if (has("가이드", "사용법", "연습")) return R("guide", "이용 가이드", () => goQuickCat("skill", "guide", "기술별 연습 가이드"));
-    // 실력
-    if (has("코스 공략", "어디로", "공략")) return R("cg", "어디로 칠까요?", () => goQuickCat("skill", "cg", "어디로 칠까요?"));
-    if (has("자세", "스윙", "폼", "분석", "실력")) return R("ai", "내 자세 확인", () => goQuickCat("skill", "ai", "내 자세 확인"));
-    // 함께
-    if (has("동호회", "클럽")) return R("together.club", "동호회·클럽 정보", () => goTogether("club"));
-    if (has("자유게시판", "이야기", "커뮤니티", "소통", "게시판")) return R("together.talk", "이야기 나누기", () => goTogether("talk"));
-    if (has("함께", "조인", "동반자", "같이", "사람 찾", "모임")) return R("together.meet", "함께 칠 사람 찾기", () => goTogether("meet"));
-    // 점수
-    if (has("초간단", "간단 점수", "간편 점수")) return R("score.simple", "초간단 점수 기록", () => goScore("simple"));
-    if (has("통계", "실력 변화", "변화")) return R("score.stats", "나의 경기 통계", () => goScore("stats"));
-    if (has("점수", "스코어", "플레이", "라운딩")) return R("score", "점수 기록", () => goScore("simple"));
-    if (has("지난", "기록", "일지")) return R("score.past", "지난 경기 기록", () => goScore("past"));
-    return null;
-  }
-  let voiceRec = null, voiceListening = false;
-  function getSR() { try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; } }
-  function resetVoiceBtn() {
-    const b = $("easyVoiceMicBtn");
-    if (b) { b.classList.remove("listening"); b.innerHTML = '<span aria-hidden="true">🎙</span><span>말로 찾기 시작</span>'; }
-    voiceListening = false;
-  }
-  function startVoice() {
-    const status = $("easyVoiceStatus");
-    const SR = getSR();
-    if (!SR) { if (status) status.textContent = "이 기기에서는 음성 인식이 안 돼요. 아래 예시 버튼이나 직접 입력을 이용해 주세요."; return false; }
-    try {
-      voiceRec = new SR();
-      voiceRec.lang = "ko-KR"; voiceRec.interimResults = false; voiceRec.maxAlternatives = 1;
-      voiceListening = true;
-      const b = $("easyVoiceMicBtn");
-      if (b) { b.classList.add("listening"); b.innerHTML = '<span aria-hidden="true">🎙</span><span>듣고 있어요…</span>'; }
-      if (status) status.textContent = "말씀해 주세요. 예: “가까운 파크골프장 찾아줘”";
-      voiceRec.onresult = ev => {
-        try {
-          const res = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-          if (res) handleVoiceText(res);
-        } catch (e) {}
-      };
-      voiceRec.onerror = () => { if (status) status.textContent = "잘 못 들었어요. 다시 한 번 눌러 주세요. 아래 예시 버튼도 있어요."; resetVoiceBtn(); };
-      voiceRec.onend = () => resetVoiceBtn();
-      voiceRec.start();
-      return true;
-    } catch (e) { if (status) status.textContent = "음성 인식을 시작하지 못했어요. 아래 예시 버튼을 눌러 주세요."; resetVoiceBtn(); return false; }
-  }
-  function openVoice() {
-    const m = $("easyVoiceModal"); if (!m) return false;
-    const st = $("easyVoiceStatus"); if (st) st.textContent = getSR() ? "마이크 버튼을 누르고 말씀해 주세요." : "이 기기에서는 마이크 대신 아래 예시 버튼·직접 입력을 써 주세요.";
-    const ex = $("easyVoiceExamples");
-    if (ex) {
-      ex.innerHTML = VOICE_EXAMPLES.map(x => '<button type="button" class="ez-ex-chip" data-voice-ex="' + escE(x.t) + '">' + escE(x.t) + '</button>').join("");
-      ex.querySelectorAll("[data-voice-ex]").forEach(b => { b.onclick = () => handleVoiceText(b.getAttribute("data-voice-ex")); });
-    }
-    m.classList.remove("hidden");
-    resetVoiceBtn();
-    try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
-    return true;
-  }
-  function closeVoice() {
-    const m = $("easyVoiceModal"); if (m) m.classList.add("hidden");
-    try { if (voiceRec && voiceListening && typeof voiceRec.stop === "function") voiceRec.stop(); } catch (e) {}
-    resetVoiceBtn();
-    return true;
-  }
-  function handleVoiceText(text) {
-    const status = $("easyVoiceStatus");
-    const m = matchVoiceIntent(text);
-    if (!m) {
-      if (status) status.textContent = "무슨 뜻인지 잘 모르겠어요. 예: “가까운 골프장”, “점수 기록”, “대회”, “규칙”";
-      return null;
-    }
-    if (status) status.textContent = '🎤 "' + m.input + '" → ' + m.label;
-    closeVoice();
-    setTimeout(() => { try { m.run(); toast('🎤 "' + m.input + '" → ' + m.label); } catch (e) {} }, 40);
-    return m;
-  }
-  const voiceBtn = $("easyVoiceBtn"); if (voiceBtn) voiceBtn.onclick = openVoice;
-  const voiceSubBtn = $("easySubVoiceBtn"); if (voiceSubBtn) voiceSubBtn.onclick = openVoice;
-  const voiceClose = $("easyVoiceCloseBtn"); if (voiceClose) voiceClose.onclick = closeVoice;
-  const voiceMic = $("easyVoiceMicBtn"); if (voiceMic) voiceMic.onclick = () => startVoice();
-  const voiceGo = $("easyVoiceGoBtn"); if (voiceGo) voiceGo.onclick = () => { const i = $("easyVoiceText"); const v = i ? i.value : ""; if (v && v.trim()) handleVoiceText(v); };
-  const voiceText = $("easyVoiceText");
-  if (voiceText) voiceText.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (voiceGo) voiceGo.click(); } };
-  const voiceModal = $("easyVoiceModal"); if (voiceModal) voiceModal.addEventListener("click", e => { if (e.target === voiceModal) closeVoice(); });
-
   // ---------- 동호회·클럽 무료 등록 모달 ----------
   function openClubRegModal() {
     const m = $("clubRegModal"); if (!m) return false;
@@ -22405,7 +22338,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const hv = $("easyHomeView"), sv = $("easySubView");
       if (hv) hv.classList.add("hidden");
       if (sv) sv.classList.add("hidden");
-      try { closeVoice(); closeClubRegModal(); } catch (e) {}
+      try { closeClubRegModal(); } catch (e) {}
     }
   };
 
@@ -22416,7 +22349,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     window.__pgEasy = {
       CATS: CATS, CAT_ORDER: CAT_ORDER,
       showHome: enterEasyHome, openCat: openCat, showAllMenu: openAllMenu, back: () => (inEasyScreen() ? ($("easyBackBtn") || {}).onclick && $("easyBackBtn").onclick() : backFromSub()),
-      openVoice: openVoice, closeVoice: closeVoice, matchVoiceIntent: matchVoiceIntent, handleVoiceText: handleVoiceText,
       syncWeather: syncWeather, openClubRegModal: openClubRegModal, closeClubRegModal: closeClubRegModal, goClubRegBoard: goClubRegBoard,
       openLocModal: openLocModal, closeLocModal: closeLocModal, chooseLoc: chooseLoc, cleanLocName: cleanLocName, syncLocChip: syncLocChip, updateLocPickerActive: updateLocPickerActive,
       LS_MENU_CUSTOM: LS_MENU_CUSTOM, TOTAL_ITEMS: TOTAL_ITEMS, ALL_ITEM_IDS: ALL_ITEM_IDS, HOME_CARDS: HOME_CARDS,
@@ -22504,8 +22436,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 <script>
 // ===== v1.0.9: 새 버전 알림 팝업 — 자체 version.json 체크 (어르신 친화 · 비차단 · 조용한 실패) =====
 (function initAppUpdateV109() {
-  const APP_VERSION_NAME = "1.0.9";
-  const APP_VERSION_CODE = 11;
+  const APP_VERSION_NAME = "1.0.10";
+  const APP_VERSION_CODE = 12;
   const VERSION_URL = "https://mangrove2079.github.io/parkgolf-all-in-one/version.json";
   const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.khslab.parkgolf";
   const MARKET_URL = "market://details?id=com.khslab.parkgolf";
