@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-25T21:39:33+09:00",
+ "generated_at": "2026-12-25T23:39:31+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 58,
+ "count": 61,
  "articles": [
+  {
+   "title": "완주군, 내년 1월 부터 파크골프장 직영 전환",
+   "press": "이로운넷",
+   "date": "2026-12-25T21:21:37+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5HQ21CbDVkZ1JvUFJoX2dhd25sdGJZbk1kUkFhek5jOWlOb1VvUGN6MDBNakYtMEY3SkQ2UXh2NS1oSXBhcmc3QWJodmJLbmR2aFdDNF95THVPc3ltOHJDWTFYeVdKVmc?oc=5"
+  },
   {
    "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
    "press": "데일리대구경북뉴스",
@@ -42,6 +48,12 @@
    "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5Xdmp3WFl6clFHZGlNV0Q0d3BjaGZqZmd6NzBqekVWckE2SFRjSWd0OWN6S3BnTnVFMDVFMHlBaG04eHZh?oc=5"
   },
   {
+   "title": "부안군, 체육시설 관리 및 운영 조례 개정",
+   "press": "한국시사경제",
+   "date": "2026-12-24T19:10:11+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DNkE5Ulg4WE90WEQ1ZncxbDBQVkhJWnRDU1NqTVZ3SXpDS3N4Qk5wU2hKczUxanptQkc4VHBXcERvM01HOTlOdDFfMzh3TkNNcVkzZWxUUXpIeG9Cc1pvaHJJcHBXdDhoVlE?oc=5"
+  },
+  {
    "title": "베트남 달랏, 한국 파크골프 관광객의 새로운 성지로 떠오른다",
    "press": "시사매거진",
    "date": "2026-12-24T18:19:49+09:00",
@@ -58,12 +70,6 @@
    "press": "호남교육신문",
    "date": "2026-12-24T16:19:57+09:00",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAwajlIMGlSTkhLdzd4dHFKNXJEMTZWbDB4TVhMQU9YV2NGRzdWcG1GOFpsWVJ0YzRGTGpoSHNsMUxVOVFXMmhFVWU3aDJHSDNZR3h5MVg0S3doc29uMUt6RkV3bl9uM0pKYml3Sw?oc=5"
-  },
-  {
-   "title": "날씨 걱정 없이 우리 동네서 파크골프 즐긴다",
-   "press": "고성신문",
-   "date": "2026-12-24T15:12:13+09:00",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8wS2pWVHk5alhCM3kwT3ZBdG52anBiMms0eVMyOXV3R0ZveXdBcHB1NDlWRGFkc0E3RlJaM2oxaURjX0tzZzVsVi1BWHB6SmxPRFZVSmFRSlVha2tZa3c3Z0dTeGRvVFlEZlRrQnJ6eWhZOHNPTUZXUlg2aGQ?oc=5"
   },
   {
    "title": "대한여성파크골프협회 전남광주통합특별시지회 희망2027나눔캠페인 동참",
@@ -84,12 +90,6 @@
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5OeW1VZzJhZVNiVnU3ME1uTk82NWwzaGpUeFZNRVo4ejhKXzNJX19WQndZbk5XY3hOZDZhYzdseGZVWVgtTEtfU2dXS3FOQ0VwZldLZzZ2aUhEVVllaFYwV0o4R3NmQQ?oc=5"
   },
   {
-   "title": "완주군, 내년 1월부터 파크골프장 직영 전환",
-   "press": "아이뉴스24",
-   "date": "2026-12-24T14:45:08+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA3dXJrNXlCdncyLVhxZndhSVhvVmU2N1VoemJUX2Y1U0d0Z0NnWDd3cE5WcjZQYTUzOHl2WjgtNi02aE4tdmhzRXNGRQ?oc=5"
-  },
-  {
    "title": "완주 파크골프장 9곳 내년부터 직영…\"군민 모두의 품으로\"",
    "press": "전북일보 인터넷신문",
    "date": "2026-12-24T14:36:48+09:00",
@@ -100,12 +100,6 @@
    "press": "웹이코노미",
    "date": "2026-12-24T13:04:15+09:00",
    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB4VXBEdHBLUmZiMkNjelJWOEF3Q3dXcHdiNWxuQ0w4ZkQyTGpzUWhnY1MxaGhxNnVVTUk5R0RheWt1aUhjd1pPZnNleG9OUkZxTHZWN2RpVjAySXRWNkNBVHRHeDYzVmxDMk1NeUtSSTNaUQ?oc=5"
-  },
-  {
-   "title": "한국학교파크골프연맹, 국회 정책포럼 개최… 학교체육과 세대 통합의 새로운 비전 제시",
-   "press": "국제뉴스",
-   "date": "2026-12-24T13:00:53+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX0VYOHQ5TnZTbjVFVlJtSkdMZzBvcDVnTlpDdWpSR3lDUjExbGlxX2NieU5QQ0xYd0MxSTRKdnB5VFQ5UElLbFgwdXE4d1YxbFZMT1d3OE5qRzRoZFBmcHJlcEJvTXVxRzJjQkpn?oc=5"
   },
   {
    "title": "40억 들인 창원 '마산 축구장' 부지, 파크골프장으로 둔갑",
@@ -312,6 +306,18 @@
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52MklpdFBTRmVISW5EWjVOX0hVTWtUcDdncDlpMjBXTTNJOE9vNnEzdS1nbm1GbWdTUUlid1RIeHQ2dC1nX2ZUTWhySWlQSVJyOXBfb0RnZ3pIbm9yU2I3cUw3cXFNQQ?oc=5"
   },
   {
+   "title": "[대회] 90만원 상당 채 전원 증정!…맥스플레이 한·일 파크골프 교류전",
+   "press": "파크골프투데이",
+   "date": "2026-12-21T13:58:01+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5XYzZRaUM4Z0VwRjJlaGR1clo5SEZwQWlZVkFDNVdUWWo2WWNZMjFiZFAyQkdEbk12ZG1QVFI1WWdIbVZGcTdiUHZXRDc3QmlvcWlZSGY2OTFURlByazA2MG94WXRnNF93MVhwLURLdw?oc=5"
+  },
+  {
+   "title": "완주군, 54홀 규모 명품 파크골프장 조성…2029년 개장 목표",
+   "press": "뉴스1",
+   "date": "2026-12-21T13:33:30+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5jcEZtQ2ZKZnR1c1l6VkIyaEo2MlpDWWt2N21oUDZGWEpqd3BvbUM4eElQT1IyeDBoMGk1aF9oUGFBRGFrbFBxTUdXUmcwdTMyUVBQOQ?oc=5"
+  },
+  {
    "title": "파크골프장 이용객 급증…시 조례까지 바꿔",
    "press": "SBS 뉴스",
    "date": "2026-12-21T12:37:27+09:00",
@@ -336,6 +342,12 @@
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hOTA1YlpYYmtjMmJ5dHpaTzYyMFA3M0ZxbE83Yk5PQmN3TkIyNVZwRS1ReFZPOXlwUm41Qll4a3VNTGQ1c0RtVXROUlNMS1YweTdyazB3d1RwTDVGd0RUR0NZUTZHNzA?oc=5"
   },
   {
+   "title": "[대회] 48타 돌풍에 1타 차 우승!…제9회 대구컵 전국장애인파크골프대회 성료",
+   "press": "파크골프투데이",
+   "date": "2026-12-21T10:06:10+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5hNnpwZWdxYnAzOHNNSEFRaDdrYVJoMWFkbHVDLXdiUzZYZUtNeEhNTlZUVVNXcjYzd0FMbmdOdzl0akRvMjBsbDViZWVoMnN3TU5Nc0ZUWmZQaV83VjFld09FQmdMNk5KM2NHSE0yYw?oc=5"
+  },
+  {
    "title": "세종시 파크골프협회 심판위원회 ,2026년 송년회 및 정기총회",
    "press": "세종의소리",
    "date": "2026-12-21T09:10:23+09:00",
@@ -346,6 +358,12 @@
    "press": "데일리대구경북뉴스",
    "date": "2026-12-21T09:02:36+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE10cnRSZXNWMmNTZVJyV0hRc1ZFajJoeWk0NHI5NVBTX3BUWUctemV0cXI1clREcUtxUGxKcHhaWW43QlR3OWhnSk1KNHR4V25QczNtTHlmS1JGcFE0QmhDWmU1b05pQQ?oc=5"
+  },
+  {
+   "title": "목포시의회 의원연구단체 ‘목포맑음’, 파크골프 스포츠관광 활성화 포럼 개최 > 뉴스",
+   "press": "더코리아",
+   "date": "2026-12-19T14:28:58+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1NaG9KazZ2QkVFSTRBaFVrdWNPb2MxSTJMSVpMWU1HV3RMOURFYVZXNWpIV19HV0dHczRtUFg0d1A1RDhXWWhsNVVzYw?oc=5"
   },
   {
    "title": "[파크골프] 추경호 대구시장, 파크골프협회 송년의 밤 참석…회원 격려와 발전 의지 밝혀",
