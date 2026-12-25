@@ -2101,6 +2101,25 @@ body.senior-easy { -webkit-overflow-scrolling: touch; overscroll-behavior-y: aut
 .ez-weather.tone-good .ez-weather-advice { color: #0D6B43; }
 .ez-weather.tone-bad .ez-weather-advice { color: #A8341F; }
 .ez-weather-detail { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--ez-line); font-size: 11.5px; font-weight: 700; color: #5E6E64; line-height: 1.45; }
+/* v1.0.4: 날씨 카드 지역 칩 + 지역 선택 바텀시트 (에메랄드/골드/크림) */
+.ez-weather-locrow { display: flex; align-items: center; margin-top: 5px; }
+.ez-loc-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1.5px solid var(--ez-gold); background: linear-gradient(180deg, #FBF6E8 0%, var(--ez-cream) 100%); color: var(--ez-emerald); font: 800 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(14, 59, 46, .06); white-space: nowrap; }
+.ez-loc-chip:active { transform: scale(.98); }
+.ez-loc-chip-pin { font-size: 13px; line-height: 1; }
+.ez-loc-chip-name { font-weight: 900; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.ez-loc-chip-sep { color: var(--ez-gold); font-weight: 900; }
+.ez-loc-chip-act { color: #6B4E12; font-weight: 800; }
+.ez-loc-chip.is-loading .ez-loc-chip-sep, .ez-loc-chip.is-loading .ez-loc-chip-act { display: none; }
+.ez-loc-sheet .ez-loc-gps-btn { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 58px; margin: 2px 0 10px; padding: 9px 14px; border-radius: 18px; border: 2px solid var(--ez-gold); background: linear-gradient(135deg, #0E3B2E 0%, #124C3A 100%); color: #fff; font: 900 16px/1.25 Pretendard, system-ui, sans-serif; cursor: pointer; text-align: left; }
+.ez-loc-sheet .ez-loc-gps-btn small { font: 700 11.5px/1.3 Pretendard, system-ui, sans-serif; color: #E9D79B; }
+.ez-loc-sheet .ez-loc-gps-btn.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ez-gold); }
+.ez-loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ez-loc-opt { min-height: 48px; padding: 5px 4px; border-radius: 14px; border: 1.5px solid var(--ez-line); background: #fff; color: var(--ez-emerald); font: 800 14.5px/1.15 Pretendard, system-ui, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.ez-loc-opt small { font-size: 10px; font-weight: 700; color: #7A8A80; }
+.ez-loc-opt.active { border-color: var(--ez-gold); background: #FBF6E8; color: #6B4E12; box-shadow: inset 0 0 0 1.5px var(--ez-gold); }
+.ez-loc-opt.active small { color: #8A6A1E; }
+.ez-loc-cur { margin: 10px 0 0; font-size: 12px; font-weight: 700; color: #5E6E64; text-align: center; }
+.ez-loc-cur b { color: var(--ez-emerald); }
 
 /* 말로 찾기 큰 버튼 */
 .ez-voice-btn { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 58px; margin: 0 0 8px; padding: 8px 14px; border-radius: 18px; border: 2px solid var(--ez-gold); background: linear-gradient(135deg, #0E3B2E 0%, #124C3A 100%); color: #fff; cursor: pointer; text-align: left; box-shadow: 0 6px 18px rgba(14, 59, 46, .22); }
@@ -2226,7 +2245,9 @@ body.senior-easy .cert-qual-btn, body.senior-easy .cert-type-seg .cert-mode, bod
 button.is-loading { opacity: .92; cursor: progress; }
 
 body.sun-mode .ez-weather, body.sun-mode .ez-tile, body.sun-mode .ez-wide-btn, body.sun-mode .ez-sub-card, body.sun-mode .ez-pill, body.sun-mode .ez-nav-btn, body.sun-mode .ez-tabbar, body.sun-mode .ez-ex-chip, body.sun-mode .ez-voice-input-row input { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
-body.sun-mode .ez-tile.ez-tile-key, body.sun-mode .ez-voice-btn, body.sun-mode .ez-mic-btn { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
+body.sun-mode .ez-loc-chip, body.sun-mode .ez-loc-opt { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+body.sun-mode .ez-loc-chip-act, body.sun-mode .ez-loc-chip-sep { color: #000000 !important; }
+body.sun-mode .ez-tile.ez-tile-key, body.sun-mode .ez-voice-btn, body.sun-mode .ez-mic-btn, body.sun-mode .ez-loc-sheet .ez-loc-gps-btn { background: #000000 !important; background-image: none !important; color: #FFFFFF !important; border-color: #000000 !important; }
 body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { color: #FFFFFF !important; }
 
 </style>
@@ -2262,6 +2283,9 @@ body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { colo
       <div class="ez-weather-head">
         <h2>오늘의 파크골프 날씨</h2>
         <button type="button" class="ez-speak-btn" id="easyWeatherSpeakBtn" data-tts-live="easyWeather" data-tts-idle="소리로 읽어주기">🔊 소리로 읽어주기</button>
+      </div>
+      <div class="ez-weather-locrow">
+        <button type="button" class="ez-loc-chip is-loading" id="easyLocChip" aria-haspopup="dialog" aria-controls="easyLocModal" aria-label="현재 위치 확인 중 · 눌러서 날씨 지역 바꾸기"><span class="ez-loc-chip-pin" aria-hidden="true">📍 </span><span class="ez-loc-chip-name" id="easyLocChipName">위치 확인 중…</span><span class="ez-loc-chip-sep" aria-hidden="true"> · </span><span class="ez-loc-chip-act" id="easyLocChipAct">지역 바꾸기 ▾</span></button>
       </div>
       <div class="ez-weather-body">
         <div class="ez-weather-ico" id="easyWeatherIcon" aria-hidden="true">🌤️</div>
@@ -2386,6 +2410,23 @@ body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { colo
   </div>
 </div>
 
+<!-- v1.0.4: 날씨 지역 선택 바텀시트 -->
+<div class="ez-modal hidden" id="easyLocModal" role="dialog" aria-modal="true" aria-labelledby="easyLocTitle">
+  <div class="ez-modal-card ez-loc-sheet">
+    <div class="ez-modal-head">
+      <h2 id="easyLocTitle">📍 날씨 지역 바꾸기</h2>
+      <button type="button" class="ez-modal-close" id="easyLocCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <p class="ez-voice-desc">지역을 고르면 <b>쉬운 화면</b>과 <b>일반 화면</b>의 날씨가 바로 바뀌어요. 고른 지역은 다음에 앱을 열어도 그대로 유지돼요.</p>
+    <button type="button" class="ez-loc-gps-btn" id="easyLocGpsBtn" data-loc-key="auto" aria-pressed="false">
+      <span>📍 내 위치 자동 확인 (GPS)</span>
+      <small>지금 있는 곳의 날씨를 불러와요</small>
+    </button>
+    <div class="ez-loc-grid" id="easyLocGrid" role="group" aria-label="전국 주요 시·도 지역"></div>
+    <p class="ez-loc-cur" id="easyLocCurTxt">지금 지역: <b id="easyLocCur">확인 중…</b></p>
+  </div>
+</div>
+
 <div class="wrap">
   <header>
     <div class="hero-top">
@@ -2466,14 +2507,24 @@ body.sun-mode .ez-tile.ez-tile-key small, body.sun-mode .ez-voice-t small { colo
         <div class="home-loc-row">
           <div class="sel-wrap" style="flex:1;margin:0;">
             <select class="search sel" id="indexLocSel" aria-label="지수 지역 선택">
-              <option value="auto">📍 내 위치 (기본 목포)</option>
-              <option value="목포">목포</option>
+              <option value="auto">📍 내 위치 (GPS · 기본 목포)</option>
               <option value="서울">서울</option>
               <option value="부산">부산</option>
               <option value="대구">대구</option>
+              <option value="인천">인천</option>
               <option value="광주">광주</option>
               <option value="대전">대전</option>
+              <option value="울산">울산</option>
               <option value="세종">세종</option>
+              <option value="수원">수원 (경기)</option>
+              <option value="춘천">춘천 (강원)</option>
+              <option value="청주">청주 (충북)</option>
+              <option value="천안">천안 (충남)</option>
+              <option value="전주">전주 (전북)</option>
+              <option value="목포">목포 (전남)</option>
+              <option value="안동">안동 (경북)</option>
+              <option value="창원">창원 (경남)</option>
+              <option value="제주">제주</option>
             </select>
             <span class="sel-arrow" aria-hidden="true">▼</span>
           </div>
@@ -18652,15 +18703,37 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   });
 
   // ---------------- 2) 오늘의 파크골프 지수 (Open-Meteo 무료 API) ----------------
+  // v1.0.4: 전국 주요 시·도 17개 지역 (지역 칩 · 선택 바텀시트 · 일반 화면 셀렉트 공용)
   const INDEX_LOCS = {
-    "목포": { lat: 34.8118, lng: 126.3922, label: "전남 목포" },
-    "서울": { lat: 37.5665, lng: 126.9780, label: "서울" },
-    "부산": { lat: 35.1796, lng: 129.0756, label: "부산" },
-    "대구": { lat: 35.8714, lng: 128.6014, label: "대구" },
-    "광주": { lat: 35.1595, lng: 126.8526, label: "광주" },
-    "대전": { lat: 36.3504, lng: 127.3845, label: "대전" },
-    "세종": { lat: 36.4800, lng: 127.2890, label: "세종" }
+    "서울": { lat: 37.5665, lng: 126.9780, label: "서울", prov: "서울" },
+    "부산": { lat: 35.1796, lng: 129.0756, label: "부산", prov: "부산" },
+    "대구": { lat: 35.8714, lng: 128.6014, label: "대구", prov: "대구" },
+    "인천": { lat: 37.4563, lng: 126.7052, label: "인천", prov: "인천" },
+    "광주": { lat: 35.1595, lng: 126.8526, label: "광주", prov: "광주" },
+    "대전": { lat: 36.3504, lng: 127.3845, label: "대전", prov: "대전" },
+    "울산": { lat: 35.5384, lng: 129.3114, label: "울산", prov: "울산" },
+    "세종": { lat: 36.4800, lng: 127.2890, label: "세종", prov: "세종" },
+    "수원": { lat: 37.2636, lng: 127.0286, label: "수원", prov: "경기" },
+    "춘천": { lat: 37.8813, lng: 127.7300, label: "춘천", prov: "강원" },
+    "청주": { lat: 36.6424, lng: 127.4890, label: "청주", prov: "충북" },
+    "천안": { lat: 36.8151, lng: 127.1139, label: "천안", prov: "충남" },
+    "전주": { lat: 35.8242, lng: 127.1480, label: "전주", prov: "전북" },
+    "목포": { lat: 34.8118, lng: 126.3922, label: "목포", prov: "전남" },
+    "안동": { lat: 36.5684, lng: 128.7294, label: "안동", prov: "경북" },
+    "창원": { lat: 35.2281, lng: 128.6811, label: "창원", prov: "경남" },
+    "제주": { lat: 33.4996, lng: 126.5312, label: "제주", prov: "제주" }
   };
+  function nearestIndexLocName(lat, lng) {
+    let best = "목포", bestD = Infinity;
+    const toRad = d => d * Math.PI / 180;
+    Object.keys(INDEX_LOCS).forEach(k => {
+      const v = INDEX_LOCS[k];
+      const s1 = Math.sin(toRad(v.lat - lat) / 2), s2 = Math.sin(toRad(v.lng - lng) / 2);
+      const dd = s1 * s1 + Math.cos(toRad(lat)) * Math.cos(toRad(v.lat)) * s2 * s2;
+      if (dd < bestD) { bestD = dd; best = k; }
+    });
+    return best;
+  }
   const LS_INDEX_LOC = "pg_index_loc";
   const INDEX_STATE = { key: "auto", label: "", lat: null, lng: null, busy: false, last: null, gps: null };
 
@@ -18788,7 +18861,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       "&timezone=Asia%2FSeoul&forecast_days=1";
   }
   async function fetchIndexFor(lat, lng, label) {
-    if (INDEX_STATE.busy) return null;
+    // v1.0.4: 로딩 중에 다른 지역을 고르면 마지막 선택을 대기시켰다가 이어서 조회 (선택이 묻히지 않음)
+    if (INDEX_STATE.busy) { INDEX_PEND.req = { lat: lat, lng: lng, label: label }; return null; }
     INDEX_STATE.busy = true;
     try {
       if (typeof fetch !== "function") throw new Error("no-fetch");
@@ -18809,8 +18883,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       return null;
     } finally {
       INDEX_STATE.busy = false;
+      const pend = INDEX_PEND.req; INDEX_PEND.req = null;
+      if (pend) return fetchIndexFor(pend.lat, pend.lng, pend.label);
     }
   }
+  const INDEX_PEND = { req: null };
   function loadIndex() {
     const sel = $("indexLocSel");
     SCORE_KIND = null;
@@ -18832,7 +18909,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const go = (lat, lng, label) => { if (done) return; done = true; resolve(fetchIndexFor(lat, lng, label)); };
       try {
         geo.getCurrentPosition(
-          pos => { INDEX_STATE.gps = { lat: pos.coords.latitude, lng: pos.coords.longitude }; go(INDEX_STATE.gps.lat, INDEX_STATE.gps.lng, "내 위치 (" + pos.coords.latitude.toFixed(2) + ", " + pos.coords.longitude.toFixed(2) + ")"); },
+          pos => { INDEX_STATE.gps = { lat: pos.coords.latitude, lng: pos.coords.longitude }; go(INDEX_STATE.gps.lat, INDEX_STATE.gps.lng, "내 위치(" + nearestIndexLocName(INDEX_STATE.gps.lat, INDEX_STATE.gps.lng) + ")"); },
           () => go(fallback.lat, fallback.lng, fallback.label + " (GPS 미사용)"),
           { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
         );
@@ -19182,7 +19259,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
   try {
     window.__pgHome = {
-      LOCS: INDEX_LOCS, INDEX_STATE: INDEX_STATE,
+      LOCS: INDEX_LOCS, INDEX_STATE: INDEX_STATE, nearestIndexLocName: nearestIndexLocName,
       wmoText: wmoText, scoreHour: scoreHour, computeIndex: computeIndex, fmtIndexStamp: fmtIndexStamp, fetchIndexFor: fetchIndexFor, loadIndex: loadIndex, indexFetchUrl: indexFetchUrl,
       renderIndex: renderIndex, renderHomeList: renderHomeList, renderNotices: renderNotices,
       refreshHiddenUI: () => { try { renderNotices(); } catch (e1) {} try { renderHomeList(homeListKind); } catch (e2) {} },
@@ -20690,7 +20767,82 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       else adv.textContent = adviceFromWeather(feel, prob, wind, scoreN);
     }
     card.className = "ez-weather" + (!isFinite(scoreN) ? "" : scoreN >= 75 ? " tone-good" : scoreN < 40 ? " tone-bad" : " tone-ok");
+    syncLocChip();
   }
+
+  // ---------- v1.0.4: 날씨 지역 칩 + 지역 선택 바텀시트 ----------
+  function cleanLocName(raw) {
+    let s = String(raw == null ? "" : raw).replace(/📍/g, "").replace(/\s+/g, " ").trim();
+    s = s.replace(/\s*\(GPS 미사용\)\s*/g, "").trim();
+    if (!s || /^위치(를)?\s*확인/.test(s)) return "";
+    if (/^내 위치\s*\(/.test(s)) {
+      const m = s.match(/^내 위치\s*\(\s*([^,]+?)\s*\)$/);
+      if (m && !/^-?\d/.test(m[1])) return "내 위치(" + m[1] + ")";
+      return "내 위치";
+    }
+    const parts = s.split(" ");
+    return parts[parts.length - 1];
+  }
+  function setLocChipState(name, loading) {
+    const chip = $("easyLocChip"), nameEl = $("easyLocChipName");
+    if (!chip) return;
+    const loadingNow = !!loading || !name;
+    if (nameEl) nameEl.textContent = loadingNow ? "위치 확인 중…" : name;
+    chip.classList.toggle("is-loading", loadingNow);
+    chip.setAttribute("aria-label", loadingNow ? "현재 위치 확인 중 · 눌러서 날씨 지역 바꾸기" : ("현재 날씨 지역 " + name + " · 눌러서 지역 바꾸기"));
+  }
+  function syncLocChip() {
+    const locEl = $("indexLocTxt");
+    const name = cleanLocName(locEl ? locEl.textContent : "");
+    const cur = $("easyLocCur"); if (cur) cur.textContent = name || "확인 중…";
+    setLocChipState(name, !name);
+  }
+  function buildLocGrid() {
+    const grid = $("easyLocGrid"); if (!grid) return;
+    const H = window.__pgHome, locs = (H && H.LOCS) || {};
+    const keys = Object.keys(locs);
+    if (grid.children.length === keys.length && grid.getAttribute("data-built") === keys.join(",")) return;
+    grid.innerHTML = keys.map(k => {
+      const v = locs[k] || {};
+      const sub = v.prov && v.prov !== k ? v.prov : (v.label && v.label !== k ? v.label : "");
+      return '<button type="button" class="ez-loc-opt" data-loc-key="' + escE(k) + '" aria-pressed="false">' + escE(k) + (sub ? '<small>' + escE(sub) + '</small>' : '') + '</button>';
+    }).join("");
+    grid.setAttribute("data-built", keys.join(","));
+    grid.querySelectorAll(".ez-loc-opt").forEach(b => { b.onclick = () => chooseLoc(b.getAttribute("data-loc-key")); });
+  }
+  function updateLocPickerActive() {
+    const sel = $("indexLocSel");
+    const curKey = sel ? (sel.value || "auto") : "auto";
+    const gb = $("easyLocGpsBtn");
+    if (gb) { const on = curKey === "auto"; gb.classList.toggle("active", on); gb.setAttribute("aria-pressed", on ? "true" : "false"); }
+    document.querySelectorAll("#easyLocGrid .ez-loc-opt").forEach(b => { const on = b.getAttribute("data-loc-key") === curKey; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  }
+  function openLocModal() {
+    const m = $("easyLocModal"); if (!m) return false;
+    buildLocGrid(); syncLocChip(); updateLocPickerActive();
+    m.classList.remove("hidden");
+    return true;
+  }
+  function closeLocModal() { const m = $("easyLocModal"); if (m) m.classList.add("hidden"); return true; }
+  function chooseLoc(key) {
+    const H = window.__pgHome; if (!H) return null;
+    key = String(key == null ? "auto" : key);
+    if (key !== "auto" && !(H.LOCS && Object.prototype.hasOwnProperty.call(H.LOCS, key))) return null;
+    const sel = $("indexLocSel");
+    if (sel) { const opt = Array.from(sel.options).find(o => o.value === key); if (opt) sel.value = key; }
+    closeLocModal();
+    setLocChipState(key === "auto" ? "" : key, key === "auto");
+    updateLocPickerActive();
+    let pr = null;
+    try { pr = H.loadIndex(); } catch (e) {}
+    return Promise.resolve(pr).then((out) => { if (out) { syncWeather(); syncLocChip(); } updateLocPickerActive(); return true; });
+  }
+  const locChipBtn = $("easyLocChip"); if (locChipBtn) locChipBtn.onclick = openLocModal;
+  const locCloseBtn = $("easyLocCloseBtn"); if (locCloseBtn) locCloseBtn.onclick = closeLocModal;
+  const locGpsBtn = $("easyLocGpsBtn"); if (locGpsBtn) locGpsBtn.onclick = () => chooseLoc("auto");
+  const locModal = $("easyLocModal"); if (locModal) locModal.addEventListener("click", e => { if (e.target === locModal) closeLocModal(); });
+  buildLocGrid();
+
   try {
     const ic = $("indexCard");
     if (ic && typeof MutationObserver === "function") {
@@ -20912,6 +21064,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       showHome: enterEasyHome, openCat: openCat, showAllMenu: openAllMenu, back: () => (inEasyScreen() ? ($("easyBackBtn") || {}).onclick && $("easyBackBtn").onclick() : backFromSub()),
       openVoice: openVoice, closeVoice: closeVoice, matchVoiceIntent: matchVoiceIntent, handleVoiceText: handleVoiceText,
       syncWeather: syncWeather, openClubRegModal: openClubRegModal, closeClubRegModal: closeClubRegModal, goClubRegBoard: goClubRegBoard,
+      openLocModal: openLocModal, closeLocModal: closeLocModal, chooseLoc: chooseLoc, cleanLocName: cleanLocName, syncLocChip: syncLocChip, updateLocPickerActive: updateLocPickerActive,
       inEasyScreen: inEasyScreen,
       getState: () => ({ easy: hasEasy(), inScreen: inEasyScreen(), homeHidden: !!($("easyHomeView") && $("easyHomeView").classList.contains("hidden")), subHidden: !!($("easySubView") && $("easySubView").classList.contains("hidden")), history: history.length, screenOrigin: screenOrigin })
     };
