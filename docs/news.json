@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25T13:47:11+09:00",
+ "generated_at": "2026-12-25T15:53:01+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 68,
+ "count": 67,
  "articles": [
   {
    "title": "[기획] 베트남 달랏, 불교문화에 파크골프를 더하다…‘삼텐힐스’ 한국 관광시장 공략",
@@ -156,12 +156,6 @@
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9lRDFMQWJ0Tk1SUGpHOWJuenpReTZCR3d0NlE5Uko5VnFieERKb2lfZkc4eGVObnpsRDUyeEFIY0V1WV8ySXRkOWZYaFF4MlYyQkJvV2VZdmgzS2NVUHQ2bzg0RWdLS3RL?oc=5"
   },
   {
-   "title": "성탄절 골프업계···캘러웨이·볼빅 ‘실속’, 테일러메이드 ‘숨 고르기’",
-   "press": "뉴스프리존",
-   "date": "2026-12-24T08:33:05+09:00",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCZkszSE1PbTY2ZHZMbks2V2hYMXR6RERuSURDVkc2RHJQbHItaE9PSTd3MWhHSGo2d0hXSzVGMFJvVFdWREFfbkRaN1Q2WGtIMko3clpWN2JwbzNQUkphUWk0VVdubGUzUjk4X3FvaHhIN1HSAXdBVV95cUxPQTNkalBRQmhneGVfZ1NRb1dOOERXblJ0YXk5cUx1T0V6TVZnU2FEM0pUcHZmanlQcmZ3SVJPeUZsQ3pmYXVaTHFsN3JjckZtQ3pjbFgyaFlvMVJsNEI4c3dHTjBaZU1BRk5uSUEyTHJDdEhFMWpxTQ?oc=5"
-  },
-  {
    "title": "전주 동부권 첫 파크골프장 금상동에 문 열어",
    "press": "SK브로드밴드 회사소개",
    "date": "2026-12-23T18:51:30+09:00",
@@ -214,6 +208,12 @@
    "press": "한국경제",
    "date": "2026-12-23T14:46:29+09:00",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5BZTFsYXp3bThTR1JpRnhJWkNQTUM2VlVHaGpYd2V4QjVWVmZTOEZaa3kzQmR2UEJpNThWZVl2Ri0yY25mZy1tUXduY2dtYzJCdC1iYWg2dDV5dw?oc=5"
+  },
+  {
+   "title": "테니스의 열기에 사라지는 128년 역사의 골프 코스",
+   "press": "문화일보",
+   "date": "2026-12-23T13:34:24+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9YZEVSTC1RXzByalpOZG83TEgxLUc5NzdNaWxhalVpV284NVkzTUp5Mk9xbkpsbklORUoyMnF0UXNZNGhKY2JNb2dHRmhqbTNP?oc=5"
   },
   {
    "title": "파나소닉 디스플레이, 스마일스퀘어와 맞손…스크린 파크골프 시장 공략 나선다",
@@ -364,12 +364,6 @@
    "press": "전라일보",
    "date": "2026-12-21T11:29:25+09:00",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wSERWWXlZeG15ZTF2MlAzU2lRWHotTG1WUjhCalA2MVFxVFhNWWdUdTJxcUhRcW40em9fdWY1OXl4MTJINkRmZkF4Y3NFcnRQZ1B3aXNfOV9xNXBJOVhvX3BFMFJ6SkhKbkt1SNIBcEFVX3lxTFBxSE9ZOWlfeUZjd21QNGtWTUo3R0ZiRHZSMEdhWXM3bnM3Q19ENHhfWmFvemphY2RoeVBseFpCRkp2aml3STR6LU5NUGZ0akhUSEFxNUJZb3NoZlJTZ1NELWNVbGRUdjNscGZCcVd4bjA?oc=5"
-  },
-  {
-   "title": "도비 63억 확보, 54홀 파크골프장 조성",
-   "press": "완주신문",
-   "date": "2026-12-21T11:21:51+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UWUxZNm8tZG4yUmZpNUUwYWt4YWd0UWZ2cThpVlBBMGh0cnRqMkUxM2cyX0xJY1IyZWFCaUU0dUlSUTlPaGY2a1lXN012VExoMmlab1VlZE9BaXpLRFRF?oc=5"
   },
   {
    "title": "속초시 파크골프장, 내년 1월 1일~4월 20일 휴장",
