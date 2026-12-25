@@ -1,10 +1,22 @@
 {
- "generated_at": "2026-12-25T15:53:01+09:00",
+ "generated_at": "2026-12-25T17:46:44+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
  "count": 67,
  "articles": [
+  {
+   "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
+   "press": "데일리대구경북뉴스",
+   "date": "2026-12-25T17:30:35+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RQTFtVzNsZHN1WXp4dVRlZ1lmNXA1U3kwdDJBZmVTa1NvSlRsZHUyNTFBempHYlVQbVViWEpUT0o1VkRiY0x3anRwMnIwNTlpNENWYUtfR2dLTGFCMFZ4c0xfVURqQQ?oc=5"
+  },
+  {
+   "title": "장흥군 5억원 민자 유치해 대덕천 파크골프장 조성",
+   "press": "핀포인트뉴스",
+   "date": "2026-12-25T16:38:22+09:00",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KSHdta3RkM2V6bWtka21JelVqX0ZGaURvNnVNVzhPTjJRMk5FNExMdFJobFRQRFI3UHdkNHdVWW5LRnFkR1dhME5SRGpZenNCTXBHSlYzYlZ4MUxYNllPT0E3UXZ4U1d6bDVwQnY5UXlodzg?oc=5"
+  },
   {
    "title": "[기획] 베트남 달랏, 불교문화에 파크골프를 더하다…‘삼텐힐스’ 한국 관광시장 공략",
    "press": "뉴스홈(newshome)",
@@ -156,6 +168,12 @@
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9lRDFMQWJ0Tk1SUGpHOWJuenpReTZCR3d0NlE5Uko5VnFieERKb2lfZkc4eGVObnpsRDUyeEFIY0V1WV8ySXRkOWZYaFF4MlYyQkJvV2VZdmgzS2NVUHQ2bzg0RWdLS3RL?oc=5"
   },
   {
+   "title": "성탄절 골프업계···캘러웨이·볼빅 ‘실속’, 테일러메이드 ‘숨 고르기’",
+   "press": "뉴스프리존",
+   "date": "2026-12-24T08:33:05+09:00",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCZkszSE1PbTY2ZHZMbks2V2hYMXR6RERuSURDVkc2RHJQbHItaE9PSTd3MWhHSGo2d0hXSzVGMFJvVFdWREFfbkRaN1Q2WGtIMko3clpWN2JwbzNQUkphUWk0VVdubGUzUjk4X3FvaHhIN1HSAXdBVV95cUxPQTNkalBRQmhneGVfZ1NRb1dOOERXblJ0YXk5cUx1T0V6TVZnU2FEM0pUcHZmanlQcmZ3SVJPeUZsQ3pmYXVaTHFsN3JjckZtQ3pjbFgyaFlvMVJsNEI4c3dHTjBaZU1BRk5uSUEyTHJDdEhFMWpxTQ?oc=5"
+  },
+  {
    "title": "전주 동부권 첫 파크골프장 금상동에 문 열어",
    "press": "SK브로드밴드 회사소개",
    "date": "2026-12-23T18:51:30+09:00",
@@ -168,22 +186,10 @@
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CMXVtdEhldkEzZjBFR0J4Z09mcm90ZHZMdHMxa2VmcTAtV0NERUpPTUhwYUppSEpVRTVzZnkyZ2ZWNjhwTS1YMWdscDlQQWZEaU1USjZmXzdkQ1V5NDFSd1dmM2xtUQ?oc=5"
   },
   {
-   "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
-   "press": "예천연합뉴스",
-   "date": "2026-12-23T17:00:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85cmhlWUdOcFBDOFBPNEM3c3FvWlJjSlNKa0cwYjlyN3dEQjdJUUpSUENpVWdpUjlsTVdKX1UyREFNR3ZxWDd0aXhiNzlReEhvNlp5SE9QVnd0WVVFbnFZSGtTTFdZbklZ?oc=5"
-  },
-  {
    "title": "전주 동부권 우아 파크골프장 문 열어",
    "press": "전북엔비전",
    "date": "2026-12-23T16:51:59+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SMElqVUk0UmNkY3BWN01QYk5QREVtRkRPaVhhMEt0YURWeGM5bTZFZmZ3Y2Q5YzhqNXhMcjBQcWFSanU0NWdyc25QVXBja2oyZnBrSF9CZFhCNUdrSGdkZFJkLVh1UQ?oc=5"
-  },
-  {
-   "title": "전주 동부권 생활체육 기반 확대…9홀 규모 우아 파크골프장 개장",
-   "press": "더펜뉴스",
-   "date": "2026-12-23T16:41:31+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8xWC1haGVzTUtrazVoTkYyWmFqcTRiSnU1VS1lWHZuRmtuZEZOWlVYN2ZGd0E3SDlMekhyMkU1cGJubS1lel9nZXlBRU9ZY25reFUtZGVMZlNSbG13ZWtmbVU3WQ?oc=5"
   },
   {
    "title": "\"시설 중심에서 시민 중심으로\"..당진 파크골프 정책 방향 찾는다",
@@ -256,12 +262,6 @@
    "press": "파크골프투데이",
    "date": "2026-12-22T15:27:51+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nQTJXRUJHUVRKempqSEdhYW9NbGsycVpIUFlkWS1FYVNwWVJ6a1hCc2tFa1l5Nm5jNnpwa3kwSjZFd3FwMV9sbGVRVlczNFZRTDA0akFuZFlEbHhmZHhwT2k4Tlp4Q3k2Vm0ySWRZZw?oc=5"
-  },
-  {
-   "title": "전북, 남원·완주·고창에 명품 파크골프장 180홀 조성",
-   "press": "지이코노미",
-   "date": "2026-12-22T14:27:19+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DNE1yaVFyQjhldzlYTzI2N19RLVZsdXNYeGJpdC1QYW1oanctdThReWZDRHdmblBuTWV2YklBQmY5WEJ2d0FadEdjRUNfeElFVXFhV2FaNFowWmRxX3NPQ2ZRZV9FTWc?oc=5"
   },
   {
    "title": "부안 파크골프장 겨울철 휴장…내년 5월 노을빛 파크골프장 유료화",
