@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-25T09:41:17+09:00",
+ "generated_at": "2026-12-25T11:42:51+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 72,
+ "count": 73,
  "articles": [
+  {
+   "title": "[기획] 베트남 달랏, 불교문화에 파크골프를 더하다…‘삼텐힐스’ 한국 관광시장 공략",
+   "press": "뉴스홈(newshome)",
+   "date": "2026-12-25T10:43:58+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMSjNGU05uSzFxZHNhT1hkeTZvV3dnZWJzWGxPb1VyN0tkNHVnUWJEYy1RUUpHTUxFWENTTjZJRnpmV01aYzJXNDM5dEIwRWFyc2YzUmdwWFVQZkZMYzZXTWdjN1hKUG9PWjBqdmNn?oc=5"
+  },
   {
    "title": "파크골프장도 ‘겨울잠’…연말연시 라운드 즐길 곳은",
    "press": "서울경제",
@@ -318,12 +324,6 @@
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tNFMxbVRDalJLcXYtUnJ3Y1JGQVpBaDQwdllCVkRkODZXV1djcm9LN0MybmMxRWhBQVlhUGZVaW9wUTVPQmJGS2c3N0pySTJ2eDg4MHJ6RGZPM3ZaQlV6SFk0RDdoMzAyaExqNQ?oc=5"
   },
   {
-   "title": "파크골프실기교육, 김옥현 본부장 군위삼국유사파크골프장 36홀 시범 라운딩",
-   "press": "정안뉴스",
-   "date": "2026-12-22T07:34:32+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5YUFJSdk1XclVacjdaSS1pQlNGOUhUcU54MEd6RTlXWjFKeXhDSkxSbDhSSGlVNDJ1QTNmbUJkVFZGY1BZOGwzOTlwZWNoWWNEcnZJVjhpdkM4YnJZX2JzU1JmZ0M?oc=5"
-  },
-  {
    "title": "3대가 함께 즐기는 파크골프…관리권 이관 급선무",
    "press": "경상일보",
    "date": "2026-12-22T00:00:00+09:00",
@@ -430,6 +430,12 @@
    "press": "대전일보",
    "date": "2026-12-20T12:45:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE41UnFkbk1uSFp2OGpkWncxOVRLWmNzSXVwQmEyakE2dkZVSUJ2M3B3cGZoMmJERjlUQmFLX19Vdm16ZE1kdGoySXdFRTIyWHBUemdGdFI3UDYxUEx6Ymdoa0kwYlFuN1V1WnRUbk9SSdIBc0FVX3lxTE11LUhyNDdKQk5oa0tmbUI1TVVQaWdnckdJajFwSU1SbnhxY3FLLWhsMC15aHZUZmFMM0E5aURRTk5mSzN1OU9CYkQtMVFmcGN5eU13LU1vQnVQMXJjVlhBaFZOSlFOUHVwSEZjZkpJQXM4SXM?oc=5"
+  },
+  {
+   "title": "목포시의회 의원연구단체 ‘목포맑음’, 파크골프 스포츠관광 활성화 포럼 개최 > 뉴스",
+   "press": "더코리아",
+   "date": "2026-12-19T14:28:58+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1NaG9KazZ2QkVFSTRBaFVrdWNPb2MxSTJMSVpMWU1HV3RMOURFYVZXNWpIV19HV0dHczRtUFg0d1A1RDhXWWhsNVVzYw?oc=5"
   },
   {
    "title": "[파크골프] 추경호 대구시장, 파크골프협회 송년의 밤 참석…회원 격려와 발전 의지 밝혀",
