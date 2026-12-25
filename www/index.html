@@ -1930,6 +1930,32 @@ body.senior-easy-old #homeQuickGrid, body.senior-easy-old .home-notice-strip, bo
 .mic-btn.hidden { display: none; }
 #pgToast { position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 1200; max-width: 88%; padding: 10px 16px; border-radius: 999px; background: rgba(7, 49, 32, .94); color: #F8EBC4; font: 800 13px/1.35 Pretendard, system-ui, sans-serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); pointer-events: none; }
 #pgToast.hidden { display: none; }
+
+/* ===== v1.0.9: 새 버전 알림 팝업 (어르신 친화 · 에메랄드·골드·크림 · 큰 버튼) ===== */
+.pg-update-modal { position: fixed; inset: 0; z-index: 1300; background: rgba(7, 49, 32, .64); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.pg-update-modal.hidden { display: none; }
+.pg-update-box { width: 100%; max-width: 356px; max-height: 90vh; overflow-y: auto; background: linear-gradient(180deg, #FFFDF6 0%, #F8F4E8 100%); border: 2.5px solid #D4AF37; border-radius: 26px; padding: 22px 18px 18px; text-align: center; box-shadow: 0 18px 44px rgba(0, 0, 0, .4); }
+.pg-update-icon { width: 78px; height: 78px; margin: 0 auto 10px; border-radius: 50%; background: linear-gradient(160deg, #1B7A52 0%, #0B3D2E 100%); border: 3px solid #D4AF37; color: #F8EBC4; font-size: 38px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(11, 61, 46, .35); }
+.pg-update-kicker { display: inline-block; margin-bottom: 6px; padding: 4px 12px; border-radius: 999px; background: #0B3D2E; color: #F8EBC4; font: 800 11.5px/1.2 Pretendard, system-ui, sans-serif; letter-spacing: .02em; }
+.pg-update-title { margin: 4px 0 2px; font-size: 25px; line-height: 1.25; font-weight: 900; color: #0B3D2E; letter-spacing: -0.03em; }
+.pg-update-ver { margin: 0 0 12px; font-size: 15px; font-weight: 900; color: #80621C; }
+.pg-update-notes { margin: 0 0 10px; padding: 12px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E7D7AA; font-size: 16.5px; line-height: 1.55; font-weight: 700; color: #13231B; white-space: pre-line; }
+.pg-update-keep { margin: 0 0 16px; font-size: 15px; line-height: 1.45; font-weight: 900; color: #0D4A30; }
+.pg-update-keep b { color: #80621C; }
+.pg-update-actions { display: grid; gap: 10px; }
+.pg-update-btn { width: 100%; min-height: 58px; padding: 0 16px; border-radius: 18px; font: 900 19px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.pg-update-btn.primary { background: linear-gradient(160deg, #1B7A52 0%, #0B3D2E 100%); color: #FFFFFF; border: 2.5px solid #D4AF37; box-shadow: 0 6px 16px rgba(11, 61, 46, .28); }
+.pg-update-btn.primary:active { transform: scale(.985); }
+.pg-update-btn.secondary { background: #FFFFFF; color: #0B3D2E; border: 2px solid #BFE0CE; }
+.pg-update-btn.hidden { display: none; }
+/* 이용 가이드 하단 앱 정보 · 업데이트 확인 */
+.pg-appinfo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pg-appinfo-ver { font-size: 14px; font-weight: 900; color: var(--key-deep); }
+#pgUpdateCheckBtn { min-height: 52px; padding: 0 18px; border-radius: 999px; border: 2px solid #C9A24B; background: #FFFDF6; color: #0B3D2E; font: 900 15px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+#pgUpdateCheckBtn:active { transform: scale(.98); }
+/* v1.0.9: 전체 메뉴 상단 현재 버전 배지 (v1.0.9 (vc11)) */
+.pg-version-badge-wrap { display: flex; justify-content: flex-end; margin: 2px 2px 8px; }
+.pg-version-badge { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 4px 12px; border-radius: 999px; background: #0B3D2E; color: #F8EBC4; border: 1.5px solid #D4AF37; font: 900 13px/1.2 Pretendard, system-ui, sans-serif; letter-spacing: -0.01em; box-shadow: 0 2px 8px rgba(7, 49, 32, .22); }
 .game-edu-tts { margin-left: auto; min-height: 30px; padding: 0 8px; font-size: 10.5px; flex: 0 0 auto; }
 
 /* 초간단 스코어 */
@@ -3756,6 +3782,8 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
     </div>
 
     <div id="infoDirBox">
+      <!-- v1.0.9: 현재 버전 즉시 확인 배지 (전체 메뉴 상단 · 0.5초 확인용) -->
+      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.0.9 (vc11)</span></div>
       <div class="more-search-wrap">
         <input class="search more-search" id="moreSearchBox" type="search" placeholder="구장 · 대회 · 메뉴 검색 (예: 부주산, 밀양, 스코어, 자격증)" autocomplete="off" aria-label="통합 검색">
         <div class="more-search-results hidden" id="moreSearchResults"></div>
@@ -4461,6 +4489,14 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
       <div id="pgBackupMsg" class="live-msg hidden"></div>
       <p class="source">백업 대상: 이 기기의 <b>pg_</b>로 시작하는 모든 기록 (스코어·일지·여권·자격증 진도·게임 기록·즐겨찾기·설정). 복원할 때는 기존 기록을 덮어쓸지 먼저 확인 창이 떠요.</p>
     </div>
+    <div class="card" id="pgAppInfoCard">
+      <h2 class="card-h">📱 앱 정보 · 버전</h2>
+      <div class="pg-appinfo-row">
+        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.0.9 (vc11)</span>
+        <button class="pg-update-check-btn" id="pgUpdateCheckBtn" type="button">업데이트 확인</button>
+      </div>
+      <p class="source">새 버전이 나오면 앱을 열 때 큰 알림으로 알려드려요. 「업데이트 확인」을 누르면 지금 바로 확인할 수 있어요.</p>
+    </div>
     </div>
 <div id="infoIntroBox" class="hidden">
     <div class="card">
@@ -4617,6 +4653,21 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
     </ol>
     <button class="pg-tts-btn big" id="emergencyTtsBtn" type="button" data-tts-src="#emergencyList" style="margin-bottom:8px;">🔊 행동요령 읽어주기</button>
     <button class="btn btn-full" id="emergencyCloseBtn2" type="button">닫기</button>
+  </div>
+</div>
+<!-- v1.0.9: 새 버전 알림 팝업 (자체 version.json 체크 · 어르신 친화 큰 버튼) -->
+<div class="pg-update-modal hidden" id="pgUpdateModal" role="dialog" aria-modal="true" aria-labelledby="pgUpdateTitle" aria-describedby="pgUpdateNotes">
+  <div class="pg-update-box">
+    <div class="pg-update-icon" aria-hidden="true">🎉</div>
+    <span class="pg-update-kicker">파크올인원 · 새 버전</span>
+    <h2 class="pg-update-title" id="pgUpdateTitle">새 버전이 나왔어요!</h2>
+    <p class="pg-update-ver" id="pgUpdateVer">v1.0.9</p>
+    <p class="pg-update-notes" id="pgUpdateNotes">더 선명하고 쓰기 편하게 업그레이드했어요.</p>
+    <p class="pg-update-keep" id="pgUpdateKeep">기존 점수·기록은 <b>그대로 유지</b>돼요!</p>
+    <div class="pg-update-actions">
+      <button class="pg-update-btn primary" id="pgUpdateNowBtn" type="button">지금 업데이트</button>
+      <button class="pg-update-btn secondary" id="pgUpdateLaterBtn" type="button">나중에</button>
+    </div>
   </div>
 </div>
 <div id="pgToast" class="hidden" role="status" aria-live="polite"></div>
@@ -14282,7 +14333,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
 
   // ---- 물리 상수 ----
-  const BALL_R = 0.28;            // m
+  const BALL_R = 0.10;            // m (v1.0.9: 2D 게임도 지름 20cm 파크골프공 — 3D 엔진 BALL_R 0.10 과 통일 · CUP_R 1.15 유지)
   const CUP_R = 1.15;             // m
   const MAX_SPEED = 22;           // m/s (최대 드래그)
   const CAPTURE_SPEED = 11;       // m/s 이하로 컵에 들어오면 컵인
@@ -22450,5 +22501,278 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   bind("admHiddenRefresh", "admHidden", [ () => window.__pgLive.refreshDashHidden() ]);
 })();
 </script>
+<script>
+// ===== v1.0.9: 새 버전 알림 팝업 — 자체 version.json 체크 (어르신 친화 · 비차단 · 조용한 실패) =====
+(function initAppUpdateV109() {
+  const APP_VERSION_NAME = "1.0.9";
+  const APP_VERSION_CODE = 11;
+  const VERSION_URL = "https://mangrove2079.github.io/parkgolf-all-in-one/version.json";
+  const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.khslab.parkgolf";
+  const MARKET_URL = "market://details?id=com.khslab.parkgolf";
+  const LS_DISMISSED_VC = "pg_update_dismissed_vc";
+  const LS_DISMISSED_AT = "pg_update_dismissed_at";
+  const DISMISS_MS = 24 * 60 * 60 * 1000;
+  const CHECK_DELAY_MS = 1500;
+  const FETCH_TIMEOUT_MS = 4000;
+  const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
+  const toInt = (v, d) => { const n = parseInt(String(v == null ? "" : v), 10); return isFinite(n) ? n : d; };
+
+  let currentVersionName = APP_VERSION_NAME;
+  let currentVersionCode = APP_VERSION_CODE;
+  let versionResolved = false;
+  let lastData = null;
+  let checking = false;
+  let shownPlayStoreUrl = PLAY_STORE_URL;
+
+  function updateVersionLabel() {
+    const el = $("pgAppVersionText");
+    if (el) el.textContent = "파크올인원 v" + currentVersionName + " (vc" + currentVersionCode + ")";
+    const badge = $("pgVersionBadge");
+    if (badge) badge.textContent = "v" + currentVersionName + " (vc" + currentVersionCode + ")";
+  }
+
+  // 안드로이드 네이티브 PackageInfo(Capacitor App.getInfo) 우선 사용 · 웹/jsdom 은 상수 fallback
+  function resolveCurrentVersion() {
+    if (versionResolved) return Promise.resolve({ versionName: currentVersionName, versionCode: currentVersionCode });
+    let infoP = null;
+    try {
+      const C = window.Capacitor;
+      const P = C && C.Plugins && C.Plugins.App;
+      if (P && typeof P.getInfo === "function") infoP = P.getInfo();
+    } catch (e) { infoP = null; }
+    const done = () => { versionResolved = true; updateVersionLabel(); return { versionName: currentVersionName, versionCode: currentVersionCode }; };
+    if (!infoP || typeof infoP.then !== "function") return Promise.resolve(done());
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = () => { if (settled) return; settled = true; resolve(done()); };
+      const t = setTimeout(finish, 800);
+      infoP.then(info => {
+        try {
+          if (info) {
+            const b = toInt(info.build, 0);
+            if (b > 0) currentVersionCode = b;
+            if (info.version) currentVersionName = String(info.version);
+          }
+        } catch (e) {}
+        clearTimeout(t); finish();
+      }).catch(() => { clearTimeout(t); finish(); });
+    });
+  }
+
+  function showToast(msg) {
+    try { if (window.__pgA11y && typeof window.__pgA11y.showToast === "function") { window.__pgA11y.showToast(msg, 3200); return; } } catch (e) {}
+    const el = $("pgToast");
+    if (!el) return;
+    el.textContent = String(msg == null ? "" : msg);
+    el.classList.remove("hidden");
+    try { clearTimeout(showToast._t); } catch (e) {}
+    showToast._t = setTimeout(() => { try { el.classList.add("hidden"); } catch (e) {} }, 3200);
+  }
+
+  function readDismissed() {
+    try {
+      const vc = localStorage.getItem(LS_DISMISSED_VC);
+      if (vc == null) return null;
+      const at = toInt(localStorage.getItem(LS_DISMISSED_AT), 0);
+      return { vc: toInt(vc, 0), at: at };
+    } catch (e) { return null; }
+  }
+  // 같은 버전 코드는 하루(24시간) 동안 재노출 안 함
+  function isDismissed(vc) {
+    const rec = readDismissed();
+    if (!rec || rec.vc !== vc) return false;
+    if (!rec.at) return true;
+    return (Date.now() - rec.at) < DISMISS_MS;
+  }
+  function dismiss(vc) {
+    try {
+      localStorage.setItem(LS_DISMISSED_VC, String(vc));
+      localStorage.setItem(LS_DISMISSED_AT, String(Date.now()));
+    } catch (e) {}
+  }
+
+  function fetchVersionInfo() {
+    const url = VERSION_URL + "?t=" + Date.now();
+    const opts = { cache: "no-store" };
+    let ctrl = null;
+    try { if (typeof AbortController === "function") { ctrl = new AbortController(); opts.signal = ctrl.signal; } } catch (e) {}
+    return new Promise(resolve => {
+      let finished = false;
+      const timer = setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) {} done(null); }, FETCH_TIMEOUT_MS);
+      const done = v => { if (finished) return; finished = true; clearTimeout(timer); resolve(v); };
+      try {
+        Promise.resolve(fetch(url, opts))
+          .then(r => { if (!r || !r.ok) throw new Error("http " + (r ? r.status : "?")); return r.json(); })
+          .then(data => done(data && typeof data === "object" ? data : null))
+          .catch(() => done(null));
+      } catch (e) { done(null); }
+    });
+  }
+
+  function showUpdateModal(data, latestName, latestCode, forced) {
+    const modal = $("pgUpdateModal");
+    if (!modal) return false;
+    const t = $("pgUpdateTitle"); if (t) t.textContent = "새 버전이 나왔어요!";
+    const v = $("pgUpdateVer"); if (v) v.textContent = "v" + latestName;
+    const n = $("pgUpdateNotes"); if (n) n.textContent = String(data && data.notes ? data.notes : "더 선명하고 쓰기 편하게 업그레이드했어요.");
+    shownPlayStoreUrl = (data && data.playStoreUrl) ? String(data.playStoreUrl) : PLAY_STORE_URL;
+    const later = $("pgUpdateLaterBtn");
+    if (later) { later.classList.toggle("hidden", !!forced); later.disabled = !!forced; }
+    modal.dataset.latestCode = String(latestCode);
+    modal.dataset.latestName = String(latestName);
+    modal.dataset.forced = forced ? "1" : "0";
+    modal.classList.remove("hidden");
+    const nowBtn = $("pgUpdateNowBtn");
+    if (nowBtn) { try { nowBtn.focus(); } catch (e) {} }
+    return true;
+  }
+  function closeUpdateModal() {
+    const modal = $("pgUpdateModal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  // 지금 업데이트: 네이티브는 market:// 우선(실패/지연 시 playStoreUrl), 웹은 playStoreUrl 새 창
+  function openStore(playUrl) {
+    const url = String(playUrl || PLAY_STORE_URL);
+    let native = false;
+    try { const C = window.Capacitor; native = !!(C && typeof C.isNativePlatform === "function" && C.isNativePlatform()); } catch (e) {}
+    if (native) {
+      const fallback = setTimeout(() => {
+        try { if (document && document.visibilityState === "hidden") return; } catch (e) {}
+        try { window.open(url, "_blank"); } catch (e) { try { window.location.href = url; } catch (e2) {} }
+      }, 1200);
+      try { window.location.href = MARKET_URL; return "market"; } catch (e) { clearTimeout(fallback); }
+    }
+    try {
+      const w = window.open(url, "_blank");
+      if (!w) { try { window.location.href = url; } catch (e) {} }
+      return "web";
+    } catch (e) { try { window.location.href = url; } catch (e2) {} return "web"; }
+  }
+
+  async function checkForAppUpdate(manual) {
+    manual = !!manual;
+    if (checking) return { status: "busy" };
+    checking = true;
+    try {
+      const cur = await resolveCurrentVersion();
+      const data = await fetchVersionInfo();
+      if (!data) return { status: "error", manual: manual };   // 네트워크 실패·오프라인·파싱 오류 → 조용히 무시(토스트·alert 없음)
+      lastData = data;
+      const latestCode = toInt(data.latestVersionCode, cur.versionCode);
+      const latestName = String(data.latestVersion || data.version || cur.versionName);
+      const minCode = toInt(data.minSupportedVersionCode, 1);
+      if (latestCode > cur.versionCode) {
+        const forced = minCode > cur.versionCode;
+        if (!manual && !forced && isDismissed(latestCode)) return { status: "dismissed", latestCode: latestCode, forced: forced };
+        showUpdateModal(data, latestName, latestCode, forced);
+        return { status: "shown", latestCode: latestCode, forced: forced };
+      }
+      if (manual) showToast("최신 버전(" + cur.versionName + ")을 사용 중이에요!");
+      return { status: "latest", latestCode: latestCode };
+    } catch (e) {
+      return { status: "error", manual: manual };
+    } finally { checking = false; }
+  }
+
+  const nowBtn = $("pgUpdateNowBtn");
+  if (nowBtn) nowBtn.onclick = () => { try { openStore(shownPlayStoreUrl); } catch (e) {} };
+  const laterBtn = $("pgUpdateLaterBtn");
+  if (laterBtn) laterBtn.onclick = () => {
+    const modal = $("pgUpdateModal");
+    const vc = toInt(modal && modal.dataset.latestCode, 0);
+    if (vc > 0) dismiss(vc);
+    closeUpdateModal();
+  };
+  const checkBtn = $("pgUpdateCheckBtn");
+  if (checkBtn) checkBtn.onclick = () => { try { checkForAppUpdate(true); } catch (e) {} };
+
+  function scheduleAutoCheck() {
+    setTimeout(() => { try { checkForAppUpdate(false); } catch (e) {} }, CHECK_DELAY_MS);
+  }
+  updateVersionLabel();
+  if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", scheduleAutoCheck);
+  else scheduleAutoCheck();
+
+  try {
+    window.__pgUpdate = {
+      APP_VERSION_NAME: APP_VERSION_NAME, APP_VERSION_CODE: APP_VERSION_CODE,
+      VERSION_URL: VERSION_URL, PLAY_STORE_URL: PLAY_STORE_URL, MARKET_URL: MARKET_URL,
+      LS_DISMISSED_VC: LS_DISMISSED_VC, LS_DISMISSED_AT: LS_DISMISSED_AT,
+      DISMISS_MS: DISMISS_MS, CHECK_DELAY_MS: CHECK_DELAY_MS, FETCH_TIMEOUT_MS: FETCH_TIMEOUT_MS,
+      checkForAppUpdate: checkForAppUpdate,
+      resolveCurrentVersion: resolveCurrentVersion,
+      getCurrentVersion: () => ({ versionName: currentVersionName, versionCode: currentVersionCode }),
+      isDismissed: isDismissed, dismiss: dismiss,
+      showUpdateModal: showUpdateModal, closeUpdateModal: closeUpdateModal, openStore: openStore,
+      getLastData: () => lastData
+    };
+  } catch (e) {}
+})();
+</script>
+<script>
+// ===== v1.0.9: 구형 서비스워커 캐시 자동 갱신 (Capacitor 네이티브 localhost 포함 · 1회 안전 리로드 · 무한 리로드 금지) =====
+(function initSwRefreshV109() {
+  const LS_KEY = "pg_sw_reload_at";
+  const RELOAD_GUARD_MS = 30000;   // 30초 안에 이미 1회 반영했으면 다시 리로드하지 않음(무한 리로드 방지)
+  const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
+  let refreshing = false;
+
+  // 구형 SW 가 이미 이 페이지를 제어하고 있었는지 (최초 설치 때 controllerchange 로 불필요하게 리로드하지 않도록)
+  let hadController = false;
+  try { hadController = !!(typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { hadController = false; }
+
+  function reloadOnce() {
+    if (refreshing) return false;
+    try {
+      const last = parseInt(localStorage.getItem(LS_KEY) || "0", 10) || 0;
+      if (Date.now() - last < RELOAD_GUARD_MS) return false;   // 최근 30초 내 반영 이력 → 무한 리로드 금지
+      localStorage.setItem(LS_KEY, String(Date.now()));
+    } catch (e) {}
+    refreshing = true;
+    try { window.location.reload(); return true; } catch (e) { return false; }
+  }
+
+  // 등록된 서비스워커 전부 갱신 확인(reg.update()) + 대기 중이면 즉시 활성화 요청
+  function refreshServiceWorkers() {
+    try {
+      if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return Promise.resolve(0);
+      if (typeof navigator.serviceWorker.getRegistrations !== "function") return Promise.resolve(0);
+      return navigator.serviceWorker.getRegistrations().then(function (regs) {
+        for (let i = 0; i < regs.length; i++) {
+          try { regs[i].update(); } catch (e) {}
+          try { if (regs[i].waiting && typeof regs[i].waiting.postMessage === "function") regs[i].waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+        }
+        return regs.length;
+      }).catch(function () { return 0; });
+    } catch (e) { return Promise.resolve(0); }
+  }
+
+  function onControllerChange() {
+    // 구형 SW 가 있던 경우에만 1회 리로드 → 새 네트워크 우선 SW 가 최신 index.html 을 서빙
+    if (!hadController) return;
+    reloadOnce();
+  }
+
+  try { window.__pgSw = { refreshServiceWorkers: refreshServiceWorkers, reloadOnce: reloadOnce, onControllerChange: onControllerChange, RELOAD_GUARD_MS: RELOAD_GUARD_MS, LS_KEY: LS_KEY, hadController: hadController }; } catch (e) {}
+
+  try {
+    if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+      try { navigator.serviceWorker.addEventListener("controllerchange", onControllerChange); } catch (e) {}
+      const start = function () { try { refreshServiceWorkers(); } catch (e) {} };
+      if (typeof document !== "undefined" && document.readyState === "complete") start();
+      else if (typeof window !== "undefined") window.addEventListener("load", start);
+      // 백그라운드 → 포그라운드 복귀 때도 한 번 더 SW 갱신 확인 (리로드는 가드로 1회만)
+      try {
+        document.addEventListener("visibilitychange", function () {
+          try { if (document.visibilityState === "visible" && !refreshing) refreshServiceWorkers(); } catch (e) {}
+        });
+      } catch (e) {}
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
+
+
