@@ -2332,6 +2332,15 @@ body.senior-easy .pg-menu-bar { display: none !important; }
 body.sun-mode .pg-menu-btn { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
 body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !important; border-color: #000000 !important; }
 
+/* ============================================================
+   v1.0.7 — 쉬운 화면 하단 탭 연동 · 홈 빠른 아이콘 가로 정렬 · 홈 섹션 누락 보완
+   ============================================================ */
+/* 홈 빠른 아이콘 줄: 남은 아이콘이 한 줄에 들어가면 1줄(왼쪽부터 가로 나란히) — 2개만 남았을 때 세로 1열로 떨어지던 grid-auto-flow: column + 2행 고정 문제 해결 */
+.home-quick-grid.is-one-row { grid-template-rows: auto; }
+.home-quick-grid.is-one-row .home-quick-spacer { display: none; }
+/* 쉬운 화면 하단 5탭: 숨긴 탭은 .hidden 으로 빠지고, 남은 탭은 inline grid-template-columns: repeat(N, 1fr) 로 균등 배치 */
+.ez-tabbar .ez-tab.hidden { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -2728,7 +2737,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
       </div>
     </div>
 
-    <div class="home-quick-grid2">
+    <div class="home-quick-grid2" id="homeQuickGrid2">
       <button class="home-big-btn" id="homeGameBtn" type="button" data-quick="game">
         <span class="home-big-ico">🎮</span>
         <span class="home-big-t">3D 게임</span>
@@ -2751,7 +2760,7 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
       </button>
     </div>
 
-    <div class="home-sec-head">
+    <div class="home-sec-head" id="homeVenueHead">
       <h2 class="home-sec-title">📍 추천·공인 구장 코스 전략</h2>
       <button class="home-sec-more" id="homeVenueMoreBtn" type="button">야외 575곳 전체 ›</button>
     </div>
@@ -17322,6 +17331,28 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (phase === "holed") return g + BALL_R;
     return Math.max(g + BALL_R, getTerrainHeight(lay, x, y) + BALL_R);   // 절대 표면 아래로 파고들지 않음 (클램프)
   }
+  // ---- v1.0.7: 실제 렌더링되는 잔디 표면 높이(Raycaster) ----
+  //  v1.0.3 클램프는 해석적 heightAt(+lift) 기준이라, 러프·페어웨이 리본 메시처럼 폭 방향 꼭짓점이 2개뿐인
+  //  삼각형 메시가 해석적 높이보다 위로 솟는 구간(굴곡 사이 chord)에서 공이 그려진 잔디 아래로 잠겼다.
+  //  매 프레임 공 위치에서 바로 아래로 광선을 쏘아 실제 메쉬 표면의 가장 높은 y 를 구해 그 위에 공을 올린다.
+  const SURFACE_MARGIN = 0.04;      // v1.0.7: 실제 메쉬 표면 위 여유(경사면에서도 공이 잔디 위로 온전히 보이게)
+  let _surfRay = null, _surfDown = null, _surfOrigin = null;
+  function meshSurfaceYAt(lay, x, y) {
+    const W = S.world, T = S.three;
+    if (!W || !T || !W.surfaces || !W.surfaces.length || typeof T.Raycaster !== "function") return null;
+    try {
+      if (!_surfRay) {
+        _surfRay = new T.Raycaster();
+        _surfDown = new T.Vector3(0, -1, 0);
+        _surfOrigin = new T.Vector3();
+      }
+      _surfOrigin.set(x, 60, -y);       // 지형(±2m)보다 충분히 높은 곳에서 수직으로 내려 쏜다
+      _surfRay.set(_surfOrigin, _surfDown);
+      const hits = _surfRay.intersectObjects(W.surfaces, false);
+      if (!hits || !hits.length) return null;
+      return hits[0].point.y;           // 가장 위(카메라에 보이는) 잔디·모래 표면
+    } catch (e) { return null; }
+  }
   // 골퍼 발밑 중심(코스 2D 좌표) — 공은 골퍼의 앞(+X_F = 진행 방향의 오른쪽) 타깃 라인 위로 lead 만큼
   function golferCenterAt(anchor, gf) {
     const rx = gf.y, ry = -gf.x;            // 진행 방향의 오른쪽 (2D)
@@ -17885,9 +17916,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const MatL = T.MeshLambertMaterial, MatB = T.MeshBasicMaterial, DS = T.DoubleSide;
 
     // 바닥(러프 바깥 포함) · 러프 · 에메랄드 페어웨이
-    scene.add(new T.Mesh(groundGeo(T, lay), new MatL({ color: COL.ground })));
-    scene.add(new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03), new MatL({ color: COL.rough, side: DS })));
-    scene.add(new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07), new MatL({ color: COL.fairway, side: DS })));
+    // v1.0.7: 실제 렌더링되는 잔디 메시를 surfaces 로 보관 — 공·그림자 높이를 Raycaster 로 "보이는 잔디 표면"에 맞춘다
+    const groundMesh = new T.Mesh(groundGeo(T, lay), new MatL({ color: COL.ground }));
+    scene.add(groundMesh);
+    const roughMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03), new MatL({ color: COL.rough, side: DS }));
+    scene.add(roughMesh);
+    const fairwayMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07), new MatL({ color: COL.fairway, side: DS }));
+    scene.add(fairwayMesh);
 
     // 그린 · 티잉 그라운드
     const greenY = heightAt(lay, lay.cup.x, lay.cup.y);
@@ -17902,12 +17937,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     scene.add(teePad);
 
     // 입체 벙커 (납작한 모래 언덕)
+    const bunkerMeshes = [];
     lay.bunkers.forEach(function (b) {
       const bm = new T.Mesh(new T.SphereGeometry(1, 18, 10), new MatL({ color: COL.sand }));
       bm.position.set(b.x, heightAt(lay, b.x, b.y) + 0.02, -b.y);
       bm.scale.set(b.rx * 1.05, 0.4, b.ry * 1.05);
       bm.rotation.y = b.ang || 0;
       scene.add(bm);
+      bunkerMeshes.push(bm);
     });
 
     // 3D 소나무 (기둥 원기둥 + 잎 원뿔 2단) — 구장 유형에 따라 활엽수 섞기
@@ -17988,8 +18025,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       key: courseId + ":" + lay.holeIdx, lay: lay, courseId: courseId, courseName: courseName,
       ball: ball, shadow: shadow, flag: flag, pole: pole, dots: dots, flagBaseX: flagBaseX, flagBaseY: flagBaseY,
       golfer: golfer, grid: grid, scenery: scenery, venueKind: vKind, props: props, sparks: sparks,
+      // v1.0.7: 공이 딛는 실제 렌더링 잔디 메시(바닥·러프·페어웨이·그린·티패드·벙커) — Raycaster 표면 높이용
+      surfaces: [groundMesh, roughMesh, fairwayMesh, green, teePad].concat(bunkerMeshes),
       termShown: {}, lastToastSeen: ""
     };
+    try { if (typeof scene.updateMatrixWorld === "function") scene.updateMatrixWorld(true); } catch (e) {}
     S.aimOff = 0; S.swing.t0 = -1; S.prevPhase = "aim"; S.pending = null; S.impactFired = false;
     return S.world;
   }
@@ -18340,14 +18380,20 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
     // 공 · 그림자 (v1.0.3) — 표면(지형+페어웨이/러프/그린/티패드/벙커) 위에 정확히, 절대 바닥 아래로 내려가지 않게 클램프
     const bh = heightAt(lay, bx, by);
-    const surfY = getTerrainHeight(lay, bx, by);
+    // v1.0.7: 실제 렌더링되는 잔디 메시 표면(Raycaster)을 해석적 표면과 비교해 더 높은 쪽을 "보이는 바닥"으로 삼는다
+    //        (러프·페어웨이 리본은 폭 방향 꼭짓점이 2개뿐이라 chord 가 해석적 높이보다 위로 솟는 구간이 있다)
+    const surfAnalytic = getTerrainHeight(lay, bx, by);
+    const meshY = (st.phase === "holed") ? null : meshSurfaceYAt(lay, bx, by);
+    const surfY = (meshY == null) ? surfAnalytic : Math.max(surfAnalytic, meshY);
     const groundY = ballGroundYAt(lay, bx, by, st.phase);
     const ballY = Math.max(ballCenterYAt(lay, bx, by, st.phase), groundY + BALL_R);
-    W.ball.position.set(bx, ballY, -by);
+    // v1.0.7: 굴러가는 전 프레임에서 공을 실제 잔디 표면 위(BALL_R + SURFACE_MARGIN)로 클램프 — 컵인 때만 컵 안 자리 유지
+    const ballYclamped = (st.phase === "holed") ? ballY : Math.max(ballY, surfY + BALL_R + SURFACE_MARGIN);
+    W.ball.position.set(bx, ballYclamped, -by);
     W.ball.rotation.y = t * 0.5;
     W.shadow.position.set(bx, surfY + 0.02, -by);
     W.shadow.visible = st.phase !== "holed";
-    W.ballGroundY = groundY; W.ballSurfaceY = surfY; W.ballY = ballY;
+    W.ballGroundY = groundY; W.ballSurfaceY = surfY; W.ballAnalyticY = surfAnalytic; W.ballMeshY = meshY; W.ballY = ballYclamped;
 
     // 깃발 펄럭임
     W.flag.scale.x = 0.86 + 0.14 * Math.sin(t * 6.2);
@@ -18711,6 +18757,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       url: THREE_URLS[0], urls: THREE_URLS.slice(), CW: CW, CH: CH, MAX_DRAG_3D: MAX_DRAG_3D,
       POWER_SWEEP_MS: POWER_SWEEP_MS, CHARGE_MS: CHARGE_MS, ACC_SWEEP_MS: ACC_SWEEP_MS, MAX_ACC_OFF: MAX_ACC_OFF, PERFECT_ACC: PERFECT_ACC, SWEET_BAND: SWEET_BAND, MIN_HOLD_POWER: MIN_HOLD_POWER,
       IMPACT_MS: IMPACT_MS, IMPACT_ANGLE: IMPACT_ANGLE, LEAN_RAD: LEAN_RAD, AIM_MAX_RAD: AIM_MAX_RAD, BALL_R: BALL_R, SURFACE_CLEAR: SURFACE_CLEAR,
+      SURFACE_MARGIN: SURFACE_MARGIN, meshSurfaceYAt: meshSurfaceYAt, getSurfaces: function () { return (S.world && S.world.surfaces) ? S.world.surfaces.slice() : []; },
       GOLFER_RIG: GOLFER_RIG, GOLF_STANCE: GOLF_STANCE, STANCE_BALL: STANCE_BALL, STANCE_HAND: STANCE_HAND, swingPointLocal: swingPointLocal,
       getTerrainHeight: getTerrainHeight, ballGroundYAt: ballGroundYAt, ballCenterYAt: ballCenterYAt, golferCenterAt: golferCenterAt, swingAngle: swingAngle,
       PALETTE: COL, venueKindOf: venueKindOf, venueKindLabel: venueKindLabel, buildVenueScenery: buildVenueScenery,
@@ -18731,7 +18778,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
           noteWarn: (function () { const el = $("game3dNote"); return !!(el && el.classList.contains("warn")); })(),
           aimOff: S.aimOff, dragging: !!S.dragging, grid: S.grid, gridVisible: !!(S.world && S.world.grid && S.world.grid.visible), coursePanelOpen: S.coursePanelOpen,
           swing: { t0: S.swing.t0, armAngle: (S.world && S.world.golfer) ? S.world.golfer.arm.rotation.z : null, armAngleZ: (S.world && S.world.golfer) ? S.world.golfer.arm.rotation.z : null },
-          ball3d: (S.world && S.world.ball) ? { x: S.world.ball.position.x, y: S.world.ball.position.y, z: S.world.ball.position.z, groundY: S.world.ballGroundY, surfaceY: S.world.ballSurfaceY, clearance: S.world.ball.position.y - (S.world.ballSurfaceY || 0) - BALL_R, shadowY: S.world.shadow.position.y, shadowVisible: !!S.world.shadow.visible } : null,
+          ball3d: (S.world && S.world.ball) ? { x: S.world.ball.position.x, y: S.world.ball.position.y, z: S.world.ball.position.z, groundY: S.world.ballGroundY, surfaceY: S.world.ballSurfaceY, clearance: S.world.ball.position.y - (S.world.ballSurfaceY || 0) - BALL_R, analyticY: (S.world.ballAnalyticY == null ? null : S.world.ballAnalyticY), meshY: (S.world.ballMeshY == null ? null : S.world.ballMeshY), shadowY: S.world.shadow.position.y, shadowVisible: !!S.world.shadow.visible } : null,
           golfer3d: (S.world && S.world.golfer) ? (function () {
             const p = S.world.golfer.group.position, ry = S.world.golfer.group.rotation.y;
             const yawBody = ry + GOLF_STANCE.yaw;
@@ -20719,6 +20766,21 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const COMM_IDS = ["t-meet", "t-talk", "t-gear", "t-club"];
   const DIARY_IDS = ["s-solo", "s-past", "s-stats"];
 
+  // ---------- v1.0.7: 쉬운 화면 하단 5탭 · 홈 누락 섹션 ----------
+  // 쉬운 화면 하단 5탭의 담당 메뉴(일반 화면 규칙과 동일). 'all'(전체메뉴)은 별도 규칙(easyTabHidden).
+  //  - 골프장 = 01. 골프장 찾기, 점수기록 = 02. 점수 기록 + 스킬·게임 연결 항목(일반 화면 점수기록 탭과 같은 PLAY_IDS), 대회 = 03. 대회·경기
+  const EASY_TABS = [
+    { key: "home", served: ALWAYS, label: "홈" },
+    { key: "course", served: COURSE_IDS, label: "골프장" },
+    { key: "score", served: PLAY_IDS, label: "점수기록" },
+    { key: "comps", served: COMPS_IDS, label: "대회" },
+    { key: "all", served: "__all__", label: "전체메뉴" }
+  ];
+  // 01·02·03(골프장·점수·대회) 밖의 메뉴 — 하나라도 남아 있으면 쉬운 화면 '전체메뉴' 탭이 필요하다
+  const EASY_ALL_OUTSIDE = ALL_ITEM_IDS.filter(id => COURSE_IDS.indexOf(id) < 0 && SCORE_IDS.indexOf(id) < 0 && COMPS_IDS.indexOf(id) < 0);
+  // 홈 빠른 메뉴 11개를 담당하는 메뉴 ID 합집합 (전부 숨겨지면 #homeQuickGrid 자체를 숨김)
+  const QUICK_ALL_IDS = ["v-out"].concat(CERT_IDS, ["v-screen"], GAME_IDS, SCORE_IDS, ["k-change"], HEALTH_IDS, ["c-live"], ["t-stamp"], ["c-team"], COMM_IDS, ["l-news"]);
+
   // [카드·버튼·위젯] by 안의 메뉴가 모두 숨겨지거나 cards 중 하나라도 꺼지면 숨김
   const NORMAL_TARGETS = [
     { sel: "#indexCard", by: [], cards: ["weather"], label: "홈 오늘의 파크골프 지수(날씨) 카드" },
@@ -20790,7 +20852,12 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     { sel: '#infoDirBox [data-more-act="health"]', by: HEALTH_IDS, label: "더보기 · 안전 쇼츠 17편" },
     { sel: '#infoDirBox [data-more-act="community"]', by: ["t-meet", "t-talk", "t-gear"], label: "더보기 · 이야기 나누기 게시판" },
     { sel: '#infoDirBox [data-more-act="news"]', by: ["l-news"], label: "더보기 · 실시간 뉴스" },
-    { sel: '#infoDirBox [data-more-act="guide"]', by: ["k-guide"], label: "더보기 · 이용 가이드" }
+    { sel: '#infoDirBox [data-more-act="guide"]', by: ["k-guide"], label: "더보기 · 이용 가이드" },
+    /* ---- v1.0.7: 일반 화면 홈 #panel-home 누락 섹션 전수 보완 ---- */
+    { sel: "#homeQuickGrid", by: QUICK_ALL_IDS, label: "홈 빠른 메뉴 줄(남은 아이콘 0개면 숨김)" },
+    { sel: "#homeQuickGrid2", by: GAME_IDS.concat(CERT_IDS, ["c-live", "k-pose"]), label: "홈 2×2 큰 카드 묶음(4장 모두 숨김)" },
+    { sel: "#homeVenueHead", by: COURSE_IDS, label: "홈 '📍 추천·공인 구장 코스 전략' 제목 줄" },
+    { sel: "#homeVenueGrid", by: COURSE_IDS, label: "홈 추천·공인 구장 코스 전략 6곳 카드 그리드" }
   ];
 
   // [탭·서브탭·모드 칩] served 안의 메뉴가 모두 숨겨지면 버튼 숨김 + 활성 버튼이면 첫 번째 보이는 버튼으로 안전 이동
@@ -20835,6 +20902,37 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function servedAllHidden(served, h) {
     if (!served || served === ALWAYS || !Array.isArray(served) || !served.length) return false;
     return served.every(id => !!h[id]);
+  }
+  // ---------- v1.0.7: 쉬운 화면 하단 탭 숨김 규칙 ----------
+  //  홈: 항상 표시 · 골프장/점수기록/대회: 담당 메뉴가 모두 숨겨지면 숨김
+  //  전체메뉴: 남은 메뉴가 0개거나, 남은 메뉴가 전부 01·02·03 안에 있어 전체메뉴가 불필요하면 숨김(빈 홈 복구·⚙️ 내 메뉴는 홈/일반 화면 상단에서 항상 접근 가능)
+  function easyTabHidden(k, h) {
+    if (k === "home") return false;
+    if (k === "all") {
+      const visN = ALL_ITEM_IDS.filter(id => !h[id]).length;
+      if (visN <= 0) return true;
+      return !EASY_ALL_OUTSIDE.some(id => !h[id]);
+    }
+    const rule = EASY_TABS.filter(t => t.key === k)[0];
+    return rule ? servedAllHidden(rule.served, h) : false;
+  }
+  // ---------- v1.0.7: 홈 빠른 아이콘 줄 가로 정렬 ----------
+  //  홈 빠른 메뉴는 grid-auto-flow: column + grid-template-rows: repeat(2, auto) 라서 아이콘이 2개만 남으면
+  //  1열 2행(세로)으로 떨어졌다. 남은 아이콘이 한 줄에 들어가면 .is-one-row 로 1행(왼쪽부터 가로 나란히),
+  //  한 줄을 넘으면 기존처럼 2행 가로 스크롤을 유지한다. 남은 아이콘이 0개면 줄 자체를 숨긴다.
+  function layoutHomeQuickGrid() {
+    const grid = document.getElementById("homeQuickGrid"); if (!grid) return null;
+    const all = Array.prototype.slice.call(grid.querySelectorAll(".home-quick-item"));
+    const vis = all.filter(b => !b.classList.contains("hidden"));
+    const spacer = grid.querySelector(".home-quick-spacer");
+    const ITEM_W = 68, GAP = 6;
+    let perRow = 4; // 390px 모바일 기준(아이콘 68 + 간격 6) — 레이아웃 없는 환경(jsdom)의 기본값
+    try { const w = grid.clientWidth; if (w > 0) perRow = Math.max(1, Math.floor((w + GAP) / (ITEM_W + GAP))); } catch (e) {}
+    const oneRow = vis.length <= perRow;
+    grid.classList.toggle("is-one-row", oneRow);
+    if (spacer) spacer.classList.toggle("hidden", oneRow);
+    cmHideEl(grid, vis.length === 0);
+    return { visible: vis.length, perRow: perRow, oneRow: oneRow };
   }
   function applyNormalMenuCore(st) {
     const h = mcHiddenMap(st), cards = (st && st.cards) || {};
@@ -20881,7 +20979,28 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const visTabN = Array.prototype.slice.call(tabsEl.querySelectorAll(".tab")).filter(b => !b.classList.contains("hidden")).length;
       if (visTabN > 0) tabsEl.style.gridTemplateColumns = "repeat(" + visTabN + ", 1fr)";
     }
-    return { targetsHidden: targetsHidden, controlsHidden: controlsHidden, fallen: fallen };
+    // ---------- v1.0.7: 쉬운 화면 하단 5탭도 같은 pg_custom_menu_v1 규칙으로 연동 ----------
+    let easyTabsHidden = 0, easyTabsShown = 0, easyFallen = 0;
+    const ezBar = document.getElementById("easyTabBar");
+    if (ezBar) {
+      const ezTabs = Array.prototype.slice.call(ezBar.querySelectorAll(".ez-tab"));
+      ezTabs.forEach(b => {
+        const k = b.getAttribute("data-easy-tab");
+        const hide = easyTabHidden(k, h);
+        if (cmHideEl(b, hide)) easyTabsHidden++;
+        if (!hide) easyTabsShown++;
+      });
+      // 숨긴 탭이 빠지면 남은 탭들이 repeat(N, 1fr) 균등 폭으로 배치
+      if (easyTabsShown > 0) ezBar.style.gridTemplateColumns = "repeat(" + easyTabsShown + ", 1fr)";
+      // 활성 탭이 숨겨지면 홈으로 안전 이동
+      const activeEz = ezTabs.filter(b => b.classList.contains("active"))[0];
+      if (activeEz && activeEz.classList.contains("hidden") && document.body.classList.contains("senior-easy")) {
+        enterEasyHome(); easyFallen++;
+      }
+    }
+    // ---------- v1.0.7: 홈 빠른 아이콘 줄 가로 정렬 ----------
+    layoutHomeQuickGrid();
+    return { targetsHidden: targetsHidden, controlsHidden: controlsHidden, fallen: fallen + easyFallen, easyTabsHidden: easyTabsHidden, easyTabsShown: easyTabsShown };
   }
   let normalApplying = false, normalApplyAgain = false;
   function applyNormalMenu(st) {
@@ -21676,6 +21795,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       openMenuCustom: openMenuCustom, closeMenuCustom: closeMenuCustom, saveMenuCustom: saveMenuCustom,
       mcAllOn: mcAllOn, mcResetDefault: mcResetDefault, applyCustomMenu: applyCustomMenu,
       NORMAL_TARGETS: NORMAL_TARGETS, NORMAL_CONTROLS: NORMAL_CONTROLS, applyNormalMenu: applyNormalMenu, normalRulesFor: normalRulesFor,
+      EASY_TABS: EASY_TABS, EASY_ALL_OUTSIDE: EASY_ALL_OUTSIDE, QUICK_ALL_IDS: QUICK_ALL_IDS, easyTabHidden: easyTabHidden, layoutHomeQuickGrid: layoutHomeQuickGrid,
       isNormalCustomModal: () => mcOpenedFromNormal,
       countVisible: () => countVisible(custom), getCustomState: () => cloneCustom(custom),
       getCustomDraft: () => (mcDraft ? cloneCustom(mcDraft) : null),
