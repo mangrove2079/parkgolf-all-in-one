@@ -1,6 +1,6 @@
 {
   "name": "parkgolf-all-in-one",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "파크골프의 모든 것 — 전국 파크골프장 575곳 검색·내 주변 구장·스코어 일지 (Capacitor Android)",
   "scripts": {
