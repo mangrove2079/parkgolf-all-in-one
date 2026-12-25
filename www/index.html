@@ -17151,7 +17151,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const IMPACT_ANGLE = 0.55;        // 임팩트 프레임의 팔 각도(rad)
   const LEAN_RAD = 0.30;            // 어드레스 상체 숙임(rad)
   const AIM_MAX_RAD = 30 * Math.PI / 180;  // 조준 각도 -30°~+30°
-  const BALL_R = 0.28;
+  // v1.0.8 (사용자 피드백 #28714): 공이 골퍼 머리만한 짐볼(0.28 → 지름 56cm) 크기였다 → 지름 20cm 파크골프공(반지름 0.10)으로 축소
+  const BALL_R = 0.10;
   const CUP_R = 1.15;
   const PI = Math.PI;
 
@@ -17180,6 +17181,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     ghostDone: false,
     coursePanelOpen: false,
     hudCache: {},
+    maxAniso: 4,             // v1.0.8: 실사 텍스처 비등방성 필터 (buildRenderer 에서 설정)
     camPos: null,
     camLook: null,
     lastT: 0,
@@ -17395,8 +17397,16 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
     r.setPixelRatio(Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, 2));
     r.setSize(CW, CH, false);
+    // v1.0.8 실사풍 3D: 태양광 그림자 · 필름 톤매핑(ACES) · sRGB 출력 · 비등방성 필터
+    try {
+      r.shadowMap.enabled = true;
+      r.shadowMap.type = (T.PCFSoftShadowMap != null) ? T.PCFSoftShadowMap : 1;
+      if (T.ACESFilmicToneMapping != null && "toneMapping" in r) { r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.92; }
+      if (T.SRGBColorSpace && "outputColorSpace" in r) r.outputColorSpace = T.SRGBColorSpace;
+      S.maxAniso = (r.capabilities && typeof r.capabilities.getMaxAnisotropy === "function") ? Math.min(8, r.capabilities.getMaxAnisotropy()) : 4;
+    } catch (e) { S.maxAniso = 4; }
     S.renderer = r;
-    S.camera = new T.PerspectiveCamera(58, CW / CH, 0.1, 600);
+    S.camera = new T.PerspectiveCamera(58, CW / CH, 0.1, 900);
   }
 
   function disposeWorld() {
@@ -17418,7 +17428,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---- 지형 · 러프 · 페어웨이 메시 ----
   function groundGeo(T, lay) {
     const b = lay.bounds;
-    const w = (b.xMax - b.xMin) + 30, d = (b.yMax - b.yMin) + 30;
+    const w = (b.xMax - b.xMin) + 90, d = (b.yMax - b.yMin) + 90;   // v1.0.8: 풍경 나무·먼 들판까지 바닥이 이어지게 확장
     const cx = (b.xMin + b.xMax) / 2, cy = (b.yMin + b.yMax) / 2;
     const g = new T.PlaneGeometry(w, d, 40, 40);
     g.rotateX(-PI / 2);
@@ -17428,13 +17438,17 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const wz = pos.getZ(i) - cy;      // THREE z = -world y
       pos.setY(i, heightAt(lay, wx, -wz) - 0.05);
     }
+    // v1.0.8: 바깥 바닥 텍스처(타일 5m)가 월드 크기에 맞게 반복되도록 UV 확장
+    _scaleUv(g, w / 5.0, d / 5.0);
     g.computeVertexNormals();
     return g;
   }
-  function ribbonGeo(T, lay, halfW, lift) {
+  function ribbonGeo(T, lay, halfW, lift, tile) {
     const pts = lay.pts, N = pts.length;
     const arr = new Float32Array(N * 2 * 3);
+    const uvArr = new Float32Array(N * 2 * 2);
     const idx = [];
+    const tl = tile || 3.0;
     for (let i = 0; i < N; i++) {
       const p = pts[i];
       const hw = (typeof halfW === "function") ? halfW(p) : halfW;
@@ -17442,6 +17456,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const rx = p.x - p.nx * hw, ry = p.y - p.ny * hw;
       arr[i * 6 + 0] = lx; arr[i * 6 + 1] = heightAt(lay, lx, ly) + lift; arr[i * 6 + 2] = -ly;
       arr[i * 6 + 3] = rx; arr[i * 6 + 4] = heightAt(lay, rx, ry) + lift; arr[i * 6 + 5] = -ry;
+      // v1.0.8: 실사 잔디 텍스처용 월드 스케일 UV — 가로(u)=옆폭/타일 · 세로(v)=경로 거리/타일
+      const vv = (p.s || i * 1.0) / tl;
+      uvArr[i * 4 + 0] = hw / tl; uvArr[i * 4 + 1] = vv;
+      uvArr[i * 4 + 2] = -hw / tl; uvArr[i * 4 + 3] = vv;
       if (i < N - 1) {
         const a = i * 2, b2 = i * 2 + 1, c = i * 2 + 2, d = i * 2 + 3;
         idx.push(a, c, b2, b2, c, d);
@@ -17449,6 +17467,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(arr, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uvArr, 2));
     g.setIndex(idx);
     g.computeVertexNormals();
     return g;
@@ -17660,14 +17679,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
 
   // ---- 구장별 실제 지형 특징 참고 오리지널 3D 조형 (순수 3D 절차 생성) ----
-  function buildVenueScenery(T, scene, lay, kind, MatL, MatB, DS) {
+  function buildVenueScenery(T, scene, lay, kind, MatL, MatB, DS, treeMats) {
     const out = { kind: kind, river: null, shimmer: null, mounds: 0, broadleaf: 0, flowerBeds: 0 };
     const b = lay.bounds;
     const cx = (b.xMin + b.xMax) / 2, cy = (b.yMin + b.yMax) / 2;
     const N = lay.N, pts = lay.pts;
     const holeNum = lay.holeIdx + 1;
+    const tm = treeMats || makeTreeMats(T, MatL);   // v1.0.8: 입체 나무 공용 재질·지오메트리
     if (kind === "hill") {
-      // 구릉형(부주산): 부드러운 언덕 둔덕 + 소나무·활엽수 숲
+      // 구릉형(부주산): 부드러운 언덕 둔덕 + 소나무·활엽수 숲 (v1.0.8: 입체 나무)
       const mounds = [[-0.42, 0.32], [0.5, -0.3], [0.08, 0.58], [-0.58, -0.46], [0.64, 0.46]];
       mounds.forEach(function (m, i) {
         const mx = cx + (b.xMax - b.xMin) * m[0], my = cy + (b.yMax - b.yMin) * m[1];
@@ -17675,9 +17695,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const dPath = Math.hypot(pts[pi].x - mx, pts[pi].y - my);
         if (dPath < Math.max(pts[pi].corr + 2, lay.greenR + 3)) return;
         const r = 7 + (i % 3) * 2.3;
-        const mound = new T.Mesh(new T.SphereGeometry(1, 16, 10), new MatL({ color: i % 2 ? 0x2E6B45 : 0x357A4E }));
+        const mound = new T.Mesh(new T.SphereGeometry(1, 16, 10), new MatL({ color: i % 2 ? 0x3a7c4d : 0x448a56, roughness: 0.96 }));
         mound.position.set(mx, heightAt(lay, mx, my) - r * 0.52, -my);
         mound.scale.set(r, r * 0.62, r * 0.86);
+        mound.receiveShadow = true;
         scene.add(mound);
         out.mounds++;
       });
@@ -17687,17 +17708,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const lat = p.corr + 3.0 + (i % 4) * 1.5;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
         if (x < b.xMin || x > b.xMax || y < b.yMin || y > b.yMax) continue;
-        const g2 = new T.Group();
-        const trunk = new T.Mesh(new T.CylinderGeometry(0.14, 0.2, 1.3, 7), new MatL({ color: 0x6B5133 })); trunk.position.y = 0.65; g2.add(trunk);
-        const crown = new T.Mesh(new T.SphereGeometry(1.3, 10, 8), new MatL({ color: i % 2 ? 0x3E8A57 : 0x2F7849 }));
-        crown.position.y = 2.3; crown.scale.set(1, 0.86, 1); g2.add(crown);
-        const crown2 = new T.Mesh(new T.SphereGeometry(0.88, 9, 7), new MatL({ color: 0x4C9B63 })); crown2.position.set(0.55, 1.95, 0.35); g2.add(crown2);
-        g2.position.set(x, heightAt(lay, x, y), -y);
+        const g2 = buildTreeReal(T, MatL, i % 3 === 0 ? "pine" : (i % 3 === 1 ? "broadleaf" : "pine"), 1.05 + (i % 4) * 0.16, 2100 + i * 23, tm);
+        g2.position.set(x, heightAt(lay, x, y) - 0.06, -y);
+        g2.rotation.y = i * 1.3;
         scene.add(g2);
         out.broadleaf++;
       }
     } else if (kind === "river") {
-      // 강변형(구미 고아·밀양·이천 장호원·세종 금강): 코스 바깥쪽 강물 리본 + 반짝이는 물결
+      // 강변형(구미 고아·밀양·이천 장호원·세종 금강): 코스 바깥쪽 반짝이는 강물 리본 + 물결
       const mid = pts[Math.floor(N / 2)];
       const side = (mid.nx || 1) >= 0 ? 1 : -1;
       const RIVER_LAT = function (p) { return p.corr + 6.0; };
@@ -17717,7 +17735,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       rg.setAttribute("position", new T.Float32BufferAttribute(arr, 3));
       rg.setIndex(idx);
       rg.computeVertexNormals();
-      const river = new T.Mesh(rg, new MatL({ color: 0x3D8FA8, side: DS }));
+      const river = new T.Mesh(rg, new MatL({ color: 0x3d90bb, roughness: 0.14, metalness: 0.35, emissive: 0x123c55, emissiveIntensity: 0.25, side: DS }));
       scene.add(river);
       out.river = river;
       const sPos = [];
@@ -17739,17 +17757,19 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const p = pts[Math.min(N, Math.round(((i + 0.5) / 8) * N))];
         const lat = p.corr + 3.0 + (i % 3) * 1.2;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
-        const g2 = new T.Group();
-        const trunk = new T.Mesh(new T.CylinderGeometry(0.12, 0.18, 1.2, 7), new MatL({ color: 0x6B5133 })); trunk.position.y = 0.6; g2.add(trunk);
-        const crown = new T.Mesh(new T.SphereGeometry(1.1, 10, 8), new MatL({ color: 0x4C9B63 })); crown.position.y = 2.0; g2.add(crown);
-        g2.position.set(x, heightAt(lay, x, y), -y);
+        const g2 = buildTreeReal(T, MatL, i % 2 ? "cherry" : "broadleaf", 1.05 + (i % 3) * 0.22, 2300 + i * 19, tm);
+        g2.position.set(x, heightAt(lay, x, y) - 0.06, -y);
+        g2.rotation.y = i * 1.1;
         scene.add(g2);
         out.broadleaf++;
       }
     } else {
       // 공원형(광주 북구): 넓고 정돈된 도심 공원 잔디 + 가로수 + 화단 포인트
       const span = Math.max(b.xMax - b.xMin, b.yMax - b.yMin);
-      const lawn = new T.Mesh(new T.CircleGeometry(span * 0.62, 20), new MatL({ color: 0x3F8C5C }));
+      const lawnGeo = new T.CircleGeometry(span * 0.62, 24);
+      _scaleUv(lawnGeo, span * 0.62 * 2 / 5.0, span * 0.62 * 2 / 5.0);
+      const lawnTex = groundTexture(T);
+      const lawn = new T.Mesh(lawnGeo, new MatL({ map: lawnTex || null, color: lawnTex ? 0xffffff : 0x3F8C5C, roughness: 0.96 }));
       lawn.rotation.x = -PI / 2;
       lawn.position.set(cx, heightAt(lay, cx, cy) - 0.16, -cy);
       scene.add(lawn);
@@ -17758,10 +17778,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const side = (i % 2 === 0) ? 1 : -1;
         const lat = p.corr + 2.4;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
-        const g2 = new T.Group();
-        const trunk = new T.Mesh(new T.CylinderGeometry(0.1, 0.14, 1.1, 7), new MatL({ color: 0x6B5133 })); trunk.position.y = 0.55; g2.add(trunk);
-        const crown = new T.Mesh(new T.SphereGeometry(1.0, 10, 8), new MatL({ color: i % 2 ? 0x4C9B63 : 0x38835A })); crown.position.y = 1.85; g2.add(crown);
-        g2.position.set(x, heightAt(lay, x, y), -y);
+        const g2 = buildTreeReal(T, MatL, i % 3 === 0 ? "cherry" : (i % 3 === 1 ? "broadleaf" : "pine"), 1.0 + (i % 3) * 0.2, 2500 + i * 13, tm);
+        g2.position.set(x, heightAt(lay, x, y) - 0.06, -y);
+        g2.rotation.y = i * 1.9;
         scene.add(g2);
         out.broadleaf++;
       }
@@ -17770,7 +17789,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const side = i === 0 ? 1 : -1;
         const lat = p.fw + 3.0;
         const x = p.x + p.nx * side * lat, y = p.y + p.ny * side * lat;
-        const bed = new T.Mesh(new T.CylinderGeometry(1.5, 1.5, 0.28, 12), new MatL({ color: i === 0 ? 0xD4AF37 : 0xC9643F }));
+        const bed = new T.Mesh(new T.CylinderGeometry(1.5, 1.5, 0.28, 12), new MatL({ color: i === 0 ? 0xD4AF37 : 0xC9643F, roughness: 0.8 }));
         bed.position.set(x, heightAt(lay, x, y) + 0.14, -y);
         scene.add(bed);
         out.flowerBeds++;
@@ -17796,7 +17815,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     } catch (e) { return null; }
   }
   function buildCourseProps(T, scene, lay, MatL, MatB, DS) {
-    const out = { obStakes: 0, ropeSegments: 0, yellowStakes: 0, teeMarkers: 0, holeSign: 0, holeSignText: "" };
+    const out = { obStakes: 0, ropeSegments: 0, yellowStakes: 0, teeMarkers: 0, holeSign: 0, holeSignText: "", hazardFlags: [] };
     const pts = lay.pts, N = lay.N;
     const mStake = new MatL({ color: 0xFFFFFF });
     const mStakeCap = new MatL({ color: COL.terracotta });
@@ -17815,9 +17834,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         const gy = heightAt(lay, x, y);
         const stake = new T.Mesh(new T.CylinderGeometry(0.055, 0.065, 1.0, 7), mStake);
         stake.position.set(x, gy + 0.5, -y);
+        stake.castShadow = true;
         scene.add(stake);
         const cap = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.12, 7), mStakeCap);
         cap.position.set(x, gy + 0.95, -y);
+        cap.castShadow = true;
         scene.add(cap);
         out.obStakes++;
         if (prev) {
@@ -17846,19 +17867,29 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const gy = heightAt(lay, x, y);
       const st = new T.Mesh(new T.CylinderGeometry(0.055, 0.065, 0.95, 7), mYellow);
       st.position.set(x, gy + 0.475, -y);
+      st.castShadow = true;
       scene.add(st);
       const cp = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.1, 7), mYellowCap);
       cp.position.set(x, gy + 0.9, -y);
       scene.add(cp);
       out.yellowStakes++;
+      // v1.0.8: 해저드 빨간 깃발 (바람에 살랑 — renderFrame 에서 rotation.y 흔들림)
+      const fg = new T.Mesh(new T.PlaneGeometry(0.52, 0.3), new MatL({ color: 0xD1432F, side: DS, roughness: 0.8 }));
+      fg.position.set(x + 0.02, gy + 1.08, -y);
+      fg.userData = { y0: (i % 2 ? 0.5 : -0.4) };
+      scene.add(fg);
+      out.hazardFlags.push(fg);
     }
     // 티잉 구역 티마커 2개 (티 패드 좌우)
     const tp0 = pts[0];
+    const padY = heightAt(lay, lay.tee.x, lay.tee.y) + TEE_PAD_LIFT;   // v1.0.8: 티마커가 티 매트(원형 잔디 패드) 위에 올라서게
     [-1, 1].forEach(function (sd) {
       const x = tp0.x + tp0.nx * sd * 1.5, y = tp0.y + tp0.ny * sd * 1.5;
-      const gy = heightAt(lay, x, y);
+      let gy = heightAt(lay, x, y);
+      if (Math.hypot(x - lay.tee.x, y - lay.tee.y) <= TEE_PAD_R) gy = Math.max(gy, padY);
       const base = new T.Mesh(new T.CylinderGeometry(0.13, 0.16, 0.26, 8), mGoldP);
       base.position.set(x, gy + 0.13, -y);
+      base.castShadow = true;
       scene.add(base);
       const topBall = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), mStake);
       topBall.position.set(x, gy + 0.33, -y);
@@ -17875,12 +17906,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const sgy = heightAt(lay, sx, sy);
     const post = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.35, 7), mGoldP);
     post.position.set(sx, sgy + 0.675, -sy);
+    post.castShadow = true;
     scene.add(post);
     const tex = makeSignTexture(T, text);
     const boardMat = tex ? new MatL({ map: tex, color: 0xFFFFFF }) : new MatL({ color: COL.cream });
     const board = new T.Mesh(new T.BoxGeometry(1.9, 0.72, 0.09), boardMat);
     board.position.set(sx, sgy + 1.62, -sy);
     board.rotation.y = Math.atan2(ux, -uy);   // 판면(+Z)이 티(입구) 쪽을 바라보게
+    board.castShadow = true;
     scene.add(board);
     const boardBack = new T.Mesh(new T.BoxGeometry(2.02, 0.84, 0.05), mGoldP);
     boardBack.position.set(sx, sgy + 1.62, -sy + 0.06 * Math.cos(board.rotation.y));
@@ -17903,106 +17936,604 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return { group: grp, parts: parts, mat: mat, t0: -1 };
   }
 
+  // ===== v1.0.8 실사풍 3D: 절차적 Canvas 실사 텍스처 · 하늘 돔 · 입체 나무 · 원경 풍경 =====
+  //  외부 이미지·네트워크 없이 Canvas 2D 로 잔디 깎은 줄무늬·규사·하늘 구름 텍스처를 만들고,
+  //  태양광 그림자 + 하늘빛 안개(Fog) 원근 + 입체 나무로 지금 치는 Three.js 3D 게임에 실사 같은 입체감을 더한다.
+  const TEX_CACHE = {};
+  const SUN_OFF = { x: -42, y: 46, z: -58 };          // 태양 방향 (왼쪽·앞·위 → 그림자가 오른쪽 앞으로 길게)
+  const DOT_R = 0.075;                                 // v1.0.8: 조준 점선 구슬 반지름 (작아진 공에 맞춤)
+  function _rnd(seed) {
+    let s = (seed >>> 0) || 1;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function _cv2d(w, h) {
+    try {
+      if (typeof document === "undefined" || !document.createElement) return null;
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const c = cv.getContext && cv.getContext("2d");
+      if (!c) return null;
+      return { cv: cv, c: c };
+    } catch (e) { return null; }
+  }
+  function _canvasTex(T, key, w, h, maker, opt) {
+    if (TEX_CACHE[key]) return TEX_CACHE[key];
+    try {
+      const a = _cv2d(w, h);
+      if (!a) return null;
+      maker(a.c, w, h);
+      if (typeof T.CanvasTexture !== "function") return null;
+      const tx = new T.CanvasTexture(a.cv);
+      const o = opt || {};
+      tx.wrapS = o.clampX ? T.ClampToEdgeWrapping : T.RepeatWrapping;
+      tx.wrapT = o.clampY ? T.ClampToEdgeWrapping : T.RepeatWrapping;
+      if (o.repeat && tx.repeat && tx.repeat.set) tx.repeat.set(o.repeat[0], o.repeat[1]);
+      try { if (o.srgb !== false && T.SRGBColorSpace && ("colorSpace" in tx)) tx.colorSpace = T.SRGBColorSpace; } catch (e) {}
+      try { tx.anisotropy = o.aniso || S.maxAniso || 4; } catch (e) {}
+      tx.needsUpdate = true;
+      TEX_CACHE[key] = tx;
+      return tx;
+    } catch (e) { return null; }
+  }
+  function _blades(c, W, H, rnd, cols, n, lenMin, lenMax, alpha) {
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * W, y = rnd() * H;
+      const l = lenMin + rnd() * (lenMax - lenMin);
+      const lean = (rnd() - 0.5) * l * 0.45;
+      c.strokeStyle = cols[(rnd() * cols.length) | 0];
+      c.globalAlpha = alpha * (0.45 + rnd() * 0.55);
+      c.lineWidth = 0.8 + rnd() * 1.3;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + lean, y - l); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+  function _scaleUv(geo, ku, kv) {
+    try {
+      const uv = geo && geo.attributes && geo.attributes.uv;
+      if (!uv) return false;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * ku, uv.getY(i) * kv);
+      uv.needsUpdate = true;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---- 잔디: 페어웨이(깎은 줄무늬 2줄 · 3m 타일) / 그린(고운 잔디 4줄 · 2.4m) / 러프(거친 풀) / 바깥 바닥 ----
+  function fairwayTexture(T) {
+    return _canvasTex(T, "fairway", 512, 512, function (c, W, H) {
+      const rnd = _rnd(1107);
+      for (let i = 0; i < 2; i++) {
+        const x0 = i * W / 2;
+        const g = c.createLinearGradient(x0, 0, x0 + W / 2, 0);
+        if (i === 0) { g.addColorStop(0, "#4fae55"); g.addColorStop(0.5, "#5cbb60"); g.addColorStop(1, "#4dac54"); }
+        else { g.addColorStop(0, "#2f8645"); g.addColorStop(0.5, "#38904b"); g.addColorStop(1, "#2e8444"); }
+        c.fillStyle = g; c.fillRect(x0, 0, W / 2, H);
+      }
+      _blades(c, W, H, rnd, ["#8fdd8d", "#7ad27c", "#2e8444", "#48a65a", "#a2e69b"], 8000, 3, 11, 0.40);
+      c.fillStyle = "rgba(255,255,255,0.05)"; c.fillRect(0, 0, 3, H); c.fillRect(W / 2, 0, 3, H);
+      c.fillStyle = "rgba(8,45,20,0.10)"; c.fillRect(W / 2 - 2, 0, 3, H); c.fillRect(W - 2, 0, 3, H);
+    });
+  }
+  function roughTexture(T) {
+    return _canvasTex(T, "rough", 512, 512, function (c, W, H) {
+      const rnd = _rnd(2203);
+      c.fillStyle = "#2c673a"; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 70; i++) {
+        const x = rnd() * W, y = rnd() * H, r = 30 + rnd() * 90;
+        const g = c.createRadialGradient(x, y, 0, x, y, r);
+        const dark = rnd() < 0.55;
+        g.addColorStop(0, dark ? "rgba(24,70,36,0.55)" : "rgba(72,135,70,0.45)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+      }
+      _blades(c, W, H, rnd, ["#4f9c58", "#63b06a", "#1f5229", "#265d30", "#86a55f", "#3c8549"], 12000, 5, 16, 0.5);
+    });
+  }
+  function groundTexture(T) {
+    return _canvasTex(T, "ground", 512, 512, function (c, W, H) {
+      const rnd = _rnd(3301);
+      c.fillStyle = "#2f6840"; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 60; i++) {
+        const x = rnd() * W, y = rnd() * H, r = 30 + rnd() * 110;
+        const g = c.createRadialGradient(x, y, 0, x, y, r);
+        const k = rnd();
+        g.addColorStop(0, k < 0.4 ? "rgba(38,88,52,0.55)" : (k < 0.75 ? "rgba(70,120,72,0.45)" : "rgba(108,116,64,0.35)"));
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+      }
+      _blades(c, W, H, rnd, ["#4c9057", "#5da565", "#275a35", "#327040", "#7f9a5c"], 7000, 4, 13, 0.42);
+    });
+  }
+  function greenTexture(T) {
+    return _canvasTex(T, "green", 512, 512, function (c, W, H) {
+      const rnd = _rnd(4409);
+      c.fillStyle = "#7dd17c"; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 4; i++) {
+        c.fillStyle = i % 2 ? "rgba(30,100,45,0.10)" : "rgba(255,255,255,0.08)";
+        c.fillRect(i * W / 4, 0, W / 4, H);
+      }
+      _blades(c, W, H, rnd, ["#a6ec9e", "#96e290", "#66b96a", "#5aad60", "#b4f0ac"], 9000, 2, 6, 0.36);
+    });
+  }
+  function teeMatTexture(T) {
+    return _canvasTex(T, "teemat", 512, 512, function (c, W, H) {
+      const rnd = _rnd(5511), cx = W / 2, cy = H / 2, R = W / 2;
+      const g = c.createRadialGradient(cx, cy, 8, cx, cy, R);
+      g.addColorStop(0, "#6fca78"); g.addColorStop(0.7, "#58b364"); g.addColorStop(1, "#429352");
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 16; i++) {
+        c.fillStyle = i % 2 ? "rgba(255,255,255,0.05)" : "rgba(0,45,18,0.06)";
+        c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, i / 16 * 6.2832, (i + 1) / 16 * 6.2832); c.closePath(); c.fill();
+      }
+      _blades(c, W, H, rnd, ["#9be698", "#b8f2ac", "#57ad66", "#3f9554"], 7000, 3, 8, 0.34);
+      c.strokeStyle = "rgba(248,244,232,0.95)"; c.lineWidth = 11;
+      c.beginPath(); c.arc(cx, cy, 226, 0, 6.2832); c.stroke();
+      c.strokeStyle = "rgba(212,175,55,0.9)"; c.lineWidth = 4;
+      c.beginPath(); c.arc(cx, cy, 205, 0, 6.2832); c.stroke();
+    }, { clampX: true, clampY: true });
+  }
+  function sandTexture(T) {
+    return _canvasTex(T, "sand", 512, 512, function (c, W, H) {
+      const rnd = _rnd(6623);
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#f5e9c4"); g.addColorStop(0.5, "#efdfb2"); g.addColorStop(1, "#ead8a6");
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 14; i++) {
+        const y0 = (i + 0.5) * H / 14;
+        c.strokeStyle = i % 2 ? "rgba(255,250,235,0.6)" : "rgba(178,148,92,0.5)";
+        c.lineWidth = 2 + rnd() * 3;
+        c.beginPath();
+        for (let x = 0; x <= W; x += 12) {
+          const y = y0 + Math.sin(x / W * 6.2832 * 2 + i * 1.7) * 6 + Math.sin(x / W * 6.2832 * 5 + i * 2.3) * 2.5;
+          if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.stroke();
+      }
+      for (let i = 0; i < 9000; i++) {
+        c.fillStyle = rnd() < 0.5 ? "rgba(255,255,245,0.55)" : "rgba(150,122,70,0.4)";
+        c.fillRect(rnd() * W, rnd() * H, 1.6, 1.6);
+      }
+    });
+  }
+  function ballTexture(T) {
+    return _canvasTex(T, "ball", 256, 256, function (c, W, H) {
+      c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+      for (let r = 0; r < 16; r++) {
+        for (let k = 0; k < 16; k++) {
+          const x = (k + (r % 2 ? 0.5 : 0)) * 16, y = r * 16 + 8;
+          const g = c.createRadialGradient(x, y, 0, x, y, 4.4);
+          g.addColorStop(0, "rgba(140,152,158,0.6)"); g.addColorStop(1, "rgba(255,255,255,0)");
+          c.fillStyle = g; c.beginPath(); c.arc(x, y, 4.4, 0, 6.2832); c.fill();
+        }
+      }
+    });
+  }
+  function skyTexture(T) {
+    return _canvasTex(T, "sky", 1024, 512, function (c, W, H) {
+      const rnd = _rnd(7717);
+      // 지평선(캔버스 y = H/2) 바로 위부터 짙은 하늘색이 보이도록 — 게임 카메라가 내려다보므로 보이는 하늘 띠는 지평선 위 0~18° 구간이다
+      const g = c.createLinearGradient(0, 0, 0, H * 0.52);
+      g.addColorStop(0, "#0f4fa8"); g.addColorStop(0.45, "#1c6ac8"); g.addColorStop(0.74, "#3a8cdb"); g.addColorStop(0.87, "#68b0ea"); g.addColorStop(0.945, "#b4daf5"); g.addColorStop(1, "#e4f3fb");
+      c.fillStyle = g; c.fillRect(0, 0, W, H * 0.52);
+      const g2 = c.createLinearGradient(0, H * 0.51, 0, H);
+      g2.addColorStop(0, "#e4f3fb"); g2.addColorStop(0.1, "#cfe6d6"); g2.addColorStop(1, "#9cc2a9");
+      c.fillStyle = g2; c.fillRect(0, H * 0.51, W, H * 0.49);
+      function puff(cx, cy, rx, ry, a) {
+        c.save(); c.translate(cx, cy); c.scale(rx, ry);
+        const gg = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        gg.addColorStop(0, "rgba(255,255,255," + a.toFixed(3) + ")");
+        gg.addColorStop(0.55, "rgba(255,255,255," + (a * 0.72).toFixed(3) + ")");
+        gg.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = gg; c.beginPath(); c.arc(0, 0, 1, 0, 6.2832); c.fill(); c.restore();
+      }
+      // 구름: 지평선 위 2~22°(캔버스 y 192~250) 구간에 드문드문 흰 구름 다발 (하늘색이 넉넉히 보이게)
+      for (let i = 0; i < 7; i++) {
+        const cy = H * (0.405 + rnd() * 0.07);
+        const base = 15 + rnd() * 20;
+        const cx = (i + 0.5) / 7 * W + (rnd() - 0.5) * 80;
+        const n = 4 + ((rnd() * 3) | 0);
+        for (let k = 0; k < n; k++) {
+          puff(cx + (rnd() - 0.5) * base * 2.4, cy + (rnd() - 0.5) * base * 0.34, base * (0.7 + rnd() * 0.5), base * (0.24 + rnd() * 0.16), 0.55 + rnd() * 0.25);
+        }
+      }
+      const hz = c.createLinearGradient(0, H * 0.475, 0, H * 0.51);
+      hz.addColorStop(0, "rgba(232,244,252,0)"); hz.addColorStop(1, "rgba(232,244,252,0.85)");
+      c.fillStyle = hz; c.fillRect(0, H * 0.475, W, H * 0.035);
+    }, { clampY: true, aniso: 2 });
+  }
+  function sunGlowTexture(T) {
+    return _canvasTex(T, "sunglow", 256, 256, function (c, W, H) {
+      const g = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W / 2);
+      g.addColorStop(0, "rgba(255,255,246,1)");
+      g.addColorStop(0.09, "rgba(255,250,220,0.98)");
+      g.addColorStop(0.2, "rgba(255,240,185,0.62)");
+      g.addColorStop(0.45, "rgba(255,232,170,0.2)");
+      g.addColorStop(1, "rgba(255,230,170,0)");
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+    }, { clampX: true, clampY: true, aniso: 1 });
+  }
+  function flagTexture(T, no) {
+    const key = "flag:" + String(no || 1);
+    return _canvasTex(T, key, 256, 160, function (c, W, H) {
+      c.fillStyle = "#cf4630"; c.fillRect(0, 0, W, H);
+      const sh = c.createLinearGradient(0, 0, 0, H);
+      sh.addColorStop(0, "rgba(255,255,255,0.16)"); sh.addColorStop(0.55, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(60,10,0,0.22)");
+      c.fillStyle = sh; c.fillRect(0, 0, W, H);
+      c.strokeStyle = "rgba(248,244,232,0.9)"; c.lineWidth = 7; c.strokeRect(7, 7, W - 14, H - 14);
+      c.fillStyle = "#F8F4E8"; c.beginPath(); c.arc(W * 0.70, H * 0.5, 46, 0, 6.2832); c.fill();
+      c.fillStyle = "#B83A26"; c.font = "900 62px Pretendard, system-ui, sans-serif";
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(String(no || 1), W * 0.70, H * 0.5 + 3);
+    }, { clampX: true, clampY: true });
+  }
+
+  // ---- 입체 나무: 한국 소나무(우산형 수관) · 벚꽃 · 활엽수 (공용 지오메트리 + 재질 팔레트) ----
+  function makeTreeMats(T, MatL) {
+    const std = function (c, r) { return new MatL({ color: c, roughness: r == null ? 0.93 : r }); };
+    return {
+      trunk: std(0x6b4a2c, 0.95), trunkDark: std(0x4f3620, 0.95),
+      pine: [std(0x1f5e3c), std(0x2a6e47), std(0x1a5233), std(0x347a51)],
+      leaf: [std(0x3f9155), std(0x4fa964), std(0x2f7d47), std(0x5cb46d)],
+      cherry: [std(0xf4a8c0), std(0xffc4d6), std(0xea8fb0), std(0xffd6e2)],
+      geoBlob: new T.SphereGeometry(1, 10, 8),
+      geoTrunk: new T.CylinderGeometry(0.62, 1, 1, 8)
+    };
+  }
+  function buildTreeReal(T, MatL, kind, scale, seed, mats) {
+    const rnd = _rnd(seed || 7);
+    const g = new T.Group();
+    const s = Math.max(0.6, scale || 1);
+    const m = mats || makeTreeMats(T, MatL);
+    const isBlossom = kind === "cherry";
+    const hi = (kind === "pine" ? 3.3 : (isBlossom ? 2.5 : 2.7)) + rnd() * 1.0;
+    const r0 = (kind === "pine" ? 0.22 : 0.26) * s;
+    const trunk = new T.Mesh(m.geoTrunk, isBlossom ? m.trunkDark : m.trunk);
+    trunk.scale.set(r0, hi * s, r0);
+    trunk.position.y = hi * s * 0.5;
+    trunk.castShadow = true;
+    g.add(trunk);
+    const pal = kind === "pine" ? m.pine : (isBlossom ? m.cherry : m.leaf);
+    let blobs;
+    if (kind === "pine") {
+      blobs = [[0, hi + 0.1, 1.95, 0.8, 1.9, 0], [0.7, hi + 0.55, 1.45, 0.62, 1.3, 1], [-0.68, hi + 0.72, 1.45, 0.6, 1.28, 2], [0.08, hi + 1.32, 1.15, 0.62, 1.1, 3], [-0.15, hi + 0.92, 1.1, 0.55, 1.05, 1]];
+    } else if (isBlossom) {
+      blobs = [[0, hi + 0.3, 1.9, 1.45, 1.85, 0], [0.9, hi - 0.1, 1.35, 1.05, 1.3, 1], [-0.85, hi + 0.15, 1.3, 1.05, 1.25, 2], [0.15, hi + 1.0, 1.25, 0.95, 1.2, 3], [-0.2, hi - 0.5, 1.2, 0.9, 1.15, 1]];
+    } else {
+      blobs = [[0, hi + 0.25, 1.75, 1.4, 1.7, 0], [0.85, hi - 0.05, 1.25, 1.0, 1.25, 1], [-0.8, hi + 0.1, 1.25, 1.0, 1.2, 2], [0.1, hi + 0.95, 1.15, 0.9, 1.1, 3], [-0.15, hi - 0.45, 1.1, 0.85, 1.05, 2]];
+    }
+    blobs.forEach(function (B) {
+      const bm = new T.Mesh(m.geoBlob, pal[B[5] % pal.length]);
+      bm.position.set(B[0] * s, B[1] * s, B[2] * s * 0.55);
+      bm.scale.set(B[2] * s, B[3] * s, B[4] * s);
+      bm.rotation.y = rnd() * 3;
+      bm.castShadow = true;
+      g.add(bm);
+    });
+    return g;
+  }
+  // 충돌 나무(lay.trees) + 코스 양옆·먼 숲·그린 뒤편 풍경 나무를 입체 나무로 배치
+  function buildTreesReal(T, scene, lay, vKind, MatL, mats) {
+    const out = { real: 0, scenic: 0, kinds: { pine: 0, cherry: 0, broadleaf: 0 } };
+    const pts = lay.pts, N = lay.N, b = lay.bounds;
+    function place(kind, x, y, s, seed) {
+      // 바깥 바닥(지형 + 90m) 안쪽이면 배치 — OB 밖 풍경 나무가 들판 위에 자연스럽게 선다
+      if (x < b.xMin - 40 || x > b.xMax + 40 || y < b.yMin - 40 || y > b.yMax + 40) return false;
+      const g = buildTreeReal(T, MatL, kind, s, seed, mats);
+      g.position.set(x, heightAt(lay, x, y) - 0.06, -y);
+      g.rotation.y = (seed % 360) * 0.0174;
+      scene.add(g);
+      out.kinds[kind] = (out.kinds[kind] || 0) + 1;
+      return true;
+    }
+    // 1) 기존 충돌 나무 — 위치·반지름(tr.r) 100% 그대로, 시각만 실사 입체 나무로
+    lay.trees.forEach(function (tr, ti) {
+      const kinds = vKind === "hill" ? ["pine", "broadleaf", "pine"] : ["cherry", "broadleaf", "pine"];
+      const kind = kinds[ti % kinds.length];
+      if (place(kind, tr.x, tr.y, Math.max(0.82, tr.r / 1.55), 100 + ti * 37)) out.real++;
+    });
+    // 2) 코스 양옆 풍경 나무 (OB 밖 → 공·카메라 시야를 가리지 않는다)
+    const rnd = _rnd(4242 + (lay.holeIdx || 0) * 101 + String(lay.courseId || "").length * 13);
+    for (let i = 2; i < N - 1; i += 3) {
+      for (let si = 0; si < 2; si++) {
+        const sd = si === 0 ? -1 : 1;
+        if (rnd() < 0.2) continue;
+        const p = pts[i];
+        const lat = p.corr + 2.4 + rnd() * 9.5;
+        const x = p.x + p.nx * sd * lat, y = p.y + p.ny * sd * lat;
+        const kinds = vKind === "hill" ? ["pine", "pine", "broadleaf", "cherry"] : (vKind === "river" ? ["cherry", "broadleaf", "cherry", "pine"] : ["broadleaf", "cherry", "pine", "broadleaf"]);
+        const kind = kinds[(rnd() * kinds.length) | 0];
+        if (place(kind, x, y, 1.05 + rnd() * 0.75, 500 + i * 31 + (sd + 2) * 7)) out.scenic++;
+      }
+    }
+    // 3) 먼 숲 가장자리 (한 겹 더 바깥 — 깊이감)
+    for (let i = 0; i < N - 1; i += 4) {
+      for (let si = 0; si < 2; si++) {
+        const sd = si === 0 ? -1 : 1;
+        const p = pts[i];
+        const lat = p.corr + 12 + rnd() * 10;
+        const x = p.x + p.nx * sd * lat, y = p.y + p.ny * sd * lat;
+        if (place(rnd() < 0.55 ? "pine" : "broadleaf", x, y, 1.3 + rnd() * 0.8, 900 + i * 17 + (sd + 2) * 5)) out.scenic++;
+      }
+    }
+    // 4) 그린 뒤편 나무 울타리 (홀컵 배경)
+    const dx = lay.tee.x - lay.cup.x, dy = lay.tee.y - lay.cup.y, dl = Math.hypot(dx, dy) || 1;
+    const back = { x: dx / dl, y: dy / dl };          // 그린 → 티 반대 = 그린 뒤
+    for (let k = -3; k <= 3; k++) {
+      if (k === 0) continue;
+      const v = rotateDir(back, k * 0.32);
+      const rr = lay.greenR + 5.0 + rnd() * 5.0;
+      const x = lay.cup.x + v.x * rr, y = lay.cup.y + v.y * rr;
+      if (place(k % 2 ? "pine" : "broadleaf", x, y, 1.15 + rnd() * 0.5, 1300 + k * 29 + (k > 0 ? 0 : 400))) out.scenic++;
+    }
+    return out;
+  }
+
+  // ---- 맑은 한국 아침 하늘 돔 + 태양 글로우 ----
+  function buildRealSky(T) {
+    const grp = new T.Group();
+    const tex = skyTexture(T);
+    const mat = new T.MeshBasicMaterial({ color: tex ? 0xffffff : 0x9fd0f0, side: T.BackSide, fog: false, depthWrite: false });
+    if (tex) mat.map = tex;
+    try { mat.toneMapped = false; } catch (e) {}
+    const dome = new T.Mesh(new T.SphereGeometry(380, 40, 24), mat);
+    dome.renderOrder = -10;
+    dome.frustumCulled = false;
+    grp.add(dome);
+    const sg = sunGlowTexture(T);
+    if (sg) {
+      const sm = new T.SpriteMaterial({ map: sg, blending: T.AdditiveBlending, depthWrite: false, depthTest: true, transparent: true, opacity: 0.8, fog: false });
+      try { sm.toneMapped = false; } catch (e) {}
+      const sp = new T.Sprite(sm);
+      const L = Math.hypot(SUN_OFF.x, SUN_OFF.y, SUN_OFF.z) || 1;
+      sp.position.set(SUN_OFF.x / L * 344, SUN_OFF.y / L * 344, SUN_OFF.z / L * 344);
+      sp.scale.set(200, 200, 1);
+      grp.add(sp);
+    }
+    return { group: grp, dome: dome };
+  }
+
+  // ---- 멀리 보이는 입체 풍경: 원경 잔디 들판 + 3겹 완만한 산 능선 + (구릉형) 반짝이는 바다 ----
+  function buildRealBackdrop(T, scene, lay, vKind) {
+    const grp = new T.Group();
+    const b = lay.bounds;
+    const cx = (b.xMin + b.xMax) / 2, cy = (b.yMin + b.yMax) / 2;
+    grp.position.set(cx, 0, -cy);
+    scene.add(grp);
+    // 0) 먼 들판 (지평선까지 이어지는 완만한 초원 — 안개 색으로 멀어짐)
+    const farGround = new T.Mesh(new T.CircleGeometry(520, 48), new T.MeshBasicMaterial({ color: 0x7fae88, fog: true }));
+    farGround.rotation.x = -PI / 2;
+    farGround.position.y = -1.7;
+    grp.add(farGround);
+    // 1) 산 능선 레이어 (각도별 높이 함수 · 꼭짓점 색: 위 = 밝은 능선, 아래 = 짙은 산허리)
+    function ridgeLayer(R, baseH, amp, seed, topHex, botHex, gaps) {
+      const n = 132;
+      const pos = [], col = [], idx = [];
+      const rnd = _rnd(seed);
+      const p1 = rnd() * 6.28, p2 = rnd() * 6.28, p3 = rnd() * 6.28, p4 = rnd() * 6.28;
+      const cTop = new T.Color(topHex), cBot = new T.Color(botHex);
+      for (let i = 0; i <= n; i++) {
+        const a = -PI + (i / n) * PI * 2;
+        let h = baseH + amp * (0.55 * Math.sin(a * 3 + p1) + 0.28 * Math.sin(a * 7 + p2) + 0.14 * Math.sin(a * 13 + p3) + 0.35 * Math.sin(a * 2 + p4) + 0.5);
+        if (gaps) for (let g = 0; g < gaps.length; g++) {
+          const gg = gaps[g]; const d = Math.abs(a - gg[0]);
+          if (d < gg[1]) { const k = 0.5 + 0.5 * Math.cos(d / gg[1] * PI); h *= 1 - k * (1 - gg[2]); }
+        }
+        h = Math.max(1.2, h);
+        const x = Math.cos(a) * R, z = Math.sin(a) * R;
+        pos.push(x, -8, z, x, h, z);
+        col.push(cBot.r, cBot.g, cBot.b, cTop.r, cTop.g, cTop.b);
+        if (i < n) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+      g.setIndex(idx);
+      const m = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: true }));
+      grp.add(m);
+      return m;
+    }
+    // 구릉형(부주산): 앞-오른쪽에 동해안 바다 띠 → 그 구간 산 능선을 낮춰 바다가 보이게
+    const hasSea = (vKind === "hill");
+    const SEA_MID = -0.42 * PI, SEA_HALF = 0.34 * PI, SEA_K = 0.12;
+    const gaps = hasSea ? [[SEA_MID, SEA_HALF, SEA_K]] : null;
+    ridgeLayer(150, 7, 7, 11, 0x3f8054, 0x2c6344, gaps);
+    ridgeLayer(240, 14, 13, 23, 0x5c9080, 0x437260, gaps);
+    ridgeLayer(350, 24, 26, 37, 0x84a8c0, 0x6f92ad, hasSea ? [[SEA_MID, SEA_HALF, 0.04]] : null);
+    let sea = null;
+    if (hasSea) {
+      // 바다 (RingGeometry 안쪽 반지름 180 → 520) — theta 0 = +X(오른쪽), θ 증가 = 앞(-Z) 쪽
+      const th0 = 0.06 * PI, thLen = 0.50 * PI;   // 오른쪽 ~ 앞 왼쪽 구간
+      const seaGeo = new T.RingGeometry(180, 500, 48, 1, th0, thLen);
+      const seaMat = new T.MeshStandardMaterial({ color: 0x3f8fc8, roughness: 0.16, metalness: 0.35, emissive: 0x16405e, emissiveIntensity: 0.25 });
+      const seaMesh = new T.Mesh(seaGeo, seaMat);
+      seaMesh.rotation.x = -PI / 2;
+      seaMesh.position.y = -1.55;
+      grp.add(seaMesh);
+      // 반짝이는 햇빛 물결 (가는 흰 선반짝임)
+      const spPos = [];
+      const rndS = _rnd(818);
+      for (let i = 0; i < 150; i++) {
+        const a = SEA_MID + (rndS() - 0.5) * (SEA_HALF * 1.9);
+        const r = 195 + rndS() * 190;
+        const len = 2.5 + rndS() * 7;
+        const x0 = Math.cos(a) * r, z0 = Math.sin(a) * r;
+        const x1 = Math.cos(a + len / r) * r, z1 = Math.sin(a + len / r) * r;
+        spPos.push(x0, -1.5, z0, x1, -1.5, z1);
+      }
+      const spGeo = new T.BufferGeometry();
+      spGeo.setAttribute("position", new T.Float32BufferAttribute(spPos, 3));
+      const sparkle = new T.LineSegments(spGeo, new T.LineBasicMaterial({ color: 0xfffbe8, transparent: true, opacity: 0.65, fog: true }));
+      grp.add(sparkle);
+      sea = { mesh: seaMesh, sparkle: sparkle };
+    }
+    return { group: grp, layers: 3, sea: sea, sparkle: sea ? sea.sparkle : null };
+  }
+
+  // ---- 깃발 꼭짓점 물결 (깃대 쪽 고정 · 끝으로 갈수록 크게 펄럭임) ----
+  function updateFlagWave(W, t) {
+    if (!W || !W.flag) return;
+    const f = W.flag;
+    if (W.flagBase && f.geometry && f.geometry.attributes && f.geometry.attributes.position) {
+      const pos = f.geometry.attributes.position, base = W.flagBase;
+      for (let i = 0; i < pos.count; i++) {
+        const lx = base[i * 3], ly = base[i * 3 + 1];
+        const k = Math.max(0, Math.min(1, (lx + 0.675) / 1.35));          // 0 = 깃대 · 1 = 깃발 끝
+        const amp = k * 0.30;
+        const z = amp * Math.sin(t * 6.4 - k * 5.2) + 0.4 * amp * Math.sin(t * 9.1 - k * 8.0);
+        const yy = ly + k * 0.06 * Math.sin(t * 5.1 - k * 4.0);
+        pos.setXYZ(i, lx, yy, z);
+      }
+      pos.needsUpdate = true;
+      if (typeof f.geometry.computeVertexNormals === "function") f.geometry.computeVertexNormals();
+      f.rotation.y = 0.18 * Math.sin(t * 1.7);
+      f.position.x = W.flagBaseX;
+      f.position.z = -W.lay.cup.y;
+    } else {
+      f.scale.x = 0.86 + 0.14 * Math.sin(t * 6.2);
+      f.rotation.y = 0.35 * Math.sin(t * 3.1);
+      f.position.x = W.flagBaseX + 0.07 * Math.sin(t * 6.2);
+    }
+  }
   function buildWorld(T, lay, courseId, courseName) {
     disposeWorld();
     const scene = new T.Scene();
-    scene.background = new T.Color(COL.emerald);
-    scene.fog = new T.Fog(COL.emerald, 55, 190);
-    scene.add(new T.HemisphereLight(0xFFF7E0, 0x24523A, 1.05));
-    const sun = new T.DirectionalLight(0xFFF2CC, 1.0);
-    sun.position.set(lay.cup.x + 30, 70, -lay.cup.y + 25);
-    scene.add(sun);
+    // v1.0.8 실사풍 3D: 맑은 한국 아침 하늘(스카이 돔) + 하늘빛 대기 원근 안개 + 3점 조명(태양 그림자)
+    scene.background = new T.Color(0x9ccbe8);
+    scene.fog = new T.Fog(0xd9eaf5, 70, 420);
+    const b0 = lay.bounds;
+    const ccx = (b0.xMin + b0.xMax) / 2, ccy = (b0.yMin + b0.yMax) / 2;
+    const hemi = new T.HemisphereLight(0xcfe8ff, 0x3f6b36, 0.92);
+    scene.add(hemi);
+    const sun = new T.DirectionalLight(0xfff0cf, 2.65);
+    sun.position.set(ccx + SUN_OFF.x, heightAt(lay, ccx, ccy) + SUN_OFF.y, -ccy + SUN_OFF.z);
+    sun.target.position.set(ccx, heightAt(lay, ccx, ccy), -ccy);
+    scene.add(sun); scene.add(sun.target);
+    try {
+      sun.castShadow = true;
+      if (sun.shadow && sun.shadow.mapSize && sun.shadow.mapSize.set) sun.shadow.mapSize.set(1024, 1024);
+      const sc = sun.shadow && sun.shadow.camera;
+      if (sc) { sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 6; sc.far = 220; if (sc.updateProjectionMatrix) sc.updateProjectionMatrix(); }
+      if (sun.shadow) { sun.shadow.bias = -0.0007; sun.shadow.normalBias = 0.05; }
+    } catch (e) {}
+    scene.add(new T.AmbientLight(0xdfeeff, 0.22));
 
-    const MatL = T.MeshLambertMaterial, MatB = T.MeshBasicMaterial, DS = T.DoubleSide;
+    const MatL = T.MeshStandardMaterial, MatB = T.MeshBasicMaterial, DS = T.DoubleSide;
 
-    // 바닥(러프 바깥 포함) · 러프 · 에메랄드 페어웨이
+    // 실사 잔디·모래·티매트 텍스처 (절차적 CanvasTexture — 외부 네트워크 0 · 용량 0)
+    const texFairway = fairwayTexture(T), texRough = roughTexture(T), texGround = groundTexture(T);
+    const texGreen = greenTexture(T), texTee = teeMatTexture(T), texSand = sandTexture(T);
+
+    // 바닥(러프 바깥 포함) · 러프 · 에메랄드 페어웨이 — v1.0.8: 잔디 깎은 줄무늬·잔디결 텍스처 적용
     // v1.0.7: 실제 렌더링되는 잔디 메시를 surfaces 로 보관 — 공·그림자 높이를 Raycaster 로 "보이는 잔디 표면"에 맞춘다
-    const groundMesh = new T.Mesh(groundGeo(T, lay), new MatL({ color: COL.ground }));
+    const groundMesh = new T.Mesh(groundGeo(T, lay), new MatL({ map: texGround || null, color: texGround ? 0xffffff : COL.ground, roughness: 0.97 }));
+    groundMesh.receiveShadow = true;
     scene.add(groundMesh);
-    const roughMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03), new MatL({ color: COL.rough, side: DS }));
+    const roughMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.corr + 0.6; }, 0.03, 4.0), new MatL({ map: texRough || null, color: texRough ? 0xffffff : COL.rough, side: DS, roughness: 0.96 }));
+    roughMesh.receiveShadow = true;
     scene.add(roughMesh);
-    const fairwayMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07), new MatL({ color: COL.fairway, side: DS }));
+    const fairwayMesh = new T.Mesh(ribbonGeo(T, lay, function (p) { return p.fw; }, 0.07, 3.0), new MatL({ map: texFairway || null, color: texFairway ? 0xffffff : COL.fairway, side: DS, roughness: 0.9 }));
+    fairwayMesh.receiveShadow = true;
     scene.add(fairwayMesh);
 
-    // 그린 · 티잉 그라운드
+    // 그린(고운 잔디 + 프린지 링) · 티잉 그라운드(원형 잔디 매트)
     const greenY = heightAt(lay, lay.cup.x, lay.cup.y);
-    const green = new T.Mesh(new T.CircleGeometry(lay.greenR, 28), new MatL({ color: COL.green }));
+    const greenGeo = new T.CircleGeometry(lay.greenR, 44);
+    _scaleUv(greenGeo, lay.greenR * 2 / 2.4, lay.greenR * 2 / 2.4);
+    const green = new T.Mesh(greenGeo, new MatL({ map: texGreen || null, color: texGreen ? 0xffffff : COL.green, roughness: 0.84 }));
     green.rotation.x = -PI / 2;
     green.position.set(lay.cup.x, greenY + 0.11, -lay.cup.y);
+    green.receiveShadow = true;
     scene.add(green);
+    const fringeGeo = new T.RingGeometry(lay.greenR, lay.greenR + 0.9, 44);
+    _scaleUv(fringeGeo, (lay.greenR + 0.9) * 2 / 4.0, (lay.greenR + 0.9) * 2 / 4.0);
+    const fringe = new T.Mesh(fringeGeo, new MatL({ map: texRough || null, color: texRough ? 0xffffff : COL.rough, side: DS, roughness: 0.95 }));
+    fringe.rotation.x = -PI / 2;
+    fringe.position.set(lay.cup.x, greenY + 0.085, -lay.cup.y);
+    fringe.receiveShadow = true;
+    scene.add(fringe);
     const teeY = heightAt(lay, lay.tee.x, lay.tee.y);
-    const teePad = new T.Mesh(new T.CircleGeometry(1.8, 20), new MatL({ color: COL.goldSoft }));
+    const teePad = new T.Mesh(new T.CircleGeometry(1.8, 30), new MatL({ map: texTee || null, color: texTee ? 0xffffff : COL.goldSoft, roughness: 0.9 }));
     teePad.rotation.x = -PI / 2;
     teePad.position.set(lay.tee.x, teeY + 0.1, -lay.tee.y);
+    teePad.receiveShadow = true;
     scene.add(teePad);
 
-    // 입체 벙커 (납작한 모래 언덕)
+    // 입체 벙커 (납작한 모래 언덕 — 규사 물결·알갱이 텍스처)
     const bunkerMeshes = [];
     lay.bunkers.forEach(function (b) {
-      const bm = new T.Mesh(new T.SphereGeometry(1, 18, 10), new MatL({ color: COL.sand }));
+      const bg = new T.SphereGeometry(1, 22, 12);
+      _scaleUv(bg, 3.0, 2.0);
+      const bm = new T.Mesh(bg, new MatL({ map: texSand || null, color: texSand ? 0xffffff : COL.sand, roughness: 0.88, bumpMap: texSand || null, bumpScale: 0.06 }));
       bm.position.set(b.x, heightAt(lay, b.x, b.y) + 0.02, -b.y);
       bm.scale.set(b.rx * 1.05, 0.4, b.ry * 1.05);
       bm.rotation.y = b.ang || 0;
+      bm.receiveShadow = true;
       scene.add(bm);
       bunkerMeshes.push(bm);
     });
 
-    // 3D 소나무 (기둥 원기둥 + 잎 원뿔 2단) — 구장 유형에 따라 활엽수 섞기
+    // v1.0.8: 입체 한국 소나무 · 벚꽃 · 활엽수 나무들 — 충돌 나무(lay.trees) + 코스 양옆 풍경 나무
     const vKind = venueKindOf(courseId);
-    lay.trees.forEach(function (tr, ti) {
-      const grp = new T.Group();
-      const trunk = new T.Mesh(new T.CylinderGeometry(0.16, 0.24, 1.5, 7), new MatL({ color: 0x6B5133 }));
-      trunk.position.y = 0.75;
-      grp.add(trunk);
-      if (vKind === "park" && ti % 2 === 0) {
-        const crown = new T.Mesh(new T.SphereGeometry(tr.r * 0.95, 10, 8), new MatL({ color: 0x4C9B63 }));
-        crown.position.y = 2.3; crown.scale.set(1, 0.9, 1); grp.add(crown);
-        const crown2 = new T.Mesh(new T.SphereGeometry(tr.r * 0.62, 9, 7), new MatL({ color: 0x38835A }));
-        crown2.position.set(0.6, 1.9, 0.4); grp.add(crown2);
-      } else {
-        const c1 = new T.Mesh(new T.ConeGeometry(tr.r * 0.95, 2.4, 9), new MatL({ color: 0x1E6640 }));
-        c1.position.y = 2.2;
-        grp.add(c1);
-        const c2 = new T.Mesh(new T.ConeGeometry(tr.r * 0.7, 1.9, 9), new MatL({ color: 0x2C8154 }));
-        c2.position.y = 3.4;
-        grp.add(c2);
-      }
-      grp.position.set(tr.x, heightAt(lay, tr.x, tr.y), -tr.y);
-      scene.add(grp);
-    });
+    const treeMats = makeTreeMats(T, MatL);
+    const treeInfo = buildTreesReal(T, scene, lay, vKind, MatL, treeMats);
 
     // 구장별 지형 특징 (구릉형·강변형·공원형) — 순수 3D 절차 조형
-    const scenery = buildVenueScenery(T, scene, lay, vKind, MatL, MatB, DS);
+    const scenery = buildVenueScenery(T, scene, lay, vKind, MatL, MatB, DS, treeMats);
     // v16 실제 파크골프장 소품: OB 흰 말뚝 + 로프 · 해저드 노란 말뚝 · 티마커 2개 · 홀 번호판
     const props = buildCourseProps(T, scene, lay, MatL, MatB, DS);
 
-    // 홀컵 · 깃대 · 펄럭이는 깃발(테라코타)
-    const hole = new T.Mesh(new T.CircleGeometry(CUP_R * 0.82, 16), new MatB({ color: COL.cup }));
+    // 홀컵 · 금속 컵 링 · 깃대 · 펄럭이는 깃발 (테라코타 + 홀 번호)
+    const cupRimR = CUP_R * 0.82;
+    const hole = new T.Mesh(new T.CircleGeometry(cupRimR, 24), new MatB({ color: 0x081b13 }));
     hole.rotation.x = -PI / 2;
     hole.position.set(lay.cup.x, greenY + 0.125, -lay.cup.y);
     scene.add(hole);
-    const pole = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 3.3, 6), new MatB({ color: COL.cream }));
+    const cupWall = new T.Mesh(new T.CylinderGeometry(cupRimR, cupRimR * 0.88, 0.26, 24, 1, true), new T.MeshBasicMaterial({ color: 0x1d3b2c, side: T.BackSide }));
+    cupWall.position.set(lay.cup.x, greenY - 0.015, -lay.cup.y);
+    scene.add(cupWall);
+    const cupRing = new T.Mesh(new T.TorusGeometry(cupRimR + 0.03, 0.055, 10, 36), new MatL({ color: 0xE9EDF0, metalness: 0.7, roughness: 0.28 }));
+    cupRing.rotation.x = -PI / 2;
+    cupRing.position.set(lay.cup.x, greenY + 0.135, -lay.cup.y);
+    scene.add(cupRing);
+    const pole = new T.Mesh(new T.CylinderGeometry(0.045, 0.055, 3.3, 10), new MatL({ color: 0xF8F4E8, roughness: 0.5, metalness: 0.15 }));
     pole.position.set(lay.cup.x, greenY + 1.65, -lay.cup.y);
+    pole.castShadow = true;
     scene.add(pole);
-    const flagBaseX = lay.cup.x + 0.7, flagBaseY = greenY + 2.85;
-    const flag = new T.Mesh(new T.PlaneGeometry(1.35, 0.8), new MatL({ color: COL.flag, side: DS }));
+    const finial = new T.Mesh(new T.SphereGeometry(0.11, 12, 10), new MatL({ color: COL.gold, metalness: 0.6, roughness: 0.25 }));
+    finial.position.set(lay.cup.x, greenY + 3.34, -lay.cup.y);
+    scene.add(finial);
+    const flagBaseX = lay.cup.x + 0.675, flagBaseY = greenY + 2.85;
+    const flagGeo = new T.PlaneGeometry(1.35, 0.8, 12, 4);
+    const flagTex = flagTexture(T, lay.no || (lay.holeIdx + 1));
+    const flag = new T.Mesh(flagGeo, new MatL({ map: flagTex || null, color: flagTex ? 0xffffff : COL.flag, side: DS, roughness: 0.75 }));
     flag.position.set(flagBaseX, flagBaseY, -lay.cup.y);
+    flag.castShadow = true;
     scene.add(flag);
+    const flagBasePos = (flagGeo.attributes && flagGeo.attributes.position) ? flagGeo.attributes.position.array.slice() : null;
 
-    // 3D 공 + 그림자 (v1.0.3: 밝은 흰 공 + 어두운 테두리로 잔디·모래 위에서 또렷하게, 그림자는 표면에 붙임)
-    const ball = new T.Mesh(new T.SphereGeometry(BALL_R, 20, 14), new MatL({ color: 0xFFFFFF, emissive: 0x3A3A3A }));
+    // v1.0.8: 하늘 돔 + 태양 글로우 · 멀리 보이는 산 능선·바다 풍경
+    const sky = buildRealSky(T);
+    scene.add(sky.group);
+    const backdrop = buildRealBackdrop(T, scene, lay, vKind);
+
+    // 3D 공 + 그림자 (v1.0.8: 반짝이는 실사 파크골프공 — 딤플 텍스처 · 스펙큘러 하이라이트 · 작아진 BALL_R 0.10 · 어두운 테두리로 또렷하게)
+    const ballTex = ballTexture(T);
+    const ballMat = (typeof T.MeshPhysicalMaterial === "function")
+      ? new T.MeshPhysicalMaterial({ color: 0xffffff, map: ballTex || null, bumpMap: ballTex || null, bumpScale: 0.05, roughness: 0.34, metalness: 0.02, clearcoat: 0.7, clearcoatRoughness: 0.16, emissive: 0x2a2a2a, emissiveIntensity: 0.3 })
+      : new MatL({ color: 0xffffff, map: ballTex || null, roughness: 0.35, emissive: 0x3A3A3A });
+    const ball = new T.Mesh(new T.SphereGeometry(BALL_R, 24, 18), ballMat);
+    ball.castShadow = true;
     const ballRim = new T.Mesh(new T.SphereGeometry(BALL_R * 1.08, 18, 12), new MatB({ color: 0x12352A, side: T.BackSide }));
     ball.add(ballRim);
     scene.add(ball);
-    const shadow = new T.Mesh(new T.CircleGeometry(BALL_R * 1.5, 18), new MatB({ color: 0x000000, transparent: true, opacity: 0.42 }));
+    const shadow = new T.Mesh(new T.CircleGeometry(BALL_R * 2.1, 18), new MatB({ color: 0x000000, transparent: true, opacity: 0.34, depthWrite: false }));
     shadow.rotation.x = -PI / 2;
     scene.add(shadow);
 
-    // 조준 3D 점선 아크 (골드 점)
+    // 조준 3D 점선 아크 (골드 점 — 작아진 공에 맞춰 크기 축소, Raycaster 표면 위에 띄움)
     const dots = new T.Group();
     dots.visible = false;
     for (let i = 0; i < 30; i++) {
-      const dot = new T.Mesh(new T.SphereGeometry(0.17, 8, 6), new MatB({ color: COL.goldSoft }));
+      const dot = new T.Mesh(new T.SphereGeometry(DOT_R, 10, 8), new MatB({ color: COL.goldSoft }));
       dot.visible = false;
       dots.add(dot);
     }
@@ -18010,6 +18541,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 
     // 3D 골퍼 캐릭터
     const golfer = buildGolfer(T, MatL, MatB);
+    try { golfer.group.traverse(function (o) { if (o && o.isMesh) o.castShadow = true; }); } catch (e) {}
     scene.add(golfer.group);
 
     // 경사 컬러 그리드 (토글)
@@ -18025,6 +18557,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       key: courseId + ":" + lay.holeIdx, lay: lay, courseId: courseId, courseName: courseName,
       ball: ball, shadow: shadow, flag: flag, pole: pole, dots: dots, flagBaseX: flagBaseX, flagBaseY: flagBaseY,
       golfer: golfer, grid: grid, scenery: scenery, venueKind: vKind, props: props, sparks: sparks,
+      // v1.0.8 실사풍 3D: 하늘 돔 · 태양광(그림자) · 원경 풍경 · 입체 나무 · 깃발 물결 기준 좌표 · 공 회전
+      sky: sky, backdrop: backdrop, sun: sun, sunTarget: sun.target, treeInfo: treeInfo, flagBase: flagBasePos, flagGeo: flagGeo, ballSpin: 0,
       // v1.0.7: 공이 딛는 실제 렌더링 잔디 메시(바닥·러프·페어웨이·그린·티패드·벙커) — Raycaster 표면 높이용
       surfaces: [groundMesh, roughMesh, fairwayMesh, green, teePad].concat(bunkerMeshes),
       termShown: {}, lastToastSeen: ""
@@ -18389,16 +18923,37 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const ballY = Math.max(ballCenterYAt(lay, bx, by, st.phase), groundY + BALL_R);
     // v1.0.7: 굴러가는 전 프레임에서 공을 실제 잔디 표면 위(BALL_R + SURFACE_MARGIN)로 클램프 — 컵인 때만 컵 안 자리 유지
     const ballYclamped = (st.phase === "holed") ? ballY : Math.max(ballY, surfY + BALL_R + SURFACE_MARGIN);
+    // v1.0.8: 티샷 직후 살짝 떠서 날아가는 높이(0.7m) — 물리·Raycaster 클램프 값 위에 시각 높이만 더한다(항상 클램프 이상)
+    if (st.phase === "moving") {
+      if (W.shotAt == null) W.shotAt = now;
+      const hopT = (now - W.shotAt) / 1000;
+      W.ballHop = (hopT < 1.15) ? (0.7 * Math.sin(PI * hopT / 1.15) * clamp01(Math.hypot(st.ball.vx || 0, st.ball.vy || 0) / 6)) : 0;
+    } else { W.shotAt = null; W.ballHop = 0; }
     W.ball.position.set(bx, ballYclamped, -by);
-    W.ball.rotation.y = t * 0.5;
+    if (W.ballHop > 0) W.ball.position.y = ballYclamped + W.ballHop;
+    // v1.0.8: 작아진 공(BALL_R 0.10)이 굴러가는 방향으로 실제 회전 — 딤플이 흐르며 굴러간다
+    const ballSpd = Math.hypot(st.ball.vx || 0, st.ball.vy || 0);
+    const spinDt = S.lastT ? Math.min(0.12, Math.max(0.002, (now - S.lastT) / 1000)) : 0.016;
+    if (st.phase === "moving" && ballSpd > 0.04) W.ballSpin = (W.ballSpin || 0) + ballSpd * spinDt / BALL_R;
+    W.ball.rotation.x = -(W.ballSpin || 0);
+    W.ball.rotation.y = t * 0.12;
     W.shadow.position.set(bx, surfY + 0.02, -by);
+    W.shadow.position.y = surfY + 0.03;   // v1.0.8: 그림자도 실제 잔디 메쉬(Raycaster) 표면 위 0.03 — 잔디에 파묻히지 않게
     W.shadow.visible = st.phase !== "holed";
     W.ballGroundY = groundY; W.ballSurfaceY = surfY; W.ballAnalyticY = surfAnalytic; W.ballMeshY = meshY; W.ballY = ballYclamped;
 
-    // 깃발 펄럭임
-    W.flag.scale.x = 0.86 + 0.14 * Math.sin(t * 6.2);
-    W.flag.rotation.y = 0.35 * Math.sin(t * 3.1);
-    W.flag.position.x = W.flagBaseX + 0.07 * Math.sin(t * 6.2);
+    // 깃발 펄럭임 (v1.0.8: 깃발 꼭짓점 물결 · 해저드 빨간 깃발 · 바다 햇빛 반짝임)
+    updateFlagWave(W, t);
+    if (W.props && W.props.hazardFlags) {
+      for (let hi = 0; hi < W.props.hazardFlags.length; hi++) {
+        const hf = W.props.hazardFlags[hi];
+        if (hf) hf.rotation.y = (hf.userData ? hf.userData.y0 : 0) + 0.4 * Math.sin(t * 4.6 + hi * 1.3);
+      }
+    }
+    if (W.backdrop && W.backdrop.sparkle) {
+      W.backdrop.sparkle.position.x = 2.4 * Math.sin(t * 0.5);
+      if (W.backdrop.sparkle.material) W.backdrop.sparkle.material.opacity = 0.5 + 0.28 * Math.sin(t * 2.3);
+    }
 
     // 골퍼 위치 · 회전 (v1.0.3) — 몸을 홀 진행 방향에서 수직(90°)으로 돌린 옆모습 어드레스:
     //  발밑 중심은 공에서 "진행 방향의 오른쪽"으로 reach, 앞쪽(타깃 라인)으로 lead 만큼 물러나고,
@@ -18433,7 +18988,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
         if (i < pts.length) {
           const p = pts[i];
           dot.visible = true;
-          dot.position.set(p.x, getTerrainHeight(lay, p.x, p.y) + 0.4, -p.y);
+          // v1.0.8 (피드백 #28714): 조준 점선도 실제 잔디 메쉬(Raycaster) 표면 위에 띄운다 — 잔디에 반쯤 파묻히지 않게
+          const dyA = getTerrainHeight(lay, p.x, p.y);
+          const dyM = meshSurfaceYAt(lay, p.x, p.y);
+          const dyS = (dyM == null) ? dyA : Math.max(dyA, dyM);
+          dot.position.set(p.x, dyS + DOT_R + 0.03, -p.y);
           n++;
         } else dot.visible = false;
       }
@@ -18447,13 +19006,16 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     let fx = af.x, fy = af.y;
     if (S.aimOff !== 0) { fx = gf.x; fy = gf.y; }
     const moving = st.phase === "moving";
-    const camBack = moving ? 5.8 : 7.0;
-    const camSide = moving ? 1.9 : 3.3;
-    const camUp = moving ? 3.1 : 4.2;
-    const lookAhead = moving ? 7.0 : Math.min(13, Math.max(4.2, distCup * 0.5));
+    // v1.0.8: 그린 근처에선 카메라가 살짝 더 다가가 홀컵·벙커·깃발을 보여주고, 화각도 부드럽게 좁힌다
+    const nearGreen = clamp01((18 - distCup) / 13);            // 18m→0 · 5m→1
+    const camBack = moving ? (5.8 - nearGreen * 0.8) : (7.0 - nearGreen * 1.1);
+    const camSide = moving ? 1.9 : (3.3 - nearGreen * 1.0);
+    const camUp = moving ? (2.7 - nearGreen * 0.3) : (3.4 - nearGreen * 0.4);
+    const lookAhead = moving ? (7.0 - nearGreen * 1.8) : Math.min(13, Math.max(4.2, distCup * 0.5));
     const rgt = { x: fy, y: -fx };
     const tgt = { x: bx - fx * camBack + rgt.x * camSide, y: bh + camUp, z: -(by - fy * camBack + rgt.y * camSide) };
-    const look = { x: bx + fx * lookAhead - rgt.x * 0.6, y: heightAt(lay, bx + fx * lookAhead, by + fy * lookAhead) * 0.6 + 0.9, z: -(by + fy * lookAhead - rgt.y * 0.6) };
+    // v1.0.8: 시선을 살짝 올려(0.9 → 1.6) 하늘·구름·먼 산 능선이 화면 위쪽에 보이게 — 공·골퍼는 그대로 화면 안
+    const look = { x: bx + fx * lookAhead - rgt.x * 0.6, y: heightAt(lay, bx + fx * lookAhead, by + fy * lookAhead) * 0.6 + 1.6, z: -(by + fy * lookAhead - rgt.y * 0.6) };
     if (!S.camPos || !S.camLook) {
       S.camPos = { x: tgt.x, y: tgt.y, z: tgt.z };
       S.camLook = { x: look.x, y: look.y, z: look.z };
@@ -18465,8 +19027,20 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       S.camLook.x += (look.x - S.camLook.x) * k; S.camLook.y += (look.y - S.camLook.y) * k; S.camLook.z += (look.z - S.camLook.z) * k;
     }
     S.lastT = now;
+    // 부드러운 화각 줌: 어드레스 58° → 공 추적 54° → 그린 근접 49.5°
+    const fovT = (moving ? 54 : 58) - nearGreen * 4.5;
+    if (S.camera.fov != null) {
+      if (Math.abs(S.camera.fov - fovT) > 0.02) { S.camera.fov += (fovT - S.camera.fov) * 0.1; if (S.camera.updateProjectionMatrix) S.camera.updateProjectionMatrix(); }
+    }
     S.camera.position.set(S.camPos.x, S.camPos.y, S.camPos.z);
     S.camera.lookAt(S.camLook.x, S.camLook.y, S.camLook.z);
+    // v1.0.8: 하늘 돔은 카메라를 따라가고 · 태양광(그림자) 초점은 공을 따라간다
+    if (W.sky && W.sky.group) W.sky.group.position.set(S.camera.position.x, 0, S.camera.position.z);
+    if (W.sun) {
+      const sh0 = heightAt(lay, bx, by);
+      W.sun.position.set(bx + SUN_OFF.x, sh0 + SUN_OFF.y, -by + SUN_OFF.z);
+      if (W.sunTarget) { W.sunTarget.position.set(bx, sh0, -by); if (W.sunTarget.updateMatrixWorld) W.sunTarget.updateMatrixWorld(); }
+    }
 
     // 골드 스파크 · 상황별 용어·규칙 카드
     updateSparks(now);
@@ -18759,6 +19333,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       IMPACT_MS: IMPACT_MS, IMPACT_ANGLE: IMPACT_ANGLE, LEAN_RAD: LEAN_RAD, AIM_MAX_RAD: AIM_MAX_RAD, BALL_R: BALL_R, SURFACE_CLEAR: SURFACE_CLEAR,
       SURFACE_MARGIN: SURFACE_MARGIN, meshSurfaceYAt: meshSurfaceYAt, getSurfaces: function () { return (S.world && S.world.surfaces) ? S.world.surfaces.slice() : []; },
       GOLFER_RIG: GOLFER_RIG, GOLF_STANCE: GOLF_STANCE, STANCE_BALL: STANCE_BALL, STANCE_HAND: STANCE_HAND, swingPointLocal: swingPointLocal,
+      // v1.0.8 실사풍 3D 검증용: 씬·카메라·월드(하늘 돔·태양 그림자·원경·나무 수) 접근
+      getSceneObj: function () { return { scene: S.scene, camera: S.camera, renderer: S.renderer, world: S.world }; },
+      DOT_R: DOT_R, SUN_OFF: SUN_OFF, TEX_CACHE: TEX_CACHE,
       getTerrainHeight: getTerrainHeight, ballGroundYAt: ballGroundYAt, ballCenterYAt: ballCenterYAt, golferCenterAt: golferCenterAt, swingAngle: swingAngle,
       PALETTE: COL, venueKindOf: venueKindOf, venueKindLabel: venueKindLabel, buildVenueScenery: buildVenueScenery,
       buildCourseProps: buildCourseProps, buildSparks: buildSparks, TERM_CARDS: TERM_CARDS,
@@ -20784,7 +21361,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // [카드·버튼·위젯] by 안의 메뉴가 모두 숨겨지거나 cards 중 하나라도 꺼지면 숨김
   const NORMAL_TARGETS = [
     { sel: "#indexCard", by: [], cards: ["weather"], label: "홈 오늘의 파크골프 지수(날씨) 카드" },
-    { sel: "#homeNoticeNews", by: ["l-news"], cards: ["news"], label: "홈 소식 띠" },
+    { sel: "#homeNoticeNews", by: [], cards: ["news"], label: "홈 소식 띠" },   // v1.0.8: 홈 카드 토글만으로 독립 표시(뉴스 메뉴 숨김과 분리)
+
     { sel: "#homeNoticeComp", by: ["c-list"], label: "홈 대회 띠" },
     { sel: '#homeQuickGrid [data-quick="out"]', by: ["v-out"], label: "홈 빠른 메뉴 · 야외구장" },
     { sel: '#homeQuickGrid [data-quick="cert"]', by: CERT_IDS, label: "홈 빠른 메뉴 · 자격증" },
@@ -20818,11 +21396,11 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     { sel: "#simpleScoreLaunchCard", by: ["s-simple"], label: "초간단 스코어 실행 카드" },
     { sel: "#grpShotBtn", by: ["s-photo"], label: "4인 · 📸 인증샷 만들기" },
     { sel: "#grpShareBtn", by: ["s-share"], label: "4인 · 📤 카톡·문자 공유" },
-    { sel: "#grpHistoryCard", by: ["s-past"], cards: ["record"], label: "지난 라운딩 기록 카드" },
+    { sel: "#grpHistoryCard", by: [], cards: ["record"], label: "지난 라운딩 기록 카드" },   // v1.0.8: 홈 카드(내 기록) 토글만으로 독립 표시
     { sel: "#logDiaryCard", by: ["s-solo"], label: "라운딩 일지 기록하기 카드" },
     { sel: "#logStatsCard", by: ["s-stats", "k-change"], label: "내 라운딩 통계 카드" },
-    { sel: "#logCountRow", by: ["s-past"], cards: ["record"], label: "저장된 일지 개수" },
-    { sel: "#logList", by: ["s-past"], cards: ["record"], label: "지난 경기 일지 목록" },
+    { sel: "#logCountRow", by: [], cards: ["record"], label: "저장된 일지 개수" },   // v1.0.8: 홈 카드(내 기록) 토글만으로 독립 표시
+    { sel: "#logList", by: [], cards: ["record"], label: "지난 경기 일지 목록" },
     { sel: "#gameView2dBtn", by: ["t-game2d"], label: "게임 · 2.5D 시점 버튼" },
     { sel: "#gameView3dBtn", by: ["t-game3d"], label: "게임 · 3D 시점 버튼" },
     { sel: "#tourCreateCard", by: ["c-room"], label: "실시간 전광판 · 대회방 만들기 카드" },

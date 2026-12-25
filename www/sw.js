@@ -1,5 +1,5 @@
 /* 파크골프의 모든 것 — 오프라인 캐시 서비스워커 (단일 HTML 앱 셸 전용) */
-const CACHE = "parkgolf-shell-v7";
+const CACHE = "parkgolf-shell-v8";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", event => {
