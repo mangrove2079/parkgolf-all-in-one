@@ -3631,7 +3631,7 @@ body.big-font .hero-capsule { font-size: 5.6px; padding: 1px 3px; }
       <div id="commAdminGate" class="comm-admin-box hidden">
         <h3>관리자 확인</h3>
         <div class="comm-pin-row">
-          <input class="inp" id="commAdminPin" type="password" inputmode="numeric" maxlength="8" placeholder="관리자 PIN" aria-label="관리자 PIN">
+          <input class="inp" id="commAdminPin" type="password" inputmode="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="관리자 PIN" aria-label="관리자 PIN">
           <button class="btn primary" id="commAdminOkBtn" type="button" style="min-height:40px;padding:0 14px;">확인</button>
         </div>
         <div id="commAdminMsg" class="live-msg hidden"></div>
@@ -9744,7 +9744,76 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   const SB_URL = "https://jkpmnczmtgznkpdmziun.supabase.co";
   const SB_KEY = "sb_publishable_eoblh_OVG75tSOKYXiPbUg_V2UdWUMv";
   const SCOREBOARD_BASE = "https://mangrove2079.github.io/parkgolf-all-in-one/scoreboard.html";
-  const ADMIN_PIN = "2079"; // 관리자 PIN — 앱 공개 전에 아래 상수 한 곳만 바꾸면 된다.
+  // 관리자 PIN — 평문 대신 솔트+해시(SHA-256)로만 비교한다(공개 저장소에 PIN 원문 미노출).
+  // 새 PIN으로 바꿀 때는 ADMIN_PIN_HASH 한 곳만 sha256("khs_pg_admin:" + 새 PIN) 64자리 16진수로 교체.
+  const ADMIN_PIN_SALT = "khs_pg_admin:";
+  const ADMIN_PIN_HASH = "b3693595c8a903be391bd914caf758760180bc6629a7ef419960f203ee2ef701";
+  // 순수 JS SHA-256 — crypto.subtle 이 막히는 구형 WebView·http 컨텍스트에서도 동기로 동작
+  function pgSha256Hex(input) {
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    const bytes = [];
+    const s = String(input == null ? "" : input);
+    for (let i = 0; i < s.length; i++) {
+      let c = s.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+        const c2 = s.charCodeAt(++i);
+        const cp = 0x10000 + ((c & 0x3ff) << 10) + (c2 & 0x3ff);
+        bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    const hi = Math.floor(bitLen / 4294967296);
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+      (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const w = new Uint32Array(64);
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+      }
+      for (let i = 16; i < 64; i++) {
+        const x = w[i - 15], y = w[i - 2];
+        const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    let out = "";
+    for (let i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+    return out;
+  }
+  function verifyAdminPin(pin) {
+    try {
+      const s = String(pin == null ? "" : pin).trim();
+      if (!s) return false;
+      return pgSha256Hex(ADMIN_PIN_SALT + s) === ADMIN_PIN_HASH;
+    } catch (e) { return false; }
+  }
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const POLL_MS = 5000;
   const BOARD_LABELS = { free: "자유", join: "조인·동반자", gear: "용품 질문", video: "스윙 영상", notice: "공지" };
@@ -12282,7 +12351,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
 
   function unlockAdmin() {
     const pin = String($("commAdminPin").value || "").trim();
-    if (pin === ADMIN_PIN) {
+    if (verifyAdminPin(pin)) {
       commAdminUnlocked = true;
       $("commAdminGate").classList.add("hidden");
       $("commAdminBox").classList.remove("hidden");
@@ -12989,7 +13058,8 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   const commAdminPin = $("commAdminPin");
   if (commAdminPin) {
     commAdminPin.oninput = () => {
-      const v = commAdminPin.value.replace(/[^0-9]/g, "").slice(0, 8);
+      // 새 관리자 PIN은 숫자만이 아닌 영문·기호를 섞을 수 있어 입력값을 그대로 둔다(최대 64자).
+      const v = String(commAdminPin.value || "").slice(0, 64);
       if (commAdminPin.value !== v) commAdminPin.value = v;
     };
     commAdminPin.onkeydown = e => { if (e.key === "Enter") unlockAdmin(); };
@@ -13012,7 +13082,7 @@ document.querySelectorAll("#logModeChips .chip").forEach(ch => {
   try {
     window.__pgLive = {
       SB_URL: SB_URL, SB_KEY: SB_KEY, SCOREBOARD_BASE: SCOREBOARD_BASE, POLL_MS: POLL_MS,
-      ADMIN_PIN: ADMIN_PIN, BOARD_LABELS: BOARD_LABELS, STATUS_LABELS: STATUS_LABELS,
+      ADMIN_PIN_HASH: ADMIN_PIN_HASH, verifyAdminPin: verifyAdminPin, BOARD_LABELS: BOARD_LABELS, STATUS_LABELS: STATUS_LABELS,
       sbQuery: sbQuery, sbUrl: sbUrl, sbRequest: sbRequest, sbSelect: sbSelect, sbInsert: sbInsert, sbUpsert: sbUpsert, sbPatch: sbPatch, sbDelete: sbDelete, sbDeleteChecked: sbDeleteChecked,
       hasPromoLink: hasPromoLink, extractLinks: extractLinks, LINK_BLOCK_MSG: LINK_BLOCK_MSG,
       genRoomCode: genRoomCode, normalizeCode: normalizeCode, isValidCode: isValidCode, scoreboardUrl: scoreboardUrl,
