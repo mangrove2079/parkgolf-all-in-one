@@ -1,10 +1,10 @@
 /* 파크골프의 모든 것 — 오프라인 캐시 서비스워커 (단일 HTML 앱 셸 전용)
-   v1.0.10 (vc12): 앱 셸(navigate · /index.html · / · /sw.js)은 **네트워크 우선(network-first)** 그대로 유지.
+   v1.1.0 (vc13): 앱 셸(navigate · /index.html · / · /sw.js)은 **네트워크 우선(network-first)** 그대로 유지.
    - 새 APK 덮어쓰기 · Play 스토어 업데이트 후에도 이전 index.html 캐시가 아니라 최신 HTML 이 열린다.
    - 항상 fetch(req, { cache: "no-store" }) 먼저 시도 → 성공하면 캐시 갱신 후 반환, 오프라인/실패 시에만 캐시 fallback.
    - 그 밖의 정적 자산(아이콘·매니페스트)은 기존대로 캐시 우선.
-   - CACHE = parkgolf-shell-v10 · activate 시 v1~v9 등 다른 캐시 전부 삭제. */
-const CACHE = "parkgolf-shell-v10";
+   - CACHE = parkgolf-shell-v11 · activate 시 v1~v10 등 다른 캐시 전부 삭제. */
+const CACHE = "parkgolf-shell-v11";
 const LEGACY_CACHE_PREFIX = "parkgolf-shell-";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
