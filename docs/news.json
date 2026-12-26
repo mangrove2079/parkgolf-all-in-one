@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-26T09:41:27+09:00",
+ "generated_at": "2026-12-26T11:39:14+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 46,
+ "count": 47,
  "articles": [
+  {
+   "title": "부쿠로혼마 파주점 오픈…스크린부터 아카데미까지 한곳에",
+   "press": "지이코노미",
+   "date": "2026-12-26T11:25:14+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8zZGJYU2lOc05oX05NM3N1STlVWGE3clVwMS1IQ3R5aVlnaEotYkxTeklQX0U2VE4yM0F4OEV1YnRvMzhHRXNBamVMaEhxTjF0VHlCNE1tOHNTcm1KY1FjRjkzajc?oc=5"
+  },
   {
    "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
    "press": "데일리대구경북뉴스",
@@ -192,6 +198,12 @@
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9YTFNqdTBxUFV1MW1PZFZpb2V2bEhBNlZhbC12UG5yYTVDUTlyNUFSY0N4NEJrT1BzMnc3djZ2dGd1QU9SNHdHb0ZMN0RBYTFTOXfSAVNBVV95cUxOeEV3R3dkM0xYOXNVWHpRQ19PRXduSnRHUTRNTHZseVZSMjh4ZTJReTJ2U2p5YnN3Znl0Zk9ZV2k1OEs5aVB0U1hDTUt1NFREV0gtNA?oc=5"
   },
   {
+   "title": "[오피니언 칼럼] 파크골프 세계화, 이제 한국이 주도할 때다",
+   "press": "지이코노미",
+   "date": "2026-12-22T14:03:42+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tWWpzX2JnalZCaHhjbzhVS1F3d3I5bjVpaU5uelg3WTQ4UFB5a3B3TlBjWUxHZ0F2SjBjNm5UWjgwQnNIdUlMdktVcW1jSFFjQlR5UWVTQjNJeWZwZXNBY1dGQ0dxcUk?oc=5"
+  },
+  {
    "title": "부안 파크골프장 유료화 앞두고 잔디 생육 휴장…노을빛은 유료, 정원은 무료",
    "press": "프레시안",
    "date": "2026-12-22T13:21:35+09:00",
@@ -274,12 +286,6 @@
    "press": "더코리아",
    "date": "2026-12-19T14:28:58+09:00",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1NaG9KazZ2QkVFSTRBaFVrdWNPb2MxSTJMSVpMWU1HV3RMOURFYVZXNWpIV19HV0dHczRtUFg0d1A1RDhXWWhsNVVzYw?oc=5"
-  },
-  {
-   "title": "[파크골프] 추경호 대구시장, 파크골프협회 송년의 밤 참석…회원 격려와 발전 의지 밝혀",
-   "press": "코리아투데이뉴스",
-   "date": "2026-12-19T11:18:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1mdFlhNmExc3pRUnQyRE02Wk9kNDQtYkZ3dlRxVzBSNFFJZkFUV1hSY3U4dkVBbjJCTUdHM2c0WjdHRHNmd2FN?oc=5"
   }
  ]
 }
