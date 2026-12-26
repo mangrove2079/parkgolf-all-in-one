@@ -2349,180 +2349,65 @@ body.sun-mode .pg-menu-ico { background: #000000 !important; color: #FFFFFF !imp
 /* 쉬운 화면 하단 5탭: 숨긴 탭은 .hidden 으로 빠지고, 남은 탭은 inline grid-template-columns: repeat(N, 1fr) 로 균등 배치 */
 .ez-tabbar .ez-tab.hidden { display: none !important; }
 
+
 /* ============================================================
-   v1.1.0 — 고급스러운 단순함 (품고 홈 비우기 · vc13)
-   2톤 중심: 딥 에메랄드 #0E3B2E · 크림 #F7F4EC · 순백 #FFFFFF · 세이지 #E8F0EC
-   절제된 골드 #C49A3E · 본문 #16221D · 보조 #707E78 · 헤어라인 #E6E2D8
+   v1.1.1 — 야놀자 스타일 그대로 · 가벼운 정돈
+   (과한 그림자 · 겹치는 테두리 · 답답한 여백만 가볍게)
    ============================================================ */
-:root {
-  --ground: #F7F4EC;
-  --cream: #FBFAF5;
-  --fill: #F1EEE4;
-  --text: #16221D;
-  --quiet: #707E78;
-  --card: #FFFFFF;
-  --key: #0E3B2E;
-  --key-mid: #14513E;
-  --key-deep: #0A2C22;
-  --line: #E6E2D8;
-  --gold: #C49A3E;
-  --gold-tint: #F8F2E2;
-  --gold-line: #E4D5AE;
-  --gold-ink: #7A5E1B;
-  --emerald-tint: #E8F0EC;
-  --emerald-line: #CFE0D7;
-  --shadow: 0 2px 14px rgba(14, 59, 46, .05);
-  --shadow-sm: 0 1px 6px rgba(14, 59, 46, .04);
-  --radius: 20px;
-  --lx-emerald: #0E3B2E;
-  --lx-cream: #F7F4EC;
-  --lx-white: #FFFFFF;
-  --lx-sage: #E8F0EC;
-  --lx-gold: #C49A3E;
-  --lx-ink: #16221D;
-  --lx-muted: #707E78;
-  --lx-line: #E6E2D8;
-}
-body { background: var(--lx-cream); color: var(--lx-ink); }
-#easyRoot, .easy-root { background: var(--lx-cream); }
-.wrap { padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
-.easy-root { padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px)); }
-
-/* v1.1.0: 홈 비우기 — 기존 홈 위젯 DOM(기능·저장값·숨김 로직)은 그대로 두고 화면에서만 숨김 */
-.lx-legacy-home { display: none !important; }
-
-/* ---- 새 상단 헤더 (쉬운 화면 · 일반 화면 같은 모습) ---- */
-.lx-header::before, .lx-header::after { display: none !important; content: none !important; }
-.lx-header, #easyRoot .ez-header.lx-header {
-  position: relative; overflow: visible; margin: 0;
-  padding: calc(env(safe-area-inset-top, 0px) + 24px) 20px 4px;
-  border-radius: 0; background: transparent; color: var(--lx-ink); box-shadow: none; text-align: left;
-}
-#easyRoot .ez-header.lx-header::before, #easyRoot .ez-header.lx-header::after { display: none; }
-.wrap > header.lx-header { margin: 0 -4px 4px; padding: calc(env(safe-area-inset-top, 0px) + 22px) 4px 2px; }
-.lx-header .lx-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.lx-header .lx-head-brand { flex: 1 1 auto; min-width: 0; }
-.lx-header .lx-title { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; color: var(--lx-emerald); text-shadow: none; white-space: nowrap; }
-.lx-header .lx-subtitle { margin: 6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--lx-muted); letter-spacing: -0.01em; white-space: nowrap; }
-.lx-weather-pill { flex: 0 1 auto; min-width: 0; overflow: hidden; display: inline-flex; align-items: center; gap: 5px; min-height: 42px; max-width: 60%; padding: 0 15px; margin-top: 2px; border-radius: 999px; border: 1px solid var(--lx-line); background: var(--lx-white); color: var(--lx-ink); font: 700 13.5px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; box-shadow: 0 1px 4px rgba(14, 59, 46, .04); }
-.lx-weather-pill:active { transform: scale(.98); }
-.lx-weather-pill .lx-wp-sep { color: #B4BDB8; font-weight: 600; }
-.lx-weather-pill .lx-wp-loc { font-weight: 800; color: var(--lx-emerald); overflow: hidden; text-overflow: ellipsis; max-width: 60px; white-space: nowrap; }
-.lx-weather-pill .lx-wp-wx { color: var(--lx-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lx-weather-pill.is-loading .lx-wp-sep, .lx-weather-pill.is-loading .lx-wp-wx { display: none; }
-.lx-head-foot { display: flex; justify-content: flex-end; margin-top: 0; }
-.lx-mode-toggle { border: 0; background: transparent; padding: 8px 0 8px 10px; margin: 0; min-height: 34px; color: var(--lx-muted); font: 600 12px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #C9D1CC; }
-.lx-mode-toggle:active { color: var(--lx-emerald); }
-
-/* ---- 홈(현관) : 소식 티커 · 자주 쓰는 기능 3장 · 오늘 라운딩 지수 ---- */
-.lx-main, body.senior-easy.easy-home .ez-main.lx-main { padding: 2px 20px calc(28px + env(safe-area-inset-bottom, 0px)); }
-.lx-home { display: block; padding-bottom: 10px; }
-.lx-home .lx-sec-label { margin: 22px 2px 10px; font-size: 13.5px; font-weight: 700; color: var(--lx-muted); letter-spacing: -0.01em; }
-.lx-chev { flex: 0 0 auto; width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: #93A19A; }
-.lx-ticker { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; margin: 4px 0 0; padding: 0 16px; border-radius: 16px; border: 1px solid #E3E9E5; background: var(--lx-sage); color: var(--lx-emerald); font: 500 13.5px/1.3 Pretendard, system-ui, sans-serif; text-align: left; cursor: pointer; }
-.lx-ticker:active { transform: scale(.99); }
-.lx-ticker-tag { flex: 0 0 auto; font-weight: 800; font-size: 13px; letter-spacing: -0.01em; color: var(--lx-emerald); }
-.lx-ticker-text { flex: 1 1 auto; min-width: 0; font-weight: 500; color: var(--lx-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lx-ticker .lx-chev { color: #5C6E66; }
-.lx-hero-list { display: grid; gap: 14px; }
-.lx-hero { position: relative; border-radius: 22px; background: var(--lx-white); border: 1px solid var(--lx-line); box-shadow: 0 2px 12px rgba(14, 59, 46, .04); }
-.lx-hero-btn { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 126px; padding: 22px 18px 22px 20px; border: 0; border-radius: 22px; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
-.lx-hero-btn:active { transform: scale(.99); }
-.lx-hero-ico { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--lx-sage); color: var(--lx-emerald); }
-.lx-hero-ico svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.lx-hero-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.lx-hero-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; color: var(--lx-ink); }
-.lx-hero-desc { font-size: 13.5px; font-weight: 500; color: var(--lx-muted); letter-spacing: -0.01em; line-height: 1.35; }
-.lx-hero-foot { font-size: 12.5px; font-weight: 700; color: #1E6B4C; letter-spacing: -0.01em; margin-top: 2px; }
-.lx-hero .lx-chev { width: 20px; height: 20px; color: #98A59E; }
-.lx-hero.lx-hero-key { background: var(--lx-emerald); border-color: var(--lx-emerald); box-shadow: 0 10px 26px rgba(14, 59, 46, .22); }
-.lx-hero.lx-hero-key .lx-hero-ico { background: rgba(255, 255, 255, .08); color: #EAF1ED; }
-.lx-hero.lx-hero-key .lx-hero-title { color: #FFFFFF; }
-.lx-hero.lx-hero-key .lx-hero-desc { color: rgba(255, 255, 255, .74); }
-.lx-hero.lx-hero-key .lx-hero-foot { color: #D9B767; }
-.lx-hero.lx-hero-key .lx-chev { color: rgba(255, 255, 255, .7); }
-.lx-hero-mini { position: absolute; right: 12px; bottom: 12px; z-index: 2; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #1E6B4C; font: 700 12px/1 Pretendard, system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; }
-.lx-hero.lx-hero-key .lx-hero-mini { color: #D9B767; }
-.lx-hero-mini:active { background: rgba(14, 59, 46, .06); }
-.lx-index-card { display: block; width: 100%; margin-top: 16px; padding: 18px 20px 20px; border-radius: 22px; border: 1px solid var(--lx-line); background: var(--lx-white); box-shadow: 0 2px 12px rgba(14, 59, 46, .04); font-family: inherit; text-align: left; cursor: pointer; }
-.lx-index-card:active { transform: scale(.99); }
-.lx-index-k { display: block; font-size: 12.5px; font-weight: 700; color: var(--lx-muted); letter-spacing: -0.01em; }
-.lx-index-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 8px; }
-.lx-index-grade { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--lx-emerald); }
-.lx-index-detail { font-size: 12.5px; font-weight: 600; color: var(--lx-muted); text-align: right; white-space: nowrap; }
-.lx-hero-empty { margin-top: 4px; padding: 18px 16px; border-radius: 18px; border: 1px dashed var(--lx-line); background: var(--lx-white); color: var(--lx-muted); font-size: 13px; font-weight: 600; text-align: center; line-height: 1.5; }
-.lx-hero.was-hidden-keep { display: flex; }
-#easyHomeView .lx-hero.hidden, #easyHomeView .lx-ticker.hidden, #easyHomeView .lx-index-card.hidden, #easyHomeView .lx-hero-mini.hidden, #easyHomeView .lx-hero-empty.hidden,
-#lxNormalHome .lx-hero.hidden, #lxNormalHome .lx-ticker.hidden, #lxNormalHome .lx-index-card.hidden, #lxNormalHome .lx-hero-mini.hidden, #lxNormalHome .lx-hero-empty.hidden { display: none !important; }
-
-/* ---- 전체 메뉴(안방) : 3묶음 리스트 · 검색 ---- */
-.lx-allmenu { display: block; padding-bottom: 8px; }
-.lx-am-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 6px 2px 14px; }
-.lx-am-title { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.035em; color: var(--lx-emerald); }
-.lx-am-ver { font-size: 12.5px; font-weight: 600; color: var(--lx-muted); letter-spacing: 0; }
-.lx-am-search { position: relative; display: flex; align-items: center; margin-bottom: 16px; }
-.lx-am-sico { position: absolute; left: 15px; width: 19px; height: 19px; color: #8C9A93; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; pointer-events: none; }
-.lx-am-input { width: 100%; min-height: 50px; padding: 0 16px 0 44px; border-radius: 16px; border: 1px solid var(--lx-line); background: var(--lx-white); color: var(--lx-ink); font: 500 14.5px/1 Pretendard, system-ui, sans-serif; outline: none; -webkit-appearance: none; appearance: none; }
-.lx-am-input::placeholder { color: #9BA7A1; }
-.lx-am-input:focus { border-color: var(--lx-gold); box-shadow: 0 0 0 3px rgba(196, 154, 62, .16); }
-.lx-am-res { margin-bottom: 14px; }
-.lx-am-res.hidden { display: none !important; }
-.lx-am-groups { display: grid; gap: 18px; }
-.lx-am-ghead { display: flex; align-items: center; gap: 7px; margin: 0 2px 8px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--lx-emerald); }
-.lx-am-ghead svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.lx-am-empty { margin: 8px 2px; font-size: 13.5px; color: var(--lx-muted); font-weight: 600; line-height: 1.5; }
-.lx-card { border-radius: 20px; border: 1px solid var(--lx-line); background: var(--lx-white); overflow: hidden; box-shadow: 0 1px 8px rgba(14, 59, 46, .03); }
-.lx-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 70px; padding: 12px 16px 12px 20px; border: 0; border-bottom: 1px solid var(--lx-line); background: transparent; color: var(--lx-ink); font-family: inherit; text-align: left; cursor: pointer; }
-.lx-row:last-child { border-bottom: 0; }
-.lx-row:active { background: #F5F2E9; }
-.lx-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.lx-row-t { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--lx-ink); line-height: 1.25; }
-.lx-row-s { font-size: 12.5px; font-weight: 500; color: var(--lx-muted); letter-spacing: -0.01em; line-height: 1.3; }
-.lx-row .lx-chev { width: 18px; height: 18px; color: #9AA7A0; }
-
-/* ---- 그룹 서브 화면 · 설정 화면 ---- */
-.lx-sub-card { background: #FFFFFF; border: 1px solid var(--lx-line); border-radius: 22px; padding: 14px 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 8px rgba(14, 59, 46, .03); }
-.lx-sub-card .ez-sub-headrow { border-bottom: 0; margin-bottom: 12px; padding-bottom: 2px; }
-.lx-sub-card .ez-sub-title { font-size: 21px; font-weight: 800; color: var(--lx-emerald); letter-spacing: -0.03em; }
-.lx-sub-card .ez-sub-count { font-size: 12px; font-weight: 600; color: var(--lx-muted); }
-.lx-back-btn { display: inline-flex; align-items: center; min-height: 40px; margin: -4px 0 6px -8px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--lx-emerald); font: 700 13.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
-.lx-back-btn:active { background: var(--lx-sage); }
-.lx-voice-desc { margin: 0 0 12px; font-size: 13.5px; font-weight: 500; color: var(--lx-muted); line-height: 1.5; }
-.lx-set-block { display: flex; flex-direction: column; gap: 8px; padding: 14px 0 10px; border-bottom: 1px solid var(--lx-line); }
-.lx-set-block:last-child { border-bottom: 0; }
-.lx-set-t { font-size: 15.5px; font-weight: 800; color: var(--lx-ink); letter-spacing: -0.02em; }
-.lx-set-s { font-size: 12.5px; font-weight: 500; color: var(--lx-muted); }
-.lx-font-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 4px; }
-.lx-font-btn { min-height: 48px; border-radius: 14px; border: 1px solid var(--lx-line); background: var(--lx-white); color: var(--lx-ink); font: 700 13.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; }
-.lx-font-btn.active { background: var(--lx-emerald); color: #FFFFFF; border-color: var(--lx-emerald); }
-.lx-switch { align-self: flex-start; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--lx-line); background: var(--lx-white); color: var(--lx-emerald); font: 700 13.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; margin-bottom: 2px; }
-.lx-switch.active { background: var(--lx-emerald); border-color: var(--lx-emerald); color: #FFFFFF; }
-#easySubView.lx-sub-allmenu .ez-sub-head { display: none !important; }
-#easySubView .ez-sub-head .ez-nav-btn { border-radius: 14px; border: 1px solid var(--lx-line); background: #FFFFFF; color: var(--lx-emerald); box-shadow: none; }
-#easySubView .ez-sub-head .ez-nav-btn.home { border-color: var(--lx-line); background: var(--lx-sage); color: var(--lx-emerald); }
-
-/* ---- 하단 내비게이션 : 4탭 (홈 · 구장 · 점수 · 전체) ---- */
-.ez-tabbar { grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--lx-line); box-shadow: 0 -4px 18px rgba(14, 59, 46, .06); }
-.tabs { grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--lx-line); box-shadow: 0 -4px 18px rgba(14, 59, 46, .06); }
-.ez-tab, .tab { color: #7B877F; font-weight: 700; }
-.ez-tab span, .tab span { white-space: nowrap; }
-.ez-tab.active, .tab.active { color: var(--lx-emerald); font-weight: 800; }
-.tab .tab-dot { background: var(--lx-gold); }
-#panel-more > #infoSubChips { display: none !important; }
-
-/* ---- 햇빛 모드(초고대비)에서도 새 화면 유지 ---- */
-body.sun-mode .lx-header { background: #FFFFFF !important; }
-body.sun-mode .lx-header .lx-title, body.sun-mode .lx-header .lx-subtitle { color: #000000 !important; }
-body.sun-mode .lx-weather-pill, body.sun-mode .lx-ticker, body.sun-mode .lx-hero, body.sun-mode .lx-index-card, body.sun-mode .lx-card, body.sun-mode .lx-sub-card, body.sun-mode .lx-am-input, body.sun-mode .lx-font-btn, body.sun-mode .lx-switch, body.sun-mode .lx-hero-empty { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
-body.sun-mode .lx-hero.lx-hero-key { background: #000000 !important; }
-body.sun-mode .lx-hero.lx-hero-key .lx-hero-title, body.sun-mode .lx-hero.lx-hero-key .lx-hero-desc, body.sun-mode .lx-hero.lx-hero-key .lx-hero-foot, body.sun-mode .lx-hero.lx-hero-key .lx-hero-mini { color: #FFFFFF !important; }
-body.sun-mode .lx-row-t, body.sun-mode .lx-row-s, body.sun-mode .lx-index-grade, body.sun-mode .lx-index-k, body.sun-mode .lx-index-detail, body.sun-mode .lx-hero-title, body.sun-mode .lx-hero-desc, body.sun-mode .lx-am-title, body.sun-mode .lx-am-ghead { color: #000000 !important; }
-body.sun-mode .lx-row { border-bottom: 2px solid #000000 !important; }
-body.sun-mode .lx-font-btn.active, body.sun-mode .lx-switch.active { background: #000000 !important; color: #FFFFFF !important; }
-body.sun-mode .lx-sub-card .ez-sub-title { color: #000000 !important; }
-body.sun-mode .ez-tabbar, body.sun-mode .tabs { background: #FFFFFF !important; border-top: 3px solid #000000 !important; }
-body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
-
+:root { --shadow: 0 2px 10px rgba(7, 49, 32, .05); --shadow-sm: 0 1px 4px rgba(7, 49, 32, .035); }
+/* 1) 과한 그림자 가볍게 */
+header { box-shadow: 0 4px 14px rgba(7, 49, 32, .10); }
+#easyRoot .ez-header { margin: 0 0 10px; box-shadow: 0 4px 12px rgba(7, 49, 32, .10); }
+.ez-tile.ez-tile-key { box-shadow: 0 4px 14px rgba(14, 59, 46, .14); }
+.ez-customize-btn { box-shadow: 0 2px 8px rgba(14, 59, 46, .05); }
+.pg-menu-btn { box-shadow: 0 1px 5px rgba(14, 59, 46, .04); }
+.ez-tabbar { box-shadow: 0 -2px 12px rgba(14, 59, 46, .06); }
+.tabs { box-shadow: 0 -2px 12px rgba(7, 49, 32, .06); }
+.ez-mc-group { box-shadow: none; }
+.home-index-card, .home-passport-card { box-shadow: 0 4px 16px rgba(7, 49, 32, .14); }
+.home-index-badge { box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
+.subtab.active, .chip.active { box-shadow: 0 2px 6px rgba(7, 49, 32, .14); }
+.ez-loc-chip { box-shadow: none; }
+.ez-weather { box-shadow: 0 1px 6px rgba(14, 59, 46, .04); }
+.ez-mc-save-btn { box-shadow: 0 4px 12px rgba(14, 59, 46, .18); }
+/* 2) 겹치는 테두리 · 이중 링 정리 */
+.home-index-badge { border-width: 1.5px; }
+.home-index-line { border-style: solid; border-color: rgba(212, 175, 55, .30); }
+.ez-weather, .ez-tile, .ez-wide-btn, .ez-sub-card, .ez-nav-btn, .ez-loc-opt, .ez-mc-group, .a11y-seg { border-width: 1px; }
+.ez-tile.ez-tile-key, .ez-customize-btn, .ez-mc-summary, .ez-mc-pill { border-width: 1.5px; }
+.pg-menu-btn { border-width: 1px; }
+.a11y-btn, .a11y-sun { border-width: 1px; }
+.ez-sub-headrow, .ez-mc-group .ez-mc-ghead { border-bottom-width: 1px; }
+.ez-tabbar { border-top-width: 1px; }
+.ez-screen-bar { border-bottom-width: 1px; }
+.ez-weather-detail { border-top-width: 1px; }
+/* 3) 답답한 여백 가볍게 */
+.card, .item { padding: 16px 16px; }
+.card { margin-bottom: 12px; }
+.ez-weather { padding: 14px 16px 12px; margin-bottom: 12px; }
+.ez-grid { gap: 10px; }
+.ez-tile { padding: 14px 8px 10px; }
+.ez-wide-list { gap: 8px; margin-top: 10px; }
+.ez-wide-btn { min-height: 54px; }
+.ez-main { padding: 8px 16px 0; }
+body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.a11y-bar { margin: 0 0 12px; }
+.pg-menu-bar { margin: 0 0 12px; }
+.home-quick-grid { gap: 14px 8px; padding: 4px 2px 14px; margin: 0 -2px 8px; }
+.home-big-btn { padding: 15px 14px 13px; }
+.home-venue-grid { gap: 8px; margin-bottom: 16px; }
+.more-group-card { padding: 13px 12px 12px; margin-bottom: 12px; }
+.more-dir-grid { gap: 7px; }
+.ez-sub-card { margin-bottom: 14px; }
+.ez-pill-grid { gap: 9px; }
+.shorts-card .shorts-cat-chips { margin: 4px 0 10px; }
+.shorts-list { gap: 9px; }
+/* 4) 쇼츠 영상관 — 전체 · 건강 · 안전 · 산업 4탭 */
+.shorts-series { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: var(--gold-tint); color: var(--gold-ink); font-size: 10.5px; font-weight: 800; border: 1px solid var(--gold-line); white-space: nowrap; }
+.shorts-cat-chips .chip small { font-size: 10.5px; font-weight: 800; opacity: .65; margin-left: 3px; }
+.shorts-cat-chips .chip.active small { opacity: .9; }
+.shorts-item { box-shadow: none; border-color: var(--line); }
+.shorts-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -2538,82 +2423,20 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
 </div>
 
 <div id="easyRoot" class="easy-root">
-  <header class="ez-header lx-header" id="easyHeader">
-    <div class="lx-head-row">
-      <div class="lx-head-brand">
-        <h1 class="lx-title">파크올인원</h1>
-        <p class="lx-subtitle">오늘도 좋은 라운딩 되세요</p>
+  <header class="ez-header">
+    <div class="ez-hero">
+      <div class="ez-brand">
+        <span class="ez-logo" aria-hidden="true">⛳</span>
+        <div class="ez-brand-t">
+          <h1>파크올인원</h1>
+          <p>파크골프의 모든 것</p>
+        </div>
       </div>
-      <button type="button" class="lx-weather-pill is-loading" id="easyLocChip" aria-haspopup="dialog" aria-controls="easyLocModal" aria-label="현재 위치 확인 중 · 눌러서 날씨 지역 바꾸기">
-        <span class="lx-wp-loc" id="easyLocChipName">위치 확인 중…</span>
-        <span class="lx-wp-sep" aria-hidden="true">·</span>
-        <span class="lx-wp-wx" id="easyWeatherPillText">날씨 확인 중</span>
-      </button>
-    </div>
-    <div class="lx-head-foot">
-      <button type="button" class="lx-mode-toggle" id="easyToNormalBtn" aria-label="일반 화면으로 바꾸기">일반 화면</button>
+      <button type="button" class="ez-mode-toggle" id="easyToNormalBtn" aria-label="일반 화면으로 바꾸기">일반 화면</button>
     </div>
   </header>
 
-  <main class="ez-main lx-main" id="easyHomeView">
-    <!-- v1.1.0 고급스러운 단순함 — 현관(홈): 오늘 소식 · 자주 쓰는 기능 3장 · 오늘 라운딩 지수 -->
-    <section class="lx-home" id="easyLxHome" aria-label="홈">
-      <button type="button" class="lx-ticker" id="easyNewsTicker" aria-label="오늘의 파크골프 소식 보기">
-        <span class="lx-ticker-tag">오늘 소식</span>
-        <span class="lx-ticker-text" id="easyNewsTickerText">파크골프 최신 소식을 불러오는 중…</span>
-        <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-      </button>
-
-      <h2 class="lx-sec-label">자주 쓰는 기능</h2>
-      <div class="lx-hero-list">
-        <div class="lx-hero lx-hero-key" id="easyHeroCourse">
-          <button type="button" class="lx-hero-btn" id="easyHeroCourseBtn" aria-label="구장 찾기 열기">
-            <span class="lx-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <span class="lx-hero-body">
-              <b class="lx-hero-title">구장 찾기</b>
-              <span class="lx-hero-desc">전국 야외 575곳 · 스크린 328곳</span>
-              <span class="lx-hero-foot">내 주변 가까운 구장</span>
-            </span>
-            <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-          </button>
-          <button type="button" class="lx-hero-mini" id="easyVenueLink">코스 전략 ›</button>
-        </div>
-        <div class="lx-hero" id="easyHeroScore">
-          <button type="button" class="lx-hero-btn" id="easyHeroScoreBtn" aria-label="점수 기록 열기">
-            <span class="lx-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2.6H9z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></span>
-            <span class="lx-hero-body">
-              <b class="lx-hero-title">점수 기록</b>
-              <span class="lx-hero-desc">초간단 큰 숫자 · 4인 동반 라운드</span>
-              <span class="lx-hero-foot">자동 합계 계산</span>
-            </span>
-            <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-          </button>
-          <button type="button" class="lx-hero-mini" id="easyRecordLink">내 기록 ›</button>
-        </div>
-        <div class="lx-hero" id="easyHeroComps">
-          <button type="button" class="lx-hero-btn" id="easyHeroCompsBtn" aria-label="대회 일정 열기">
-            <span class="lx-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg></span>
-            <span class="lx-hero-body">
-              <b class="lx-hero-title">대회 일정</b>
-              <span class="lx-hero-desc">전국 공인·오픈 대회 47건</span>
-              <span class="lx-hero-foot">접수 일정 한눈에</span>
-            </span>
-            <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="lx-hero-empty hidden" id="easyHeroEmpty">자주 쓰는 기능이 모두 숨겨져 있어요. 전체 › 내 설정에서 다시 켤 수 있어요.</div>
-
-      <button type="button" class="lx-index-card" id="easyRoundIndexCard" aria-label="오늘 라운딩 지수 · 눌러서 날씨 지역 바꾸기">
-        <span class="lx-index-k">오늘 라운딩 지수</span>
-        <span class="lx-index-row">
-          <b class="lx-index-grade" id="easyRoundIndexGrade">불러오는 중…</b>
-          <span class="lx-index-detail" id="easyRoundIndexDetail">바람 · 습도</span>
-        </span>
-      </button>
-    </section>
-    <!-- v1.1.0: 품고 홈 비우기 — 기존 홈 위젯 DOM(기능·저장값·내 메뉴 고르기 연동)은 그대로 보존하고 숨김 -->
-    <div class="lx-legacy-home" id="easyLegacyHome">
+  <main class="ez-main" id="easyHomeView">
     <section class="ez-weather" id="easyWeatherCard" aria-label="오늘의 파크골프 날씨">
       <div class="ez-weather-head">
         <h2>오늘의 파크골프 날씨</h2>
@@ -2688,10 +2511,9 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
       <span class="ez-customize-t"><b>내 메뉴 고르기</b><small>(내가 쓰는 기능만 남기기)</small></span>
       <span class="ez-customize-arrow" aria-hidden="true">›</span>
     </button>
-    </div>
   </main>
 
-  <main class="ez-main ez-sub-wrap lx-main hidden" id="easySubView">
+  <main class="ez-main ez-sub-wrap hidden" id="easySubView">
     <div class="ez-sub-head">
       <button type="button" class="ez-nav-btn" id="easySubBackBtn">← 뒤로가기</button>
       <button type="button" class="ez-nav-btn home" id="easySubHomeBtn">🏠 홈</button>
@@ -2707,15 +2529,19 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
   </button>
   <button type="button" class="ez-tab" data-easy-tab="course">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-    <span>구장</span>
+    <span>골프장</span>
   </button>
   <button type="button" class="ez-tab" data-easy-tab="score">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2.6H9z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg>
-    <span>점수</span>
+    <span>점수기록</span>
+  </button>
+  <button type="button" class="ez-tab" data-easy-tab="comps">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg>
+    <span>대회</span>
   </button>
   <button type="button" class="ez-tab" data-easy-tab="all">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="2"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="2"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="2"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="2"/></svg>
-    <span>전체</span>
+    <span>전체메뉴</span>
   </button>
 </nav>
 
@@ -2783,48 +2609,32 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
 </div>
 
 <div class="wrap">
-  <header class="lx-header lx-header-normal" id="lxHeader">
-    <div class="lx-head-row">
-      <div class="lx-head-brand">
-        <h1 class="lx-title">파크올인원</h1>
-        <p class="lx-subtitle">오늘도 좋은 라운딩 되세요</p>
+  <header>
+    <div class="hero-top">
+      <div class="hero-badge"><img src="icon-192.png" alt="파크올인원 앱 아이콘"></div>
+      <div class="hero-titles">
+        <h1>파크올인원 · 파크골프의 모든 것</h1>
+        <span class="hero-capsule">KHS_LAB · PREMIUM GUIDE</span>
       </div>
-      <button type="button" class="lx-weather-pill is-loading" id="lxLocPill" aria-haspopup="dialog" aria-controls="easyLocModal" aria-label="현재 위치 확인 중 · 눌러서 날씨 지역 바꾸기">
-        <span class="lx-wp-loc" id="lxLocPillName">위치 확인 중…</span>
-        <span class="lx-wp-sep" aria-hidden="true">·</span>
-        <span class="lx-wp-wx" id="lxLocPillWx">날씨 확인 중</span>
-      </button>
+      <button class="hero-font-btn" id="heroBigFontBtn" type="button" aria-pressed="false" title="누르면 글자 크기가 작게·보통·크게·아주 크게로 바뀌어요">가 크기: 보통</button>
     </div>
-    <div class="lx-head-foot">
-      <button type="button" class="lx-mode-toggle" id="normalToEasyBtn" data-senior-mode="easy" aria-label="쉬운 화면으로 바꾸기">쉬운 화면</button>
-    </div>
-    <!-- v1.1.0: 기존 헤더·편의 바 DOM(글자 크기·햇빛 모드·쉬운/일반 전환·내 메뉴)은 기능 보존을 위해 숨김 유지 -->
-    <div class="lx-legacy-home" id="lxLegacyHead">
-      <div class="hero-top">
-        <div class="hero-badge"><img src="icon-192.png" alt="파크올인원 앱 아이콘"></div>
-        <div class="hero-titles">
-          <h1>파크올인원 · 파크골프의 모든 것</h1>
-          <span class="hero-capsule">KHS_LAB · PREMIUM GUIDE</span>
-        </div>
-        <button class="hero-font-btn" id="heroBigFontBtn" type="button" aria-pressed="false" title="누르면 글자 크기가 작게·보통·크게·아주 크게로 바뀌어요">가 크기: 보통</button>
-      </div>
-      <p class="sub">야외 575 · 스크린 328 · 대회 47 · AI 자세분석</p>
-      <div class="a11y-bar" id="a11yBar" role="group" aria-label="화면 편의 기능">
-        <div class="a11y-seg" id="seniorModeSeg" role="group" aria-label="화면 모드 선택">
-          <button class="a11y-btn" id="seniorEasyBtn" data-senior-mode="easy" type="button" aria-pressed="false">쉬운 화면</button>
-          <button class="a11y-btn" id="seniorNormalBtn" data-senior-mode="normal" type="button" aria-pressed="false">일반 화면</button>
-        </div>
-        <button class="a11y-sun" id="sunModeBtn" type="button" aria-pressed="false">☀️ 햇빛 모드</button>
-      </div>
-      <div class="pg-menu-bar" id="normalMenuBar" role="group" aria-label="내 메뉴 설정">
-        <button type="button" class="pg-menu-btn" id="normalMenuCustomizeBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal" title="내 메뉴 고르기 — 쉬운 화면과 일반 화면에 함께 적용">
-          <span class="pg-menu-ico" aria-hidden="true">⚙️</span>
-          <span class="pg-menu-t"><b>내 메뉴</b><small>숨길 기능 고르기 · 쉬운 화면과 함께 적용</small></span>
-          <span class="pg-menu-arrow" aria-hidden="true">›</span>
-        </button>
-      </div>
-    </div>
+    <p class="sub">야외 575 · 스크린 328 · 대회 47 · AI 자세분석</p>
   </header>
+  <div class="a11y-bar" id="a11yBar" role="group" aria-label="화면 편의 기능">
+    <div class="a11y-seg" id="seniorModeSeg" role="group" aria-label="화면 모드 선택">
+      <button class="a11y-btn" id="seniorEasyBtn" data-senior-mode="easy" type="button" aria-pressed="false">쉬운 화면</button>
+      <button class="a11y-btn" id="seniorNormalBtn" data-senior-mode="normal" type="button" aria-pressed="false">일반 화면</button>
+    </div>
+    <button class="a11y-sun" id="sunModeBtn" type="button" aria-pressed="false">☀️ 햇빛 모드</button>
+  </div>
+  <!-- v1.0.6: 일반 화면에서도 ⚙️ 내 메뉴(쉬운 화면과 같은 pg_custom_menu_v1 숨김 설정을 연다) -->
+  <div class="pg-menu-bar" id="normalMenuBar" role="group" aria-label="내 메뉴 설정">
+    <button type="button" class="pg-menu-btn" id="normalMenuCustomizeBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal" title="내 메뉴 고르기 — 쉬운 화면과 일반 화면에 함께 적용">
+      <span class="pg-menu-ico" aria-hidden="true">⚙️</span>
+      <span class="pg-menu-t"><b>내 메뉴</b><small>숨길 기능 고르기 · 쉬운 화면과 함께 적용</small></span>
+      <span class="pg-menu-arrow" aria-hidden="true">›</span>
+    </button>
+  </div>
   <datalist id="courseDatalist"></datalist>
   <datalist id="liveCourseDatalist"></datalist>
 
@@ -2835,78 +2645,25 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
     </button>
     <button class="tab" data-tab="courses" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      <span>구장</span><i class="tab-dot" aria-hidden="true"></i>
+      <span>골프장</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
     <button class="tab" data-tab="play" type="button" aria-selected="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2.6H9z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg>
-      <span>점수</span><i class="tab-dot" aria-hidden="true"></i>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V4"/><path d="M8 5h9l-2.2 3.2L17 11.5H8"/><circle cx="15.5" cy="19.2" r="1.7"/><path d="M4.5 21h7"/></svg>
+      <span>점수기록</span><i class="tab-dot" aria-hidden="true"></i>
+    </button>
+    <button class="tab" data-tab="comps" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg>
+      <span>대회</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
     <button class="tab" data-tab="more" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="2"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="2"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="2"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="2"/></svg>
-      <span>전체</span><i class="tab-dot" aria-hidden="true"></i>
+      <span>전체메뉴</span><i class="tab-dot" aria-hidden="true"></i>
     </button>
   </nav>
 
 
-  <!-- TAB: HOME — v1.1.0 고급스러운 단순함(소식 티커 · 자주 쓰는 기능 3장 · 오늘 라운딩 지수) -->
+  <!-- TAB: HOME — 오늘의 지수 · 공지 띠 · 퀵 아이콘 · 골프장 방문 도장 · 2×2 바로가기 · 대표 구장 · 리스트 -->
   <section id="panel-home">
-    <!-- v1.1.0 고급스러운 단순함 — 현관(홈): 오늘 소식 · 자주 쓰는 기능 3장 · 오늘 라운딩 지수 -->
-    <section class="lx-home" id="lxLxHome" aria-label="홈">
-      <button type="button" class="lx-ticker" id="lxNewsTicker" aria-label="오늘의 파크골프 소식 보기">
-        <span class="lx-ticker-tag">오늘 소식</span>
-        <span class="lx-ticker-text" id="lxNewsTickerText">파크골프 최신 소식을 불러오는 중…</span>
-        <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-      </button>
-
-      <h2 class="lx-sec-label">자주 쓰는 기능</h2>
-      <div class="lx-hero-list">
-        <div class="lx-hero lx-hero-key" id="lxHeroCourse">
-          <button type="button" class="lx-hero-btn" id="lxHeroCourseBtn" aria-label="구장 찾기 열기">
-            <span class="lx-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <span class="lx-hero-body">
-              <b class="lx-hero-title">구장 찾기</b>
-              <span class="lx-hero-desc">전국 야외 575곳 · 스크린 328곳</span>
-              <span class="lx-hero-foot">내 주변 가까운 구장</span>
-            </span>
-            <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-          </button>
-          <button type="button" class="lx-hero-mini" id="lxVenueLink">코스 전략 ›</button>
-        </div>
-        <div class="lx-hero" id="lxHeroScore">
-          <button type="button" class="lx-hero-btn" id="lxHeroScoreBtn" aria-label="점수 기록 열기">
-            <span class="lx-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2.6H9z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></span>
-            <span class="lx-hero-body">
-              <b class="lx-hero-title">점수 기록</b>
-              <span class="lx-hero-desc">초간단 큰 숫자 · 4인 동반 라운드</span>
-              <span class="lx-hero-foot">자동 합계 계산</span>
-            </span>
-            <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-          </button>
-          <button type="button" class="lx-hero-mini" id="lxRecordLink">내 기록 ›</button>
-        </div>
-        <div class="lx-hero" id="lxHeroComps">
-          <button type="button" class="lx-hero-btn" id="lxHeroCompsBtn" aria-label="대회 일정 열기">
-            <span class="lx-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg></span>
-            <span class="lx-hero-body">
-              <b class="lx-hero-title">대회 일정</b>
-              <span class="lx-hero-desc">전국 공인·오픈 대회 47건</span>
-              <span class="lx-hero-foot">접수 일정 한눈에</span>
-            </span>
-            <svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="lx-hero-empty hidden" id="lxHeroEmpty">자주 쓰는 기능이 모두 숨겨져 있어요. 전체 › 내 설정에서 다시 켤 수 있어요.</div>
-
-      <button type="button" class="lx-index-card" id="lxRoundIndexCard" aria-label="오늘 라운딩 지수 · 눌러서 날씨 지역 바꾸기">
-        <span class="lx-index-k">오늘 라운딩 지수</span>
-        <span class="lx-index-row">
-          <b class="lx-index-grade" id="lxRoundIndexGrade">불러오는 중…</b>
-          <span class="lx-index-detail" id="lxRoundIndexDetail">바람 · 습도</span>
-        </span>
-      </button>
-    </section>
-    <div class="lx-legacy-home" id="lxLegacyHome">
     <div class="senior-welcome" id="seniorWelcomeCard">
       <h2>어떤 화면이 편하세요?</h2>
       <p>한 번만 골라 주세요. 나중에 언제든 위쪽 <b>쉬운 화면 / 일반 화면</b>에서 바꿀 수 있어요.</p>
@@ -2972,7 +2729,7 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
       <p class="senior-easy-sub">큰 버튼만 누르면 돼요. 글씨가 작으면 <b>글자 크기</b>를 ‘아주 크게’로 바꿔 보세요.</p>
       <button class="senior-easy-btn primary" id="seScoreBtn" type="button" data-se-act="simpleScore"><span>📝</span><b>초간단 스코어</b><small>− / + 큰 버튼만 누르면 끝!</small></button>
       <button class="senior-easy-btn" id="seCoursesBtn" type="button" data-se-act="out"><span>📍</span><b>구장 찾기</b><small>전국 야외 575곳</small></button>
-      <button class="senior-easy-btn" id="seHealthBtn" type="button" data-se-act="health"><span>🛡️</span><b>건강·안전·산업</b><small>안전 쇼츠 17편 · 곧 산업 쇼츠</small></button>
+      <button class="senior-easy-btn" id="seHealthBtn" type="button" data-se-act="health"><span>🛡️</span><b>쇼츠 영상관</b><small>건강 · 안전 · 산업 49편</small></button>
       <button class="senior-easy-btn" id="seCertBtn" type="button" data-se-act="cert"><span>📚</span><b>자격증 공부</b><small>2,057문제 · 모의고사</small></button>
       <button class="senior-easy-btn danger" id="seEmergencyBtn" type="button" data-se-act="emergency"><span>🚑</span><b>119 긴급 도움</b><small>야외 응급 행동요령</small></button>
       <button class="senior-easy-btn" id="seSpeakBtn" type="button" data-se-act="speak" data-tts-idle="🔊 쉬운 화면 설명 듣기"><span>🔊</span><b>쉬운 화면 설명 듣기</b><small>글씨를 소리로 읽어드려요</small></button>
@@ -2987,7 +2744,7 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
       <button class="home-quick-item" type="button" data-quick="screen"><span class="home-quick-ico">🖥️</span><span>스크린</span></button>
       <button class="home-quick-item" type="button" data-quick="game"><span class="home-quick-ico">🎮<i class="home-quick-badge">NEW</i></span><span>3D게임</span></button>
       <button class="home-quick-item" type="button" data-quick="score"><span class="home-quick-ico">📝</span><span>스코어</span></button>
-      <button class="home-quick-item" type="button" data-quick="health"><span class="home-quick-ico">🛡️<i class="home-quick-badge">17</i></span><span>안전·산업</span></button>
+      <button class="home-quick-item" type="button" data-quick="health"><span class="home-quick-ico">🛡️<i class="home-quick-badge">49</i></span><span>쇼츠</span></button>
       <button class="home-quick-item" type="button" data-quick="live"><span class="home-quick-ico">🏆<i class="home-quick-badge live">LIVE</i></span><span>전광판</span></button>
       <button class="home-quick-item" type="button" data-quick="passport"><span class="home-quick-ico">🏅</span><span>여권</span></button>
       <button class="home-quick-item" type="button" data-quick="teamdraw"><span class="home-quick-ico">🎲</span><span>조편성</span></button>
@@ -3077,7 +2834,6 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
         <button class="font-scale-btn" type="button" data-font-scale-btn="L" aria-pressed="false">크게<small>L</small></button>
         <button class="font-scale-btn" type="button" data-font-scale-btn="XL" aria-pressed="false">아주 크게<small>XL</small></button>
       </div>
-    </div>
     </div>
   </section>
 
@@ -4015,12 +3771,8 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
     </div>
 
     <div id="infoDirBox">
-      <!-- v1.1.0 고급스러운 단순함 — 전체 메뉴(안방) 3묶음 리스트 (쉬운 화면과 같은 구조) -->
-      <div id="lxMoreHome"></div>
-      <!-- v1.1.0: 기존 전체 메뉴 디렉토리 DOM(통합 검색·data-more-act·내 메뉴 토글 연동)은 보존하고 숨김 -->
-      <div class="lx-legacy-home" id="lxLegacyDir">
       <!-- v1.0.9: 현재 버전 즉시 확인 배지 (전체 메뉴 상단 · 0.5초 확인용) -->
-      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.1.0 (vc13)</span></div>
+      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.1.1 (vc14)</span></div>
       <div class="more-search-wrap">
         <input class="search more-search" id="moreSearchBox" type="search" placeholder="구장 · 대회 · 메뉴 검색 (예: 부주산, 밀양, 스코어, 자격증)" autocomplete="off" aria-label="통합 검색">
         <div class="more-search-results hidden" id="moreSearchResults"></div>
@@ -4064,7 +3816,7 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
           <button class="more-dir-item" type="button" data-more-act="cert"><b>자격증 문제 풀기 2,057문항</b><small>OX·단답·구술·4지선다 + 모의고사</small></button>
           <button class="more-dir-item" type="button" data-more-act="rank"><b>전국 실시간 랭킹</b><small>QUIZ01 점수 순위</small></button>
           <button class="more-dir-item" type="button" data-more-act="certguide"><b>자격증 안내</b><small>지도자·심판 응시 정보</small></button>
-          <button class="more-dir-item" type="button" data-more-act="health"><b>안전 쇼츠 17편</b><small>1분 파크골프 안전교실</small></button>
+          <button class="more-dir-item" type="button" data-more-act="health"><b>쇼츠 영상관 49편</b><small>건강 · 안전 · 산업</small></button>
         </div>
       </div>
 
@@ -4088,7 +3840,6 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
           <button class="font-scale-btn" type="button" data-font-scale-btn="L" aria-pressed="false">크게<small>L</small></button>
           <button class="font-scale-btn" type="button" data-font-scale-btn="XL" aria-pressed="false">아주 크게<small>XL</small></button>
         </div>
-      </div>
       </div>
     </div>
 
@@ -4443,23 +4194,24 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
     </div>
 <div id="analysisStrategyBox" class="hidden">
     <div class="card shorts-card" id="khsShortsCard">
-      <div class="shorts-head-kicker">KHS_LAB · PARKGOLF SAFETY CLASS</div>
-      <h2 class="card-h">🎬 KHS_LAB 파크골프 안전교실 쇼츠</h2>
-      <p class="body-p" style="margin-top:0;">국민건강안전연구소가 만든 <b>1분 파크골프 안전교실</b> — 유튜브 쇼츠와 인스타 릴스로 바로 볼 수 있어요. (건강·안전 17편 공개 · 산업·경영 쇼츠 준비 중)</p>
+      <div class="shorts-head-kicker">KHS_LAB · SHORTS GALLERY</div>
+      <h2 class="card-h">🎬 쇼츠 영상관</h2>
+      <p class="body-p" style="margin-top:0;">국민건강안전연구소가 만든 유튜브 쇼츠를 한곳에서 — <b>건강</b> · <b>안전</b> · <b>산업</b>을 골라 바로 볼 수 있어요.</p>
       <button class="emergency-home-btn" id="healthEmergencyBtn" type="button" style="min-height:50px;font-size:15px;">🚑 119 긴급 도움 · 행동요령 보기</button>
       <div class="chips shorts-cat-chips" id="shortsCategoryChips" role="tablist" aria-label="쇼츠 카테고리 필터">
-        <button class="chip active" type="button" data-shorts-cat="all" role="tab" aria-selected="true">전체</button>
-        <button class="chip" type="button" data-shorts-cat="health" role="tab" aria-selected="false">건강·안전</button>
-        <button class="chip" type="button" data-shorts-cat="industry" role="tab" aria-selected="false">산업</button>
+        <button class="chip active" type="button" data-shorts-cat="all" role="tab" aria-selected="true">전체<small data-shorts-count>49</small></button>
+        <button class="chip" type="button" data-shorts-cat="health" role="tab" aria-selected="false">건강<small data-shorts-count>21</small></button>
+        <button class="chip" type="button" data-shorts-cat="safety" role="tab" aria-selected="false">안전<small data-shorts-count>17</small></button>
+        <button class="chip" type="button" data-shorts-cat="industry" role="tab" aria-selected="false">산업<small data-shorts-count>11</small></button>
       </div>
       <div class="shorts-list" id="khsShortsList"></div>
-      <div class="shorts-industry-empty hidden" id="shortsIndustryEmpty">🏭 곧 KHS_LAB 파크골프 산업·경영 쇼츠가 올라옵니다!<small>산업·경영 편이 준비되면 이곳에 자동으로 표시돼요. (관리자 추가 대비)</small></div>
+      <div class="shorts-industry-empty hidden" id="shortsIndustryEmpty">표시할 쇼츠가 없어요.<small>다른 탭을 골라 보세요.</small></div>
       <div id="shortsMsg" class="live-msg hidden"></div>
       <div class="shorts-channel-btns">
         <a class="mini-link yt" href="https://www.youtube.com/@KHS_lab" target="_blank" rel="noopener">▶ 유튜브 @KHS_lab 채널</a>
         <a class="mini-link ig" href="https://www.instagram.com/khs_lab/" target="_blank" rel="noopener">📸 인스타 @khs_lab</a>
       </div>
-      <p class="source">유튜브 국민건강안전연구소(@KHS_lab)에 공개된 1분 파크골프 안전교실 쇼츠 17편 (2026-12-23 확인)</p>
+      <p class="source">유튜브 국민건강안전연구소(@KHS_lab) 공개 쇼츠 49편 — 건강(1분 건강연구) 21 · 안전(1분 파크골프 안전교실) 17 · 산업(1분 파크골프연구 EP.01~11) 11 · 2026-12-26 확인</p>
     </div>
     <div class="card">
       <h2 class="card-h">기본 자세 · 그립 · 스윙 핵심</h2>
@@ -4730,7 +4482,7 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
     <div class="card" id="pgAppInfoCard">
       <h2 class="card-h">📱 앱 정보 · 버전</h2>
       <div class="pg-appinfo-row">
-        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.1.0 (vc13)</span>
+        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.1.1 (vc14)</span>
         <button class="pg-update-check-btn" id="pgUpdateCheckBtn" type="button">업데이트 확인</button>
       </div>
       <p class="source">새 버전이 나오면 앱을 열 때 큰 알림으로 알려드려요. 「업데이트 확인」을 누르면 지금 바로 확인할 수 있어요.</p>
@@ -4899,7 +4651,7 @@ body.sun-mode .ez-tab, body.sun-mode .tab { color: #000000 !important; }
     <div class="pg-update-icon" aria-hidden="true">🎉</div>
     <span class="pg-update-kicker">파크올인원 · 새 버전</span>
     <h2 class="pg-update-title" id="pgUpdateTitle">새 버전이 나왔어요!</h2>
-    <p class="pg-update-ver" id="pgUpdateVer">v1.1.0</p>
+    <p class="pg-update-ver" id="pgUpdateVer">v1.1.1</p>
     <p class="pg-update-notes" id="pgUpdateNotes">더 선명하고 쓰기 편하게 업그레이드했어요.</p>
     <p class="pg-update-keep" id="pgUpdateKeep">기존 점수·기록은 <b>그대로 유지</b>돼요!</p>
     <div class="pg-update-actions">
@@ -5888,6 +5640,7 @@ function pgStopTtsNow() {
 window.__pgStopTtsNow = pgStopTtsNow;
 function showTab(k) {
   pgStopTtsNow();
+  pgToastHideNow();
   if (!TAB_PANELS.includes(k)) k = "home";
   document.querySelectorAll(".tab").forEach(x => {
     const on = x.dataset.tab === k;
@@ -5910,6 +5663,7 @@ function setSubTab(group, key) {
   const g = SUBTAB_GROUPS[group];
   if (!g) return "";
   pgStopTtsNow();
+  pgToastHideNow();
   const keys = Object.keys(g.boxes);
   const k = keys.includes(key) ? key : keys[0];
   SUB_LAST[group] = k;
@@ -5948,6 +5702,12 @@ const LEGACY_TAB_MAP = {
   more: ["more", "dir"], dir: ["more", "dir"], menu: ["more", "dir"]
 };
 const LEGACY_CERT_SUB = { rank: "rank", myrank: "rank", certguide: "guide" };
+// v1.1.1: 화면 전환 시 남아 있는 토스트를 즉시 닫는다 (탭·서브탭·뒤로가기·홈 이동 공통)
+function pgToastHideNow() {
+  try { if (window.__pgA11y && typeof window.__pgA11y.hideToast === "function") window.__pgA11y.hideToast(); } catch (e) {}
+  try { const t = document.getElementById("pgToast"); if (t) t.classList.add("hidden"); } catch (e) {}
+}
+window.pgToastHideNow = pgToastHideNow;
 function switchTab(name) {
   const key = String(name == null ? "" : name).toLowerCase();
   const mapped = LEGACY_TAB_MAP[key] || ["home"];
@@ -5957,7 +5717,7 @@ function switchTab(name) {
   return mapped;
 }
 window.switchTab = switchTab;
-document.querySelectorAll(".tab").forEach(t => { t.onclick = () => { if (t.dataset.tab === "more") { try { setSubTab("info", "dir"); } catch (e) {} } showTab(t.dataset.tab); }; });
+document.querySelectorAll(".tab").forEach(t => { t.onclick = () => showTab(t.dataset.tab); });
 document.querySelectorAll("#playSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("play", b.dataset.plmode); });
 document.querySelectorAll("#infoSubChips .subtab").forEach(b => { b.onclick = () => { setSubTab("info", b.dataset.inmode); try { if (b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {} }; });
 document.querySelectorAll("#certSubChips .subtab").forEach(b => { b.onclick = () => setSubTab("cert", b.dataset.cemode); });
@@ -14227,7 +13987,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function extrasHiddenShortsCount() {
     const H = window.__pgHide;
     if (!H || typeof H.isShortHidden !== "function") return 0;
-    return KHS_PARKGOLF_SHORTS.filter(s => H.isShortHidden(s)).length;
+    return KHS_PARKGOLF_SHORTS.concat(KHS_PARKGOLF_HEALTH_SHORTS, KHS_PARKGOLF_INDUSTRY_SHORTS).filter(s => H.isShortHidden(s)).length;
   }
   function visibleExtrasNews() {
     const H = window.__pgHide;
@@ -14333,16 +14093,24 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     return true;
   }
 
-  // ---------------- 2) 더보기 > 건강·안전·산업 (KHS_LAB 1분 파크골프 안전교실 + 산업·경영 쇼츠 준비) ----------------
-  // v18: 전체 · 건강·안전 · 산업 카테고리 필터 — 산업·경영 쇼츠는 추후 관리자 추가 대비 빈 피드로 준비
-  const KHS_PARKGOLF_INDUSTRY_SHORTS = [];
-  let shortsCategory = "all"; // all | health | industry
+  // ---------------- 2) 더보기 > 건강·안전·산업 — 쇼츠 영상관 (전체 · 건강 · 안전 · 산업 4탭) ----------------
+  // v1.1.1: 산업 = 1분 파크골프연구 EP.01~11 · 건강 = 1분 건강연구 21편 · 안전 = 1분 파크골프 안전교실 17편
+  //  모든 URL 은 국민건강안전연구소(@KHS_lab) 유튜브 공개 쇼츠 (2026-12-26 oEmbed 확인 · 지어낸 URL 0건)
+  const KHS_PARKGOLF_HEALTH_SHORTS = [{"series": "1분 건강연구", "title": "[가족건강] 겨울철 가습기 잘못 쓰면 위험한 최악의 습관 3가지!", "videoId": "PbKg1ZyskPQ", "url": "https://www.youtube.com/shorts/PbKg1ZyskPQ"}, {"series": "1분 건강연구", "title": "[어르신건강] 겨울 화장실 최악의 습관 3가지! 혈압·치질 주의", "videoId": "bCJz3fDU-qo", "url": "https://www.youtube.com/shorts/bCJz3fDU-qo"}, {"series": "1분 건강연구", "title": "[직장인건강] 손발이 얼음장? 겨울 수족냉증 악화시키는 3가지 습관!", "videoId": "oo0UorfzEWc", "url": "https://www.youtube.com/shorts/oo0UorfzEWc"}, {"series": "1분 건강연구", "title": "[가족건강] 겨울에 목 안 마르다고 물 안 마시면?! 몸에 생기는 3가지", "videoId": "6LHVtSPhe5k", "url": "https://www.youtube.com/shorts/6LHVtSPhe5k"}, {"series": "1분 건강연구", "title": "[직장인] 연말 술 마신 다음 날, 최악의 해장 습관 3가지!", "videoId": "G-zgTHdL4qQ", "url": "https://www.youtube.com/shorts/G-zgTHdL4qQ"}, {"series": "1분 건강연구", "title": "[가족건강] 손소독제 발라도 노로바이러스 걸리는 3가지 이유", "videoId": "9g7XkUS8EMs", "url": "https://www.youtube.com/shorts/9g7XkUS8EMs"}, {"series": "1분 건강연구", "title": "[직장인] 퇴근해도 머리가 안 꺼지는 이유, 과잉 생각 멈추는 3가지!", "videoId": "9burMZMs3Bw", "url": "https://www.youtube.com/shorts/9burMZMs3Bw"}, {"series": "1분 건강연구", "title": "[직장인건강] 자기 전 침대 위 이 3가지, 수면 질 박살 냅니다!", "videoId": "nJ_3d5B8lYU", "url": "https://www.youtube.com/shorts/nJ_3d5B8lYU"}, {"series": "1분 건강연구", "title": "[육아건강] 갓난아기 열 날 때 찬물 닦기 금지! (38도·3개월 미만은 바로 병원)", "videoId": "mKoI0_NgyFQ", "url": "https://www.youtube.com/shorts/mKoI0_NgyFQ"}, {"series": "1분 건강연구", "title": "밥 먹고 바로 하면 건강 해치는 최악의 습관 3가지 | 3번은 다들 매일 합니다", "videoId": "y8IYHVGdk-A", "url": "https://www.youtube.com/shorts/y8IYHVGdk-A"}, {"series": "1분 건강연구", "title": "부모님이 넘어지셨다면? 일으키면 안 되는 이유 (고관절 골절 3단계)", "videoId": "gyX8hNlgpQQ", "url": "https://www.youtube.com/shorts/gyX8hNlgpQQ"}, {"series": "1분 건강연구", "title": "밥 먹고 소파에 벌러덩? 30분 뒤 속이 타는 이유 (역류성 식도염 막는 3가지)", "videoId": "FHf51HxbJIY", "url": "https://www.youtube.com/shorts/FHf51HxbJIY"}, {"series": "1분 건강연구", "title": "겨울 아침 벌떡 일어나면 위험한 이유 (혈압이 '쾅')", "videoId": "HwMyOa2kky8", "url": "https://www.youtube.com/shorts/HwMyOa2kky8"}, {"series": "1분 건강연구", "title": "말이 갑자기 어눌해지면 '이 3가지'만 보세요 (골든타임 4시간 30분)", "videoId": "5s1rnOm4o0E", "url": "https://www.youtube.com/shorts/5s1rnOm4o0E"}, {"series": "1분 건강연구", "title": "체한 줄 알았는데 심근경색? '이 3가지'면 바로 119!", "videoId": "6eXff7IxD4o", "url": "https://www.youtube.com/shorts/6eXff7IxD4o"}, {"series": "1분 건강연구", "title": "안 뜨거운데 왜 물집이?! 핫팩·전기장판 저온화상의 함정 | 겨울철 건강정보", "videoId": "bYhgcsqiu4U", "url": "https://www.youtube.com/shorts/bYhgcsqiu4U"}, {"series": "1분 건강연구", "title": "손소독제 바르셨다고요? 노로바이러스는 알코올에 안 죽습니다! 겨울 장염 예방 3가지", "videoId": "0RoiXgpGyIo", "url": "https://www.youtube.com/shorts/0RoiXgpGyIo"}, {"series": "1분 건강연구", "title": "겨울철 무기력, 이불 속에 오래 있으면 더 피곤한 이유", "videoId": "HfET8NGbUEw", "url": "https://www.youtube.com/shorts/HfET8NGbUEw"}, {"series": "1분 건강연구", "title": "기온 8℃ 뚝 떨어지면 혈관부터 조여듭니다｜한파 나가기 전 3가지", "videoId": "sWzwvx7BOKw", "url": "https://www.youtube.com/shorts/sWzwvx7BOKw"}, {"series": "1분 건강연구", "title": "감기인 줄 알았는데 독감? 48시간 안에 병원 가야 하는 이유", "videoId": "h6Ip1bIiVWA", "url": "https://www.youtube.com/shorts/h6Ip1bIiVWA"}, {"series": "1분 건강연구", "title": "[마음건강] 번아웃 예방을 위한 1분 호흡법! 직장인 69%가 겪는 소진 신호", "videoId": "rJd0j9OrQsg", "url": "https://www.youtube.com/shorts/rJd0j9OrQsg"}];
+  const KHS_PARKGOLF_INDUSTRY_SHORTS = [{"ep": 11, "series": "1분 파크골프연구", "title": "무료 구장 vs 유료 구장, 뭐가 진짜 다를까?", "videoId": "NzNzNP8B60s", "url": "https://www.youtube.com/shorts/NzNzNP8B60s"}, {"ep": 10, "series": "1분 파크골프연구", "title": "파크골프 지도자 자격증만 따면 끝일까?", "videoId": "ZbkuqN7tyB0", "url": "https://www.youtube.com/shorts/ZbkuqN7tyB0"}, {"ep": 9, "series": "1분 파크골프연구", "title": "파크골프, 공 치는 법만 배우는 게 아니라고?", "videoId": "FScieLl1-SY", "url": "https://www.youtube.com/shorts/FScieLl1-SY"}, {"ep": 8, "series": "1분 파크골프연구", "title": "지자체는 왜 파크골프장을 계속 만들까?", "videoId": "GWOjIKErqZI", "url": "https://www.youtube.com/shorts/GWOjIKErqZI"}, {"ep": 7, "series": "1분 파크골프연구", "title": "파크골프 여행 가면 1인당 진짜 얼마 쓸까?", "videoId": "XXLBMKBlqQI", "url": "https://www.youtube.com/shorts/XXLBMKBlqQI"}, {"ep": 6, "series": "1분 파크골프연구", "title": "스크린 파크골프장, 아무 데나 차리면 망하는 이유!", "videoId": "DPisLnPc6a8", "url": "https://www.youtube.com/shorts/DPisLnPc6a8"}, {"ep": 5, "series": "1분 파크골프연구", "title": "파크골프 클럽, 10만 원 vs 100만 원 진짜 차이?", "videoId": "gm-UTNfWbDc", "url": "https://www.youtube.com/shorts/gm-UTNfWbDc"}, {"ep": 4, "series": "1분 파크골프연구", "title": "요즘 파크골프복에 숨겨진 뜻밖의 기술!", "videoId": "kjjGDCrdL_Y", "url": "https://www.youtube.com/shorts/kjjGDCrdL_Y"}, {"ep": 3, "series": "1분 파크골프연구", "title": "파크골프복 아무거나 입으면 안 된다고? 초보자가 꼭 알아야 할 복장 상식!", "videoId": "ewnmuId0ew8", "url": "https://www.youtube.com/shorts/ewnmuId0ew8"}, {"ep": 2, "series": "1분 파크골프연구", "title": "파크골프는 게이트볼과 진짜 뭐가 다를까?", "videoId": "bCy9W7n1RbM", "url": "https://www.youtube.com/shorts/bCy9W7n1RbM"}, {"ep": 1, "series": "1분 파크골프연구", "title": "일본 시골 마을은 왜 '공원 골프'를 만들었을까?", "videoId": "lGbvwPlxCMk", "url": "https://www.youtube.com/shorts/lGbvwPlxCMk"}];
+  const SHORTS_CATS = ["all", "health", "safety", "industry"];
+  let shortsCategory = "all"; // all | health | safety | industry
+  function shortsEpLabel(s, cat) {
+    if (cat === "industry") return "EP." + String(s.ep == null ? "" : s.ep).padStart(2, "0");
+    if (s.ep != null) return String(s.ep) + "편";
+    return "";
+  }
   function shortsItemHtml(s) {
-    const cat = s.cat || "health";
-    const isLatest = cat === "health" && s.ep === KHS_PARKGOLF_SHORTS[0].ep;
+    const cat = s.cat || "safety";
+    const epTxt = shortsEpLabel(s, cat);
     const adminOn = extrasAdminOn();
-    return `<div class="shorts-item" data-shorts-ep="${s.ep}" data-shorts-cat="${esc(cat)}" data-shorts-key="${esc(s._key || "")}">
-      <div class="shorts-top"><span class="shorts-ep">${s.ep}편</span>${isLatest ? '<span class="shorts-new">최신</span>' : ""}</div>
+    return `<div class="shorts-item" data-shorts-ep="${esc(s.ep == null ? "" : s.ep)}" data-shorts-cat="${esc(cat)}" data-shorts-key="${esc(s._key || "")}">
+      <div class="shorts-top"><span class="shorts-series">${esc(s.series || "1분 파크골프 안전교실")}</span>${epTxt ? `<span class="shorts-ep">${esc(epTxt)}</span>` : ""}${s._latest ? '<span class="shorts-new">최신</span>' : ""}</div>
       <p class="shorts-title">${esc(s.title)}</p>
       <div class="shorts-links">
         <a class="mini-link yt" href="${esc(s.url)}" target="_blank" rel="noopener">▶ 유튜브 쇼츠 보기</a>
@@ -14351,14 +14119,22 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       ${adminOn ? `<div class="shorts-admin-actions"><button class="comm-del-btn shorts-hide-btn" type="button" data-hide-short-key="${esc(s._key || "")}">🗑️ 숨기기</button></div>` : ""}
     </div>`;
   }
+  function shortsAllArrays() { return KHS_PARKGOLF_INDUSTRY_SHORTS.concat(KHS_PARKGOLF_HEALTH_SHORTS, KHS_PARKGOLF_SHORTS); }
   function shortsItemsFor(cat) {
     const H = window.__pgHide;
     const isHid = (s) => !!(H && typeof H.isShortHidden === "function" && H.isShortHidden(s));
-    const health = KHS_PARKGOLF_SHORTS.map(s => Object.assign({ cat: "health", _key: extrasShortKey(s) }, s)).filter(s => !isHid(s));
-    const industry = KHS_PARKGOLF_INDUSTRY_SHORTS.map(s => Object.assign({ cat: "industry", _key: extrasShortKey(s) }, s)).filter(s => !isHid(s));
+    const prep = (arr, c) => arr.map(s => Object.assign({}, s, { cat: c, _key: extrasShortKey(s), _latest: false })).filter(s => !isHid(s));
+    const health = prep(KHS_PARKGOLF_HEALTH_SHORTS, "health");
+    const safety = prep(KHS_PARKGOLF_SHORTS, "safety");
+    const industry = prep(KHS_PARKGOLF_INDUSTRY_SHORTS, "industry");
+    [industry, health, safety].forEach(a => { if (a.length) a[0]._latest = true; });
     if (cat === "industry") return industry;
     if (cat === "health") return health;
-    return health.concat(industry);
+    if (cat === "safety") return safety;
+    return industry.concat(safety, health);
+  }
+  function shortsVisibleCounts() {
+    return { all: shortsItemsFor("all").length, health: shortsItemsFor("health").length, safety: shortsItemsFor("safety").length, industry: shortsItemsFor("industry").length };
   }
   function renderShorts() {
     const box = $("khsShortsList");
@@ -14367,11 +14143,15 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const items = shortsItemsFor(cat);
     box.innerHTML = items.map(shortsItemHtml).join("");
     const empty = $("shortsIndustryEmpty");
-    if (empty) empty.classList.toggle("hidden", !(cat === "industry" && items.length === 0));
+    if (empty) empty.classList.toggle("hidden", items.length > 0);
+    const counts = shortsVisibleCounts();
     document.querySelectorAll("#shortsCategoryChips .chip").forEach(b => {
-      const on = b.getAttribute("data-shorts-cat") === cat;
+      const c = b.getAttribute("data-shorts-cat");
+      const on = c === cat;
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
+      const sm = b.querySelector("[data-shorts-count]");
+      if (sm) sm.textContent = String(counts[c] == null ? "" : counts[c]);
     });
     const hiddenN = extrasHiddenShortsCount();
     const msgEl = $("shortsMsg");
@@ -14379,22 +14159,26 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     box.querySelectorAll("button[data-hide-short-key]").forEach(btn => {
       btn.onclick = () => {
         const key = btn.dataset.hideShortKey;
-        const all = KHS_PARKGOLF_SHORTS.concat(KHS_PARKGOLF_INDUSTRY_SHORTS);
+        const all = shortsAllArrays();
         const item = all.find(s => extrasShortKey(s) === key);
         const H = window.__pgHide;
-        if (item && H && typeof H.hideShort === "function") H.hideShort(Object.assign({ cat: "health", _key: key }, item), btn);
+        if (item && H && typeof H.hideShort === "function") {
+          const cat0 = KHS_PARKGOLF_INDUSTRY_SHORTS.indexOf(item) >= 0 ? "industry" : (KHS_PARKGOLF_HEALTH_SHORTS.indexOf(item) >= 0 ? "health" : "safety");
+          H.hideShort(Object.assign({ cat: cat0, _key: key }, item), btn);
+        }
       };
     });
   }
   function setShortsCategory(cat) {
     const c = String(cat == null ? "" : cat);
-    shortsCategory = (c === "health" || c === "industry" || c === "all") ? c : "all";
+    shortsCategory = SHORTS_CATS.indexOf(c) >= 0 ? c : "all";
     renderShorts();
     return shortsCategory;
   }
   document.querySelectorAll("#shortsCategoryChips .chip").forEach(b => {
     b.onclick = () => setShortsCategory(b.getAttribute("data-shorts-cat"));
   });
+
 
   // ---------------- 3) 소개 > 뉴스 (정적 시드 docs/news.json + 내장 fallback 10건) ----------------
   function newsDateText(d) {
@@ -14518,6 +14302,10 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       SIDO_ASSOC: SIDO_ASSOC,
       KHS_PARKGOLF_SHORTS: KHS_PARKGOLF_SHORTS,
       KHS_PARKGOLF_INDUSTRY_SHORTS: KHS_PARKGOLF_INDUSTRY_SHORTS,
+      KHS_PARKGOLF_HEALTH_SHORTS: KHS_PARKGOLF_HEALTH_SHORTS,
+      SHORTS_CATS: SHORTS_CATS,
+      shortsItemsFor: shortsItemsFor,
+      shortsVisibleCounts: shortsVisibleCounts,
       setShortsCategory: setShortsCategory,
       getShortsCategory: () => shortsCategory,
       NEWS_FALLBACK: NEWS_FALLBACK,
@@ -20041,7 +19829,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       "💨 바람 <b>" + (isFinite(wind) ? wind + "km/h" : "-") + "</b>",
       wmoText(code)
     ];
-    return { score: score, grade: grade, tone: tone, chips: chips, advice: advice, slots: slots, stamp: fmtIndexStamp(curTime), current: { temperature: temperature, feel: feel, prob: prob, wind: wind, code: code, hum: (cur.relative_humidity_2m != null ? Number(cur.relative_humidity_2m) : NaN) } };
+    return { score: score, grade: grade, tone: tone, chips: chips, advice: advice, slots: slots, stamp: fmtIndexStamp(curTime), current: { temperature: temperature, feel: feel, prob: prob, wind: wind, code: code } };
   }
   function renderIndex(res, locLabel) {
     if (!aliveDocH()) return;
@@ -20062,7 +19850,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
   function indexFetchUrl(lat, lng) {
     return "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lng) +
-      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,wind_speed_10m,weather_code" +
+      "&current=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m,weather_code" +
       "&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m,weather_code" +
       "&timezone=Asia%2FSeoul&forecast_days=1";
   }
@@ -20668,7 +20456,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     { label: "문제은행 2,057문항", act: "cert", kw: "자격증 문제은행 2057 814 OX 단답 구술 4지선다" },
     { label: "전국 실시간 랭킹", act: "rank", kw: "랭킹 QUIZ01 순위" },
     { label: "자격증 안내", act: "certguide", kw: "지도자 심판 자격증 안내" },
-    { label: "건강·안전·산업 쇼츠 17편", act: "health", kw: "안전 쇼츠 안전교실 KHS_LAB 건강 산업 산업·경영" },
+    { label: "쇼츠 영상관 49편 (건강·안전·산업)", act: "health", kw: "안전 쇼츠 안전교실 쇼츠 영상관 KHS_LAB 건강 산업 1분 파크골프연구 1분 건강연구" },
     { label: "소통 게시판", act: "community", kw: "소통 게시판 댓글" },
     { label: "실시간 뉴스", act: "news", kw: "뉴스 기사" },
     { label: "이용 가이드", act: "guide", kw: "이용 가이드 사용법 FAQ" },
@@ -20749,6 +20537,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     el.classList.remove("hidden");
     if (toastTimer) { try { clearTimeout(toastTimer); } catch (e) {} }
     toastTimer = setTimeout(() => { try { el.classList.add("hidden"); } catch (e) {} }, ms || 2600);
+  }
+  // v1.1.1: 화면 전환(탭 이동·뒤로가기·홈 이동) 시 남아 있던 토스트를 즉시 닫는다
+  function hideToast() {
+    const el = $("pgToast");
+    if (toastTimer) { try { clearTimeout(toastTimer); } catch (e) {} toastTimer = null; }
+    if (el) { try { el.classList.add("hidden"); } catch (e) {} }
+    return true;
   }
 
   // ---------- 1) 화면 모드 (쉬운 화면 ↔ 일반 화면, pg_senior_mode) ----------
@@ -21542,7 +21337,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       LS_SENIOR: LS_SENIOR, LS_SUN: LS_SUN,
       getSeniorMode: getSeniorMode, setSeniorMode: setSeniorMode, applySeniorMode: applySeniorMode,
       getSunMode: getSunMode, setSunMode: setSunMode, applySunMode: applySunMode,
-      showToast: showToast, pgSpeak: pgSpeak, speakKo: speakKo, stopSpeakKo: stopSpeakKo, ttsTextFor: ttsTextFor,
+      showToast: showToast, hideToast: hideToast, pgSpeak: pgSpeak, speakKo: speakKo, stopSpeakKo: stopSpeakKo, ttsTextFor: ttsTextFor,
       ttsState: () => ({ mode: ttsMode, seq: ttsSeq, owner: ttsOwner ? (ttsOwner.id || ttsOwner.getAttribute("data-tts-live") || "btn") : null, label: ttsOwner ? String(ttsOwner.textContent || "").trim() : "", queue: ttsQueue.length }),
       ttsChunks: splitTtsChunks,
       openEmergency: openEmergency, closeEmergency: closeEmergency, emergencyCallCount: () => emergencyCallConfirmed
@@ -21581,13 +21376,14 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   let screenOrigin = null;     // { kind: "cat", key } | { kind: "tab" }
   const TITLES = { out: "골프장 찾기", near: "내 주변 파크골프장", screen: "스크린 파크골프장", reviews: "실시간 혼잡도 및 한 줄 평",
     score: "점수 기록", comps: "대회·경기", live: "실시간 순위표", assoc: "협회 정보", ai: "내 자세 확인", cg: "어디로 칠까요?",
-    game: "파크골프 게임", cert: "자격증 문제 풀기", certguide: "자격증 안내", health: "안전·산업 교육", community: "이야기 나누기",
+    game: "파크골프 게임", cert: "자격증 문제 풀기", certguide: "자격증 안내", health: "쇼츠 영상관", community: "이야기 나누기",
     news: "파크골프 최신 소식", guide: "이용 가이드", intro: "파크골프란?", gear: "장비 및 공인용품", rules: "경기 규칙 및 용어", rank: "기록·랭킹" };
 
   function setTabActive(k) {
     document.querySelectorAll("#easyTabBar .ez-tab").forEach(b => b.classList.toggle("active", b.getAttribute("data-easy-tab") === k));
   }
   function showHomeView(on) {
+    try { if (window.pgToastHideNow) window.pgToastHideNow(); } catch (e) {}
     const hv = $("easyHomeView"), sv = $("easySubView");
     if (hv) hv.classList.toggle("hidden", !on);
     if (sv) sv.classList.toggle("hidden", on);
@@ -21595,12 +21391,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function enterEasyHome() {
     const b = body(); if (!b) return;
     b.classList.add("senior-easy"); b.classList.remove("easy-screen"); b.classList.add("easy-home");
-    showHomeView(true); setTabActive("home"); history = []; screenOrigin = null; luxView.e = null;
+    showHomeView(true); setTabActive("home"); history = []; screenOrigin = null;
     try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
     scrollTop();
   }
   function exitToScreen(title) {
     const b = body(); if (!b) return;
+    try { if (window.pgToastHideNow) window.pgToastHideNow(); } catch (e) {}
     b.classList.remove("easy-home"); b.classList.add("easy-screen");
     const t = $("easyScreenTitle"); if (t) t.textContent = title || "메뉴";
     try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
@@ -21650,8 +21447,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       { label: "지도자·심판 자격증 안내", sub: "응시 정보", id: "l-certguide", run: () => goQuickCat("learn", "certguide", "지도자·심판 자격증 안내") },
       { label: "자격증 문제 풀기 (2,057문항)", sub: "민간·국가자격", id: "l-cert", run: () => { screenOrigin = { kind: "cat", key: "learn" }; openCert(); } },
       { label: "생활스포츠지도사 문제은행", sub: "국가자격 9과목", id: "l-life", run: () => goLifeCert() },
-      { label: "파크골프 안전교육", sub: "안전 쇼츠", id: "l-safety", run: () => goQuickCat("learn", "health", "파크골프 안전교육") },
-      { label: "파크골프 산업교육", sub: "산업 쇼츠", id: "l-industry", run: () => goIndustry() },
+      { label: "쇼츠 영상관 · 건강·안전", sub: "1분 건강연구 · 안전교실", id: "l-safety", run: () => goQuickCat("learn", "health", "쇼츠 영상관") },
+      { label: "쇼츠 영상관 · 산업", sub: "1분 파크골프연구 EP.01~11", id: "l-industry", run: () => goIndustry() },
       { label: "파크골프 최신 소식", sub: "뉴스·기사", id: "l-news", run: () => goQuickCat("learn", "news", "파크골프 최신 소식") }
     ]},
     together: { no: "06", title: "함께 즐기기", sub: "게임 · 모임 · 이야기 나누기", items: [
@@ -21665,314 +21462,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     ]}
   };
   const CAT_ORDER = ["course", "score", "comps", "skill", "learn", "together"];
-
-  // ---------- v1.1.0: 고급스러운 단순함 (품고 홈 비우기) — 홈 3장 히어로 · 전체 메뉴 3묶음 ----------
-  const APP_VER_LABEL = "v1.1.0 (vc13)";
-  const LUX_ICONS = {
-    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h8"/></svg>',
-    fun: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>',
-    set: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.9-1.1L14.3 3h-4.6l-.3 2.8a7 7 0 0 0-1.9 1.1l-2.4-1-2 3.5 2 1.5a7 7 0 0 0 0 2.2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.9 1.1l.3 2.8h4.6l.3-2.8a7 7 0 0 0 1.9-1.1l2.4 1 2-3.5-2-1.5c.1-.4.1-.7.1-1.1z"/></svg>',
-    chev: '<svg class="lx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
-    search: '<svg class="lx-am-sico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
-  };
-  const LUX_GROUPS = {
-    course: { group: "home", title: "구장 찾기", sub: "내 주변 · 전국 구장", ids: ["v-near", "v-out", "v-screen", "v-certified", "v-map", "v-hours", "v-reviews"] },
-    score: { group: "home", title: "점수 기록", sub: "초간단 큰 숫자 · 4인 동반 라운드", ids: ["s-simple", "s-solo", "s-group", "s-past", "s-stats", "s-photo", "s-share"] },
-    comps: { group: "home", title: "대회 일정", sub: "전국 공인·오픈 대회 47건", ids: ["c-list", "c-room", "c-live", "c-team", "c-roster", "c-excel", "c-assoc"] },
-    cert: { group: "learn", title: "자격증 문제은행", sub: "2,057문항 · 민간·국가", ids: ["l-cert", "l-life", "l-certguide"] },
-    strategy: { group: "learn", title: "코스 전략 · 공략", sub: "전국 공인 구장", ids: ["k-aim", "k-guide"], venues: true },
-    news: { group: "learn", title: "파크골프 뉴스 · 규칙", sub: "최신 소식 · 용어", ids: ["l-news", "l-rules", "l-intro", "l-safety", "l-industry"] },
-    game: { group: "fun", title: "3D 파크골프 게임", sub: "초급 · 중급 · 고급", ids: ["t-game3d", "t-game2d"] },
-    ai: { group: "fun", title: "AI 자세 분석 · 여권", sub: "스윙 교정 · 방문 도장", ids: ["k-pose", "k-swing", "k-change", "t-stamp"] },
-    goods: { group: "fun", title: "용품 · 동호회", sub: "추천 장비 · 모임", ids: ["l-gear", "t-gear", "t-club", "t-meet", "t-talk"] },
-    setMenu: { group: "set", title: "홈에 보일 메뉴 고르기", sub: "내가 쓰는 것만 ON/OFF", action: "menuCustom" },
-    setView: { group: "set", title: "글자 크기 · 햇빛 모드", sub: "시니어 맞춤 보기", action: "viewSettings" },
-    setData: { group: "set", title: "기록 백업 · 119 · 버전", sub: "데이터 안전 보관", action: "dataSettings" }
-  };
-  const LUX_GROUP_UI = [
-    { key: "learn", label: "배우기", ico: "book", rows: ["cert", "strategy", "news"] },
-    { key: "fun", label: "즐기기", ico: "fun", rows: ["game", "ai", "goods"] },
-    { key: "set", label: "내 설정", ico: "set", rows: ["setMenu", "setView", "setData"] }
-  ];
-  const LUX_ITEM_IDS = [];
-  ["cert", "strategy", "news", "game", "ai", "goods"].forEach(k => LUX_GROUPS[k].ids.forEach(id => LUX_ITEM_IDS.push(id)));
-  const ITEM_BY_ID = {};
-  CAT_ORDER.forEach(k => CATS[k].items.forEach(it => { ITEM_BY_ID[it.id] = it; }));
-  const LUX_HERO_IDS = {
-    course: ["v-near", "v-out", "v-screen", "v-certified", "v-map", "v-hours", "v-reviews"],
-    score: ["s-simple", "s-solo", "s-group", "s-past", "s-stats", "s-photo", "s-share"],
-    comps: ["c-list", "c-room", "c-live", "c-team", "c-roster", "c-excel", "c-assoc"]
-  };
-  const luxView = { e: null, n: null };   // 지금 보고 있는 그룹/설정 서브 화면 (e=쉬운 화면 · n=일반 화면)
-
-  function luxState() { return mcDraft ? mcDraft : custom; }
-  function luxEmojiLess(s) {
-    const str = String(s == null ? "" : s); let out = "";
-    for (let i = 0; i < str.length; i++) {
-      const c = str.charCodeAt(i);
-      if (c >= 0xD800 && c <= 0xDBFF) { i++; continue; }
-      if ((c >= 0x2600 && c <= 0x27BF) || c === 0xFE0F || c === 0x200D || c === 0x2B50 || c === 0x2B55 || c === 0x203C || c === 0x2049) continue;
-      out += str.charAt(i);
-    }
-    return out.replace(/\s+/g, " ").trim();
-  }
-  function luxVisibleIds(st, key) {
-    const g = LUX_GROUPS[key]; if (!g || g.action) return [];
-    const h = mcHiddenMap(st);
-    return (g.ids || []).filter(id => !h[id] && !!ITEM_BY_ID[id]);
-  }
-  function luxRowVisible(st, key) {
-    const g = LUX_GROUPS[key]; if (!g) return false;
-    if (g.action) return true;
-    if (g.venues && st && st.cards && st.cards.venue !== false && !!(window.__pgHome && window.__pgHome.VENUE_CARDS && window.__pgHome.VENUE_CARDS.length)) return true;
-    return luxVisibleIds(st, key).length > 0;
-  }
-  function luxHeroVisible(st, key) {
-    const ids = LUX_HERO_IDS[key] || []; const hm = mcHiddenMap(st);
-    return ids.some(id => !hm[id]);
-  }
-  function luxItemRow(it) {
-    return '<button type="button" class="lx-row" data-lux-item="' + escE(it.id) + '" data-easy-item="' + escE(it.id) + '">' +
-      '<span class="lx-row-body"><b class="lx-row-t">' + escE(luxEmojiLess(it.label)) + '</b>' +
-      (it.sub ? '<small class="lx-row-s">' + escE(luxEmojiLess(it.sub)) + '</small>' : '') + '</span>' + LUX_ICONS.chev + '</button>';
-  }
-  function luxVenueRows() {
-    const H = window.__pgHome, V = (H && Array.isArray(H.VENUE_CARDS)) ? H.VENUE_CARDS : [];
-    return V.map(v => '<button type="button" class="lx-row" data-lux-venue="' + escE(v.key) + '" data-lux-q="' + escE(v.q || "") + '">' +
-      '<span class="lx-row-body"><b class="lx-row-t">' + escE(v.name) + ' 코스 전략</b><small class="lx-row-s">' + escE(v.sub || "공인 구장") + '</small></span>' + LUX_ICONS.chev + '</button>').join("");
-  }
-  function luxAllMenuHTML(prefix) {
-    const st = luxState();
-    const groupsHtml = LUX_GROUP_UI.map(gr => {
-      const rows = gr.rows.filter(k => luxRowVisible(st, k));
-      if (!rows.length) return "";
-      return '<section class="lx-am-group" data-lux-group="' + gr.key + '">' +
-        '<h3 class="lx-am-ghead">' + LUX_ICONS[gr.ico] + '<span>' + escE(gr.label) + '</span></h3>' +
-        '<div class="lx-card">' + rows.map(k => { const g = LUX_GROUPS[k]; return '<button type="button" class="lx-row lx-row-menu" data-lux-row="' + k + '"><span class="lx-row-body"><b class="lx-row-t">' + escE(g.title) + '</b><small class="lx-row-s">' + escE(g.sub) + '</small></span>' + LUX_ICONS.chev + '</button>'; }).join("") + '</div></section>';
-    }).join("");
-    return '<div class="lx-am-head"><h2 class="lx-am-title">전체 메뉴</h2><span class="lx-am-ver" id="' + prefix + 'LxVersionBadge">' + APP_VER_LABEL + '</span></div>' +
-      '<div class="lx-am-search">' + LUX_ICONS.search + '<input type="search" class="lx-am-input" id="' + prefix + 'LxMenuSearch" data-lux-search="' + prefix + '" placeholder="구장 · 기능 검색" aria-label="구장 기능 검색" autocomplete="off"></div>' +
-      '<div class="lx-am-res hidden" id="' + prefix + 'LxMenuSearchRes"></div>' +
-      '<div class="lx-am-groups" id="' + prefix + 'LxMenuGroups">' + (groupsHtml || '<p class="lx-am-empty">표시할 메뉴가 없어요. 내 설정에서 다시 켤 수 있어요.</p>') + '</div>';
-  }
-  function luxGroupListHTML(key) {
-    const st = luxState(); const g = LUX_GROUPS[key]; if (!g) return "";
-    const h = mcHiddenMap(st); const ids = g.ids || [];
-    const vis = ids.filter(id => !h[id] && !!ITEM_BY_ID[id]);
-    const showVenues = !!(g.venues && st.cards && st.cards.venue !== false);
-    const vHtml = showVenues ? luxVenueRows() : "";
-    const vCount = showVenues ? ((window.__pgHome && Array.isArray(window.__pgHome.VENUE_CARDS)) ? window.__pgHome.VENUE_CARDS.length : 0) : 0;
-    const rows = vHtml + vis.map(id => luxItemRow(ITEM_BY_ID[id])).join("");
-    const cnt = vis.length + "개 메뉴" + (vis.length !== ids.length ? " (전체 " + ids.length + "개)" : "");
-    return '<div class="ez-sub-headrow"><h2 class="ez-sub-title">' + escE(g.title) + '</h2><span class="ez-sub-count">' + escE((vCount ? vCount + "곳 · " : "") + cnt) + '</span></div>' +
-      (rows ? '<div class="lx-card">' + rows + '</div>' : '<p class="lx-voice-desc">이 메뉴가 모두 숨겨져 있어요. 내 설정 → 홈에 보일 메뉴 고르기에서 다시 켤 수 있어요.</p>');
-  }
-  function luxSettingsHTML(action, prefix) {
-    const st = luxState();
-    if (action === "viewSettings") {
-      const sc = (window.__pgHome && window.__pgHome.getFontScale) ? window.__pgHome.getFontScale() : "M";
-      const names = [["S", "작게"], ["M", "보통"], ["L", "크게"], ["XL", "아주 크게"]];
-      const fontBlock = (st.cards.bigfont === false) ? "" :
-        '<div class="lx-set-block" id="' + prefix + 'LxFontBlock"><b class="lx-set-t">글자 크기</b><div class="lx-font-row" role="group" aria-label="글자 크기 4단계">' +
-        names.map(n => '<button type="button" class="lx-font-btn' + (n[0] === sc ? " active" : "") + '" data-lx-font="' + n[0] + '" aria-pressed="' + (n[0] === sc ? "true" : "false") + '">' + n[1] + '</button>').join("") + '</div></div>';
-      const sunOn = (window.__pgA11y && window.__pgA11y.getSunMode) ? !!window.__pgA11y.getSunMode() : false;
-      const sunBlock = '<div class="lx-set-block" id="' + prefix + 'LxSunBlock"><b class="lx-set-t">햇빛 모드</b><small class="lx-set-s">야외에서도 선명한 초고대비 화면</small>' +
-        '<button type="button" class="lx-switch' + (sunOn ? " active" : "") + '" id="' + prefix + 'LxSunBtn" data-lx-sun="' + prefix + '" aria-pressed="' + (sunOn ? "true" : "false") + '">' + (sunOn ? "켜짐" : "꺼짐") + '</button></div>';
-      return '<div class="ez-sub-headrow"><h2 class="ez-sub-title">글자 크기 · 햇빛 모드</h2><span class="ez-sub-count">시니어 맞춤 보기</span></div>' + fontBlock + sunBlock;
-    }
-    const emOn = !(st.cards.emergency === false);
-    return '<div class="ez-sub-headrow"><h2 class="ez-sub-title">기록 백업 · 119 · 버전</h2><span class="ez-sub-count">데이터 안전 보관</span></div>' +
-      '<div class="lx-card">' +
-      '<button type="button" class="lx-row" data-lx-set="backup"><span class="lx-row-body"><b class="lx-row-t">기록 백업·복원</b><small class="lx-row-s">내 기록·여권 JSON 내보내기·불러오기</small></span>' + LUX_ICONS.chev + '</button>' +
-      (emOn ? '<button type="button" class="lx-row" data-lx-set="emergency" id="' + prefix + 'LxEmergencyRow"><span class="lx-row-body"><b class="lx-row-t">119 긴급 도움</b><small class="lx-row-s">야외 응급 행동요령 보기</small></span>' + LUX_ICONS.chev + '</button>' : '') +
-      '<button type="button" class="lx-row" data-lx-set="version"><span class="lx-row-body"><b class="lx-row-t">버전 · 업데이트 확인</b><small class="lx-row-s">파크올인원 ' + escE(APP_VER_LABEL) + '</small></span>' + LUX_ICONS.chev + '</button>' +
-      '</div>';
-  }
-  function luxRender(prefix, key) {
-    const el = (prefix === "n") ? $("lxMoreHome") : $("easySubBody"); if (!el) return false;
-    if (key && !LUX_GROUPS[key]) key = null;
-    luxView[prefix] = key || null;
-    if (prefix === "e") { const svE = $("easySubView"); if (svE) svE.classList.toggle("lx-sub-allmenu", !key); }
-    if (!key) {
-      el.innerHTML = '<div class="lx-allmenu" id="' + prefix + 'LxAllMenu">' + luxAllMenuHTML(prefix) + '</div>';
-    } else {
-      const g = LUX_GROUPS[key];
-      const back = (prefix === "n") ? '<button type="button" class="lx-back-btn" data-lux-back="n">← 전체 메뉴</button>' : "";
-      el.innerHTML = '<div class="ez-sub-card lx-sub-card" data-lux-view="' + key + '">' + back + (g.action ? luxSettingsHTML(g.action, prefix) : luxGroupListHTML(key)) + '</div>';
-    }
-    bindLux(el);
-    return true;
-  }
-  function luxRefreshView() { ["e", "n"].forEach(p => { if (!luxView[p]) return; const el = (p === "n") ? $("lxMoreHome") : $("easySubBody"); if (el && el.querySelector("[data-lux-view]")) luxRender(p, luxView[p]); }); }
-  function luxRefreshVisible() { ["e", "n"].forEach(p => { const el = (p === "n") ? $("lxMoreHome") : $("easySubBody"); if (!el) return; if (!el.querySelector(".lx-allmenu") && !el.querySelector("[data-lux-view]")) return; luxRender(p, luxView[p]); }); }
-  function luxBack(prefix) {
-    if (prefix === "n") { luxRender("n", null); return true; }
-    renderAllMenu(); setTabActive("all"); return true;
-  }
-  function luxOpenRow(key) {
-    const g = LUX_GROUPS[key]; if (!g) return false;
-    if (g.action === "menuCustom") { openMenuCustom(); return true; }
-    const normal = !!(body() && body().classList.contains("senior-normal"));
-    if (!normal) { showEasySub("group", key); return true; }
-    try { window.switchTab("more"); } catch (e) {}
-    try { setSubTab("info", "dir"); } catch (e2) {}
-    luxRender("n", key);
-    try { window.scrollTo(0, 0); } catch (e3) {}
-    return true;
-  }
-  function luxVenueGo(key, q) {
-    const H = window.__pgHome; if (!H || typeof H.goVenueFromHome !== "function") return false;
-    if (body() && body().classList.contains("senior-normal")) { H.goVenueFromHome(key, q); return true; }
-    screenOrigin = luxView.e ? { kind: "group", key: luxView.e } : null;
-    exitToScreen("공인 구장 코스 전략");
-    H.goVenueFromHome(key, q);
-    return true;
-  }
-  function luxSettingAction(kind) {
-    if (kind === "emergency") { try { if (window.__pgA11y && window.__pgA11y.openEmergency) window.__pgA11y.openEmergency(); } catch (e) {} return; }
-    const normal = !!(body() && body().classList.contains("senior-normal"));
-    const title = kind === "backup" ? "기록 백업·복원" : "버전 · 업데이트 확인";
-    if (!normal) { screenOrigin = luxView.e ? { kind: "group", key: luxView.e } : null; exitToScreen(title); }
-    if (kind === "backup") {
-      try { window.switchTab("guide"); } catch (e) {}
-      scrollToEl("pgBackupCard");
-      toast("내 기록을 JSON으로 내보내고 새 폰에서 불러올 수 있어요.");
-    } else {
-      try { window.switchTab("guide"); } catch (e) {}
-      scrollToEl("pgAppInfoCard");
-      const ck = $("pgUpdateCheckBtn"); if (ck && typeof ck.click === "function") ck.click();
-    }
-  }
-  function luxCourseHit(cid) {
-    let c = null; try { c = (typeof COURSES !== "undefined") ? COURSES.filter(x => x[0] === cid)[0] : null; } catch (e) {}
-    const normal = !!(body() && body().classList.contains("senior-normal"));
-    if (normal) {
-      if (c && typeof window.openSheet === "function") { try { window.openSheet(c); return true; } catch (e) {} }
-    } else { screenOrigin = null; exitToScreen("구장 찾기"); }
-    try { window.switchTab("out"); } catch (e2) {}
-    const sb = $("searchBox"); if (sb && c) { sb.value = c[1]; try { sb.dispatchEvent(new Event("input", { bubbles: true })); } catch (e3) {} }
-    return true;
-  }
-  function luxCompHit(name) {
-    const normal = !!(body() && body().classList.contains("senior-normal"));
-    if (!normal) { screenOrigin = null; exitToScreen("대회 일정"); }
-    try { window.switchTab("comps"); } catch (e) {}
-    const cs = $("compSearch"); if (cs) { cs.value = name; try { cs.dispatchEvent(new Event("input", { bubbles: true })); } catch (e2) {} }
-    return true;
-  }
-  function luxSearch(inp) {
-    const prefix = inp.getAttribute("data-lux-search") || "e";
-    const res = $(prefix + "LxMenuSearchRes"); if (!res) return false;
-    const q = String(inp.value || "").trim().toLowerCase();
-    if (!q) { res.innerHTML = ""; res.classList.add("hidden"); return false; }
-    const hm = mcHiddenMap(luxState());
-    const hits = [];
-    const row = (attr, t, s) => '<button type="button" class="lx-row lx-row-hit" ' + attr + '><span class="lx-row-body"><b class="lx-row-t">' + escE(t) + '</b><small class="lx-row-s">' + escE(s) + '</small></span>' + LUX_ICONS.chev + '</button>';
-    ALL_ITEM_IDS.forEach(id => {
-      if (hm[id]) return; const it = ITEM_BY_ID[id]; if (!it) return;
-      if ((String(it.label) + " " + String(it.sub || "")).toLowerCase().indexOf(q) >= 0) hits.push(row('data-easy-item="' + escE(id) + '"', luxEmojiLess(it.label), "기능"));
-    });
-    Object.keys(LUX_GROUPS).forEach(k => {
-      const g = LUX_GROUPS[k];
-      if (g.action && (g.title + " " + g.sub).toLowerCase().indexOf(q) >= 0) hits.push(row('data-lux-row="' + escE(k) + '"', g.title, "내 설정"));
-    });
-    try {
-      if (typeof COURSES !== "undefined" && typeof pgCourseMatch === "function") {
-        const vn = [];
-        for (let i = 0; i < COURSES.length; i++) { const c = COURSES[i]; if (pgCourseMatch(c[1] + " " + c[2] + " " + c[4], q)) vn.push(c); }
-        vn.sort((a, b) => (pgCourseRank(a[1], q) - pgCourseRank(b[1], q)) || String(a[1]).localeCompare(String(b[1]), "ko"));
-        vn.slice(0, 6).forEach(c => hits.push(row('data-lux-course="' + escE(c[0]) + '"', c[1], "구장 · " + c[2] + (c[3] ? " · " + c[3] + "홀" : ""))));
-      }
-    } catch (e1) {}
-    try {
-      if (typeof COMPS !== "undefined") {
-        (COMPS || []).filter(c => (String(c[0]) + " " + String(c[3] || "")).toLowerCase().indexOf(q) >= 0).slice(0, 4).forEach(c => hits.push(row('data-lux-comp="' + escE(c[0]) + '"', c[0], "대회 · " + c[1])));
-      }
-    } catch (e2) {}
-    res.innerHTML = hits.length ? '<div class="lx-card">' + hits.join("") + '</div>' : '<p class="lx-am-empty">검색 결과가 없어요. 다른 낱말로 찾아보세요.</p>';
-    res.classList.remove("hidden");
-    bindLux(res);
-    return true;
-  }
-  function bindLux(root) {
-    if (!root) return;
-    root.querySelectorAll("[data-lux-row]").forEach(b => { b.onclick = () => luxOpenRow(b.getAttribute("data-lux-row")); });
-    root.querySelectorAll("[data-lux-back]").forEach(b => { b.onclick = () => luxBack(b.getAttribute("data-lux-back")); });
-    root.querySelectorAll("[data-lux-venue]").forEach(b => { b.onclick = () => luxVenueGo(b.getAttribute("data-lux-venue"), b.getAttribute("data-lux-q")); });
-    root.querySelectorAll("[data-lx-font]").forEach(b => { b.onclick = () => { try { if (window.__pgHome && window.__pgHome.setFontScale) window.__pgHome.setFontScale(b.getAttribute("data-lx-font")); } catch (er) {} luxRefreshView(); }; });
-    root.querySelectorAll("[data-lx-sun]").forEach(b => { b.onclick = () => { try { const A = window.__pgA11y; if (A && A.setSunMode) A.setSunMode(!A.getSunMode()); } catch (er) {} luxRefreshView(); }; });
-    root.querySelectorAll("[data-lx-set]").forEach(b => { b.onclick = () => luxSettingAction(b.getAttribute("data-lx-set")); });
-    root.querySelectorAll("[data-lux-course]").forEach(b => { b.onclick = () => luxCourseHit(b.getAttribute("data-lux-course")); });
-    root.querySelectorAll("[data-lux-comp]").forEach(b => { b.onclick = () => luxCompHit(b.getAttribute("data-lux-comp")); });
-    root.querySelectorAll("[data-lux-search]").forEach(inp => { inp.oninput = () => luxSearch(inp); });
-    bindPills(root);
-  }
-  function syncLuxHome(st) {
-    st = st || custom;
-    const cards = (st && st.cards) || {};
-    const setH = (id, hide) => { const el = $(id); if (el) el.classList.toggle("hidden", !!hide); };
-    setH("easyRoundIndexCard", cards.weather === false); setH("lxRoundIndexCard", cards.weather === false);
-    setH("easyNewsTicker", cards.news === false); setH("lxNewsTicker", cards.news === false);
-    setH("easyRecordLink", cards.record === false); setH("lxRecordLink", cards.record === false);
-    setH("easyVenueLink", cards.venue === false); setH("lxVenueLink", cards.venue === false);
-    ["course", "score", "comps"].forEach(k => {
-      const hide = !luxHeroVisible(st, k);
-      setH("easyHero" + k.charAt(0).toUpperCase() + k.slice(1), hide);
-      setH("lxHero" + k.charAt(0).toUpperCase() + k.slice(1), hide);
-    });
-    const none = ["course", "score", "comps"].every(k => !luxHeroVisible(st, k));
-    setH("easyHeroEmpty", !none); setH("lxHeroEmpty", !none);
-  }
-  function syncLuxWeather() {
-    const scEl = $("indexScore"), score = parseInt(String((scEl && scEl.textContent) || "--").trim(), 10);
-    const chips = Array.from(document.querySelectorAll("#indexChips .home-index-chip")).map(x => String(x.textContent || "").replace(/\s+/g, " ").trim()).filter(Boolean);
-    const all = chips.join(" ");
-    const pick = re => { const m = all.match(re); return m ? parseFloat(m[1]) : NaN; };
-    const temp = pick(/기온\s*(-?\d+(?:\.\d+)?)°C/), feel = pick(/체감\s*(-?\d+(?:\.\d+)?)°C/), prob = pick(/강수\s*(\d+(?:\.\d+)?)%/), wind = pick(/바람\s*(\d+(?:\.\d+)?)km\/h/);
-    const wmo = chips.length ? luxEmojiLess(chips[chips.length - 1]) : "";
-    let hum = NaN;
-    try { const L = window.__pgHome && window.__pgHome.INDEX_STATE && window.__pgHome.INDEX_STATE.last; if (L && L.current && L.current.hum != null) hum = Number(L.current.hum); } catch (e) {}
-    let gradeWord = "불러오는 중", detail = "바람 · 습도";
-    if (isFinite(score)) {
-      gradeWord = score >= 80 ? "최적" : score >= 60 ? "좋음" : score >= 40 ? "보통" : "주의";
-      const wTxt = !isFinite(wind) ? "" : (wind <= 8 ? "바람 잔잔" : wind <= 20 ? "바람 약함" : wind <= 30 ? "바람 있음" : "바람 강함");
-      const hTxt = isFinite(hum) ? ("습도 " + (hum <= 40 ? "건조" : hum <= 60 ? "보통" : hum <= 75 ? "촉촉" : "다습")) : (isFinite(prob) ? ("강수 " + Math.round(prob) + "%") : "");
-      detail = [wTxt, hTxt].filter(Boolean).join(" · ") || "바람 · 습도";
-    }
-    const gradeTxt = isFinite(score) ? (gradeWord + " · " + score + "점") : "불러오는 중…";
-    ["easyRoundIndexGrade", "lxRoundIndexGrade"].forEach(id => { const el = $(id); if (el) el.textContent = gradeTxt; });
-    ["easyRoundIndexDetail", "lxRoundIndexDetail"].forEach(id => { const el = $(id); if (el) el.textContent = detail; });
-    const locEl = $("indexLocTxt");
-    const locRaw = cleanLocName(locEl ? locEl.textContent : "");
-    const mmLoc = locRaw.match(/^내 위치\((.+)\)$/);
-    const locName = mmLoc ? mmLoc[1] : locRaw;
-    const wxTxt = isFinite(score) ? ((wmo || "날씨") + (isFinite(temp) ? " " + Math.round(temp) + "°" : "")) : "날씨 확인 중";
-    [["easyLocChipName", "easyWeatherPillText"], ["lxLocPillName", "lxLocPillWx"]].forEach(pair => {
-      const n = $(pair[0]), w = $(pair[1]);
-      if (n) n.textContent = locName || "위치 확인 중…";
-      if (w) w.textContent = wxTxt;
-    });
-    ["easyLocChip", "lxLocPill"].forEach(id => {
-      const p = $(id); if (!p) return; const loading = !locName || !isFinite(score);
-      p.classList.toggle("is-loading", !locName);
-      p.setAttribute("aria-label", loading ? "현재 위치 확인 중 · 눌러서 날씨 지역 바꾸기" : ("현재 날씨 지역 " + locName + " · 눌러서 지역 바꾸기"));
-    });
-    let newsTxt = "파크골프 최신 소식을 확인해 보세요";
-    try {
-      const hidN = window.__pgHide;
-      const nf = ((window.__pgExtras && Array.isArray(window.__pgExtras.NEWS_FALLBACK)) ? window.__pgExtras.NEWS_FALLBACK : []).filter(a => !(hidN && typeof hidN.isNewsHidden === "function" && hidN.isNewsHidden(a)));
-      const live = (window.__pgExtras && typeof window.__pgExtras.latestNews === "function") ? window.__pgExtras.latestNews() : null;
-      const n = live || (nf.length ? nf[0] : null);
-      if (n) newsTxt = luxEmojiLess(n.title || "") + (n.press ? " · " + n.press : "");
-    } catch (e) {}
-    ["easyNewsTickerText", "lxNewsTickerText"].forEach(id => { const el = $(id); if (el) el.textContent = newsTxt || "파크골프 최신 소식을 확인해 보세요"; });
-  }
-  function luxInit() {
-    luxRender("e", null);
-    luxRender("n", null);
-    syncLuxHome(custom);
-    syncLuxWeather();
-  }
 
   // ---------- v1.0.5: ⚙️ 내 메뉴 고르기 (핸드폰 홈 화면처럼 자주 쓰는 버튼만 남기기) ----------
   // 표시 여부만 localStorage(pg_custom_menu_v1)에 저장한다. 기록·점수·지역 등 다른 데이터는 절대 건드리지 않는다.
@@ -22048,9 +21537,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     // 홀수 개가 남으면 마지막 1장을 가로 꽉 찬 카드로 만들어 2열 그리드 균형 유지
     if (visTiles.length % 2 === 1) visTiles[visTiles.length - 1].classList.add("ez-tile-wide");
     HOME_CARDS.forEach(c => { if (!c.id) return; const el = $(c.id); if (el) el.classList.toggle("hidden", !st.cards[c.key]); });   // v1.0.10: id 없는 위젯(venue·emergency·bigfont)은 NORMAL_TARGETS cards 규칙으로 숨김
-    // v1.1.0: 고급스러운 홈(히어로 3장·소식 티커·라운딩 지수) · 전체 메뉴 3묶음에도 같은 토글·숨김 반영
-    try { syncLuxHome(st); } catch (eL1) {}
-    try { luxRefreshVisible(); } catch (eL2) {}
     const wide = document.querySelector("#easyHomeView .ez-wide-list");
     if (wide) wide.classList.toggle("hidden", !(st.cards.news || st.cards.record));
     const wxC = $("easyWeatherCard");
@@ -22072,7 +21558,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   const COMPS_IDS = ["c-list", "c-room", "c-live", "c-team", "c-roster", "c-excel", "c-assoc"];
   const PLAY_IDS = SCORE_IDS.concat(["k-pose", "k-aim", "k-swing", "k-change", "t-game2d", "t-game3d"]);
   const LEARN_IDS = ["l-intro", "l-rules", "l-gear", "l-certguide", "l-cert", "l-life", "l-safety", "l-industry", "l-news"];
-  const MORE_IDS = LEARN_IDS.concat(["t-meet", "t-talk", "t-gear", "t-club", "k-guide", "k-pose", "k-swing", "k-change", "k-aim", "t-game2d", "t-game3d", "t-stamp"]);   // v1.1.0: 전체 메뉴 3묶음(배우기·즐기기) 담당 21개와 동일
+  const MORE_IDS = LEARN_IDS.concat(["t-meet", "t-talk", "t-gear", "t-club", "k-guide"]);
   const HEALTH_IDS = ["l-safety", "l-industry"];
   const CERT_IDS = ["l-cert", "l-life"];
   const GAME_IDS = ["t-game2d", "t-game3d"];
@@ -22082,12 +21568,12 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---------- v1.0.7: 쉬운 화면 하단 5탭 · 홈 누락 섹션 ----------
   // 쉬운 화면 하단 5탭의 담당 메뉴(일반 화면 규칙과 동일). 'all'(전체메뉴)은 별도 규칙(easyTabHidden).
   //  - 골프장 = 01. 골프장 찾기, 점수기록 = 02. 점수 기록 + 스킬·게임 연결 항목(일반 화면 점수기록 탭과 같은 PLAY_IDS), 대회 = 03. 대회·경기
-  // v1.1.0: 하단 4탭 고정 — 홈 · 구장 · 점수 · 전체 (대회는 홈 히어로 카드 '대회 일정'으로)
   const EASY_TABS = [
     { key: "home", served: ALWAYS, label: "홈" },
-    { key: "course", served: COURSE_IDS, label: "구장" },
-    { key: "score", served: SCORE_IDS, label: "점수" },
-    { key: "all", served: "__all__", label: "전체" }
+    { key: "course", served: COURSE_IDS, label: "골프장" },
+    { key: "score", served: PLAY_IDS, label: "점수기록" },
+    { key: "comps", served: COMPS_IDS, label: "대회" },
+    { key: "all", served: "__all__", label: "전체메뉴" }
   ];
   // 01·02·03(골프장·점수·대회) 밖의 메뉴 — 하나라도 남아 있으면 쉬운 화면 '전체메뉴' 탭이 필요하다
   const EASY_ALL_OUTSIDE = ALL_ITEM_IDS.filter(id => COURSE_IDS.indexOf(id) < 0 && SCORE_IDS.indexOf(id) < 0 && COMPS_IDS.indexOf(id) < 0);
@@ -22105,7 +21591,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     { sel: '#homeQuickGrid [data-quick="screen"]', by: ["v-screen"], label: "홈 빠른 메뉴 · 스크린" },
     { sel: '#homeQuickGrid [data-quick="game"]', by: GAME_IDS, label: "홈 빠른 메뉴 · 3D게임" },
     { sel: '#homeQuickGrid [data-quick="score"]', by: SCORE_IDS.concat(["k-change"]), label: "홈 빠른 메뉴 · 스코어" },
-    { sel: '#homeQuickGrid [data-quick="health"]', by: HEALTH_IDS, label: "홈 빠른 메뉴 · 안전·산업" },
+    { sel: '#homeQuickGrid [data-quick="health"]', by: HEALTH_IDS, label: "홈 빠른 메뉴 · 쇼츠" },
     { sel: '#homeQuickGrid [data-quick="live"]', by: ["c-live"], label: "홈 빠른 메뉴 · 전광판" },
     { sel: '#homeQuickGrid [data-quick="passport"]', by: ["t-stamp"], label: "홈 빠른 메뉴 · 여권" },
     { sel: '#homeQuickGrid [data-quick="teamdraw"]', by: ["c-team"], label: "홈 빠른 메뉴 · 조편성" },
@@ -22163,7 +21649,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     { sel: '#infoDirBox [data-more-act="cert"]', by: ["l-cert"], label: "더보기 · 자격증 문제 풀기" },
     { sel: '#infoDirBox [data-more-act="rank"]', by: ["l-cert"], label: "더보기 · 전국 실시간 랭킹" },
     { sel: '#infoDirBox [data-more-act="certguide"]', by: ["l-certguide"], label: "더보기 · 자격증 안내" },
-    { sel: '#infoDirBox [data-more-act="health"]', by: HEALTH_IDS, label: "더보기 · 안전 쇼츠 17편" },
+    { sel: '#infoDirBox [data-more-act="health"]', by: HEALTH_IDS, label: "더보기 · 쇼츠 영상관 49편" },
     { sel: '#infoDirBox [data-more-act="community"]', by: ["t-meet", "t-talk", "t-gear"], label: "더보기 · 이야기 나누기 게시판" },
     { sel: '#infoDirBox [data-more-act="news"]', by: ["l-news"], label: "더보기 · 실시간 뉴스" },
     { sel: '#infoDirBox [data-more-act="guide"]', by: ["k-guide"], label: "더보기 · 이용 가이드" },
@@ -22180,7 +21666,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // [탭·서브탭·모드 칩] served 안의 메뉴가 모두 숨겨지면 버튼 숨김 + 활성 버튼이면 첫 번째 보이는 버튼으로 안전 이동
   const NORMAL_CONTROLS = [
     { name: "tabs", container: ".wrap > .tabs", btnSel: ".tab", attr: "data-tab",
-      served: { home: ALWAYS, courses: COURSE_IDS, play: PLAY_IDS, more: MORE_IDS } },   // v1.1.0: 4탭(홈·구장·점수·전체) — 대회 탭 버튼 없음(홈 히어로 카드로)
+      served: { home: ALWAYS, courses: COURSE_IDS, play: PLAY_IDS, comps: COMPS_IDS, more: MORE_IDS } },
     { name: "coursesSub", container: "#coursesSubChips", btnSel: ".subtab", attr: "data-comode",
       served: { out: ["v-near", "v-out", "v-certified", "v-map", "v-hours"], screen: ["v-screen"], live: ["v-reviews"] } },
     { name: "playSub", container: "#playSubChips", btnSel: ".subtab", attr: "data-plmode",
@@ -22512,45 +21998,46 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (!root) return;
     root.querySelectorAll("[data-easy-item]").forEach(btn => {
       const id = btn.getAttribute("data-easy-item");
-      const hit = ITEM_BY_ID[id] || null;
-      if (hit) btn.onclick = () => {
-        const grp = luxView.e;
-        if (typeof hit.run === "function") hit.run();
-        if (grp && body() && !body().classList.contains("senior-normal") && inEasyScreen()) screenOrigin = { kind: "group", key: grp };
-      };
+      let hit = null;
+      CAT_ORDER.forEach(k => CATS[k].items.forEach(it => { if (it.id === id) hit = it; }));
+      if (hit) btn.onclick = () => { if (typeof hit.run === "function") hit.run(); };
     });
   }
-  function luxTabOfCat(key) { return key === "course" ? "course" : (key === "score" ? "score" : ""); }
   function renderCat(key) {
     const c = CATS[key]; if (!c) return false;
     const sv = $("easySubView"), sb = $("easySubBody");
     if (!sv || !sb) return false;
-    luxView.e = null;
-    const svCat = $("easySubView"); if (svCat) svCat.classList.remove("lx-sub-allmenu");
     const items = visibleItemsOf(custom, key); // v1.0.5: 체크 해제된 기능은 분류 화면에서도 숨김
-    const g = LUX_GROUPS[key];
-    const title = (g && g.title) ? g.title : luxEmojiLess(c.title);
     if (!items.length) {
-      sb.innerHTML = '<div class="ez-sub-card lx-sub-card"><div class="ez-sub-headrow"><h2 class="ez-sub-title">' + escE(title) + '</h2><span class="ez-sub-count">0개 메뉴</span></div>' +
-        '<p class="lx-voice-desc">이 분류의 메뉴가 모두 숨겨져 있어요. 내 설정 → 홈에 보일 메뉴 고르기에서 다시 켤 수 있어요.</p>' +
+      sb.innerHTML = '<div class="ez-sub-card"><div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">0개 메뉴</span></div>' +
+        '<p class="ez-voice-desc" style="margin:0 0 10px;">이 분류의 메뉴가 모두 숨겨져 있어요. ⚙️ 내 메뉴 고르기에서 다시 켤 수 있어요.</p>' +
         '<button type="button" class="ez-mc-pill" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal"><span aria-hidden="true">⚙️</span> 내 메뉴 고르기</button></div>';
-      bindLux(sb);
       showHomeView(false);
       scrollTop();
       return true;
     }
-    sb.innerHTML = '<div class="ez-sub-card lx-sub-card">' +
-      '<div class="ez-sub-headrow"><h2 class="ez-sub-title">' + escE(title) + '</h2><span class="ez-sub-count">' + items.length + '개 메뉴' + (items.length !== c.items.length ? ' (전체 ' + c.items.length + '개)' : '') + '</span></div>' +
-      '<div class="lx-card">' + items.map(luxItemRow).join("") + '</div></div>';
-    bindLux(sb);
+    sb.innerHTML = '<div class="ez-sub-card">' +
+      '<div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">' + items.length + '개 메뉴' + (items.length !== c.items.length ? ' (전체 ' + c.items.length + '개)' : '') + '</span></div>' +
+      pillGrid(items) + '</div>';
+    bindPills(sb);
     showHomeView(false);
     scrollTop();
     return true;
   }
   function renderAllMenu() {
-    const sv = $("easySubView");
-    if (!sv) return false;
-    luxRender("e", null);
+    const sv = $("easySubView"), sb = $("easySubBody");
+    if (!sv || !sb) return false;
+    const visAll = countVisible(custom);
+    sb.innerHTML = '<div class="ez-sub-card"><div class="ez-sub-headrow"><h2 class="ez-sub-title">전체 메뉴</h2><span class="ez-sub-count">' + visAll + '개 메뉴' + (visAll !== TOTAL_ITEMS ? ' / 전체 ' + TOTAL_ITEMS + '개' : '') + '</span></div>' +
+      '<button type="button" class="ez-mc-pill" id="easyAllCustomizeBtn" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal"><span aria-hidden="true">⚙️</span> 내 메뉴 고르기</button>' +
+      '<p class="ez-voice-desc" style="margin:8px 0 0;">하고 싶은 일을 찾아 누르면 바로 그 화면으로 가요. 큰 카테고리부터 눌러도 돼요.</p></div>' +
+      CAT_ORDER.map(k => {
+        const c = CATS[k];
+        const items = visibleItemsOf(custom, k); // v1.0.5: 숨긴 기능은 전체메뉴에서도 숨김
+        if (!items.length) return "";
+        return '<div class="ez-sub-card" data-easy-allcat="' + k + '"><div class="ez-sub-headrow"><h2 class="ez-sub-title">' + c.no + '. ' + escE(c.title) + '</h2><span class="ez-sub-count">' + items.length + '개 메뉴</span></div>' + pillGrid(items) + '</div>';
+      }).join("");
+    bindPills(sb);
     showHomeView(false);
     scrollTop();
     return true;
@@ -22558,18 +22045,16 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function pushHistory(h) { history.push(h); }
   function showEasySub(kind, key) {
     const b = body(); if (!b) return;
+    try { if (window.pgToastHideNow) window.pgToastHideNow(); } catch (e) {}
     b.classList.add("senior-easy"); b.classList.remove("easy-screen"); b.classList.add("easy-home");
-    if (kind === "cat") renderCat(key);
-    else if (kind === "group") { luxRender("e", key); showHomeView(false); scrollTop(); }
-    else renderAllMenu();
-    setTabActive(kind === "group" || kind === "all" ? "all" : (kind === "cat" ? luxTabOfCat(key) : ""));
+    if (kind === "cat") renderCat(key); else renderAllMenu();
+    setTabActive(kind === "all" ? "all" : "home");
   }
   function backFromSub() {
+    try { if (window.pgToastHideNow) window.pgToastHideNow(); } catch (e) {}
     const h = history.pop();
-    if (h && h.kind === "cat") { renderCat(h.key); setTabActive(luxTabOfCat(h.key)); return; }
-    if (h && h.kind === "group") { showEasySub("group", h.key); return; }
+    if (h && h.kind === "cat") { renderCat(h.key); setTabActive("home"); return; }
     if (h && h.kind === "all") { renderAllMenu(); setTabActive("all"); return; }
-    if (luxView.e) { renderAllMenu(); setTabActive("all"); return; }
     enterEasyHome();
   }
   function openCat(key) {
@@ -22684,7 +22169,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function goLifeCert() { openLifeCert(); }
   function goIndustry() {
     screenOrigin = { kind: "cat", key: "learn" };
-    exitToScreen("파크골프 산업교육");
+    exitToScreen("쇼츠 영상관 · 산업");
     try {
       window.switchTab("health");
       const chip = document.querySelector('#shortsCategoryChips .chip[data-shorts-cat="industry"]');
@@ -22726,21 +22211,23 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     if (kind === "club") { openClubRegModal(); return; }
   }
 
-  // ---------- 하단 4탭(홈 · 구장 · 점수 · 전체) · 뒤로가기 · 홈 ----------
+  // ---------- 하단 5탭 · 뒤로가기 · 홈 ----------
   document.querySelectorAll("#easyTabBar .ez-tab").forEach(btn => {
     btn.onclick = () => {
       const k = btn.getAttribute("data-easy-tab");
       if (k === "home") { enterEasyHome(); return; }
       if (k === "all") { openAllMenu(); return; }
-      if (k === "course") { screenOrigin = null; openCat("course"); return; }
-      if (k === "score") { screenOrigin = null; openCat("score"); return; }
+      screenOrigin = { kind: "tab" };
+      if (k === "course") goQuick("out", "골프장 찾기");
+      else if (k === "score") goQuick("score", "점수 기록");
+      else if (k === "comps") goQuick("comps", "대회·경기");
+      setTabActive(k);
     };
   });
   const bBack = $("easyBackBtn");
   if (bBack) bBack.onclick = () => {
     if (inEasyScreen()) {
       if (screenOrigin && screenOrigin.kind === "cat") { showEasySub("cat", screenOrigin.key); screenOrigin = null; }
-      else if (screenOrigin && screenOrigin.kind === "group") { showEasySub("group", screenOrigin.key); screenOrigin = null; }
       else enterEasyHome();
     } else backFromSub();
   };
@@ -22754,24 +22241,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   });
   const newsBtn = $("easyNewsBtn"); if (newsBtn) newsBtn.onclick = () => { screenOrigin = { kind: "tab" }; goQuick("news", "파크골프 최신 소식"); };
   const recBtn = $("easyRecordBtn"); if (recBtn) recBtn.onclick = () => goScore("past");
-
-  // ---------- v1.1.0: 고급스러운 홈(현관) 버튼 — 쉬운 화면 · 일반 화면 공통 ----------
-  const bindHero = (btnId, fn) => { const b = $(btnId); if (b) b.onclick = fn; };
-  bindHero("easyHeroCourseBtn", () => { screenOrigin = null; openCat("course"); });
-  bindHero("easyHeroScoreBtn", () => { screenOrigin = null; openCat("score"); });
-  bindHero("easyHeroCompsBtn", () => { screenOrigin = null; openCat("comps"); });
-  bindHero("lxHeroCourseBtn", () => { try { window.switchTab("courses"); } catch (e) {} });
-  bindHero("lxHeroScoreBtn", () => { try { window.switchTab("score"); } catch (e) {} });
-  bindHero("lxHeroCompsBtn", () => { try { window.switchTab("comps"); } catch (e) {} });
-  bindHero("easyVenueLink", () => { showEasySub("group", "strategy"); });
-  bindHero("easyRecordLink", () => goScore("past"));
-  bindHero("lxVenueLink", () => luxOpenRow("strategy"));
-  bindHero("lxRecordLink", () => { try { window.switchTab("score"); } catch (e) {} soloChip(); scrollToEl("logList"); });
-  bindHero("easyNewsTicker", () => { screenOrigin = null; goQuick("news", "파크골프 최신 소식"); });
-  bindHero("lxNewsTicker", () => { try { window.switchTab("news"); } catch (e) {} });
-  bindHero("easyRoundIndexCard", () => openLocModal());
-  bindHero("lxRoundIndexCard", () => openLocModal());
-  bindHero("lxLocPill", () => openLocModal());
 
   // ---------- 일반 화면 ↔ 쉬운 화면 토글 ----------
   function toNormal() { try { if (window.__pgA11y && window.__pgA11y.setSeniorMode) window.__pgA11y.setSeniorMode("normal"); } catch (e) {} }
@@ -22812,7 +22281,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     }
     card.className = "ez-weather" + (!isFinite(scoreN) ? "" : scoreN >= 75 ? " tone-good" : scoreN < 40 ? " tone-bad" : " tone-ok") + (custom && custom.cards && custom.cards.weather === false ? " hidden" : "");
     syncLocChip();
-    try { syncLuxWeather(); } catch (eLuxWx) {}
   }
 
   // ---------- v1.0.4: 날씨 지역 칩 + 지역 선택 바텀시트 ----------
@@ -22901,7 +22369,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---------- v1.0.5: 모달 바인딩 · 초기 적용 ----------
   buildMenuCustomGroups();
   applyCustomMenu(custom);
-  try { luxInit(); } catch (eLuxInit) {}
   const mcModalEl = $("easyMenuCustomModal");
   if (mcModalEl) mcModalEl.addEventListener("click", e => { if (e.target === mcModalEl) closeMenuCustom(); });
   const mcCloseBtn = $("easyMenuCustomCloseBtn"); if (mcCloseBtn) mcCloseBtn.onclick = closeMenuCustom;
@@ -22971,8 +22438,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       const hv = $("easyHomeView"), sv = $("easySubView");
       if (hv) hv.classList.remove("hidden");
       if (sv) sv.classList.add("hidden");
-      setTabActive("home"); history = []; screenOrigin = null; luxView.e = null;
-      syncWeather(); try { syncLuxHome(custom); syncLuxWeather(); } catch (eLuxM) {} scrollTop();
+      setTabActive("home"); history = []; screenOrigin = null;
+      syncWeather(); scrollTop();
     } else {
       b.classList.remove("easy-home");
       const hv = $("easyHomeView"), sv = $("easySubView");
@@ -22997,9 +22464,6 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       mcAllOn: mcAllOn, mcResetDefault: mcResetDefault, applyCustomMenu: applyCustomMenu,
       NORMAL_TARGETS: NORMAL_TARGETS, NORMAL_CONTROLS: NORMAL_CONTROLS, applyNormalMenu: applyNormalMenu, normalRulesFor: normalRulesFor,
       EASY_TABS: EASY_TABS, EASY_ALL_OUTSIDE: EASY_ALL_OUTSIDE, QUICK_ALL_IDS: QUICK_ALL_IDS, easyTabHidden: easyTabHidden, layoutHomeQuickGrid: layoutHomeQuickGrid,
-      LUX_GROUPS: LUX_GROUPS, LUX_GROUP_UI: LUX_GROUP_UI, LUX_ITEM_IDS: LUX_ITEM_IDS, LUX_HERO_IDS: LUX_HERO_IDS, APP_VER_LABEL: APP_VER_LABEL,
-      luxRender: luxRender, luxOpenRow: luxOpenRow, luxBack: luxBack, luxSearch: luxSearch, luxView: luxView,
-      syncLuxHome: syncLuxHome, syncLuxWeather: syncLuxWeather, luxEmojiLess: luxEmojiLess,
       isNormalCustomModal: () => mcOpenedFromNormal,
       countVisible: () => countVisible(custom), getCustomState: () => cloneCustom(custom),
       getCustomDraft: () => (mcDraft ? cloneCustom(mcDraft) : null),
@@ -23079,8 +22543,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 <script>
 // ===== v1.0.9: 새 버전 알림 팝업 — 자체 version.json 체크 (어르신 친화 · 비차단 · 조용한 실패) =====
 (function initAppUpdateV109() {
-  const APP_VERSION_NAME = "1.1.0";
-  const APP_VERSION_CODE = 13;
+  const APP_VERSION_NAME = "1.1.1";
+  const APP_VERSION_CODE = 14;
   const VERSION_URL = "https://mangrove2079.github.io/parkgolf-all-in-one/version.json";
   const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.khslab.parkgolf";
   const MARKET_URL = "market://details?id=com.khslab.parkgolf";
