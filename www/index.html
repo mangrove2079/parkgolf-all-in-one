@@ -2409,8 +2409,222 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
 .shorts-item { box-shadow: none; border-color: var(--line); }
 .shorts-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 </style>
+
+<style id="pg-hub-v120-css">
+/* ============================================================
+   v1.2.0 — 3×3 통합 플랫폼 허브 홈 · 라이트/다크 그린 테마 (pg_theme_v1)
+   기준 시안: tmp/ui_3x3/01-home-3x3-light-gold.png · 02-home-3x3-dark-green.png
+   모든 색은 CSS 변수(--hub-*) — body[data-pg-theme="dark"] 에서 다크 그린 값으로 전환
+   ============================================================ */
+:root {
+  --hub-bg: #F7F4EC;
+  --hub-header: #0E3B2E;
+  --hub-header-line: #C9A24B;
+  --hub-header-ink: #FFFFFF;
+  --hub-header-sub: #DABE76;
+  --hub-pill-bg: #C9A24B;
+  --hub-pill-ink: #0E3B2E;
+  --hub-card-line: #C9A24B;
+  --hub-ink: #0E3B2E;
+  --hub-sub-ink: #5F6E66;
+  --hub-tile: #FFFFFF;
+  --hub-tile-line: #DED4BC;
+  --hub-tile-ink: #1C2A24;
+  --hub-icon: #13664A;
+  --hub-cta-from: #0E3B2E;
+  --hub-cta-to: #0E3B2E;
+  --hub-cta-line: #C9A24B;
+  --hub-cta-ink: #FFFFFF;
+  --hub-cta-sub: #E0ECE5;
+  --hub-cta-icon: #E2C678;
+  --hub-index-bg: #FFFFFF;
+  --hub-index-ink: #0E3B2E;
+  --hub-index-word: #0E3B2E;
+  --hub-index-sub: #5F6E66;
+  --hub-index-line: #C9A24B;
+  --hub-badge-bg: #FCF6E5;
+  --hub-badge-ink: #8C6618;
+  --hub-badge-line: #C9A24B;
+  --hub-tab-bg: #FFFFFF;
+  --hub-tab-line: #DCD4C3;
+  --hub-tab-ink: #828C86;
+  --hub-tab-active: #0E3B2E;
+  --hub-tool-bg: #FFFFFF;
+  --hub-tool-line: #DED4BC;
+  --hub-tool-ink: #1C2A24;
+  --hub-tool-icon: #13664A;
+  --hub-foot-ink: #7A8A80;
+  --hub-danger: #B42318;
+  --hub-danger-bg: #FCECE8;
+  --hub-shadow: 0 6px 18px rgba(14, 59, 46, .10);
+  --hub-bar-bg: rgba(247, 244, 236, .97);
+}
+body[data-pg-theme="dark"] {
+  --hub-bg: #0A0E0C;
+  --hub-header: #0A0E0C;
+  --hub-header-line: #0A0E0C;
+  --hub-header-ink: #36C470;
+  --hub-header-sub: #9EB2A5;
+  --hub-pill-bg: #1E3828;
+  --hub-pill-ink: #7FE0A2;
+  --hub-card-line: #2A362E;
+  --hub-ink: #EAF2EC;
+  --hub-sub-ink: #8B978F;
+  --hub-tile: #111613;
+  --hub-tile-line: #2A362E;
+  --hub-tile-ink: #EEF4F0;
+  --hub-icon: #2CCE68;
+  --hub-cta-from: #1B8A4B;
+  --hub-cta-to: #16743E;
+  --hub-cta-line: #289856;
+  --hub-cta-ink: #FFFFFF;
+  --hub-cta-sub: #D2EEDC;
+  --hub-cta-icon: #E8F6ED;
+  --hub-index-bg: #E2EEE4;
+  --hub-index-ink: #126636;
+  --hub-index-word: #126636;
+  --hub-index-sub: #2A3E32;
+  --hub-index-line: #E2EEE4;
+  --hub-badge-bg: #CFE3D4;
+  --hub-badge-ink: #126636;
+  --hub-badge-line: #BED6C4;
+  --hub-tab-bg: #0C100E;
+  --hub-tab-line: #26302A;
+  --hub-tab-ink: #929E96;
+  --hub-tab-active: #2CCE68;
+  --hub-tool-bg: #111613;
+  --hub-tool-line: #2A362E;
+  --hub-tool-ink: #EEF4F0;
+  --hub-tool-icon: #2CCE68;
+  --hub-foot-ink: #6F7C74;
+  --hub-danger: #FF8A75;
+  --hub-danger-bg: #2A1512;
+  --hub-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+  --hub-bar-bg: rgba(10, 14, 12, .97);
+}
+
+/* ---- 허브 헤더 ---- */
+#easyRoot { background: var(--hub-bg); }
+#easyRoot .ez-header.hub-header { margin: 0; padding: calc(env(safe-area-inset-top, 0px) + 15px) 20px 12px; border-radius: 0; background: var(--hub-header); border-bottom: 2px solid var(--hub-header-line); box-shadow: none; }
+#easyRoot .hub-header .ez-hero { align-items: flex-start; gap: 10px; }
+#easyRoot .hub-header .ez-brand { align-items: flex-start; }
+#easyRoot .hub-header .ez-brand-t h1 { color: var(--hub-header-ink); font-size: 30px; line-height: 1.08; letter-spacing: -0.035em; text-shadow: none; font-weight: 900; }
+.hub-sub-row { display: flex; align-items: baseline; gap: 5px; margin-top: 5px; min-width: 0; }
+.hub-sub-row p { margin: 0; color: var(--hub-header-sub); font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.hub-loc-txt { color: var(--hub-header-sub); font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-theme-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-top: 2px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--hub-pill-bg); color: var(--hub-pill-ink); font: 900 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.hub-theme-toggle svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hub-theme-toggle .hub-theme-moon { display: none; }
+body[data-pg-theme="dark"] .hub-theme-toggle .hub-theme-moon { display: block; }
+body[data-pg-theme="dark"] .hub-theme-toggle .hub-theme-sun { display: none; }
+.hub-theme-toggle:active { transform: scale(.97); }
+
+/* ---- 허브 홈 본문 ---- */
+.hub-main { padding: 14px 18px 0; }
+body.senior-easy.easy-home .hub-main { padding: 14px 18px calc(94px + env(safe-area-inset-bottom, 0px)); }
+.hub-home { display: block; }
+.hub-legacy { display: none !important; }
+.hub-index-card { display: block; width: 100%; padding: 12px 15px 11px; text-align: left; border-radius: 16px; border: 1.5px solid var(--hub-index-line); background: var(--hub-index-bg); color: var(--hub-index-ink); font-family: inherit; cursor: pointer; box-shadow: var(--hub-shadow); }
+.hub-index-card:active { transform: scale(.99); }
+.hub-index-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hub-index-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--hub-index-ink); }
+.hub-index-badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--hub-badge-line); background: var(--hub-badge-bg); color: var(--hub-badge-ink); font-size: 11.5px; font-weight: 900; white-space: nowrap; }
+body[data-pg-theme="dark"] .hub-index-badge { display: none; }
+.hub-index-main { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px; margin-top: 3px; }
+#hubIndexScore { font-size: 40px; font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; color: var(--hub-index-word); }
+.hub-index-unit { font-size: 25px; font-weight: 900; color: var(--hub-index-word); }
+.hub-index-dot { margin: 0 5px; font-size: 23px; font-weight: 900; color: var(--hub-index-word); opacity: .7; }
+.hub-index-word { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: var(--hub-index-word); }
+.hub-index-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--hub-index-sub); }
+
+.hub-cta { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 13px 13px 13px 16px; border-radius: 16px; border: 1.5px solid var(--hub-cta-line); background: linear-gradient(135deg, var(--hub-cta-from) 0%, var(--hub-cta-to) 100%); color: var(--hub-cta-ink); font-family: inherit; text-align: left; cursor: pointer; box-shadow: var(--hub-shadow); }
+.hub-cta:active { transform: scale(.99); }
+.hub-cta-ico { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; }
+.hub-cta-ico svg { width: 26px; height: 26px; stroke: var(--hub-cta-icon); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hub-cta-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hub-cta-t b { font-size: 21px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; color: var(--hub-cta-ink); }
+.hub-cta-t small { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--hub-cta-sub); }
+.hub-cta-arrow { flex: 0 0 auto; width: 22px; height: 22px; }
+.hub-cta-arrow svg { width: 22px; height: 22px; stroke: var(--hub-cta-icon); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.hub-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 1 / 1; min-height: 92px; padding: 8px 4px; border-radius: 16px; border: 1px solid var(--hub-tile-line); background: var(--hub-tile); color: var(--hub-tile-ink); font-family: inherit; cursor: pointer; box-shadow: 0 1px 3px rgba(14, 59, 46, .05); }
+body[data-pg-theme="dark"] .hub-tile { box-shadow: none; }
+.hub-tile:active { transform: scale(.975); }
+.hub-tile-ico { display: flex; align-items: center; justify-content: center; }
+.hub-tile-ico svg { width: 30px; height: 30px; stroke: var(--hub-icon); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hub-tile b { font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+
+.hub-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.hub-tool { display: inline-flex; align-items: center; gap: 7px; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--hub-tool-line); background: var(--hub-tool-bg); color: var(--hub-tool-ink); font: 800 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; }
+.hub-tool svg { flex: 0 0 auto; width: 17px; height: 17px; stroke: var(--hub-tool-icon); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.hub-tool span { overflow: hidden; text-overflow: ellipsis; }
+.hub-tool.danger { color: var(--hub-danger); border-color: var(--hub-danger); background: var(--hub-danger-bg); }
+.hub-tool.danger svg { stroke: var(--hub-danger); }
+.hub-footnote { margin: 13px 0 2px; text-align: center; font-size: 11px; font-weight: 700; color: var(--hub-foot-ink); }
+
+/* ---- 하단 5탭 (홈 · 예약 · 기록 · 소통 · 내 정보) — 허브 테마 ---- */
+body.senior-easy #easyTabBar.ez-tabbar { background: var(--hub-tab-bg); border-top: 1px solid var(--hub-tab-line); border-radius: 0; box-shadow: none; padding: 4px 2px calc(6px + env(safe-area-inset-bottom, 0px)); }
+.hub-tabbar .ez-tab { min-width: 0; padding: 0 2px; color: var(--hub-tab-ink); white-space: nowrap; }
+.hub-tabbar .ez-tab span { display: block; max-width: 100%; white-space: nowrap; line-height: 1.15; overflow: visible; }
+.hub-tabbar .ez-tab.active { color: var(--hub-tab-active); }
+.hub-tabbar .ez-tab.active svg { stroke: var(--hub-tab-active); }
+.hub-tabbar .ez-tab.hidden { display: none !important; }
+
+/* ---- 단독 앱으로 열기 (상단 바) ---- */
+.ez-standalone-row { max-width: 780px; margin: 6px auto 0; }
+.ez-standalone-row.hidden { display: none !important; }
+.ez-standalone-btn { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--hub-card-line); background: var(--hub-badge-bg); color: var(--hub-badge-ink); font: 800 12.5px/1 Pretendard, system-ui, sans-serif; cursor: pointer; text-align: left; }
+.ez-standalone-t { flex: 0 0 auto; font-weight: 900; }
+.ez-standalone-app { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; background: var(--hub-cta-to); color: #FFFFFF; font-size: 11.5px; font-weight: 900; line-height: 1; }
+.ez-standalone-btn svg { margin-left: auto; width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- 허브 시트 (단독 앱 · 준비 중) ---- */
+.hub-sheet-app { display: flex; flex-direction: column; gap: 3px; margin: 0 0 10px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--hub-index-line); background: var(--hub-index-bg); color: var(--hub-index-ink); }
+.hub-sheet-app b { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+.hub-sheet-app small { font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--hub-index-sub); }
+.hub-sheet-pkg { margin: 0 0 12px; font-size: 11.5px; font-weight: 700; color: var(--hub-sub-ink); }
+.hub-sheet-pkg code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 800; color: var(--hub-ink); }
+.hub-sheet-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin: 0 0 8px; border-radius: 16px; border: 1.5px solid var(--hub-tool-line); background: var(--hub-tool-bg); color: var(--hub-tool-ink); font: 900 16px/1.2 Pretendard, system-ui, sans-serif; cursor: pointer; }
+.hub-sheet-btn.primary { border-color: var(--hub-cta-line); background: linear-gradient(135deg, var(--hub-cta-from) 0%, var(--hub-cta-to) 100%); color: var(--hub-cta-ink); }
+.hub-sheet-note { margin: 2px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--hub-sub-ink); }
+.hub-sheet-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; margin: 0 0 8px; padding: 8px 14px; border-radius: 16px; border: 1.5px solid var(--hub-tool-line); background: var(--hub-tool-bg); color: var(--hub-tool-ink); font: 800 14.5px/1.25 Pretendard, system-ui, sans-serif; cursor: pointer; text-align: left; }
+.hub-sheet-opt .hub-sheet-opt-arrow { margin-left: auto; font-size: 20px; font-weight: 900; color: var(--hub-icon); }
+
+/* ---- 다크 그린: 쉬운 화면 서브뷰 · 모달 · 상단 이동 바 ---- */
+body[data-pg-theme="dark"] .ez-screen-bar { background: var(--hub-bar-bg); border-bottom-color: var(--hub-tab-line); }
+body[data-pg-theme="dark"] .ez-screen-title { color: var(--hub-ink); }
+body[data-pg-theme="dark"] .ez-screen-bar .ez-nav-btn { background: var(--hub-tile); color: var(--hub-ink); border-color: var(--hub-tile-line); }
+body[data-pg-theme="dark"] .ez-screen-bar .ez-nav-btn.home { background: var(--hub-pill-bg); color: var(--hub-pill-ink); border-color: var(--hub-pill-bg); }
+body[data-pg-theme="dark"] .ez-modal-card { background: #111613; }
+body[data-pg-theme="dark"] .ez-modal-head h2, body[data-pg-theme="dark"] .ez-sub-title, body[data-pg-theme="dark"] .ez-mc-cat-title, body[data-pg-theme="dark"] .ez-mc-row-t b, body[data-pg-theme="dark"] .ez-pill, body[data-pg-theme="dark"] .ez-loc-cur b { color: #EAF2EC; }
+body[data-pg-theme="dark"] .ez-modal-close, body[data-pg-theme="dark"] .ez-mc-fold { background: #111613; color: #EAF2EC; border-color: #2A362E; }
+body[data-pg-theme="dark"] .ez-voice-desc, body[data-pg-theme="dark"] .ez-sub-count, body[data-pg-theme="dark"] .ez-pill small, body[data-pg-theme="dark"] .ez-mc-row-t small, body[data-pg-theme="dark"] .ez-loc-cur { color: #8B978F; }
+body[data-pg-theme="dark"] .ez-sub-card, body[data-pg-theme="dark"] .ez-mc-group { background: #111613; border-color: #1E2A22; }
+body[data-pg-theme="dark"] .ez-mc-group.is-cat-off { background: #0F1411; }
+body[data-pg-theme="dark"] .ez-mc-ghead, body[data-pg-theme="dark"] .ez-mc-group-home .ez-mc-ghead { background: #141B17; border-bottom-color: #1E2A22; }
+body[data-pg-theme="dark"] .ez-mc-cat-count { background: #1A241E; border-color: #2A362E; color: #9EB2A5; }
+body[data-pg-theme="dark"] .ez-mc-row { border-bottom-color: #1E2A22; }
+body[data-pg-theme="dark"] .ez-mc-row.is-off { background: #0E120F; }
+body[data-pg-theme="dark"] .ez-mc-summary, body[data-pg-theme="dark"] .ez-mc-safe { background: #111613; border-color: #2A362E; color: #CFE3D4; }
+body[data-pg-theme="dark"] .ez-mc-count { color: #8B978F; }
+body[data-pg-theme="dark"] .ez-mc-count b { color: #2CCE68; }
+body[data-pg-theme="dark"] .ez-mc-quick-btn { background: #2CCE68; color: #06130B; border-color: #2CCE68; }
+body[data-pg-theme="dark"] .ez-mc-quick-btn.reset { background: #111613; color: #EAF2EC; border-color: #2A362E; }
+body[data-pg-theme="dark"] .ez-mc-foot { background: linear-gradient(180deg, rgba(17, 22, 19, .9) 0%, #111613 38%); }
+body[data-pg-theme="dark"] .ez-mc-save-btn { border-color: #2CCE68; background: #16743E; }
+body[data-pg-theme="dark"] .ez-pill { background: #16201A; }
+body[data-pg-theme="dark"] .ez-pill:active { background: #1E2A22; }
+body[data-pg-theme="dark"] .ez-sub-headrow { border-bottom-color: #1E2A22; }
+body[data-pg-theme="dark"] .ez-nav-btn { background: #111613; color: #EAF2EC; border-color: #2A362E; }
+body[data-pg-theme="dark"] .ez-nav-btn.home { background: #1E3828; color: #7FE0A2; border-color: #1E3828; }
+body[data-pg-theme="dark"] .ez-loc-opt { background: #111613; color: #EAF2EC; border-color: #2A362E; }
+body[data-pg-theme="dark"] .ez-loc-opt.active { background: #1E3828; color: #7FE0A2; border-color: #2CCE68; }
+body[data-pg-theme="dark"] .ez-loc-sheet .ez-loc-gps-btn { background: #16743E; border-color: #2CCE68; }
+</style>
 </head>
 <body>
+<script>try{if(localStorage.getItem("pg_theme_v1")==="dark")document.body.setAttribute("data-pg-theme","dark");else document.body.setAttribute("data-pg-theme","light");}catch(e){}</script>
 
 <!-- ============ v1.0.2 쉬운 화면 (첫 화면 기본) ============ -->
 <div id="easyScreenBar" class="ez-screen-bar" aria-label="쉬운 화면 이동">
@@ -2420,23 +2634,73 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
     <button type="button" class="ez-nav-btn home" id="easyHomeBtn">🏠 홈</button>
     <button type="button" class="ez-nav-btn" id="easyScreenToNormalBtn">일반 화면</button>
   </div>
+  <!-- v1.2.0: 스코어카드 · 파크퀴즈 · 파크게임을 열면 상단에 '단독 앱으로 열기' 연결점 표시 -->
+  <div class="ez-standalone-row hidden" id="easyStandaloneRow">
+    <button type="button" class="ez-standalone-btn" id="easyStandaloneBtn"><span class="ez-standalone-t">단독 앱으로 열기</span><span class="ez-standalone-app" id="easyStandaloneApp">파크스코어</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
 </div>
 
 <div id="easyRoot" class="easy-root">
-  <header class="ez-header">
+  <header class="ez-header hub-header">
     <div class="ez-hero">
       <div class="ez-brand">
-        <span class="ez-logo" aria-hidden="true">⛳</span>
         <div class="ez-brand-t">
           <h1>파크올인원</h1>
-          <p>파크골프의 모든 것</p>
+          <div class="hub-sub-row"><p>파크골프의 모든 것</p><span class="hub-loc-txt" id="hubLocTxt"> · 목포 기준</span></div>
         </div>
       </div>
-      <button type="button" class="ez-mode-toggle" id="easyToNormalBtn" aria-label="일반 화면으로 바꾸기">일반 화면</button>
+      <button type="button" class="hub-theme-toggle" id="hubThemeToggle" aria-pressed="false" aria-label="다크 그린 테마로 바꾸기" title="라이트 / 다크 그린 테마 바꾸기">
+        <svg class="hub-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="hub-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        <span id="hubThemeLabel">라이트</span>
+      </button>
     </div>
   </header>
 
-  <main class="ez-main" id="easyHomeView">
+  <main class="ez-main hub-main" id="easyHomeView">
+    <!-- ============ v1.2.0 — 3×3 통합 플랫폼 허브 홈 ============ -->
+    <section class="hub-home" id="hubHome" aria-label="파크올인원 통합 허브">
+      <button type="button" class="hub-index-card" id="hubIndexCard" aria-label="오늘의 파크골프 지수 — 눌러서 날씨 지역 바꾸기">
+        <span class="hub-index-head">
+          <span class="hub-index-kicker">오늘의 파크골프 지수</span>
+          <span class="hub-index-badge" id="hubIndexBadge">확인 중</span>
+        </span>
+        <span class="hub-index-main">
+          <b id="hubIndexScore">--</b><span class="hub-index-unit">점</span><span class="hub-index-dot" aria-hidden="true">·</span><span class="hub-index-word" id="hubIndexWord">날씨 확인 중</span>
+        </span>
+        <span class="hub-index-sub" id="hubIndexSub">오늘의 날씨를 불러오는 중이에요</span>
+      </button>
+
+      <button type="button" class="hub-cta" id="hubReserveCta">
+        <span class="hub-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10.6h16M8 4v3.6M16 4v3.6"/></svg></span>
+        <span class="hub-cta-t"><b>파크골프장 예약</b><small>전국 903곳 구장 검색 · 실시간 예약 연결</small></span>
+        <span class="hub-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <div class="hub-grid" id="hubGrid" role="navigation" aria-label="통합 메뉴 9개">
+        <button type="button" class="hub-tile" data-hub-tile="course" id="hubTileCourse"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>구장 찾기</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="score" id="hubTileScore"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2.6H9z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></span><b>스코어카드</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="ai" id="hubTileAi"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><path d="M8 12h8"/></svg></span><b>AI 자세분석</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="comps" id="hubTileComps"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg></span><b>대회 참가</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="quiz" id="hubTileQuiz"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.4C10.4 5 8.3 4.2 5.5 4.2v14.2c2.8 0 4.9.8 6.5 2.2 1.6-1.4 3.7-2.2 6.5-2.2V4.2c-2.8 0-4.9.8-6.5 2.2z"/><path d="M12 6.4V20.6"/></svg></span><b>파크퀴즈</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="game" id="hubTileGame"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h3.4M9.7 10.3v3.4"/><circle cx="15.6" cy="10.6" r=".9"/><circle cx="17.6" cy="13.2" r=".9"/></svg></span><b>파크게임</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="travel" id="hubTileTravel"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11.2h16M8 17v2.4M16 17v2.4"/><circle cx="8" cy="14.2" r=".9"/><circle cx="16" cy="14.2" r=".9"/></svg></span><b>파크골프 여행</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="shop" id="hubTileShop"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span><b>용품 쇼핑</b></button>
+        <button type="button" class="hub-tile" data-hub-tile="news" id="hubTileNews"><span class="hub-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.2h8M8 12.6h8M8 16h5"/></svg></span><b>파크골프 뉴스</b></button>
+      </div>
+
+      <div class="hub-tools" id="hubTools" role="group" aria-label="자주 쓰는 기능">
+        <button type="button" class="hub-tool" id="hubToolShorts" data-hub-tool="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.4l5 2.6-5 2.6V9.4z"/></svg><span>쇼츠 영상관</span></button>
+        <button type="button" class="hub-tool danger" id="hubTool119" data-hub-tool="119"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 15.5H3l9-15.5z"/><path d="M12 9.6v4.2M12 16.6v.2"/></svg><span>119 긴급 도움</span></button>
+        <button type="button" class="hub-tool" id="hubToolMenu" data-hub-tool="menu" data-easy-custom-open aria-haspopup="dialog" aria-controls="easyMenuCustomModal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.6 6.4l1.6 1.6M17.8 16l1.6 1.6M3.5 12h2.2M18.3 12h2.2M4.6 17.6l1.6-1.6M17.8 8l1.6-1.6"/></svg><span>내 메뉴 고르기</span></button>
+        <button type="button" class="hub-tool" id="hubToolFont" data-hub-tool="font"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L11 5h2l6 14M8 14.5h8"/></svg><span>글자 크기</span></button>
+      </div>
+
+      <p class="hub-footnote" id="hubFootnote">에메랄드 · 금장 · 크림 (라이트)</p>
+    </section>
+
+    <!-- v1.1.1 이전 쉬운 화면 홈 — 기존 기능 · 내 메뉴 고르기(위젯 숨김/표시) · 저장 데이터 100% 보존용 (허브에서 분리해 숨김) -->
+    <div class="hub-legacy" id="hubLegacy" aria-hidden="true">
     <section class="ez-weather" id="easyWeatherCard" aria-label="오늘의 파크골프 날씨">
       <div class="ez-weather-head">
         <h2>오늘의 파크골프 날씨</h2>
@@ -2511,6 +2775,7 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
       <span class="ez-customize-t"><b>내 메뉴 고르기</b><small>(내가 쓰는 기능만 남기기)</small></span>
       <span class="ez-customize-arrow" aria-hidden="true">›</span>
     </button>
+    </div>
   </main>
 
   <main class="ez-main ez-sub-wrap hidden" id="easySubView">
@@ -2522,26 +2787,26 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
   </main>
 </div>
 
-<nav class="ez-tabbar" id="easyTabBar" aria-label="쉬운 화면 하단 메뉴">
-  <button type="button" class="ez-tab active" data-easy-tab="home">
+<nav class="ez-tabbar hub-tabbar" id="easyTabBar" aria-label="파크올인원 허브 하단 메뉴">
+  <button type="button" class="ez-tab active" data-easy-tab="home" aria-current="page">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V20h11.6V9.8"/><path d="M10 20v-5.4h4V20"/></svg>
     <span>홈</span>
   </button>
-  <button type="button" class="ez-tab" data-easy-tab="course">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-    <span>골프장</span>
+  <button type="button" class="ez-tab" data-easy-tab="reserve">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8 3.6v3.8M16 3.6v3.8"/></svg>
+    <span>예약</span>
   </button>
-  <button type="button" class="ez-tab" data-easy-tab="score">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2.6H9z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg>
-    <span>점수기록</span>
+  <button type="button" class="ez-tab" data-easy-tab="record">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V5M15 20v-5M20 20V9"/></svg>
+    <span>기록</span>
   </button>
-  <button type="button" class="ez-tab" data-easy-tab="comps">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.2A3 3 0 0 0 7.8 10M16 6h3v1.2A3 3 0 0 1 16.2 10"/><path d="M12 12.5V16M9 20h6M10 16h4"/></svg>
-    <span>대회</span>
+  <button type="button" class="ez-tab" data-easy-tab="community">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v5.8a2.6 2.6 0 0 1-2.6 2.6H10l-4.4 3.6V15A2.6 2.6 0 0 1 4 12.4V6.6z"/></svg>
+    <span>소통</span>
   </button>
-  <button type="button" class="ez-tab" data-easy-tab="all">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="2"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="2"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="2"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="2"/></svg>
-    <span>전체메뉴</span>
+  <button type="button" class="ez-tab" data-easy-tab="me">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.4"/><path d="M5 20c.6-3.5 3-5.3 7-5.3s6.4 1.8 7 5.3"/></svg>
+    <span>내 정보</span>
   </button>
 </nav>
 
@@ -2605,6 +2870,33 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
     <div class="ez-mc-foot">
       <button type="button" class="ez-mc-save-btn" id="easyMenuSaveBtn">저장하고 홈 보기</button>
     </div>
+  </div>
+</div>
+
+<!-- v1.2.0: 단독 앱으로 열기 시트 (파크스코어 · 파크퀴즈 · 파크게임 — 패키지 ID · 딥링크 · 플레이 스토어) -->
+<div class="ez-modal hidden" id="hubStandaloneModal" role="dialog" aria-modal="true" aria-labelledby="hubStandaloneTitle">
+  <div class="ez-modal-card hub-sheet">
+    <div class="ez-modal-head">
+      <h2 id="hubStandaloneTitle">단독 앱으로 열기</h2>
+      <button type="button" class="ez-modal-close" id="hubStandaloneCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="hub-sheet-app"><b id="hubStandaloneAppName">파크스코어</b><small id="hubStandaloneDesc">지금 보는 기능을 독립 앱으로도 쓸 수 있어요.</small></div>
+    <p class="hub-sheet-pkg">패키지 ID · <code id="hubStandalonePkg">com.khslab.parkgolfscore</code></p>
+    <button type="button" class="hub-sheet-btn primary" id="hubStandaloneDeepBtn">앱으로 바로 열기 (딥링크)</button>
+    <button type="button" class="hub-sheet-btn" id="hubStandaloneStoreBtn">플레이 스토어에서 보기</button>
+    <p class="hub-sheet-note" id="hubStandaloneNote">설치돼 있으면 앱이 바로 열리고, 없으면 플레이 스토어로 이동해요. 앱 안에서도 같은 기능을 그대로 쓸 수 있어요.</p>
+  </div>
+</div>
+
+<!-- v1.2.0: 준비 중 안내 시트 (파크골프 여행 · 용품 쇼핑) -->
+<div class="ez-modal hidden" id="hubSoonModal" role="dialog" aria-modal="true" aria-labelledby="hubSoonTitle">
+  <div class="ez-modal-card hub-sheet">
+    <div class="ez-modal-head">
+      <h2 id="hubSoonTitle">파크골프 여행</h2>
+      <button type="button" class="ez-modal-close" id="hubSoonCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <p class="ez-voice-desc" id="hubSoonDesc">준비 중이에요.</p>
+    <div class="hub-sheet-links" id="hubSoonLinks"></div>
   </div>
 </div>
 
@@ -3772,7 +4064,7 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
 
     <div id="infoDirBox">
       <!-- v1.0.9: 현재 버전 즉시 확인 배지 (전체 메뉴 상단 · 0.5초 확인용) -->
-      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.1.1 (vc14)</span></div>
+      <div class="pg-version-badge-wrap"><span class="pg-version-badge" id="pgVersionBadge" title="지금 설치된 앱 버전">v1.2.0 (vc15)</span></div>
       <div class="more-search-wrap">
         <input class="search more-search" id="moreSearchBox" type="search" placeholder="구장 · 대회 · 메뉴 검색 (예: 부주산, 밀양, 스코어, 자격증)" autocomplete="off" aria-label="통합 검색">
         <div class="more-search-results hidden" id="moreSearchResults"></div>
@@ -4482,7 +4774,7 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
     <div class="card" id="pgAppInfoCard">
       <h2 class="card-h">📱 앱 정보 · 버전</h2>
       <div class="pg-appinfo-row">
-        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.1.1 (vc14)</span>
+        <span class="pg-appinfo-ver" id="pgAppVersionText">파크올인원 v1.2.0 (vc15)</span>
         <button class="pg-update-check-btn" id="pgUpdateCheckBtn" type="button">업데이트 확인</button>
       </div>
       <p class="source">새 버전이 나오면 앱을 열 때 큰 알림으로 알려드려요. 「업데이트 확인」을 누르면 지금 바로 확인할 수 있어요.</p>
@@ -4651,7 +4943,7 @@ body.senior-easy.easy-home .ez-main { padding: 8px 16px calc(28px + env(safe-are
     <div class="pg-update-icon" aria-hidden="true">🎉</div>
     <span class="pg-update-kicker">파크올인원 · 새 버전</span>
     <h2 class="pg-update-title" id="pgUpdateTitle">새 버전이 나왔어요!</h2>
-    <p class="pg-update-ver" id="pgUpdateVer">v1.1.1</p>
+    <p class="pg-update-ver" id="pgUpdateVer">v1.2.0</p>
     <p class="pg-update-notes" id="pgUpdateNotes">더 선명하고 쓰기 편하게 업그레이드했어요.</p>
     <p class="pg-update-keep" id="pgUpdateKeep">기존 점수·기록은 <b>그대로 유지</b>돼요!</p>
     <div class="pg-update-actions">
@@ -20145,6 +20437,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   function runQuick(act) {
     act = String(act || "");
     try {
+      if (act === "more") { window.switchTab("more"); return; }   // v1.2.0: 허브 '내 정보' 탭 → 전체메뉴/더보기
       if (act === "game") { window.switchTab("game"); return; }
       if (act === "cert") { window.switchTab("cert"); return; }
       if (act === "score") { window.switchTab("score"); return; }
@@ -21392,6 +21685,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     const b = body(); if (!b) return;
     b.classList.add("senior-easy"); b.classList.remove("easy-screen"); b.classList.add("easy-home");
     showHomeView(true); setTabActive("home"); history = []; screenOrigin = null;
+    try { setStandaloneCtx(null); } catch (e) {}
     try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
     scrollTop();
   }
@@ -21403,6 +21697,48 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     try { if (window.__pgA11y && window.__pgA11y.stopSpeakKo) window.__pgA11y.stopSpeakKo(); } catch (e) {}
   }
   function inEasyScreen() { return !!(document.body && document.body.classList.contains("easy-screen")); }
+
+  // ---------- v1.2.0: 3×3 통합 허브 홈 이동 · 단독 앱(파크스코어·파크퀴즈·파크게임) 연결 ----------
+  //  파크스코어(com.khslab.parkgolfscore) · 파크퀴즈(com.khslab.parkgolflockquiz) · 파크게임(com.khslab.parkgame)
+  //  = 별도 패키지 앱. 먼저 이 앱 안의 화면을 바로 열고, 상단 '단독 앱으로 열기'(딥링크 intent:// · 플레이 스토어 market://)를 선택지로 제공한다.
+  const HUB_APPS = {
+    score: { key: "score", app: "파크스코어", pkg: "com.khslab.parkgolfscore",
+      deeplink: "intent://open/#Intent;package=com.khslab.parkgolfscore;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end",
+      store: "market://details?id=com.khslab.parkgolfscore", web: "https://play.google.com/store/apps/details?id=com.khslab.parkgolfscore",
+      desc: "파크스코어 — 파크골프 초간단 스코어. 지금 보는 스코어카드를 독립 앱으로도 쓸 수 있어요." },
+    quiz: { key: "quiz", app: "파크퀴즈", pkg: "com.khslab.parkgolflockquiz",
+      deeplink: "intent://open/#Intent;package=com.khslab.parkgolflockquiz;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end",
+      store: "market://details?id=com.khslab.parkgolflockquiz", web: "https://play.google.com/store/apps/details?id=com.khslab.parkgolflockquiz",
+      desc: "파크퀴즈 — 2,057문항 파크골프 자격증 문제은행. 지금 보는 문제 풀기를 독립 앱으로도 쓸 수 있어요." },
+    game: { key: "game", app: "파크게임", pkg: "com.khslab.parkgame",
+      deeplink: "intent://open/#Intent;package=com.khslab.parkgame;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end",
+      store: "market://details?id=com.khslab.parkgame", web: "https://play.google.com/store/apps/details?id=com.khslab.parkgame",
+      desc: "파크게임 — 남녀노소 리얼 파크골프게임. 지금 보는 3D 게임을 독립 앱으로도 쓸 수 있어요." }
+  };
+  let standaloneCtx = null;
+  function setStandaloneCtx(key) {
+    standaloneCtx = (key && HUB_APPS[key]) ? key : null;
+    const row = $("easyStandaloneRow"), appEl = $("easyStandaloneApp");
+    if (row) row.classList.toggle("hidden", !standaloneCtx);
+    if (appEl) appEl.textContent = standaloneCtx ? HUB_APPS[standaloneCtx].app : "";
+    return standaloneCtx;
+  }
+  function goReserveHub() {
+    setStandaloneCtx(null);
+    goQuick("out", "파크골프장 예약");
+    toast("구장을 누르면 '운영시간·예약·날씨 검색'으로 예약 정보를 확인할 수 있어요.");
+  }
+  function hubOpen(key) {
+    key = String(key || "");
+    if (key === "course") { screenOrigin = { kind: "tab" }; setStandaloneCtx(null); goQuick("out", "구장 찾기"); return true; }
+    if (key === "score") { screenOrigin = { kind: "tab" }; setStandaloneCtx("score"); exitToScreen("스코어카드"); try { window.switchTab("score"); } catch (e) {} scrollTop(); return true; }
+    if (key === "ai") { screenOrigin = { kind: "tab" }; setStandaloneCtx(null); goQuick("ai", "AI 자세분석"); return true; }
+    if (key === "comps") { screenOrigin = { kind: "tab" }; setStandaloneCtx(null); goQuick("comps", "대회 참가"); return true; }
+    if (key === "quiz") { screenOrigin = { kind: "tab" }; setStandaloneCtx("quiz"); exitToScreen("파크퀴즈"); try { window.switchTab("cert"); const bank = document.querySelector('#certSubChips .subtab[data-cemode="bank"]'); if (bank && typeof bank.click === "function") bank.click(); } catch (e) {} scrollTop(); return true; }
+    if (key === "game") { screenOrigin = { kind: "tab" }; setStandaloneCtx("game"); exitToScreen("파크게임"); try { window.switchTab("game"); const b3d = $("gameView3dBtn"); if (b3d && typeof b3d.click === "function") b3d.click(); } catch (e) {} scrollTop(); return true; }
+    if (key === "news") { screenOrigin = { kind: "tab" }; setStandaloneCtx(null); goQuick("news", "파크골프 뉴스"); return true; }
+    return false;
+  }
 
   // ---------- 카테고리 정의 (기능 0개 삭제 · 6개 영역으로 재분류) ----------
   const CATS = {
@@ -21568,12 +21904,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   // ---------- v1.0.7: 쉬운 화면 하단 5탭 · 홈 누락 섹션 ----------
   // 쉬운 화면 하단 5탭의 담당 메뉴(일반 화면 규칙과 동일). 'all'(전체메뉴)은 별도 규칙(easyTabHidden).
   //  - 골프장 = 01. 골프장 찾기, 점수기록 = 02. 점수 기록 + 스킬·게임 연결 항목(일반 화면 점수기록 탭과 같은 PLAY_IDS), 대회 = 03. 대회·경기
+  /* v1.2.0: 3×3 허브 홈 하단 5탭 — 홈 · 예약 · 기록 · 소통 · 내 정보 (기존 기능 매핑) */
   const EASY_TABS = [
     { key: "home", served: ALWAYS, label: "홈" },
-    { key: "course", served: COURSE_IDS, label: "골프장" },
-    { key: "score", served: PLAY_IDS, label: "점수기록" },
-    { key: "comps", served: COMPS_IDS, label: "대회" },
-    { key: "all", served: "__all__", label: "전체메뉴" }
+    { key: "reserve", served: COURSE_IDS, label: "예약" },
+    { key: "record", served: PLAY_IDS, label: "기록" },
+    { key: "community", served: COMM_IDS, label: "소통" },
+    { key: "me", served: "__all__", label: "내 정보" }
   ];
   // 01·02·03(골프장·점수·대회) 밖의 메뉴 — 하나라도 남아 있으면 쉬운 화면 '전체메뉴' 탭이 필요하다
   const EASY_ALL_OUTSIDE = ALL_ITEM_IDS.filter(id => COURSE_IDS.indexOf(id) < 0 && SCORE_IDS.indexOf(id) < 0 && COMPS_IDS.indexOf(id) < 0);
@@ -21710,7 +22047,7 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   //  홈: 항상 표시 · 골프장/점수기록/대회: 담당 메뉴가 모두 숨겨지면 숨김
   //  전체메뉴: 남은 메뉴가 0개거나, 남은 메뉴가 전부 01·02·03 안에 있어 전체메뉴가 불필요하면 숨김(빈 홈 복구·⚙️ 내 메뉴는 홈/일반 화면 상단에서 항상 접근 가능)
   function easyTabHidden(k, h) {
-    if (k === "home") return false;
+    if (k === "home" || k === "me") return false;   // v1.2.0: 홈·내 정보 탭은 항상 표시(내 정보에 전체메뉴·내 메뉴·글자 크기·119)
     if (k === "all") {
       const visN = ALL_ITEM_IDS.filter(id => !h[id]).length;
       if (visN <= 0) return true;
@@ -22048,13 +22385,13 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
     try { if (window.pgToastHideNow) window.pgToastHideNow(); } catch (e) {}
     b.classList.add("senior-easy"); b.classList.remove("easy-screen"); b.classList.add("easy-home");
     if (kind === "cat") renderCat(key); else renderAllMenu();
-    setTabActive(kind === "all" ? "all" : "home");
+    setTabActive(kind === "all" ? "me" : "home");
   }
   function backFromSub() {
     try { if (window.pgToastHideNow) window.pgToastHideNow(); } catch (e) {}
     const h = history.pop();
     if (h && h.kind === "cat") { renderCat(h.key); setTabActive("home"); return; }
-    if (h && h.kind === "all") { renderAllMenu(); setTabActive("all"); return; }
+    if (h && h.kind === "all") { renderAllMenu(); setTabActive("me"); return; }
     enterEasyHome();
   }
   function openCat(key) {
@@ -22212,15 +22549,20 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
   }
 
   // ---------- 하단 5탭 · 뒤로가기 · 홈 ----------
+  // v1.2.0: 허브 하단 5탭 — 홈 · 예약 · 기록 · 소통 · 내 정보 (예약/기록/소통/내 정보는 기존 앱 화면을 바로 연다)
   document.querySelectorAll("#easyTabBar .ez-tab").forEach(btn => {
     btn.onclick = () => {
       const k = btn.getAttribute("data-easy-tab");
       if (k === "home") { enterEasyHome(); return; }
-      if (k === "all") { openAllMenu(); return; }
       screenOrigin = { kind: "tab" };
-      if (k === "course") goQuick("out", "골프장 찾기");
+      if (k === "reserve") goReserveHub();
+      else if (k === "record") { setStandaloneCtx(null); goQuick("score", "기록 · 점수 기록"); }
+      else if (k === "community") { setStandaloneCtx(null); goQuick("community", "소통 · 이야기 나누기"); }
+      else if (k === "me") { setStandaloneCtx(null); goQuick("more", "내 정보 · 전체메뉴"); }
+      else if (k === "course") goQuick("out", "골프장 찾기");
       else if (k === "score") goQuick("score", "점수 기록");
       else if (k === "comps") goQuick("comps", "대회·경기");
+      else if (k === "all") { openAllMenu(); return; }
       setTabActive(k);
     };
   });
@@ -22470,6 +22812,9 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       visibleItemIds: () => ALL_ITEM_IDS.filter(id => !isItemHidden(custom, id)),
       isMenuModalOpen: () => { const m = $("easyMenuCustomModal"); return !!m && !m.classList.contains("hidden"); },
       inEasyScreen: inEasyScreen,
+      hubOpen: hubOpen, goReserveHub: goReserveHub, setStandaloneCtx: setStandaloneCtx, getStandaloneCtx: () => standaloneCtx,
+      HUB_APPS: HUB_APPS, goQuick: goQuick, goTogether: goTogether, goScore: goScore, openCert: openCert,
+      setScreenOriginTab: () => { screenOrigin = { kind: "tab" }; },
       getState: () => ({ easy: hasEasy(), inScreen: inEasyScreen(), homeHidden: !!($("easyHomeView") && $("easyHomeView").classList.contains("hidden")), subHidden: !!($("easySubView") && $("easySubView").classList.contains("hidden")), history: history.length, screenOrigin: screenOrigin })
     };
   } catch (e) {}
@@ -22543,8 +22888,8 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
 <script>
 // ===== v1.0.9: 새 버전 알림 팝업 — 자체 version.json 체크 (어르신 친화 · 비차단 · 조용한 실패) =====
 (function initAppUpdateV109() {
-  const APP_VERSION_NAME = "1.1.1";
-  const APP_VERSION_CODE = 14;
+  const APP_VERSION_NAME = "1.2.0";
+  const APP_VERSION_CODE = 15;
   const VERSION_URL = "https://mangrove2079.github.io/parkgolf-all-in-one/version.json";
   const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.khslab.parkgolf";
   const MARKET_URL = "market://details?id=com.khslab.parkgolf";
@@ -22809,6 +23154,223 @@ const NEWS_FALLBACK = [{"title": "장안대-정림초, 파크골프 활용한 �
       } catch (e) {}
     }
   } catch (e) {}
+})();
+</script>
+<script id="pg-hub-v120-js">
+// ===== v1.2.0: 3×3 통합 허브 홈 — 라이트/다크 그린 테마(pg_theme_v1) · 오늘의 파크골프 지수 연동 · 3×3 타일 9개 · 단독 앱/준비 중 시트 =====
+(function initHubV120() {
+  const $ = id => (typeof document !== "undefined" && document) ? document.getElementById(id) : null;
+  const LS_THEME = "pg_theme_v1";
+  const TILE_KEYS = ["course", "score", "ai", "comps", "quiz", "game", "travel", "shop", "news"];
+  function toastHub(msg) { try { if (window.__pgA11y && typeof window.__pgA11y.showToast === "function") window.__pgA11y.showToast(msg, 2600); } catch (e) {} }
+
+  // ---------- 1) 라이트 / 다크 그린 테마 (localStorage pg_theme_v1 · 기본 light) ----------
+  function normTheme(v) { return v === "dark" ? "dark" : "light"; }
+  function getTheme() { try { return normTheme(localStorage.getItem(LS_THEME)); } catch (e) { return "light"; } }
+  function applyTheme(t) {
+    t = normTheme(t);
+    const b = document.body; if (!b) return "light";
+    b.setAttribute("data-pg-theme", t);
+    const btn = $("hubThemeToggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      btn.setAttribute("aria-label", t === "dark" ? "라이트 테마로 바꾸기" : "다크 그린 테마로 바꾸기");
+      btn.classList.toggle("is-dark", t === "dark");
+    }
+    const lab = $("hubThemeLabel"); if (lab) lab.textContent = t === "dark" ? "다크" : "라이트";
+    const foot = $("hubFootnote"); if (foot) foot.textContent = t === "dark" ? "다크 그린 (다크 모드)" : "에메랄드 · 금장 · 크림 (라이트)";
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "dark" ? "#0A0E0C" : "#0E3B2E"); } catch (e) {}
+    return t;
+  }
+  function setTheme(t) { const v = applyTheme(t); try { localStorage.setItem(LS_THEME, v); } catch (e) {} return v; }
+  function toggleTheme() { return setTheme(getTheme() === "dark" ? "light" : "dark"); }
+
+  // ---------- 2) 오늘의 파크골프 지수 — 실제 GPS/선택 지역(Open-Meteo → #indexCard)과 실시간 동기화 ----------
+  function locLabelFrom(raw) {
+    let loc = "";
+    try { loc = (window.__pgEasy && window.__pgEasy.cleanLocName) ? window.__pgEasy.cleanLocName(raw) : String(raw || "").replace(/📍/g, "").trim(); } catch (e) { loc = ""; }
+    const m = String(loc || "").match(/^내 위치\s*\(\s*([^)]+)\s*\)$/);
+    if (m) loc = m[1];
+    loc = String(loc || "").replace(/\s*\(GPS[^)]*\)\s*/g, "").trim();
+    return loc || "목포";
+  }
+  function syncHubIndex() {
+    const scEl = $("indexScore");
+    const raw = scEl ? String(scEl.textContent || "").trim() : "";
+    const scoreN = /^-?\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+    const chips = [];
+    try { document.querySelectorAll("#indexChips .home-index-chip").forEach(el => chips.push(String(el.textContent || "").replace(/\s+/g, " ").trim())); } catch (e) {}
+    const all = chips.join(" ");
+    const pick = re => { const m = all.match(re); return m ? parseFloat(m[1]) : NaN; };
+    const wind = pick(/바람\s*([\d.]+)\s*km\/h/);
+    const wmo = chips.length ? String(chips[chips.length - 1]).replace(/^[^\w가-힣0-9-]+/, "").trim() : "";
+    const scOut = $("hubIndexScore"), wordEl = $("hubIndexWord"), badgeEl = $("hubIndexBadge"), subEl = $("hubIndexSub"), card = $("hubIndexCard");
+    let word = "날씨 확인 중", badge = "확인 중", tone = "wait", sub = "오늘의 날씨를 불러오는 중이에요";
+    if (isFinite(scoreN)) {
+      if (scoreN >= 85) { word = "매우 좋음"; badge = "최상!"; tone = "best"; }
+      else if (scoreN >= 70) { word = "좋음"; badge = "좋음!"; tone = "good"; }
+      else if (scoreN >= 50) { word = "보통"; badge = "보통"; tone = "ok"; }
+      else { word = "주의"; badge = "주의!"; tone = "bad"; }
+      const tail = [];
+      if (isFinite(wind)) tail.push(wind < 8 ? "바람 약함" : (wind < 20 ? "바람 보통" : "바람 강함"));
+      if (wmo) tail.push(wmo);
+      sub = "오늘도 즐거운 파크골프!" + (tail.length ? " " + tail.join(" · ") : "");
+    }
+    if (scOut) scOut.textContent = isFinite(scoreN) ? String(scoreN) : "--";
+    if (wordEl) wordEl.textContent = word;
+    if (badgeEl) badgeEl.textContent = badge;
+    if (subEl) subEl.textContent = sub;
+    if (card) card.setAttribute("data-tone", tone);
+    const locEl = $("indexLocTxt");
+    const loc = locLabelFrom(locEl ? locEl.textContent : "");
+    const locTxt = $("hubLocTxt"); if (locTxt) locTxt.textContent = " · " + loc + " 기준";
+    return { score: isFinite(scoreN) ? scoreN : null, word: word, badge: badge, tone: tone, loc: loc, sub: sub };
+  }
+
+  // ---------- 3) 준비 중 시트 (파크골프 여행 · 용품 쇼핑 → 기존 관련 기능과 연결) ----------
+  const SOON = {
+    travel: { key: "travel", title: "파크골프 여행", desc: "전국 파크골프 여행 코스와 숙소·체험을 한곳에서 모아 보여 드리는 중이에요. 지금은 전국 구장과 방문 도장(파크골프 여권)으로 여행 계획을 세워 보세요.",
+      links: [
+        { label: "전국 야외 구장 575곳 둘러보기", run: () => { try { window.__pgEasy.hubOpen("course"); } catch (e) {} } },
+        { label: "골프장 방문 도장(파크골프 여권)", run: () => { try { window.__pgEasy.goTogether("stamp"); window.__pgEasy.setScreenOriginTab(); } catch (e) {} } }
+      ] },
+    shop: { key: "shop", title: "용품 쇼핑", desc: "파크골프 용품·웨어·장비 쇼핑을 준비 중이에요. 지금은 장비·공인용품 정보와 용품 질문 게시판을 이용해 보세요.",
+      links: [
+        { label: "장비 및 공인용품 정보 보기", run: () => { try { window.__pgEasy.goQuick("gear", "장비 및 공인용품"); window.__pgEasy.setScreenOriginTab(); } catch (e) {} } },
+        { label: "용품 질문·정보 공유 게시판", run: () => { try { window.__pgEasy.goTogether("gear"); window.__pgEasy.setScreenOriginTab(); } catch (e) {} } }
+      ] }
+  };
+  function openSoon(key) {
+    const S = SOON[key]; if (!S) return false;
+    const t = $("hubSoonTitle"), d = $("hubSoonDesc"), box = $("hubSoonLinks");
+    if (t) t.textContent = S.title;
+    if (d) d.textContent = S.desc;
+    if (box) {
+      box.innerHTML = "";
+      S.links.forEach(l => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "hub-sheet-opt"; b.setAttribute("data-hub-soon-link", l.label);
+        const sp = document.createElement("span"); sp.textContent = l.label;
+        const ar = document.createElement("span"); ar.className = "hub-sheet-opt-arrow"; ar.setAttribute("aria-hidden", "true"); ar.textContent = "›";
+        b.appendChild(sp); b.appendChild(ar);
+        b.onclick = () => { closeSoon(); try { l.run(); } catch (e) {} };
+        box.appendChild(b);
+      });
+    }
+    const m = $("hubSoonModal"); if (m) m.classList.remove("hidden");
+    return true;
+  }
+  function closeSoon() { const m = $("hubSoonModal"); if (m) m.classList.add("hidden"); return true; }
+
+  // ---------- 4) 단독 앱으로 열기 시트 (파크스코어 · 파크퀴즈 · 파크게임) ----------
+  let currentStandalone = null;
+  function apps() { return (window.__pgEasy && window.__pgEasy.HUB_APPS) || {}; }
+  function standaloneTargets(key) {
+    const k = key || currentStandalone || (window.__pgEasy && window.__pgEasy.getStandaloneCtx ? window.__pgEasy.getStandaloneCtx() : null);
+    const app = k ? apps()[k] : null;
+    if (!app) return null;
+    return { key: k, app: app.app, pkg: app.pkg, deeplink: app.deeplink, store: app.store, web: app.web };
+  }
+  function openExternalUrl(url, fallback) {
+    try {
+      if (typeof window !== "undefined" && typeof window.open === "function") {
+        const w = window.open(url, "_system");
+        if (!w && fallback) { try { window.open(fallback, "_blank"); } catch (e2) {} }
+        return true;
+      }
+    } catch (e) {}
+    try { window.location.href = url || fallback; } catch (e) {}
+    return false;
+  }
+  function isAndroid() { try { return /Android/i.test(String(navigator.userAgent || "")) || !!(window.Capacitor && typeof window.Capacitor.getPlatform === "function" && window.Capacitor.getPlatform() === "android"); } catch (e) { return false; } }
+  function openStandalone(key) {
+    let k = key || null;
+    if (!k) { try { k = (window.__pgEasy && window.__pgEasy.getStandaloneCtx) ? window.__pgEasy.getStandaloneCtx() : null; } catch (e) {} }
+    const app = k ? apps()[k] : null;
+    if (!app) return false;
+    currentStandalone = k;
+    const nameEl = $("hubStandaloneAppName"), desc = $("hubStandaloneDesc"), pkg = $("hubStandalonePkg"), note = $("hubStandaloneNote");
+    if (nameEl) nameEl.textContent = app.app;
+    if (desc) desc.textContent = app.desc;
+    if (pkg) pkg.textContent = app.pkg;
+    if (note) note.textContent = "설치돼 있으면 앱이 바로 열리고, 없으면 플레이 스토어로 이동해요. 앱 안에서도 같은 기능을 그대로 쓸 수 있어요.";
+    const m = $("hubStandaloneModal"); if (m) m.classList.remove("hidden");
+    return true;
+  }
+  function closeStandalone() { const m = $("hubStandaloneModal"); if (m) m.classList.add("hidden"); return true; }
+
+  // ---------- 5) 타일 · 도구 · CTA 바인딩 ----------
+  function tileClick(key) {
+    key = String(key || "");
+    if (key === "travel" || key === "shop") return openSoon(key);
+    let ok = false;
+    try { ok = (window.__pgEasy && typeof window.__pgEasy.hubOpen === "function") ? window.__pgEasy.hubOpen(key) : false; } catch (e) { ok = false; }
+    if (!ok) toastHub("메뉴를 여는 중에 문제가 생겼어요. 잠시 후 다시 눌러 주세요.");
+    return ok;
+  }
+  document.querySelectorAll("#hubGrid [data-hub-tile]").forEach(b => { b.onclick = () => tileClick(b.getAttribute("data-hub-tile")); });
+
+  const idxCard = $("hubIndexCard");
+  if (idxCard) idxCard.onclick = () => { try { if (window.__pgEasy && window.__pgEasy.openLocModal) window.__pgEasy.openLocModal(); } catch (e) {} };
+  const cta = $("hubReserveCta");
+  if (cta) cta.onclick = () => { try { if (window.__pgEasy && window.__pgEasy.goReserveHub) window.__pgEasy.goReserveHub(); } catch (e) {} };
+  const tgl = $("hubThemeToggle");
+  if (tgl) tgl.onclick = () => { toggleTheme(); };
+
+  const toolShorts = $("hubToolShorts");
+  if (toolShorts) toolShorts.onclick = () => {
+    try { if (window.__pgEasy && window.__pgEasy.setStandaloneCtx) window.__pgEasy.setStandaloneCtx(null); } catch (e) {}
+    try { if (window.__pgEasy && window.__pgEasy.goQuick) window.__pgEasy.goQuick("health", "쇼츠 영상관"); } catch (e) {}
+    setTimeout(() => { try { const c = $("khsShortsCard"); if (c && c.scrollIntoView) { c.scrollIntoView({ block: "start" }); window.scrollBy(0, -112); } } catch (e) {} }, 80);
+  };
+  const tool119 = $("hubTool119");
+  if (tool119) tool119.onclick = () => { try { if (window.__pgA11y && window.__pgA11y.openEmergency) window.__pgA11y.openEmergency(); } catch (e) {} };
+  const toolFont = $("hubToolFont");
+  if (toolFont) toolFont.onclick = () => {
+    try {
+      const sc = (window.__pgHome && typeof window.__pgHome.cycleFontScale === "function") ? window.__pgHome.cycleFontScale() : null;
+      const labels = (window.__pgHome && window.__pgHome.FONT_LABELS) || {};
+      if (sc) { const nm = labels[sc] || sc; const st = $("hubToolFont"); if (st) st.setAttribute("data-font-scale", sc); toastHub("글자 크기: " + nm); }
+    } catch (e) {}
+  };
+
+  // 단독 앱 시트 버튼 · 닫기 바인딩
+  const saBtn = $("easyStandaloneBtn");
+  if (saBtn) saBtn.onclick = () => openStandalone(null);
+  const saDeep = $("hubStandaloneDeepBtn");
+  if (saDeep) saDeep.onclick = () => { const t = standaloneTargets(); if (!t) return; openExternalUrl(t.deeplink, t.store); };
+  const saStore = $("hubStandaloneStoreBtn");
+  if (saStore) saStore.onclick = () => { const t = standaloneTargets(); if (!t) return; openExternalUrl(isAndroid() ? t.store : t.web, t.web); };
+  const saClose = $("hubStandaloneCloseBtn"); if (saClose) saClose.onclick = closeStandalone;
+  const saModal = $("hubStandaloneModal"); if (saModal) saModal.addEventListener("click", e => { if (e.target === saModal) closeStandalone(); });
+  const snClose = $("hubSoonCloseBtn"); if (snClose) snClose.onclick = closeSoon;
+  const snModal = $("hubSoonModal"); if (snModal) snModal.addEventListener("click", e => { if (e.target === snModal) closeSoon(); });
+  try { document.addEventListener("keydown", e => { if (e.key === "Escape") { closeStandalone(); closeSoon(); } }); } catch (e) {}
+
+  // ---------- 6) 초기 적용 + 지수 실시간 동기화 ----------
+  applyTheme(getTheme());
+  syncHubIndex();
+  try {
+    const ic = $("indexCard");
+    if (ic && typeof MutationObserver === "function") {
+      const mo = new MutationObserver(() => syncHubIndex());
+      mo.observe(ic, { childList: true, subtree: true, characterData: true });
+    }
+    const t1 = setInterval(syncHubIndex, 2500);
+    if (t1 && typeof t1.unref === "function") t1.unref();
+  } catch (e) {}
+  [300, 900, 1800].forEach(ms => { const t = setTimeout(syncHubIndex, ms); if (t && typeof t.unref === "function") t.unref(); });
+
+  try {
+    window.__pgHub = {
+      LS_THEME: LS_THEME, TILE_KEYS: TILE_KEYS, SOON: SOON,
+      getTheme: getTheme, setTheme: setTheme, toggleTheme: toggleTheme, applyTheme: applyTheme,
+      syncHubIndex: syncHubIndex, locLabelFrom: locLabelFrom,
+      tileClick: tileClick, openSoon: openSoon, closeSoon: closeSoon,
+      openStandalone: openStandalone, closeStandalone: closeStandalone, standaloneTargets: standaloneTargets, openExternalUrl: openExternalUrl
+    };
+  } catch (e) {}
+  try { if (document.body) document.body.setAttribute("data-pg-hub", "v120"); } catch (e) {}
 })();
 </script>
 </body>
