@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T05:25:10+09:00",
+ "generated_at": "2026-12-27T07:26:00+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 50,
+ "count": 48,
  "articles": [
   {
    "title": "필드 떠난 골퍼, 산으로 파크골프장으로",
@@ -24,12 +24,6 @@
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8zZGJYU2lOc05oX05NM3N1STlVWGE3clVwMS1IQ3R5aVlnaEotYkxTeklQX0U2VE4yM0F4OEV1YnRvMzhHRXNBamVMaEhxTjF0VHlCNE1tOHNTcm1KY1FjRjkzajc?oc=5"
   },
   {
-   "title": "선재파크45, 서해안 관광·생활체육의 새로운 거점으로 도약…정부·옹진군 협력 절실",
-   "press": "NKBS뉴스통신사",
-   "date": "2026-12-26T07:53:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNnoyVzZ0UkhNRGxOSmN2Y2Z3bnZQd0NaclBtMFYwaHRKb0wwTFVJZlY2eDF0d0xnR05KaG1vVjdwWkZSLXd5clVNTVJZeW8wYWgwRkgxZ0xJODVoRmdXbXJBRnJwVGM3UjZQNV9FTm90RHd5TGMxd2ZqVGRCQ3Y3LTVGUkh1VU9KRGRwemVVeXJVYTA?oc=5"
-  },
-  {
    "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
    "press": "데일리대구경북뉴스",
    "date": "2026-12-25T17:30:35+09:00",
@@ -42,6 +36,12 @@
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KSHdta3RkM2V6bWtka21JelVqX0ZGaURvNnVNVzhPTjJRMk5FNExMdFJobFRQRFI3UHdkNHdVWW5LRnFkR1dhME5SRGpZenNCTXBHSlYzYlZ4MUxYNllPT0E3UXZ4U1d6bDVwQnY5UXlodzjSAXdBVV95cUxNajBIWmRSZ082TjVHNU5qN0wxSmRJWGFqMEFEOVlkVVdRUmtSZ2tuSnk1a29ORi1kenJmS0NiREZabHRVb0lvREJ2NkJyZHBTYkRoU3I2WXRKQlUxcXpxZ2IzdE9OUnprUWNzeXNIRUhKNThrWlZvQQ?oc=5"
   },
   {
+   "title": "[기획] 베트남 달랏, 불교문화에 파크골프를 더하다…‘삼텐힐스’ 한국 관광시장 공략",
+   "press": "뉴스홈(newshome)",
+   "date": "2026-12-25T10:43:58+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMSjNGU05uSzFxZHNhT1hkeTZvV3dnZWJzWGxPb1VyN0tkNHVnUWJEYy1RUUpHTUxFWENTTjZJRnpmV01aYzJXNDM5dEIwRWFyc2YzUmdwWFVQZkZMYzZXTWdjN1hKUG9PWjBqdmNn?oc=5"
+  },
+  {
    "title": "한양대 파크골프 최고위과정 2기 수료… 3기는 2027년 3월 10일 개강 예정",
    "press": "정안뉴스",
    "date": "2026-12-24T21:33:20+09:00",
@@ -52,6 +52,12 @@
    "press": "일등방송",
    "date": "2026-12-24T19:24:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5Xdmp3WFl6clFHZGlNV0Q0d3BjaGZqZmd6NzBqekVWckE2SFRjSWd0OWN6S3BnTnVFMDVFMHlBaG04eHZh?oc=5"
+  },
+  {
+   "title": "베트남 달랏, 한국 파크골프 관광객의 새로운 성지로 떠오른다",
+   "press": "시사매거진",
+   "date": "2026-12-24T18:19:49+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBib2JrYjRQS1I1QlRKMDJ5UU5LTXhvUUZZdHFzaXZoYXZTOHdxM3FqZ2Q1eWQxU2Y4QkhXSG9Eekt5SjItZXJRZjR3dG54UlQ0YUNqX2R1Mjl6QmJWVGJRLVBR?oc=5"
   },
   {
    "title": "장흥군, 대덕천에 9홀 파크골프장 조성…민간자본 5억 원 투입",
@@ -162,12 +168,6 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9BYjl5R1F5eXZBMHlNbHV0QmZ4RHAzU2xlZjh4LUU1a09RZnMzeHAzTVp6WGcxQzA1ZUgwcENsVUlJUEVNMDBoU25lRl8?oc=5"
   },
   {
-   "title": "완주 수도산 파크골프장, 비회원에 이용료 현금 징수 논란",
-   "press": "전북금강일보",
-   "date": "2026-12-23T15:36:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE1nUU5pOGFlejd2aUlhNFRNcWVoRXVtUlhjYkZ3VHhqcEt0MGpYTVFFSE1LdjlCS3dyQjJRLTlnRjA?oc=5"
-  },
-  {
    "title": "[포토뉴스]서석파크골프협회 이웃돕기 성금 기탁",
    "press": "강원일보",
    "date": "2026-12-23T15:30:10+09:00",
@@ -258,12 +258,6 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wa1FEYjRGOFYtQkQ4M0p5VHhtNmN2UEltZGZRdHZacUthNkdNLXRza09tcEEwNDlob2tBTTA5Q0VfakxmMzA0UnVBdFROQURhRjljSUk3UlVCQQ?oc=5"
   },
   {
-   "title": "전국 장애인 파크골프 선수 239명 대구서 기량 겨뤄…화합의 장 펼쳐",
-   "press": "이로운넷",
-   "date": "2026-12-21T15:46:11+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52MklpdFBTRmVISW5EWjVOX0hVTWtUcDdncDlpMjBXTTNJOE9vNnEzdS1nbm1GbWdTUUlid1RIeHQ2dC1nX2ZUTWhySWlQSVJyOXBfb0RnZ3pIbm9yU2I3cUw3cXFNQQ?oc=5"
-  },
-  {
    "title": "고창군, 명품 파크골프장 조성사업 공모에 선정",
    "press": "전라일보",
    "date": "2026-12-21T13:13:47+09:00",
@@ -280,12 +274,6 @@
    "press": "한국생활체육뉴스",
    "date": "2026-12-21T12:21:56+09:00",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE56aWlhd0x0a2xVcmR0QWd5SVB3bktOOUVzblIxZExpSWVsRmxheU9Lcm9HVXVrVVRkLXV1eF9Bbzd5R3dUY05CbWxIZDhQRUlYZ3Bwc2l0LWZMUEFnc0Z5WXFrSHpHTFZMaEE?oc=5"
-  },
-  {
-   "title": "고창군, 54홀 규모 명품 파크골프장 조성…18홀 장애인 전용시설 갖춰",
-   "press": "뉴스1",
-   "date": "2026-12-21T11:37:42+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmcy1PNjV2azczQlJWamJLd1BsTXlzeHc3cWdDd1VuNGd4RzVGTjA2UnR5eVhGaDctc0w3YnVnWnBWS2hWX3N3bklmY3ctSm1PckxHUA?oc=5"
   },
   {
    "title": "고창군, 파크골프 메카로 거듭난다…90억원 투입해 54홀 규모 골프장 조성",
