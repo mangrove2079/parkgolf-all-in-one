@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-27T13:42:21+09:00",
+ "generated_at": "2026-12-27T15:40:44+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 46,
+ "count": 49,
  "articles": [
+  {
+   "title": "대한노인파크골프협회 인천시연합회 창립총회 개최…강창수 회장 취임",
+   "press": "서울일보",
+   "date": "2026-12-27T14:23:48+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE03VXZZOTd6Vmw4MzlDeFFrWUZreHhLTkxaX3drbFhBMUVlaDJzTlFxbzVKcjhjN2lVOXhNZFkxVjFwaXZvVWFNQnlaQ3FGY3k3MmhCbkRvZ2hyejVfLW91X0RWNkFXUC15UHNF0gFvQVVfeXFMTW5FZURPam01SHFmV3RJR05hb1NiN1RYR1VPTmVOVWFwYnBheFE1dkNESHhTekhVSE1QMVNIOWY2YUxGR2NTeWE3VkpZMGotUUZJVUo4VXptYUQtSEpGNWNtQWVDRzg4X2x0Q1M2ZVRJ?oc=5"
+  },
   {
    "title": "예천군, 파크골프장 운영체계 손본다… 군민 이용 형평성 높인다",
    "press": "코리아투데이뉴스",
@@ -18,6 +24,12 @@
    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE41WENvUzR4Z045YTc5dkJEVnEtVHJaY2ZyVEZhcHN4cXRHd0lsWl9SSlIwNERIdEFBdXEwTDg4TUlmMjBqSzBONXRTdW8wdzZ1cHlBaHNPY3M?oc=5"
   },
   {
+   "title": "완주군, 내년 1월부터 파크골프장 9곳 직영 전환",
+   "press": "뉴스1",
+   "date": "2026-12-27T13:27:52+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1BZk1HOXpGSXMwMFdwNnE5UVZnbGFPVmxVb2dGclVPTjlXd0VoUnFZVUpDT19nLVZCckpaX1luTDF3NF9jdVJEVEY5aFpfNC10ZXBZeg?oc=5"
+  },
+  {
    "title": "장흥군, 대덕천 일원에 9홀 파크골프장 조성…민간투자 유치",
    "press": "신아일보",
    "date": "2026-12-27T12:40:25+09:00",
@@ -27,13 +39,13 @@
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LUDBRd1JZOWpaR0ppV1R4SzN6TXVFOUlGazJBTzJZZ0E5Y2Zpdk9FaC1COVFKenREcGRrcU9ybGNGUnZfTU9Hdi1oRm5BWUZBdlFrWDBtclRGY1RCc01FX1NWUnltenJqNFhqWTRvaw?oc=5"
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
-   "press": "얼리어답터뉴스",
-   "date": "2026-12-27T11:42:25+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9vdmV5NDZGaEJMNzJrMmVpRzdCOWVLTE1TaWVHYUVyMWxJYTBscV9jUk5MNk9ra2s5dkNZT1lvTlQxQnd6RHNhaEl3?oc=5"
+   "press": "유스연합",
+   "date": "2026-12-27T11:42:26+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1MdzR1RmI2cFNYcDFCeWNHYUN4ZWVva1RrU0ZGSmkteXAyei01a3RURXI2ak9DVU4wNkE5RGkxd2NsWnltSTRlbzB6Q24zN1R4Rkhr?oc=5"
   },
   {
    "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
@@ -112,6 +124,12 @@
    "press": "대한뉴스통신",
    "date": "2026-12-24T15:01:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE53SmthckhxaFV6RFR6N2dyUl9JbEJFSmtLN29UMjE4dl9pUEZBaExiVlhTSDA2cTFyenI1WDhKNXVHejRmbUxkNlphYlBNVThzM3JFVll6SQ?oc=5"
+  },
+  {
+   "title": "보은군파크골프협회, 장학금 200만원 기탁",
+   "press": "보은신문",
+   "date": "2026-12-24T14:49:10+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5OeW1VZzJhZVNiVnU3ME1uTk82NWwzaGpUeFZNRVo4ejhKXzNJX19WQndZbk5XY3hOZDZhYzdseGZVWVgtTEtfU2dXS3FOQ0VwZldLZzZ2aUhEVVllaFYwV0o4R3NmQQ?oc=5"
   },
   {
    "title": "완주군, 내년 1월부터 파크골프장 직영 전환",
@@ -216,6 +234,12 @@
    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLWXFwdHhKQjdVT29COUlXQ2NtQzExbUJkRWFnVXF0WmlrWUVkV2ZGVXRJRkR5VWVpMUVxeHgybklNOUJVZ1VXZUJhVFlkQQ?oc=5"
   },
   {
+   "title": "한국학교파크골프연맹, 국회서 정책포럼 개최",
+   "press": "기호일보",
+   "date": "2026-12-23T11:07:27+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81ZGEyUjh2SWlWbUJ0RjdWMEJoSHg2NHZkbGxlQjFkZFB3azFUdnBBeUdibjVxXy0xY0NjRTVXdTF2SHgtNHRBY2twb0dtNmUwQ0Q1QjlwUmpqLW1fSVFjYjZ1NEtCTmYxb1BxbWswWQ?oc=5"
+  },
+  {
    "title": "파크골프 예약 돕고 공공기관 사칭 잡고…국민이 만든 AI 서비스 4325건",
    "press": "아주경제",
    "date": "2026-12-23T10:05:37+09:00",
@@ -256,12 +280,6 @@
    "press": "음성뉴스",
    "date": "2026-12-22T12:31:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1BQlZWNzdmcG53a1lsY0toa3ZMRzlBeS1hRWloUXlZUUUycGFmZEhNenFGemYtZkZTa2JuYVlDTHhyQmh1TVFoWjd4SnpfcWg0SWc0R3VPUF9TQl9ZYm5zVmd3aF9rQjJy?oc=5"
-  },
-  {
-   "title": "군위, 180홀 파크골프장·시니어 체육센터 조성…스포츠 관광거점 도약",
-   "press": "경북일보",
-   "date": "2026-12-21T17:22:51+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE55WGZKMG5qcGRaaW5rUjlhRl9SWHJxRFdveF8xMEhQZHUzZE5PYXh6UzdIOF9hN1EyOXV5YmRtOWl3MVQwb056aTBfdXBrZ2F3Y0hjYzl0WmlqR2FlRmNFVURpVndjMEllM3FsX3Bqdw?oc=5"
   },
   {
    "title": "곡성 석곡농협, ‘백세미 파크골프대회’ 개최",
