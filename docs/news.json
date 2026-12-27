@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-27T19:27:24+09:00",
+ "generated_at": "2026-12-27T21:36:59+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 49,
+ "count": 47,
  "articles": [
+  {
+   "title": "예천군, 파크골프장 운영체계 손본다…이용 형평성·효율성 강화",
+   "press": "경북일보",
+   "date": "2026-12-27T21:00:51+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE91cGZydU8yOURBU0RQUkw4R3YySE1JYThxWU1GWm02Y1Q0NlZNdDFadEQ0eFhrSVplam5vZHFMc0UySUZydWNabFF1ZlNsV1l0d1kydkJvaHpDSGVrdTRub2NtWXRPbHJXcUR6QkpYbw?oc=5"
+  },
   {
    "title": "대한노인파크골프협회 인천시연합회 창립총회 개최…강창수 회장 취임",
    "press": "서울일보",
@@ -39,13 +45,13 @@
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LUDBRd1JZOWpaR0ppV1R4SzN6TXVFOUlGazJBTzJZZ0E5Y2Zpdk9FaC1COVFKenREcGRrcU9ybGNGUnZfTU9Hdi1oRm5BWUZBdlFrWDBtclRGY1RCc01FX1NWUnltenJqNFhqWTRvaw?oc=5"
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
-   "press": "얼리어답터뉴스",
-   "date": "2026-12-27T11:42:25+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9vdmV5NDZGaEJMNzJrMmVpRzdCOWVLTE1TaWVHYUVyMWxJYTBscV9jUk5MNk9ra2s5dkNZT1lvTlQxQnd6RHNhaEl3?oc=5"
+   "press": "유스연합",
+   "date": "2026-12-27T11:42:26+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1MdzR1RmI2cFNYcDFCeWNHYUN4ZWVva1RrU0ZGSmkteXAyei01a3RURXI2ak9DVU4wNkE5RGkxd2NsWnltSTRlbzB6Q24zN1R4Rkhr?oc=5"
   },
   {
    "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
@@ -228,12 +234,6 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5BZTFsYXp3bThTR1JpRnhJWkNQTUM2VlVHaGpYd2V4QjVWVmZTOEZaa3kzQmR2UEJpNThWZVl2Ri0yY25mZy1tUXduY2dtYzJCdC1iYWg2dDV5dw?oc=5"
   },
   {
-   "title": "[이슈] 성산 18홀 내년 8월 티샷…영광 파크골프 ‘105홀’의 속사정",
-   "press": "파크골프투데이",
-   "date": "2026-12-23T13:09:44+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Ceno3YWJ2MDdVSmZQaUtGOTRZT1BrdEVjaGNldHNCWWlpYzQ4NGtidjVTcm5BSURKTlB6c1J4d0xUYjBPUFJHMTljcjBxNlhlMzdBanRxMDFHQnRDLTBCZV9Lb0NDNktSVGh5OVpSNA?oc=5"
-  },
-  {
    "title": "파나소닉 디스플레이, 스마일스퀘어와 맞손…스크린 파크골프 시장 공략 나선다",
    "press": "전자신문",
    "date": "2026-12-23T12:10:00+09:00",
@@ -256,18 +256,6 @@
    "press": "파이낸셜포스트",
    "date": "2026-12-23T09:39:02+09:00",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1PZWpiVm5qUXFMS3RIOXNMUG9HcXJQY1BzS3FPTHd6Mmk5UDgyU2dTSVZhRlZBU1VKV193MzVrMHlnVElKX2hZM2tfT1g2Q09XVkIwWjg3ZkpWa3kwLWNUZTE0SUN6eDlNT2pXMmZwYWhyZ1h2?oc=5"
-  },
-  {
-   "title": "충북인삼농협 파크골프클럽 창단…지역 주민 건강 지키러",
-   "press": "농민신문",
-   "date": "2026-12-22T18:10:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QNUYzVU54ZXBWM1pkdDJ4UW1pd3Q4bC0wTktyejkwSkxTRXpaXzJyZ3Nkcjg5THg0LTgxUVExYjNNN3BGa0tNOVRFVENRUWRkb094VEs1ZzNuUQ?oc=5"
-  },
-  {
-   "title": "[기고] 중국이 뛴다…한국 파크골프의 승부처는 ‘코스’다",
-   "press": "파크골프투데이",
-   "date": "2026-12-22T15:27:51+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nQTJXRUJHUVRKempqSEdhYW9NbGsycVpIUFlkWS1FYVNwWVJ6a1hCc2tFa1l5Nm5jNnpwa3kwSjZFd3FwMV9sbGVRVlczNFZRTDA0akFuZFlEbHhmZHhwT2k4Tlp4Q3k2Vm0ySWRZZw?oc=5"
   },
   {
    "title": "[오피니언 칼럼] 파크골프 세계화, 이제 한국이 주도할 때다",
