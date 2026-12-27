@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-28T05:25:48+09:00",
+ "generated_at": "2026-12-28T07:27:25+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
  "count": 45,
  "articles": [
+  {
+   "title": "“새해 첫 홀을 향해 힘찬 출발”…부산 동구파크골프 동호인, 1월 9일 신년대회 개최",
+   "press": "복지TV부울경방송",
+   "date": "2026-12-28T06:17:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1OSkRsbzdaemlXVk0xYmt5c0VlZE4wWG80R3kzQWpMWnMyVlNBc2lrdE1WUHRTUkdzeDVIanJfQ24zY2NFeE5BWVJFRWprdllEckUzWmNrT2prR3pnU3FIWEp0SlU1NGsy?oc=5"
+  },
   {
    "title": "예천군, 파크골프장 운영체계 손본다…이용 형평성·효율성 강화",
    "press": "경북일보",
@@ -45,7 +51,7 @@
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LUDBRd1JZOWpaR0ppV1R4SzN6TXVFOUlGazJBTzJZZ0E5Y2Zpdk9FaC1COVFKenREcGRrcU9ybGNGUnZfTU9Hdi1oRm5BWUZBdlFrWDBtclRGY1RCc01FX1NWUnltenJqNFhqWTRvaw?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
@@ -96,10 +102,10 @@
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKaTM4OTFRWEtySVl2M3hpTjZlTHd0NlllZV9CMllGc0RPeTlSaHlYRTZyUTBpek40Z29NLWM5bnRZQVI3ODBrSEdNeXZVQkNGXzdhNDVhcWJIR3dhUWc4WHp2ZkM?oc=5"
   },
   {
-   "title": "화순군문화관광재단, ACC 윈터페스타서 관광 홍보관 ‘인기’",
-   "press": "일등방송",
-   "date": "2026-12-24T19:24:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5Xdmp3WFl6clFHZGlNV0Q0d3BjaGZqZmd6NzBqekVWckE2SFRjSWd0OWN6S3BnTnVFMDVFMHlBaG04eHZh?oc=5"
+   "title": "베트남 달랏, 한국 파크골프 관광객의 새로운 성지로 떠오른다",
+   "press": "시사매거진",
+   "date": "2026-12-24T18:09:49+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBib2JrYjRQS1I1QlRKMDJ5UU5LTXhvUUZZdHFzaXZoYXZTOHdxM3FqZ2Q1eWQxU2Y4QkhXSG9Eekt5SjItZXJRZjR3dG54UlQ0YUNqX2R1Mjl6QmJWVGJRLVBR?oc=5"
   },
   {
    "title": "장흥군, 대덕천에 9홀 파크골프장 조성…민간자본 5억 원 투입",
@@ -178,12 +184,6 @@
    "press": "SK브로드밴드 회사소개",
    "date": "2026-12-23T18:51:30+09:00",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE85V25obzN2dlU1YUpBcXFOZUFycklTbEwtMl9PZlVPVkFfV0gzaTZEUVBpbkdyXzR4OFJsX29iT3lVYThjNE1nQWEwV1lHSXZ6WE5qY1NkUHpRWGpLQkZXUEptQlAxSXhhUVpQb3lUTW0?oc=5"
-  },
-  {
-   "title": "전주 동부권 생활체육 기반 확대…9홀 규모 우아 파크골프장 개장",
-   "press": "더펜뉴스",
-   "date": "2026-12-23T16:41:31+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8xWC1haGVzTUtrazVoTkYyWmFqcTRiSnU1VS1lWHZuRmtuZEZOWlVYN2ZGd0E3SDlMekhyMkU1cGJubS1lel9nZXlBRU9ZY25reFUtZGVMZlNSbG13ZWtmbVU3WQ?oc=5"
   },
   {
    "title": "\"시설 중심에서 시민 중심으로\"..당진 파크골프 정책 방향 찾는다",
