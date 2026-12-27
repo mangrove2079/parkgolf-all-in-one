@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T03:30:29+09:00",
+ "generated_at": "2026-12-28T05:25:48+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 46,
+ "count": 45,
  "articles": [
   {
    "title": "예천군, 파크골프장 운영체계 손본다…이용 형평성·효율성 강화",
@@ -45,7 +45,7 @@
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LUDBRd1JZOWpaR0ppV1R4SzN6TXVFOUlGazJBTzJZZ0E5Y2Zpdk9FaC1COVFKenREcGRrcU9ybGNGUnZfTU9Hdi1oRm5BWUZBdlFrWDBtclRGY1RCc01FX1NWUnltenJqNFhqWTRvaw?oc=5"
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
@@ -64,6 +64,12 @@
    "press": "서울경제",
    "date": "2026-12-27T06:30:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE83cDBYb3dQQU5fX3FnemtQYXNzU09pdFhFaHpKUmFfSTZOVjB4Tmg4OS1WQ1FkdjBjNFJuQm5pQWgzSlphbl9RNWJJc0c1N1VqTVHSAVNBVV95cUxOc0NDd2kyajc0ZTBpWEozNHlVc05VcGVHUGNoN3VXQkRGeVJ4TmRzNXBwNnlBZXZXb1U2MGxPZXNYckdLa2g5SHJRYkt1YlhvT3dadw?oc=5"
+  },
+  {
+   "title": "필드 떠난 골퍼, 산으로 파크골프장으로",
+   "press": "열린정책뉴스",
+   "date": "2026-12-26T15:25:22+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9EMF9laXBqcDJqV1pUTkwxSWdHSzI0bHRyT1VjMUl4NFVWM0JNUEgzbXlvSzFCSjlfQVhSMm5uVEFDU09NUldtaWdCM0tiYmd0eGYwX2pXSDYzbkktbFc0ZWJzQ3pGa1FnVW5r?oc=5"
   },
   {
    "title": "천안시파크골프협회, 장기수 시장 발언 반발…제4산단은 파크골프장 조성 반대 > 뉴스",
@@ -96,22 +102,10 @@
    "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5Xdmp3WFl6clFHZGlNV0Q0d3BjaGZqZmd6NzBqekVWckE2SFRjSWd0OWN6S3BnTnVFMDVFMHlBaG04eHZh?oc=5"
   },
   {
-   "title": "베트남 달랏, 한국 파크골프 관광객의 새로운 성지로 떠오른다",
-   "press": "시사매거진",
-   "date": "2026-12-24T18:19:49+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBib2JrYjRQS1I1QlRKMDJ5UU5LTXhvUUZZdHFzaXZoYXZTOHdxM3FqZ2Q1eWQxU2Y4QkhXSG9Eekt5SjItZXJRZjR3dG54UlQ0YUNqX2R1Mjl6QmJWVGJRLVBR?oc=5"
-  },
-  {
    "title": "장흥군, 대덕천에 9홀 파크골프장 조성…민간자본 5억 원 투입",
    "press": "아주경제",
    "date": "2026-12-24T17:55:30+09:00",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XdEJxeDNuZXVuREk3T1pCVTNPMzR2X3FLcEdKRFB0bG1uSHkyaTdEQUdXX0F0UDdPTDYwampPTWpDanZtSGVXa1NBVHNXMGhwQ2piNTlZWXIzQQ?oc=5"
-  },
-  {
-   "title": "되돌아보는 2026년 정읍시 주요 뉴스",
-   "press": "LG헬로비전",
-   "date": "2026-12-24T16:44:28+09:00",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJaWJVNkNLejB0MDZreXBiVUJkcDFncDFWZ19vRFZfa0NYNXZ4aW51WEhkbkhSLUhiYjB0cjQyUWhsS2hJMC1BUUZuSW9vVkk2QmZmcVNocmV0NE83Z0JKbkYyOFM3M3J6S3c1OEF4UWoyYnfSAXZBVV95cUxQbXRiWURwQWxBVTJhcG0xUWtxYUR2SEllOHRxUS12YjJ6Mk1PR01UcUMxY3FoOG1pUlQ3YnoxcXlwN1RXWDN1UGVzREo2WDdDd2g0ZzRYcjE0MVJsNkdUZjc2czlSSE9zV3ZNaHNGVnBnSm5qenpB?oc=5"
   },
   {
    "title": "'회원 전용' 논란 완주 파크골프장…직영 전환",
