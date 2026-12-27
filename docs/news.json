@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-27T09:38:37+09:00",
+ "generated_at": "2026-12-27T11:40:26+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 47,
+ "count": 50,
  "articles": [
+  {
+   "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
+   "press": "경북매일",
+   "date": "2026-12-27T10:45:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pQURjSU9ZTC1ReTd1Q1hoaVdJRTZ1WmNrNWVPU2UwSk5RY0lCeWVHMTlrRkNjcTQzT3g3d3dZRVZsTi12RDhIR0duSDlYWWs1NWlyOGJSdGc5UQ?oc=5"
+  },
   {
    "title": "필드 떠난 골퍼, 산으로 파크골프장으로",
    "press": "열린정책뉴스",
@@ -46,12 +52,6 @@
    "press": "정안뉴스",
    "date": "2026-12-24T21:33:20+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKaTM4OTFRWEtySVl2M3hpTjZlTHd0NlllZV9CMllGc0RPeTlSaHlYRTZyUTBpek40Z29NLWM5bnRZQVI3ODBrSEdNeXZVQkNGXzdhNDVhcWJIR3dhUWc4WHp2ZkM?oc=5"
-  },
-  {
-   "title": "전남광주 화순군문화관광재단, ACC 윈터페스타 홍보관 운영 마쳐",
-   "press": "https://www.theleader.co.kr/",
-   "date": "2026-12-24T21:20:49+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB4S09oUTk4UkNudktpUmdnay1ZUW1yUnJ3cUNRTXdwYTdyNGdJTnl0TkNGblhhQ1Uxam4wanJfOG1MWTBOM2FZckJaZjV2RmI2NGw2UEM3cnE0cGw2NERIZE4tc2hqNVBmS2FVTHFn?oc=5"
   },
   {
    "title": "화순군문화관광재단, ACC 윈터페스타서 관광 홍보관 ‘인기’",
@@ -112,6 +112,18 @@
    "press": "더펜뉴스",
    "date": "2026-12-24T12:28:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE95SGxaOXFacUwtR0dYVXB0eVZXN3ItWXM1dnBVRG50TlphTjVtRkJfQnhMSEVYT09ENndvMXVYVHZKTUFzbUM1QnpQeTVtUU5kRm1SVzdfQXdydDhuZWszeGtIYw?oc=5"
+  },
+  {
+   "title": "완주군, 내년 1월 파크골프장 9곳 직영 전환…7월부터 사용료 부과",
+   "press": "아주경제",
+   "date": "2026-12-24T12:21:38+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CcEdydUg5YWVoZXJlSTEyTldpcjdmZDNNcGRERTFFa3YtTTctb2d6Q0xJejVTWDFJT0oxRERfWklnNU5fbTBMZzFRZGJya0gzQzc3YTdNaXNXZw?oc=5"
+  },
+  {
+   "title": "완주 파크골프장 9곳 180홀 내년 1월 직영… 7월부터는 사용료도 받는다",
+   "press": "프레시안",
+   "date": "2026-12-24T11:53:59+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sZl9iaVRtX2g1WmxLWFZXdi1mTF95d0s0TkJhU2xvcFhZLWZxLTBJMWtqUWhLaGFZQTBDaUZNVXBJRTBvLWNSc2Zha2lDelpLaWM0WHVNdFd5WFZfZ1V4cWtfU25tajl6d0ZJ?oc=5"
   },
   {
    "title": "파크골프장 9곳 직영… 7월부터 유료화",
@@ -180,6 +192,12 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9CSjJvWHhzZEo1S0RTbnRWaExkb1VlYzFycE9wUmloYndNZHdqaTZCN2hhVVpvMmxRRGF5aGxzYTgxdW1DLVBDdTJPVHhRNE4zNkNjY0U2UFVCdw?oc=5"
   },
   {
+   "title": "순천 파크골프장 3곳 내년부터 시 직영…하루 1회 이용",
+   "press": "파이낸셜포스트",
+   "date": "2026-12-23T09:39:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1PZWpiVm5qUXFMS3RIOXNMUG9HcXJQY1BzS3FPTHd6Mmk5UDgyU2dTSVZhRlZBU1VKV193MzVrMHlnVElKX2hZM2tfT1g2Q09XVkIwWjg3ZkpWa3kwLWNUZTE0SUN6eDlNT2pXMmZwYWhyZ1h2?oc=5"
+  },
+  {
    "title": "충북인삼농협 파크골프클럽 창단…지역 주민 건강 지키러",
    "press": "농민신문",
    "date": "2026-12-22T18:10:00+09:00",
@@ -190,6 +208,12 @@
    "press": "파크골프투데이",
    "date": "2026-12-22T15:27:51+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nQTJXRUJHUVRKempqSEdhYW9NbGsycVpIUFlkWS1FYVNwWVJ6a1hCc2tFa1l5Nm5jNnpwa3kwSjZFd3FwMV9sbGVRVlczNFZRTDA0akFuZFlEbHhmZHhwT2k4Tlp4Q3k2Vm0ySWRZZw?oc=5"
+  },
+  {
+   "title": "[칼럼] 순천은 76홀에 운영 혁신까지… 여수시민은 왜 경남까지 가야 하나",
+   "press": "전남타임스",
+   "date": "2026-12-22T15:19:56+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41c2lqTk1DUVFVamFpVzd3M0NpQ2MyaHBGQ3VrbG03Zmpqck9Cb3cybjBFZlRJUHJvbEowMkIwYXpKUzFSN1ZzZzNaRWFHcGJZdmEzOS1KcHFxVWRTU2JzX3JoekNiUW8?oc=5"
   },
   {
    "title": "마이파크, 파나소닉과 맞손…스크린 파크골프 영상 경쟁력 높인다",
@@ -238,12 +262,6 @@
    "press": "농민신문",
    "date": "2026-12-21T17:00:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wa1FEYjRGOFYtQkQ4M0p5VHhtNmN2UEltZGZRdHZacUthNkdNLXRza09tcEEwNDlob2tBTTA5Q0VfakxmMzA0UnVBdFROQURhRjljSUk3UlVCQQ?oc=5"
-  },
-  {
-   "title": "고창군, 명품 파크골프장 조성사업 공모에 선정",
-   "press": "전라일보",
-   "date": "2026-12-21T13:13:47+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB1UTZXTEhDZ1lpOU9iZnllLUJmRnVVWk9YTkMySHl3TDc0V3FIQ2MzdEluSGhoT3lVNmdyUmNGa0FnbmxGVk1nOGFKX3FwR2gyU2Jtb3I1SGFTTVFEaUJjVHFWa0plYS1LcTFtVdIBcEFVX3lxTE92Zm5GR1BLR0JjeHI1M1ZvVjI4aE9YcDREUDY4SlZVNWlHdzNNN0ZLajNEa0pjZlN6TGs2cnpNalZKdDluYktjT29YTW1zWl9DY1JaQzNZejJPWmpTN1hremw2cC1iamNnSWJ3ZnRSbVU?oc=5"
   },
   {
    "title": "파크골프장 이용객 급증…시 조례까지 바꿔",
