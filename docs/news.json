@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T21:36:59+09:00",
+ "generated_at": "2026-12-27T23:27:39+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 47,
+ "count": 48,
  "articles": [
   {
    "title": "예천군, 파크골프장 운영체계 손본다…이용 형평성·효율성 강화",
@@ -49,9 +49,9 @@
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
-   "press": "유스연합",
+   "press": "한국공공정책신문",
    "date": "2026-12-27T11:42:26+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1MdzR1RmI2cFNYcDFCeWNHYUN4ZWVva1RrU0ZGSmkteXAyei01a3RURXI2ak9DVU4wNkE5RGkxd2NsWnltSTRlbzB6Q24zN1R4Rkhr?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE81REFBVTBUY2d5R3JxRndydGhBcm1lV3F5bXlXUlBMMVhveGExX0R5d3pqRGhrdkNzRU4wYzIzTnVlYXM?oc=5"
   },
   {
    "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
@@ -76,12 +76,6 @@
    "press": "천안신문",
    "date": "2026-12-26T14:10:19+09:00",
    "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE8tT2ZraHN4RFd0S2dSVHlaaEFsUlQ0TE5LVUl2UGZsekZ5amUwNlBVVmhtMHpyUGZCaXdEb3ZtcF93dEU?oc=5"
-  },
-  {
-   "title": "치고, 배우고, 즐기고…복합문화공간 부쿠로혼마 파주점 오픈",
-   "press": "지이코노미",
-   "date": "2026-12-26T11:25:14+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8zZGJYU2lOc05oX05NM3N1STlVWGE3clVwMS1IQ3R5aVlnaEotYkxTeklQX0U2VE4yM0F4OEV1YnRvMzhHRXNBamVMaEhxTjF0VHlCNE1tOHNTcm1KY1FjRjkzajc?oc=5"
   },
   {
    "title": "장흥군 5억원 민자 유치해 대덕천 파크골프장 조성",
@@ -130,6 +124,12 @@
    "press": "대한뉴스통신",
    "date": "2026-12-24T15:01:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE53SmthckhxaFV6RFR6N2dyUl9JbEJFSmtLN29UMjE4dl9pUEZBaExiVlhTSDA2cTFyenI1WDhKNXVHejRmbUxkNlphYlBNVThzM3JFVll6SQ?oc=5"
+  },
+  {
+   "title": "'회원 전용' 논란 완주 파크골프장…직영 전환",
+   "press": "SK브로드밴드 회사소개",
+   "date": "2026-12-24T14:49:45+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1tSHF3a2hRaE5xMlhBRUpxWFZ5VGdIM1dFRWxhUDA3cXJxbThTY2FyWGZNb3ZoQ290eUJNWlY4U1hMeThETXh5cGhIbkYzQzBTeUl6UWtOUndXWklqTS1kS0hwbVQzSXoyRl9XNkNreTY?oc=5"
   },
   {
    "title": "보은군파크골프협회, 장학금 200만원 기탁",
@@ -256,6 +256,12 @@
    "press": "파이낸셜포스트",
    "date": "2026-12-23T09:39:02+09:00",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1PZWpiVm5qUXFMS3RIOXNMUG9HcXJQY1BzS3FPTHd6Mmk5UDgyU2dTSVZhRlZBU1VKV193MzVrMHlnVElKX2hZM2tfT1g2Q09XVkIwWjg3ZkpWa3kwLWNUZTE0SUN6eDlNT2pXMmZwYWhyZ1h2?oc=5"
+  },
+  {
+   "title": "충북인삼농협 파크골프클럽 창단…지역 주민 건강 지키러",
+   "press": "농민신문",
+   "date": "2026-12-22T18:10:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QNUYzVU54ZXBWM1pkdDJ4UW1pd3Q4bC0wTktyejkwSkxTRXpaXzJyZ3Nkcjg5THg0LTgxUVExYjNNN3BGa0tNOVRFVENRUWRkb094VEs1ZzNuUQ?oc=5"
   },
   {
    "title": "[오피니언 칼럼] 파크골프 세계화, 이제 한국이 주도할 때다",
