@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T15:40:44+09:00",
+ "generated_at": "2026-12-27T17:37:08+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 49,
+ "count": 48,
  "articles": [
   {
    "title": "대한노인파크골프협회 인천시연합회 창립총회 개최…강창수 회장 취임",
@@ -43,9 +43,9 @@
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
-   "press": "유스연합",
-   "date": "2026-12-27T11:42:26+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1MdzR1RmI2cFNYcDFCeWNHYUN4ZWVva1RrU0ZGSmkteXAyei01a3RURXI2ak9DVU4wNkE5RGkxd2NsWnltSTRlbzB6Q24zN1R4Rkhr?oc=5"
+   "press": "얼리어답터뉴스",
+   "date": "2026-12-27T11:42:25+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9vdmV5NDZGaEJMNzJrMmVpRzdCOWVLTE1TaWVHYUVyMWxJYTBscV9jUk5MNk9ra2s5dkNZT1lvTlQxQnd6RHNhaEl3?oc=5"
   },
   {
    "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
@@ -88,12 +88,6 @@
    "press": "정안뉴스",
    "date": "2026-12-24T21:33:20+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKaTM4OTFRWEtySVl2M3hpTjZlTHd0NlllZV9CMllGc0RPeTlSaHlYRTZyUTBpek40Z29NLWM5bnRZQVI3ODBrSEdNeXZVQkNGXzdhNDVhcWJIR3dhUWc4WHp2ZkM?oc=5"
-  },
-  {
-   "title": "전남광주 화순군문화관광재단, ACC 윈터페스타 홍보관 운영 마쳐",
-   "press": "https://www.theleader.co.kr/",
-   "date": "2026-12-24T21:20:49+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB4S09oUTk4UkNudktpUmdnay1ZUW1yUnJ3cUNRTXdwYTdyNGdJTnl0TkNGblhhQ1Uxam4wanJfOG1MWTBOM2FZckJaZjV2RmI2NGw2UEM3cnE0cGw2NERIZE4tc2hqNVBmS2FVTHFn?oc=5"
   },
   {
    "title": "화순군문화관광재단, ACC 윈터페스타서 관광 홍보관 ‘인기’",
