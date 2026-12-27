@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T01:28:18+09:00",
+ "generated_at": "2026-12-28T03:30:29+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 48,
+ "count": 46,
  "articles": [
   {
    "title": "예천군, 파크골프장 운영체계 손본다…이용 형평성·효율성 강화",
@@ -45,7 +45,7 @@
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LUDBRd1JZOWpaR0ppV1R4SzN6TXVFOUlGazJBTzJZZ0E5Y2Zpdk9FaC1COVFKenREcGRrcU9ybGNGUnZfTU9Hdi1oRm5BWUZBdlFrWDBtclRGY1RCc01FX1NWUnltenJqNFhqWTRvaw?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
@@ -64,12 +64,6 @@
    "press": "서울경제",
    "date": "2026-12-27T06:30:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE83cDBYb3dQQU5fX3FnemtQYXNzU09pdFhFaHpKUmFfSTZOVjB4Tmg4OS1WQ1FkdjBjNFJuQm5pQWgzSlphbl9RNWJJc0c1N1VqTVHSAVNBVV95cUxOc0NDd2kyajc0ZTBpWEozNHlVc05VcGVHUGNoN3VXQkRGeVJ4TmRzNXBwNnlBZXZXb1U2MGxPZXNYckdLa2g5SHJRYkt1YlhvT3dadw?oc=5"
-  },
-  {
-   "title": "필드 떠난 골퍼, 산으로 파크골프장으로",
-   "press": "열린정책뉴스",
-   "date": "2026-12-26T15:25:22+09:00",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9EMF9laXBqcDJqV1pUTkwxSWdHSzI0bHRyT1VjMUl4NFVWM0JNUEgzbXlvSzFCSjlfQVhSMm5uVEFDU09NUldtaWdCM0tiYmd0eGYwX2pXSDYzbkktbFc0ZWJzQ3pGa1FnVW5r?oc=5"
   },
   {
    "title": "천안시파크골프협회, 장기수 시장 발언 반발…제4산단은 파크골프장 조성 반대 > 뉴스",
@@ -120,12 +114,6 @@
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJaWJVNkNLejB0MDZreXBiVUJkcDFncDFWZ19vRFZfa0NYNXZ4aW51WEhkbkhSLUhiYjB0cjQyUWhsS2hJMC1BUUZuSW9vVkk2QmZmcVNocmV0NE83Z0JKbkYyOFM3M3J6S3c1OEF4UWoyYnfSAXZBVV95cUxQbXRiWURwQWxBVTJhcG0xUWtxYUR2SEllOHRxUS12YjJ6Mk1PR01UcUMxY3FoOG1pUlQ3YnoxcXlwN1RXWDN1UGVzREo2WDdDd2g0ZzRYcjE0MVJsNkdUZjc2czlSSE9zV3ZNaHNGVnBnSm5qenpB?oc=5"
   },
   {
-   "title": "대한여성파크골프협회 전남광주통합특별시지회 희망2027나눔캠페인 동참",
-   "press": "대한뉴스통신",
-   "date": "2026-12-24T15:01:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE53SmthckhxaFV6RFR6N2dyUl9JbEJFSmtLN29UMjE4dl9pUEZBaExiVlhTSDA2cTFyenI1WDhKNXVHejRmbUxkNlphYlBNVThzM3JFVll6SQ?oc=5"
-  },
-  {
    "title": "'회원 전용' 논란 완주 파크골프장…직영 전환",
    "press": "SK브로드밴드 회사소개",
    "date": "2026-12-24T14:49:45+09:00",
@@ -154,6 +142,12 @@
    "press": "웹이코노미",
    "date": "2026-12-24T13:04:15+09:00",
    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB4VXBEdHBLUmZiMkNjelJWOEF3Q3dXcHdiNWxuQ0w4ZkQyTGpzUWhnY1MxaGhxNnVVTUk5R0RheWt1aUhjd1pPZnNleG9OUkZxTHZWN2RpVjAySXRWNkNBVHRHeDYzVmxDMk1NeUtSSTNaUQ?oc=5"
+  },
+  {
+   "title": "대한노인회 서울연합회, 파크골프 심판 자격증반 보수교육 및 기수별 파크골프대회",
+   "press": "백세시대",
+   "date": "2026-12-24T12:58:25+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBITEVScUdEcV9qY09KNnRjMlZCYkVxMWYxUWRnT1hoTm9FLVR6eDlrNWRFZFc5T2MtX0JKT05LTWd5Qy1nc0xfZHRybTIydWlScmhWVnBpOFczdWpIVUFzeVFzbFljX1FvRlUw?oc=5"
   },
   {
    "title": "40억 들인 창원 '마산 축구장' 부지, 파크골프장으로 둔갑",
@@ -262,12 +256,6 @@
    "press": "농민신문",
    "date": "2026-12-22T18:10:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QNUYzVU54ZXBWM1pkdDJ4UW1pd3Q4bC0wTktyejkwSkxTRXpaXzJyZ3Nkcjg5THg0LTgxUVExYjNNN3BGa0tNOVRFVENRUWRkb094VEs1ZzNuUQ?oc=5"
-  },
-  {
-   "title": "[오피니언 칼럼] 파크골프 세계화, 이제 한국이 주도할 때다",
-   "press": "지이코노미",
-   "date": "2026-12-22T14:03:42+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tWWpzX2JnalZCaHhjbzhVS1F3d3I5bjVpaU5uelg3WTQ4UFB5a3B3TlBjWUxHZ0F2SjBjNm5UWjgwQnNIdUlMdktVcW1jSFFjQlR5UWVTQjNJeWZwZXNBY1dGQ0dxcUk?oc=5"
   },
   {
    "title": "강동대학교 파크골프창업경영학과, 2027학년도 입시 경쟁률 8대 1 기록",
