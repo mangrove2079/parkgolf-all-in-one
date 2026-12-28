@@ -1,15 +1,21 @@
 {
- "generated_at": "2026-12-28T23:47:28+09:00",
+ "generated_at": "2026-12-29T01:42:57+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 75,
+ "count": 78,
  "articles": [
+  {
+   "title": "[새의자] 안현태 평창 봉평파크골프클럽회장",
+   "press": "강원도민일보",
+   "date": "2026-12-29T00:02:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBFS0FkV3AtUFdIcVRkcHV2YXRuOHhETWVRcUp1TjA0N0hrY3NydGM2WXlvMnlUTlU2NHVkN3FLZ21selZwcWQ4VmdURUl3VS1ydE8teWdETUhiTS1VNmxSejlRNExVX2c?oc=5"
+  },
   {
    "title": "한국열린사이버대 뷰티건강디자인학과, 파크골프와 손잡았다…'뷰티·건강' 교육 영역 확장",
    "press": "케이트렌디뉴스",
    "date": "2026-12-28T23:08:38+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JSWxHU0ZZbER4cERjbExYM1BoYm9oR0xpRUZEWXp4R29vOW9GNDEtWFFDQXNMT25IOVFtcVNsdEdFUXpOSk1OeXhnOFZOU29VZERLT0ZlUmZGMkI4a09qMThUaURlWkdvcFdnV05HWQ?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1wMVVYdFdKSUxuMnRwSm1NYjNWVFBsQ3Y2VFhlUXF4azMzSkk2OE9NR1JiNHhjbWV6cE9iNmtwSUdRRzUyb1I5dWVBbDBRT3d1UEJuT3FpZ3ZWNXFTV0FXTGxONThUVGpUSUpFekVJVWo?oc=5"
   },
   {
    "title": "VR필드, 골프·파크골프 결합한 하이브리드 시스템 개발",
@@ -22,6 +28,12 @@
    "press": "울산신문",
    "date": "2026-12-28T20:10:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8tSXRQeWs0MmdBTDczMHZGNFk1TThIV0FaZ2pHVV9NRURQYVFLeENWWXZCQnU5SmNlY1lydlBmajc0V3hjbEp1VU1rUTEwWHJhN0hwdlpDRTFjN2UyLW41alVJRnRJczlFVkRkSEdn0gFyQVVfeXFMTWxNUFgxblJldXdxY2YtUXVXRUIxYThhX0k1QS1jWDF3bzlzSWh6Q3cybU1YQXl6ay0tdG9PZ2RaNHpYa2w0R0EtdUViT2RSR0hjLU90UG0zYW1YUTZiNEo3a1MwdmFpX0ZoMGlXaGxlOXZ3?oc=5"
+  },
+  {
+   "title": "고령화가 바꾸는 스포츠 산업, 시니어 시장의 가능성",
+   "press": "유스연합",
+   "date": "2026-12-28T19:58:53+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoNnNZdy04cjFEcmtCWWJCU0hWc1hjcXhQQ1F0ak9DbHc4cW5ELWg4ajZmQlV5QlRLdmdsczlyVUNzd196elJIVk92dGUzaDljRFhz?oc=5"
   },
   {
    "title": "파이낸셜리뷰·한국프로파크골프협회, 파크골프 산업화 맞손…프로구단 창단 추진",
@@ -51,7 +63,7 @@
    "title": "대구광역시 달성군, 18홀 규모 하빈파크골프장 준공…내년 5월 정식 개장",
    "press": "더쎈뉴스",
    "date": "2026-12-28T17:57:41+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBGZmpObFBoRW4ycU9nei1TZGN1Z19rYmQ4TXBNalNfMFpkakNwYl92Qm9Zb21zVWhkZGg3ZDM3bkliSXNzWUNIaFBDY21qUS0yOWhDYTlGTTM4M0pKajRzSGtkWVJ4M3M?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uRTFpRDEtN2hGSG5zWUZheThLNUF1eV95S1hIb1FFSTNDUlhkX21jTWVjNEsydzVKbzhVS290RjlaZjhxM0FMb2FweVkyR09xSEhYYVlYT2R6cDRWMGE2N0NETG54R0RB?oc=5"
   },
   {
    "title": "화천 스포츠 마케팅 지역경제 활력…내년 전국대회 40개 유치 목표",
@@ -228,6 +240,12 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90VUZZWGZRUmJvR1FkZVdGR091QW5EMUdXVE5URC1Nc1RsUmY3eHFmNVFRVDNVeGk5WldNZ1k1ODVhOXA5ZnNiRlZmYzFKVG8wamw3dmM2SnJRZWNLcDA4M3JxUzJyVmpMaXc?oc=5"
   },
   {
+   "title": "달성군, 하빈파크골프장 준공, 전 읍․면 파크골프 기반 완성!",
+   "press": "비전21뉴스",
+   "date": "2026-12-28T11:30:06+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9kREtsRG90U1pnSlZHWWJpNW9BMWU3YWpWRGZlNnJOZ0t6RWh2VGQyaTNRTlNOMUhsM0pQTXRBMkJQd0p4NU95Rzd6Y24yaXdMQXZvYmNvazkyODhPdE8wTA?oc=5"
+  },
+  {
    "title": "[기자수첩] 인천 남동구, 파크골프 열풍에 응답할 때…확충·유휴부지 활용 절실",
    "press": "수도권지역뉴스",
    "date": "2026-12-28T11:18:15+09:00",
@@ -327,7 +345,7 @@
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LUDBRd1JZOWpaR0ppV1R4SzN6TXVFOUlGazJBTzJZZ0E5Y2Zpdk9FaC1COVFKenREcGRrcU9ybGNGUnZfTU9Hdi1oRm5BWUZBdlFrWDBtclRGY1RCc01FX1NWUnltenJqNFhqWTRvaw?oc=5"
   },
   {
    "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
@@ -372,12 +390,6 @@
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KSHdta3RkM2V6bWtka21JelVqX0ZGaURvNnVNVzhPTjJRMk5FNExMdFJobFRQRFI3UHdkNHdVWW5LRnFkR1dhME5SRGpZenNCTXBHSlYzYlZ4MUxYNllPT0E3UXZ4U1d6bDVwQnY5UXlodzjSAXdBVV95cUxNajBIWmRSZ082TjVHNU5qN0wxSmRJWGFqMEFEOVlkVVdRUmtSZ2tuSnk1a29ORi1kenJmS0NiREZabHRVb0lvREJ2NkJyZHBTYkRoU3I2WXRKQlUxcXpxZ2IzdE9OUnprUWNzeXNIRUhKNThrWlZvQQ?oc=5"
   },
   {
-   "title": "[기획] 베트남 달랏, 불교문화에 파크골프를 더하다…‘삼텐힐스’ 한국 관광시장 공략",
-   "press": "뉴스홈(newshome)",
-   "date": "2026-12-25T10:43:58+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMSjNGU05uSzFxZHNhT1hkeTZvV3dnZWJzWGxPb1VyN0tkNHVnUWJEYy1RUUpHTUxFWENTTjZJRnpmV01aYzJXNDM5dEIwRWFyc2YzUmdwWFVQZkZMYzZXTWdjN1hKUG9PWjBqdmNn?oc=5"
-  },
-  {
    "title": "베트남 달랏, 한국 파크골프 관광객의 새로운 성지로 떠오른다",
    "press": "시사매거진",
    "date": "2026-12-24T18:09:49+09:00",
@@ -388,6 +400,12 @@
    "press": "전북일보 인터넷신문",
    "date": "2026-12-24T14:36:48+09:00",
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5GYmJ4ajh5Y200Y0t1ZWpWX1hSckFMelVBeTk4c1hvdVAtV1JwS0tSbzhCelIxUWZpVmNMWEVIajFBX2NpTnlnd1VkZ3FTTU9fRjBJetIBWEFVX3lxTE1ORVhtNEYwVFA0NUxFR2UydWJjVGd1LXhSXzFYdExTRHRsZDhyWDVjWjBOTVJnc0xBaVNjVFhxYVF3dGxDelh4X2Rock5QUDA5dFR1NnNKeFE?oc=5"
+  },
+  {
+   "title": "대한노인회 서울연합회, 파크골프 심판 자격증반 보수교육 및 기수별 파크골프대회",
+   "press": "백세시대",
+   "date": "2026-12-24T12:58:25+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBITEVScUdEcV9qY09KNnRjMlZCYkVxMWYxUWRnT1hoTm9FLVR6eDlrNWRFZFc5T2MtX0JKT05LTWd5Qy1nc0xfZHRybTIydWlScmhWVnBpOFczdWpIVUFzeVFzbFljX1FvRlUw?oc=5"
   },
   {
    "title": "[동정]이영래 용평파크골프클럽회장",
