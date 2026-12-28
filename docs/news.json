@@ -1,10 +1,22 @@
 {
- "generated_at": "2026-12-28T21:47:05+09:00",
+ "generated_at": "2026-12-28T23:47:28+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 70,
+ "count": 75,
  "articles": [
+  {
+   "title": "한국열린사이버대 뷰티건강디자인학과, 파크골프와 손잡았다…'뷰티·건강' 교육 영역 확장",
+   "press": "케이트렌디뉴스",
+   "date": "2026-12-28T23:08:38+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JSWxHU0ZZbER4cERjbExYM1BoYm9oR0xpRUZEWXp4R29vOW9GNDEtWFFDQXNMT25IOVFtcVNsdEdFUXpOSk1OeXhnOFZOU29VZERLT0ZlUmZGMkI4a09qMThUaURlWkdvcFdnV05HWQ?oc=5"
+  },
+  {
+   "title": "VR필드, 골프·파크골프 결합한 하이브리드 시스템 개발",
+   "press": "어패럴뉴스",
+   "date": "2026-12-28T22:00:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBVUjQ2emtXY200N2JYc0szSWZMVWs2blg0VE85ZU9jN0NERi11b1FKZUFtWmxJeWJYdHVDMzh0ZnhaY2E3NDJ6SS0zeVBUakFkaElSQ3V3NzJWTTRuVXJtckZGY0JFVUo5TG16cURIMldReEpvZmc?oc=5"
+  },
   {
    "title": "울산북구파크골프협회, 이웃돕기 성금 200만원",
    "press": "울산신문",
@@ -58,6 +70,12 @@
    "press": "경남일보",
    "date": "2026-12-28T17:38:24+09:00",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBfWjROc3ZvNGpIdlVIQ2dwdWhRYmhZZDhPOHF3QVBUelJKMUQ5Und2ZUJ6ODNQeWFqTmh1YXo2akxLVlQ1RG5Tc1R6c2VLbVlHQ3FRdGswU0lRb0Q4M2NXelhnakw2Z3pSSjBB?oc=5"
+  },
+  {
+   "title": "노재하 거제시의원 발의 '파크골프장 이용 제한 완화 조례안' 통과",
+   "press": "경남미디어",
+   "date": "2026-12-28T17:35:23+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5STE52U0YxTFFUdmVJRTNCSkRxSlZGNnU2bzZmdVRhNTBjRlFqVDJhOF9Zajdpa05ucXBwWVJKUERJTTZjaHFuRk1VeWRmTWpianFnVnAzb3pCWTRKSHRyNEp5cWlfbElUS2xJ?oc=5"
   },
   {
    "title": "달성군 어디서나 파크골프 즐긴다…하빈파크골프장 준공",
@@ -172,12 +190,6 @@
    "press": "뉴스경남",
    "date": "2026-12-28T13:21:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5KMmhUVV8zaXpWeEw5dU16T1JnOWNxSEd3TkFtb0NZU1VmN280azdUTGptempCM2hUTENZMGtNUkdYMG9qTDdCR2R2X0VfQ2g4a3dPcmk1UUVsQVF2U2YzOUF2aHAzLUs1?oc=5"
-  },
-  {
-   "title": "달성군, 하빈파크골프장 준공…전 읍ㆍ면 파크골프 기반 완성",
-   "press": "아시아뉴스통신",
-   "date": "2026-12-28T13:15:37+09:00",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5HR05zRGgySXlQMTdhUWNWdUFZMEQyODJYclk2UTlEY2pIamhkR1lMZFRYSTU4VlQ0c3ZDWmtWN0lBV3dJaFlkZ2hMQmkyQTRoeTJ6NXF0MEZ0OVR2VjlEdGstNTNUNkxUTk0zVnE4Zkc0Ujdy?oc=5"
   },
   {
    "title": "[기고] 제주 관광의 새 미래, 파크골프 등 스포츠 인프라에서 답을 찾다",
@@ -366,16 +378,16 @@
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMSjNGU05uSzFxZHNhT1hkeTZvV3dnZWJzWGxPb1VyN0tkNHVnUWJEYy1RUUpHTUxFWENTTjZJRnpmV01aYzJXNDM5dEIwRWFyc2YzUmdwWFVQZkZMYzZXTWdjN1hKUG9PWjBqdmNn?oc=5"
   },
   {
+   "title": "베트남 달랏, 한국 파크골프 관광객의 새로운 성지로 떠오른다",
+   "press": "시사매거진",
+   "date": "2026-12-24T18:09:49+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBib2JrYjRQS1I1QlRKMDJ5UU5LTXhvUUZZdHFzaXZoYXZTOHdxM3FqZ2Q1eWQxU2Y4QkhXSG9Eekt5SjItZXJRZjR3dG54UlQ0YUNqX2R1Mjl6QmJWVGJRLVBR?oc=5"
+  },
+  {
    "title": "완주 파크골프장 9곳 내년부터 직영…\"군민 모두의 품으로\"",
    "press": "전북일보 인터넷신문",
    "date": "2026-12-24T14:36:48+09:00",
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5GYmJ4ajh5Y200Y0t1ZWpWX1hSckFMelVBeTk4c1hvdVAtV1JwS0tSbzhCelIxUWZpVmNMWEVIajFBX2NpTnlnd1VkZ3FTTU9fRjBJetIBWEFVX3lxTE1ORVhtNEYwVFA0NUxFR2UydWJjVGd1LXhSXzFYdExTRHRsZDhyWDVjWjBOTVJnc0xBaVNjVFhxYVF3dGxDelh4X2Rock5QUDA5dFR1NnNKeFE?oc=5"
-  },
-  {
-   "title": "40억 들인 창원 '마산 축구장' 부지, 파크골프장으로 둔갑",
-   "press": "한국신용신문",
-   "date": "2026-12-24T12:28:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kS0VCMGduOXJsTktKNGtHMExkdUNDNzFwWXgtVTh5SmpRSXdsWk1JUmNBckhENDBrUkktNjJIVmpUbjhiSVhkVlZxU0RwLW1ic2J0ckh1TXR2Tk5xUXNsRW9sMW9mcFc0d0pR?oc=5"
   },
   {
    "title": "[동정]이영래 용평파크골프클럽회장",
@@ -408,6 +420,12 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5BZTFsYXp3bThTR1JpRnhJWkNQTUM2VlVHaGpYd2V4QjVWVmZTOEZaa3kzQmR2UEJpNThWZVl2Ri0yY25mZy1tUXduY2dtYzJCdC1iYWg2dDV5dw?oc=5"
   },
   {
+   "title": "파나소닉 디스플레이, 스마일스퀘어와 스크린 파크골프 사업 확대 업무협약 체결",
+   "press": "뉴스핌",
+   "date": "2026-12-23T13:48:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBRcnVxTnFSeFo3N2tiUWRyVGZINGhTdUtzbXE3QkdRUnJJUkVoazc3NjlkYlZLM21aLU80cURQQXM0WF96UUMybW9KdjlVTmo4aWt1aWRvLUxkcmRI?oc=5"
+  },
+  {
    "title": "파나소닉 디스플레이, 스마일스퀘어와 맞손…스크린 파크골프 시장 공략 나선다",
    "press": "전자신문",
    "date": "2026-12-23T12:10:00+09:00",
@@ -424,6 +442,18 @@
    "press": "농민신문",
    "date": "2026-12-22T18:10:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QNUYzVU54ZXBWM1pkdDJ4UW1pd3Q4bC0wTktyejkwSkxTRXpaXzJyZ3Nkcjg5THg0LTgxUVExYjNNN3BGa0tNOVRFVENRUWRkb094VEs1ZzNuUQ?oc=5"
+  },
+  {
+   "title": "마이파크, 파나소닉과 맞손…스크린 파크골프 영상 경쟁력 높인다",
+   "press": "서울경제",
+   "date": "2026-12-22T14:07:43+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9YTFNqdTBxUFV1MW1PZFZpb2V2bEhBNlZhbC12UG5yYTVDUTlyNUFSY0N4NEJrT1BzMnc3djZ2dGd1QU9SNHdHb0ZMN0RBYTFTOXfSAVNBVV95cUxOeEV3R3dkM0xYOXNVWHpRQ19PRXduSnRHUTRNTHZseVZSMjh4ZTJReTJ2U2p5YnN3Znl0Zk9ZV2k1OEs5aVB0U1hDTUt1NFREV0gtNA?oc=5"
+  },
+  {
+   "title": "강동대학교 파크골프창업경영학과, 2027학년도 입시 경쟁률 8대 1 기록",
+   "press": "음성뉴스",
+   "date": "2026-12-22T12:31:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1BQlZWNzdmcG53a1lsY0toa3ZMRzlBeS1hRWloUXlZUUUycGFmZEhNenFGemYtZkZTa2JuYVlDTHhyQmh1TVFoWjd4SnpfcWg0SWc0R3VPUF9TQl9ZYm5zVmd3aF9rQjJy?oc=5"
   }
  ]
 }
