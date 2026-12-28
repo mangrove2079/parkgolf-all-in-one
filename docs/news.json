@@ -1,10 +1,40 @@
 {
- "generated_at": "2026-12-28T16:06:15+09:00",
+ "generated_at": "2026-12-28T17:54:25+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 56,
+ "count": 65,
  "articles": [
+  {
+   "title": "[화제] 달성군 파크골프 ‘마지막 퍼즐’ 맞췄다!…하빈 준공으로 243홀 확보",
+   "press": "파크골프투데이",
+   "date": "2026-12-28T17:38:41+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZYVhQNWNVTjBFRnFqVURnWGJKcTdmQzFqdzB5MVpjTG45V3pJVUdrTUJFS3BKbktPZm40V0U5eng4QjQ4X3VuT2VqeUxNeVFJRXpaaWtZOEJSYlVTdFBReTZpaUpEblVIdmhsX29nZw?oc=5"
+  },
+  {
+   "title": "달성군 어디서나 파크골프 즐긴다…하빈파크골프장 준공",
+   "press": "경북매일",
+   "date": "2026-12-28T16:46:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9GellxRC1UQ1lQbnVTemJ3dE9DX1A3ODA1VUxUcEd3ODZ4N1M1bHBKcHcxVlJxZnlCa0RQLXBYYVVYVDRseXIwV0VveWktZlFDWVJkTTFTd3NOZw?oc=5"
+  },
+  {
+   "title": "대구 달성군, 하빈파크골프장 준공…군 전역 읍·면 파크골프 인프라 마무리",
+   "press": "대한경제",
+   "date": "2026-12-28T16:26:25+09:00",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5tdUN1TGdPd0xOR0xkRXR3a3hHWDQ0eW5lQXRIQzhvdDRzRkR2UGI5enN0YnBWeUF3bkZuVUVDQ2M2bVNJWnd5VDdyeE1rQzlXT3dISVgtMGRKajl2bkZFOXJDa1E1dkF3Vkx0R1BoWkNBMVU?oc=5"
+  },
+  {
+   "title": "달성군 하빈파크골프장 준공…9개 읍·면 모두 파크골프장 갖춰",
+   "press": "경북일보",
+   "date": "2026-12-28T16:19:23+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0zN1MxQ1NHOG54QkdJSUpjVVFJXzFZZkN3RUROdXgxSE85Y0g5NGh6Q2d6Tmt0NFNVc0lTRl90UUx0MjZEamotMmM1VWxlUmJQLUhTRjNfR1kyNUM3Nkx3UnR6TW1sUU94enZFTFl3cw?oc=5"
+  },
+  {
+   "title": "대구 달성군, 9개 읍·면 파크골프장 시대 열었다…하빈에 첫 18홀 준공",
+   "press": "아이뉴스24",
+   "date": "2026-12-28T16:16:08+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qS3k4WlV2cGpSWlNKdURjNkRBNmFPekNBUkt6aXlkVEduR0tfQkNLSElUQkE3ME9BR2lKQUJqT3lya01lYk1iNXZIVU8?oc=5"
+  },
   {
    "title": "화천군 스포츠 마케팅 성과…16개 전국대회에 2만2천명 방문",
    "press": "연합뉴스",
@@ -22,12 +52,6 @@
    "press": "스포츠경향",
    "date": "2026-12-28T15:20:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9TeVpiNzZLMkNnYWF0R3cwT1RoaWlpLWtIanJLQlJPTlN6STlQMTlrUDZoRWprMXVPMG5YYnVGVHVzRHpOQ0E0VkpPVC1uU0pQOFhiZW9ZanBTcUVUcXfSAWNBVV95cUxQZ2NvOGpXakoxbFVEMVBYYXNycTYyaF9xQ2h4eWV6UHlEc3B0RzJSMndQSWRTZFdjU2dUUEk4aG53amRzalRfNmFqeTBsZzJfZkpVd185ajZTRFlhaTd0MVpLX3M?oc=5"
-  },
-  {
-   "title": "화천군, 스포츠 마케팅으로 지역경제 활력…내년 전국대회 40개 이상 목표",
-   "press": "신아일보",
-   "date": "2026-12-28T15:17:29+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE51MFowZkpRRkFCMTRiWWVFR0lhbDBJOUZnN1VTWU5oa0FuWXdteUw2VV93eFFJYURtU28zak1fZ2l0RkNaYzRBV3d1dWFQTVhlckphT05KdmRjMjhlOFdIb1VqWWg4Vlg0M1BlMWhTSEw?oc=5"
   },
   {
    "title": "대구 달성군 하빈면에 18홀 파크골프장 준공…내년 5월 개장",
@@ -66,6 +90,18 @@
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0taWlRb0tHVjB4dWVwM0E1c3NMQVhiQmN3LXFncVR3QWZQOE90V3FMTVZJNTRkcHlCUHNYdmVlSmtYWFZBNXpLeTlBSDFUY1gtdTNMbQ?oc=5"
   },
   {
+   "title": "대구 달성군, 하빈파크골프장 준공···2027년 5월 개장",
+   "press": "대구MBC",
+   "date": "2026-12-28T14:34:14+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5YQ1BUS1d6VzNIM2RuSWZ0TmlucktOTkJWbDZZUHFhemVDRU5SV29ya1FVSENfNWtpN1V3UVQ5VDA3U2pkdlJaTXNvOU4?oc=5"
+  },
+  {
+   "title": "거제 파크골프장 연습 이용 거주지 제한 없애고 사용료 무료화",
+   "press": "새거제신문",
+   "date": "2026-12-28T14:03:31+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5OaGZoRXJ5cmFPNzg4TlctYnVSR19EV3d1UGVCSmdITDVJdTlKT29ZcTh0OXltS2J0d1B4YTNoZE5JYllzWDBiTERYOTFiTDE1VVlHZmtHUlJFX3BYOXBrLU5DYjNOMXVQV0VF?oc=5"
+  },
+  {
    "title": "한주협 경북본부, 파크골프와 연계한 시민참여 공익캠페인 전개",
    "press": "코리아투데이뉴스",
    "date": "2026-12-28T13:53:00+09:00",
@@ -82,6 +118,24 @@
    "press": "거제뉴스광장",
    "date": "2026-12-28T13:32:47+09:00",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1kb0dhSDlYNFM4ai1oV2pYeTREVlBjQUVseFFHTUlQTHFzNGVtQUhObzlWU2VVREhpNUxrZzdKeFRwcG95Zk85aW5pX2s5LVlDWFkxRmZpTzFnOFVlekFZTjhLOUlFcE5WX3AwV3d3?oc=5"
+  },
+  {
+   "title": "“군산 옥산파크골프장 조성사업 예산 복원하라”",
+   "press": "전북일보 인터넷신문",
+   "date": "2026-12-28T13:27:10+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ka0pFWExpOGlra08zVlVYVlh1MmJKYnQ2eVh0MUZKTmdHZm45bnMzeGo4RGxGMDBYQzY5NDRmcThmbGdjQmF2ajNQWExqN1pMOWt4d9IBWEFVX3lxTFA1NGdSbmpRY2xER3ZfdVhnRDhyekNrek9sV2RGTnEwMHhOWnRxMDdOVldUMjMwQVBDWlZaTXdUMXJJQTBHdEJ4aWExTkgyRHM1SlB6MWlwemk?oc=5"
+  },
+  {
+   "title": "거제 파크골프장, 타 지역민도 ‘무료 연습’ 길 열렸다",
+   "press": "뉴스경남",
+   "date": "2026-12-28T13:21:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5KMmhUVV8zaXpWeEw5dU16T1JnOWNxSEd3TkFtb0NZU1VmN280azdUTGptempCM2hUTENZMGtNUkdYMG9qTDdCR2R2X0VfQ2g4a3dPcmk1UUVsQVF2U2YzOUF2aHAzLUs1?oc=5"
+  },
+  {
+   "title": "달성군, 하빈파크골프장 준공…전 읍ㆍ면 파크골프 기반 완성",
+   "press": "아시아뉴스통신",
+   "date": "2026-12-28T13:15:37+09:00",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5HR05zRGgySXlQMTdhUWNWdUFZMEQyODJYclk2UTlEY2pIamhkR1lMZFRYSTU4VlQ0c3ZDWmtWN0lBV3dJaFlkZ2hMQmkyQTRoeTJ6NXF0MEZ0OVR2VjlEdGstNTNUNkxUTk0zVnE4Zkc0Ujdy?oc=5"
   },
   {
    "title": "[기고] 제주 관광의 새 미래, 파크골프 등 스포츠 인프라에서 답을 찾다",
@@ -126,6 +180,12 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90VUZZWGZRUmJvR1FkZVdGR091QW5EMUdXVE5URC1Nc1RsUmY3eHFmNVFRVDNVeGk5WldNZ1k1ODVhOXA5ZnNiRlZmYzFKVG8wamw3dmM2SnJRZWNLcDA4M3JxUzJyVmpMaXc?oc=5"
   },
   {
+   "title": "달성군, 하빈파크골프장 준공, 전 읍․면 파크골프 기반 완성!",
+   "press": "비전21뉴스",
+   "date": "2026-12-28T11:30:06+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9kREtsRG90U1pnSlZHWWJpNW9BMWU3YWpWRGZlNnJOZ0t6RWh2VGQyaTNRTlNOMUhsM0pQTXRBMkJQd0p4NU95Rzd6Y24yaXdMQXZvYmNvazkyODhPdE8wTA?oc=5"
+  },
+  {
    "title": "[기자수첩] 인천 남동구, 파크골프 열풍에 응답할 때…확충·유휴부지 활용 절실",
    "press": "수도권지역뉴스",
    "date": "2026-12-28T11:18:15+09:00",
@@ -144,16 +204,16 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE80SDQ3NWE3ZHZKUjVSbkE3NVZFRy05TEpwVHZIeHV6TWVDOTVmRjFiMXhYRnl5TGRUVmJtUWVDUnRxR1RkNEFxbDdXVE1ONms5YUFodzhsTXVtUHNad0NjNFF4endOdi1heDRvbXN3VQ?oc=5"
   },
   {
-   "title": "화천군, 스포츠 마케팅 효과 주목 내년 전국대회 40여개 유치 목표",
-   "press": "경남도민뉴스",
-   "date": "2026-12-28T09:50:19+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92T0txT2NGTDNtRWxzbGZOUGdqUVpBSWhJR2NsdHhPeW1vb2o5M2Yxajh4eW9yMWdOcFBVLWdwWkdLTUtmVUNzTEhINEZWTG93M29Rb3VNcmpQNF9ldVhyMEpWRQ?oc=5"
-  },
-  {
    "title": "화천군, 내년 전국 체육대회 40개 이상 유치·개최 목표…올해 16개 대회",
    "press": "더 데일리가드",
    "date": "2026-12-28T09:45:12+09:00",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDV0VIamxfTTNLc0pjMU14ZS1BV2dCcS14NUtIVGE5anlwSHRLQVg1cTJkVXNPNnphaDBvRzNZNTVJU19HQVgzeGRKZUFraDZxOGU1OThVM1h1eXY5eTNudlZYWEhhX2hidWw2UEpRRGk?oc=5"
+  },
+  {
+   "title": "화천군, 스포츠 마케팅 효과 주목 내년 전국대회 40여개 유치 목표",
+   "press": "뉴스줌",
+   "date": "2026-12-28T09:45:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE94N2tfclZQSmVWa3UyT291YmhtQ3NaYlVQSkdrSnRwQkRxSDhxRGNtN2hKbnY4cWpEbjhxek5kSl9SaW1T?oc=5"
   },
   {
    "title": "풍기봉현파크골프클럽, 성금 100만 원",
@@ -334,12 +394,6 @@
    "press": "음성뉴스",
    "date": "2026-12-22T12:31:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1BQlZWNzdmcG53a1lsY0toa3ZMRzlBeS1hRWloUXlZUUUycGFmZEhNenFGemYtZkZTa2JuYVlDTHhyQmh1TVFoWjd4SnpfcWg0SWc0R3VPUF9TQl9ZYm5zVmd3aF9rQjJy?oc=5"
-  },
-  {
-   "title": "곡성 석곡농협, ‘백세미 파크골프대회’ 개최",
-   "press": "농민신문",
-   "date": "2026-12-21T17:00:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wa1FEYjRGOFYtQkQ4M0p5VHhtNmN2UEltZGZRdHZacUthNkdNLXRza09tcEEwNDlob2tBTTA5Q0VfakxmMzA0UnVBdFROQURhRjljSUk3UlVCQQ?oc=5"
   }
  ]
 }
