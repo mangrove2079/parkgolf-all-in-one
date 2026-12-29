@@ -1,10 +1,58 @@
 {
- "generated_at": "2026-12-29T10:07:23+09:00",
+ "generated_at": "2026-12-29T12:55:15+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 70,
+ "count": 73,
  "articles": [
+  {
+   "title": "여주도시공사, '2026 홀인원 파크골프 공유학교' 성황리에 운영",
+   "press": "웹이코노미",
+   "date": "2026-12-29T12:22:19+09:00",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE55elJyLWxLNDB6NWNYUm1xY3NQb3M2anF5Xy04bFBWdXFxd0NwYjdWczQwakQzTld3eXFpYmpTYmYwN1NOUmsxbXFtc0RtVUNudTV5YTZhRDUxSU12VnU4OTlHdmEtT09HNVdKOG1aSS1WZw?oc=5"
+  },
+  {
+   "title": "시흥시, 시니어 파크골프 양성·저장강박 위기 노인 지원 등 경기도 특화사업 2건 마무리",
+   "press": "NSP통신",
+   "date": "2026-12-29T11:18:37+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9NNy1CR3AxUVV6OTFJNWNFRjlJYUw5bEZfWUNnSnVqdjFSdG1LaEZvVF92eGNhcXVwYmZ4MnRjYTJRNnhRLTJkRmVvM01FZEYyTjRudFlTZVBqVTBIaEd6bg?oc=5"
+  },
+  {
+   "title": "온양6동 파크골프클럽, 이웃사랑 후원금과 백미 기탁",
+   "press": "뉴스팟",
+   "date": "2026-12-29T10:58:48+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBWUUR1MDd4V3FwZW9EYTZpNUdZY2QxbnpzNk1OZ2dCN19NVE1FVkxMa3JYUm9jeElkRmJOci1EUm9yTDg?oc=5"
+  },
+  {
+   "title": "[화제] 모교에 1천만원 안겼다!…M.U 파크골프 고교동창최강전 구미고 콤비",
+   "press": "파크골프투데이",
+   "date": "2026-12-29T10:48:21+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnTzlCcFhoQk5sTjdndXNoMDhHZ3JWWkdWZDFXdGxING84bExYXzVFdTZaYTc2UVR2d3doNFBibjE0X2IwYlZVVWwzSEl5ZzBPRWhQN0prTU1kTzNraVNPN0JYZF9jWE9qeVVvN0JlQQ?oc=5"
+  },
+  {
+   "title": "여주도시공사, `2026 홀인원 파크골프 공유학교` 성황리에 운영",
+   "press": "경기in",
+   "date": "2026-12-29T10:34:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFA2ZU5KczZhMHdHY212UktIVC1IakplVU5xUXA4VXVkN2ZrVDlMRXZXbHk3NWNPY3BxRFVMenB4cnJDNmM?oc=5"
+  },
+  {
+   "title": "여주도시공사, 2027년 파크골프장 운영 준비 박차",
+   "press": "여주신문",
+   "date": "2026-12-29T10:27:34+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5iZkZPaVFHV3VMVENHNW9zd3FMSjVNeWo5SmwxdTFZejNLenpFNlFNQ3Utc25IQUFuN1ZDa3J4RjV3TDdPNloxdHViSHVWbm9DbVZhVXFGTnlxMUFkOU1LdnB1N3JmaHhtRjQ2akFR?oc=5"
+  },
+  {
+   "title": "대한파크골프협회·한국열린사이버대 산학협약…교육 연계 대상은 회원·추천자",
+   "press": "창업일보",
+   "date": "2026-12-29T10:23:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxVGJ0UzQzMFdieUVpU296RHRhbDNuS01BSE9QaHlSQV9uLWhFbFZlVlc3ZTFyVm1xbGxNbGtnOTNhTjZ6bE9rV3Y1ZWlGZDBISG5aSldUQWxPcy1vM2JWbjNpMlZCYmd6?oc=5"
+  },
+  {
+   "title": "시흥재가노인통합지원센터, 어르신 건강·주거 안정 특화사업 마무리",
+   "press": "경인매일",
+   "date": "2026-12-29T10:10:17+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5yV29MYlZCcFd4dlhJbl85aU9BRlp3S3h3a0NyZU5sWlZCZ012S21PbGpnb3ZEbm55bk92ajR4cFpVTnRlaTRJV3kwVXhGMkYtdHpoUjU2blFJLWVyUFFCUmFlSDItVHY0?oc=5"
+  },
   {
    "title": "영월군파크골프협회 동강클럽, 영월군에 이웃돕기 성금 100만 원 기탁",
    "press": "영서신문",
@@ -18,22 +66,10 @@
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA4U3lfNzRoTEJIWkxxZDJiazhrQkNqTTM4dXdmZzdhR3VwUmx1andrNENubnBRSTJOTy15QzNQTnBNVmJBaVJMSmozZEt0T2Ezc3FRY2pmTFkzLWFzekRCdC1BTEFMX3c?oc=5"
   },
   {
-   "title": "시흥재가노인통합지원센터, 어르신 건강·주거 안정 특화사업 성료",
-   "press": "경기in",
-   "date": "2026-12-29T07:24:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE4zdWlkMDJ3UkZ2Q29kWEx5UUhxT2Z0YzBDSFJJNkdKSUIyR0FtanlJVlM1aUcxbDctZjdpSkEtWDlRQmM?oc=5"
-  },
-  {
    "title": "대구 달성군, 하빈파크골프장 준공…전 읍·면 파크골프 기반 완성",
    "press": "헤럴드경제",
    "date": "2026-12-29T06:03:45+09:00",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OZkQ0M1hWT0RhcTR5UURUdGpzMEZyVk1JbEhhNzJMVEdiS193bHdLYm1aMFZmWEx1Qml6NlNNQldVbmdwYW9oSzAxSmtkSGVMSWc3MTNn?oc=5"
-  },
-  {
-   "title": "아산시 온양6동 파크골프클럽 회원 일동, 이웃사랑 후원금·백미 기탁",
-   "press": "아산포커스",
-   "date": "2026-12-29T05:12:29+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwR3JlUDg3NjVZNVpyZW1Wd2xVMkRIQXBkUVc2WUJKSHh2c3pwZWdiUURTSXdTam9uQnVyUFJaMjAwdUJpeEhZM1NxVk5SMUZBczhJbTc1UnEwZWdyQzZyS0E3TzJnWTYzQmphWXh3?oc=5"
   },
   {
    "title": "[새의자] 안현태 평창 봉평파크골프클럽회장",
@@ -82,12 +118,6 @@
    "press": "경인미래신문",
    "date": "2026-12-28T19:08:45+09:00",
    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5mQzdhV0FVUGdsUzNCcF93clJ3eFJZSTdxQUFtd2RSSE5qTHgwcXVYdUZkLUpnSWhPNVpXUk8tLTdEb1oyWFJwdzM0dGVDSVI5Q0Z4VnhrVlVqMUNwVUhFUS1n?oc=5"
-  },
-  {
-   "title": "[스포츠 기고] 제주 관광의 새로운 미래, 스포츠 인프라 확충에서 답을 찾다",
-   "press": "뉴스N제주",
-   "date": "2026-12-28T18:49:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90Wm9LdnJGbXhuSEx3NS1tdjRtdEZLLS1yYUdxZG9wdnlRUlR5aGp4dHU1dkFwTVhxOGdJMXhSOUdhYXNZd2RJWmZoVnJESXZZa1ZBaVVyVHMwTEcwa3dWS1daTjVhSzVRQmJNMw?oc=5"
   },
   {
    "title": "대구광역시 달성군, 18홀 규모 하빈파크골프장 준공…내년 5월 정식 개장",
@@ -144,12 +174,6 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qS3k4WlV2cGpSWlNKdURjNkRBNmFPekNBUkt6aXlkVEduR0tfQkNLSElUQkE3ME9BR2lKQUJqT3lya01lYk1iNXZIVU8?oc=5"
   },
   {
-   "title": "화천군 스포츠 마케팅 성과…16개 전국대회에 2만2천명 방문",
-   "press": "연합뉴스",
-   "date": "2026-12-28T15:29:06+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90Qks1dmVDMWl0LVdfbWF1MjV0ejIzNlNuV21MUmRSOFBwdE9jLW9YMXRTVXk4dnJHang2dTFyZzQyS09EZzhaTGY1Xy1qRThmR0pyanVWZldBcUnSAWBBVV95cUxPckJLT2lXNTNOY1VjOUpDb3RGdHEwVFRyMU5hY3UtN3NoQzRXeXVUWVJRWVdsRkdBOE5rV3NGdU5ZLUhVT3NJLUMzbkxTS09lRUNxa3E2TFZ3Q1pBZ3I3VEY?oc=5"
-  },
-  {
    "title": "“18년 방치 부지 두고 불필요 일축?”…천안시 산단 파크골프장 논란에 협회 반발",
    "press": "뉴스파고",
    "date": "2026-12-28T15:23:00+09:00",
@@ -160,12 +184,6 @@
    "press": "OMATE 시니어",
    "date": "2026-12-28T15:21:01+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LVXJ5S0QweVpsck5HN25HV2plcG9velI4bHVDMlZDemJlUjBRS3lJaXBkbUtGRFMwNC1JNU04aGpyTUh4OG4yR3dCbGszYzhlZXRibENGQk40dWJ4M3BQZnc2aUE?oc=5"
-  },
-  {
-   "title": "화천군, 스포츠 마케팅으로 지역경제 활력…내년 전국대회 40개 이상 목표",
-   "press": "신아일보",
-   "date": "2026-12-28T15:17:29+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE51MFowZkpRRkFCMTRiWWVFR0lhbDBJOUZnN1VTWU5oa0FuWXdteUw2VV93eFFJYURtU28zak1fZ2l0RkNaYzRBV3d1dWFQTVhlckphT05KdmRjMjhlOFdIb1VqWWg4Vlg0M1BlMWhTSEw?oc=5"
   },
   {
    "title": "대구 달성군 하빈면에 18홀 파크골프장 준공…내년 5월 개장",
@@ -190,12 +208,6 @@
    "press": "파이낸셜리뷰",
    "date": "2026-12-28T15:02:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE90emVCanN6NnVLQlJDQjJFdEs3VWMydDk3V0R2MWw3WHZ6enlSNDJielhRT19kYTF6R0hjelhaQV9kblROaVZzYzh5aTU5LUNPdzZfOEIwRlV1Nzg2N1BCM1NWaEdfY3N6ZXR1NlZ5ZEVBdHgyQVE?oc=5"
-  },
-  {
-   "title": "스포츠로 연인원 41만명 찾은 화천…축제 넘어 연중 소비 기반 키운다",
-   "press": "아주경제",
-   "date": "2026-12-28T15:01:27+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01ajA1RUJNS21GQTY5U3JBelB6bzJIRmtHQ0ZqcUczdlp2bE0zR2ZrcFU1NFFXeHpocHVndnpGLU9JVTNvSDIzUnQ1bUZlYmtEOWRLNVlCREI1QQ?oc=5"
   },
   {
    "title": "군산 파크골프 동호인 '옥산파크골프장' 예산 삭감 반발…추경 반영 촉구",
@@ -252,12 +264,6 @@
    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9WSmVWX1FYeDQwZ2t0NUtHUVFfTlN5bUtWN1F3azJqcHFHYzY3QXFFZDJSc2FsQVVYWjJoQzhwOW5BSS1RU09hNl9TSE9CQkNoVU1LQktsV0xmbjZEMG1UWnJROTF0U2czd3J0RG84MWVEVnphX1Izb2l30gF_QVVfeXFMTlEzWi1iZnhEdkhZSnRhaktDYWtaQTdGQnp0ck4xbEVfNHM5dHRRS203MGxPWjhRV2c5eXF6LWNuQ1NBdFhaa29sMmFhRm00ekFLT0U1R0NjZHBaVmdsVjE4elNveUp5ZlpWb1RZYjVHTFNFZlhXbUxLYnFCdXNjUQ?oc=5"
   },
   {
-   "title": "화천 스포츠 대회에 선수단 2만2000명…내년 전국대회 40개 유치",
-   "press": "뉴시스",
-   "date": "2026-12-28T12:10:17+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nZnhjZ3lXaVJqcWs3VUZVREc3eGVWNnV1elNVaFZQOURZVTVHSUpRdnV1akxOblJxbFlQVDhWODQ5UkpzR3VwcU5VQmh3NkotbTlYYnBzQS1JYnFKbXluQdIBeEFVX3lxTE8tWjRTY3FOUy1TUnIxSDktcE5iN3NfREthaV95SXlzLS1BWHFhMTJnaU9SdWEwUm4wUERjMi0xSWItUlZpOUdRSUNJNzc3VzZpdEYyVmRjZVhTLVVqTTJfZ3htMExrQVFvUXJJLU5IUWd0V3MwQWN0TA?oc=5"
-  },
-  {
    "title": "임팩트파크골프, 국민체육진흥공단 ‘2026년 우수 스포츠용품’ 선정",
    "press": "대한경제",
    "date": "2026-12-28T12:07:22+09:00",
@@ -288,22 +294,10 @@
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1V2FwWm9FUWpfc2tDQVN4b0QyRDZvTzR2a3hMUUkydS1lZ3JkVnBhN2c5MzlaNU9VSjBwbkc4X2FOWnV1VzE3UmJuMzAzd3prNGNYTnM0SV9QT0tYeTZrd0hCMTQ3aENV?oc=5"
   },
   {
-   "title": "화천군, 내년 전국 단위 스포츠대회 40개 이상 유치 목표",
-   "press": "뉴스1",
-   "date": "2026-12-28T11:10:36+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBFT3pFT2hDQ2N4d0RDV2lNRTIxbk00R0c5dzNiWHN5ZERUUGtQQ1RKaTczb0pENXRGNkNjY3p1N0NSMk9iQnlxWFhGTU5QMEtxVjMwWQ?oc=5"
-  },
-  {
-   "title": "화천군, 내년 전국 체육대회 40개 이상 유치·개최 목표…올해 16개 대회",
-   "press": "더 데일리가드",
-   "date": "2026-12-28T09:45:12+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDV0VIamxfTTNLc0pjMU14ZS1BV2dCcS14NUtIVGE5anlwSHRLQVg1cTJkVXNPNnphaDBvRzNZNTVJU19HQVgzeGRKZUFraDZxOGU1OThVM1h1eXY5eTNudlZYWEhhX2hidWw2UEpRRGk?oc=5"
-  },
-  {
    "title": "화천군, 스포츠 마케팅 효과 주목 내년 전국대회 40여개 유치 목표",
-   "press": "뉴스줌",
-   "date": "2026-12-28T09:45:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE94N2tfclZQSmVWa3UyT291YmhtQ3NaYlVQSkdrSnRwQkRxSDhxRGNtN2hKbnY4cWpEbjhxek5kSl9SaW1T?oc=5"
+   "press": "경남도민뉴스",
+   "date": "2026-12-28T09:50:19+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92T0txT2NGTDNtRWxzbGZOUGdqUVpBSWhJR2NsdHhPeW1vb2o5M2Yxajh4eW9yMWdOcFBVLWdwWkdLTUtmVUNzTEhINEZWTG93M29Rb3VNcmpQNF9ldVhyMEpWRQ?oc=5"
   },
   {
    "title": "[2027 신년 기획] 통합의 힘으로 대한민국 중심 향해… 전남·광주 파크골프의 힘찬 티샷",
@@ -313,9 +307,9 @@
   },
   {
    "title": "원주시, `파크골프장 이용자 안전교육` 운영",
-   "press": "문화매일신문",
+   "press": "미디어투데이",
    "date": "2026-12-28T08:02:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE93ajMyVVdMcmJSNThETklCSDZrcXMwRnY3R0paakVUamQtQ1F3Zmoxd1BpUTQydjlXMzZYcUVueW90QXJCYkJJVFdB?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE04d3lKT3c2VzVnR291b2J6VEFWZDdONElvWVRqeVdwUWw0dXBQOHY1TzZQRnFZY3lDWXRDS3BLamZZem1Zc21TWml3?oc=5"
   },
   {
    "title": "완주군, 내년 1월부터 파크골프장 직영 전환",
@@ -330,10 +324,22 @@
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1OSkRsbzdaemlXVk0xYmt5c0VlZE4wWG80R3kzQWpMWnMyVlNBc2lrdE1WUHRTUkdzeDVIanJfQ24zY2NFeE5BWVJFRWprdllEckUzWmNrT2prR3pnU3FIWEp0SlU1NGsy?oc=5"
   },
   {
+   "title": "예천군, 파크골프장 운영체계 손본다…이용 형평성·효율성 강화",
+   "press": "경북일보",
+   "date": "2026-12-27T21:00:51+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE91cGZydU8yOURBU0RQUkw4R3YySE1JYThxWU1GWm02Y1Q0NlZNdDFadEQ0eFhrSVplam5vZHFMc0UySUZydWNabFF1ZlNsV1l0d1kydkJvaHpDSGVrdTRub2NtWXRPbHJXcUR6QkpYbw?oc=5"
+  },
+  {
    "title": "예천군, 파크골프장 운영체계 손본다… 군민 이용 형평성 높인다",
    "press": "코리아투데이뉴스",
    "date": "2026-12-27T13:34:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFByZWQ5LTdyX0J1N09lWWFhQnRNMjJXSnZCZHp1am0wN3VUSHhQb19hTGlpUVdTY3dHS0lYV005d3didm5YVFln?oc=5"
+  },
+  {
+   "title": "완주군, 내년 1월부터 파크골프장 9곳 직영 전환",
+   "press": "뉴스1",
+   "date": "2026-12-27T13:27:52+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1BZk1HOXpGSXMwMFdwNnE5UVZnbGFPVmxVb2dGclVPTjlXd0VoUnFZVUpDT19nLVZCckpaX1luTDF3NF9jdVJEVEY5aFpfNC10ZXBZeg?oc=5"
   },
   {
    "title": "장흥군, 대덕천 일원에 9홀 파크골프장 조성…민간투자 유치",
@@ -348,16 +354,28 @@
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
   },
   {
+   "title": "김홍민 교수, 『K-파크골프 월드레저 스포츠의 미래』",
+   "press": "한국공공정책신문",
+   "date": "2026-12-27T11:42:26+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE81REFBVTBUY2d5R3JxRndydGhBcm1lV3F5bXlXUlBMMVhveGExX0R5d3pqRGhrdkNzRU4wYzIzTnVlYXM?oc=5"
+  },
+  {
+   "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
+   "press": "경북매일",
+   "date": "2026-12-27T10:45:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pQURjSU9ZTC1ReTd1Q1hoaVdJRTZ1WmNrNWVPU2UwSk5RY0lCeWVHMTlrRkNjcTQzT3g3d3dZRVZsTi12RDhIR0duSDlYWWs1NWlyOGJSdGc5UQ?oc=5"
+  },
+  {
+   "title": "잔디 밟기도 전에 경쟁률 13대 1…파크골프장 예약난에 AI까지 도입",
+   "press": "서울경제",
+   "date": "2026-12-27T06:30:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE83cDBYb3dQQU5fX3FnemtQYXNzU09pdFhFaHpKUmFfSTZOVjB4Tmg4OS1WQ1FkdjBjNFJuQm5pQWgzSlphbl9RNWJJc0c1N1VqTVHSAVNBVV95cUxOc0NDd2kyajc0ZTBpWEozNHlVc05VcGVHUGNoN3VXQkRGeVJ4TmRzNXBwNnlBZXZXb1U2MGxPZXNYckdLa2g5SHJRYkt1YlhvT3dadw?oc=5"
+  },
+  {
    "title": "군위군, 총 180홀 규모 파크골프장 조성 박차… 2단계 99홀 전략환경영향평가 공개",
    "press": "스트레이트뉴스",
    "date": "2026-12-26T17:00:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9HOVBlNEctN1gyZk51WGx5Rlp1MnVpaGZDN1lNd0tiaF9rYk55QUlSQzdEMGJVNjJ1ZDQ3TkE3RzhPdmVQY1pwTFl5eHVrM1JSMmQ3amVmN3Y3SG9GU1VyN3diSTk2TVlVT3NrQlZ0c3lkelnSAXdBVV95cUxPeDJzWDV2aEsxZDlJcUdPQ0k0T2dxTkFXNXFiM1QyR25PbmlWa2hoWEVfZlF5enZTcHZsS1FCNzd1VXBJS1ZycVZkc3BaYktYVGdsMU55QkJ1WFY5ZUxXbzVPLXBLRjRIUFhMVVFOTG9tRW5KeGdVRQ?oc=5"
-  },
-  {
-   "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 가져",
-   "press": "예천 e희망뉴스",
-   "date": "2026-12-26T16:27:37+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9RTnVMVVFiY0tLWGxzUmR6eG5EVmg2ZlVzaTJvSW11bEN5LWN6eDQ0dzJTUmVJM0R0SXRCQlplU3dGRG16QkZldG9Ec0RaM1VicW1TcUY2VlExOTVvV09CUlRB?oc=5"
   },
   {
    "title": "천안시파크골프협회, 장기수 시장 발언 반발…제4산단은 파크골프장 조성 반대 > 뉴스",
@@ -366,10 +384,10 @@
    "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE8tT2ZraHN4RFd0S2dSVHlaaEFsUlQ0TE5LVUl2UGZsekZ5amUwNlBVVmhtMHpyUGZCaXdEb3ZtcF93dEU?oc=5"
   },
   {
-   "title": "장흥군 5억원 민자 유치해 대덕천 파크골프장 조성",
-   "press": "핀포인트뉴스",
-   "date": "2026-12-25T16:38:22+09:00",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KSHdta3RkM2V6bWtka21JelVqX0ZGaURvNnVNVzhPTjJRMk5FNExMdFJobFRQRFI3UHdkNHdVWW5LRnFkR1dhME5SRGpZenNCTXBHSlYzYlZ4MUxYNllPT0E3UXZ4U1d6bDVwQnY5UXlodzjSAXdBVV95cUxNajBIWmRSZ082TjVHNU5qN0wxSmRJWGFqMEFEOVlkVVdRUmtSZ2tuSnk1a29ORi1kenJmS0NiREZabHRVb0lvREJ2NkJyZHBTYkRoU3I2WXRKQlUxcXpxZ2IzdE9OUnprUWNzeXNIRUhKNThrWlZvQQ?oc=5"
+   "title": "예천군, 파크골프장 운영체계 개선 위한 주민설명회 개최",
+   "press": "데일리대구경북뉴스",
+   "date": "2026-12-25T17:30:35+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RQTFtVzNsZHN1WXp4dVRlZ1lmNXA1U3kwdDJBZmVTa1NvSlRsZHUyNTFBempHYlVQbVViWEpUT0o1VkRiY0x3anRwMnIwNTlpNENWYUtfR2dLTGFCMFZ4c0xfVURqQQ?oc=5"
   },
   {
    "title": "완주 파크골프장 9곳 내년부터 직영…\"군민 모두의 품으로\"",
