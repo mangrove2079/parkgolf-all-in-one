@@ -1,10 +1,34 @@
 {
- "generated_at": "2026-12-29T14:44:43+09:00",
+ "generated_at": "2026-12-29T16:06:28+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 80,
+ "count": 82,
  "articles": [
+  {
+   "title": "고서증암천 파크골프장 임시 개장",
+   "press": "담양자치신문",
+   "date": "2026-12-29T16:01:12+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjS1hhd0pfeS1EcWM5cnAxR1IyenhGbXJVSllyUFMzUm1oVV9USnNkUkRMajhmTnpOam9VeEU5VURnTmRYQ0hmRmV2bm9NdjN3VDE5QjRBbWZYTGJXeFA0alZBNU9xaTFXNEhZdUlqQQ?oc=5"
+  },
+  {
+   "title": "대한파크골프협회, 한국열린사이버대학교와 산학협력 협약",
+   "press": "파이낸셜포스트",
+   "date": "2026-12-29T15:49:42+09:00",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE01RjNvcXI5a2ZhOVJDVmJpd0JWcTZCRXR5cW9aSjItcHFXdmZxd2pFQjRlRFk2TXZ1bFV6bnlBOEVGdnpCajhtMzR2TGdJSTI4ai00b3N1eFdEbVJQbkp2TndiMVBQVjNzalhuTEpKTjVPdDZ2?oc=5"
+  },
+  {
+   "title": "사하구 파크골프협회, 이웃돕기 성금 기탁",
+   "press": "국제신문",
+   "date": "2026-12-29T15:30:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPOXdLTGdyYV9xc3MxV1JhQ2lUNUlaN19LQWhONk1yMWpNQnJDWjk1aE1TU2M1dFBLV1VpR0Iwa3J2TVVfSEZWUTBzSFZoTHlBdy16VFpLdWloRlRFdmFnRjk4X1ZkeU05TzhyOThQX2RwY290ZUpjZklHbGFpZ2lOZWFLTHFodDhYTUZZ?oc=5"
+  },
+  {
+   "title": "청송군 진성파크골프클럽, 이웃돕기 성금 50만 원 기탁",
+   "press": "씨원뉴스",
+   "date": "2026-12-29T14:38:19+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oMUpaT2M2amxtS1hvejZDa0gxUkFicUwwaWxQbHNlRldabVJmVjRoejQwSVFWeXAzWER1emh0M1MyVHhCb1FxWXN6ekJ6TjJxWC1Dbk14RXAtMDRLV1dtNFdBN1lQbVk?oc=5"
+  },
   {
    "title": "시흥재가노인통합지원센터, 어르신 건강·주거 안정 특화사업 성료",
    "press": "세정포커스",
@@ -67,9 +91,9 @@
   },
   {
    "title": "여주도시공사, `2026 홀인원 파크골프 공유학교` 성황리에 운영",
-   "press": "시사일보",
+   "press": "경기in",
    "date": "2026-12-29T10:34:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1yVE9wNmpLbVc5ekhjaDczWHJ0d0ZtOTZ3TFBMVVZ5RG1icXBLV2pyMEhUMzdIemxPbU0tcEVsdllGNUNHQmFsWU9YSlM?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFA2ZU5KczZhMHdHY212UktIVC1IakplVU5xUXA4VXVkN2ZrVDlMRXZXbHk3NWNPY3BxRFVMenB4cnJDNmM?oc=5"
   },
   {
    "title": "여주도시공사, 2027년 파크골프장 운영 준비 박차",
@@ -210,12 +234,6 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qS3k4WlV2cGpSWlNKdURjNkRBNmFPekNBUkt6aXlkVEduR0tfQkNLSElUQkE3ME9BR2lKQUJqT3lya01lYk1iNXZIVU8?oc=5"
   },
   {
-   "title": "화천군 스포츠 마케팅 성과…16개 전국대회에 2만2천명 방문",
-   "press": "연합뉴스",
-   "date": "2026-12-28T15:29:06+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90Qks1dmVDMWl0LVdfbWF1MjV0ejIzNlNuV21MUmRSOFBwdE9jLW9YMXRTVXk4dnJHang2dTFyZzQyS09EZzhaTGY1Xy1qRThmR0pyanVWZldBcUnSAWBBVV95cUxPckJLT2lXNTNOY1VjOUpDb3RGdHEwVFRyMU5hY3UtN3NoQzRXeXVUWVJRWVdsRkdBOE5rV3NGdU5ZLUhVT3NJLUMzbkxTS09lRUNxa3E2TFZ3Q1pBZ3I3VEY?oc=5"
-  },
-  {
    "title": "“18년 방치 부지 두고 불필요 일축?”…천안시 산단 파크골프장 논란에 협회 반발",
    "press": "뉴스파고",
    "date": "2026-12-28T15:23:00+09:00",
@@ -250,12 +268,6 @@
    "press": "파이낸셜리뷰",
    "date": "2026-12-28T15:02:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE90emVCanN6NnVLQlJDQjJFdEs3VWMydDk3V0R2MWw3WHZ6enlSNDJielhRT19kYTF6R0hjelhaQV9kblROaVZzYzh5aTU5LUNPdzZfOEIwRlV1Nzg2N1BCM1NWaEdfY3N6ZXR1NlZ5ZEVBdHgyQVE?oc=5"
-  },
-  {
-   "title": "군산 파크골프 동호인 '옥산파크골프장' 예산 삭감 반발…추경 반영 촉구",
-   "press": "뉴스1",
-   "date": "2026-12-28T14:39:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0taWlRb0tHVjB4dWVwM0E1c3NMQVhiQmN3LXFncVR3QWZQOE90V3FMTVZJNTRkcHlCUHNYdmVlSmtYWFZBNXpLeTlBSDFUY1gtdTNMbQ?oc=5"
   },
   {
    "title": "대구 달성군, 하빈파크골프장 준공···2027년 5월 개장",
@@ -337,9 +349,9 @@
   },
   {
    "title": "화천군, 스포츠 마케팅 효과 주목 내년 전국대회 40여개 유치 목표",
-   "press": "경남도민뉴스",
-   "date": "2026-12-28T09:50:19+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92T0txT2NGTDNtRWxzbGZOUGdqUVpBSWhJR2NsdHhPeW1vb2o5M2Yxajh4eW9yMWdOcFBVLWdwWkdLTUtmVUNzTEhINEZWTG93M29Rb3VNcmpQNF9ldVhyMEpWRQ?oc=5"
+   "press": "시사일보",
+   "date": "2026-12-28T09:45:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBNMHJkWTdXZEtQZDlraEpHUTlIcDVPRjFYZ0RGa20xbnE2cXR2U0NGWExteXJDZkc2a2pOM1BoZHQ4M2hxSjZaT3RiZlo?oc=5"
   },
   {
    "title": "[2027 신년 기획] 통합의 힘으로 대한민국 중심 향해… 전남·광주 파크골프의 힘찬 티샷",
