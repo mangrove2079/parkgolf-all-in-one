@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T01:41:41+09:00",
+ "generated_at": "2026-12-30T03:40:57+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
@@ -118,6 +118,12 @@
    "press": "세정포커스",
    "date": "2026-12-29T14:18:13+09:00",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95bXJKZk1yQXY4R0xLU05aWjBTQjlUZWR6eGc3V2R1Y0FRejFyWVNuSl92RmNKNVRQY0lYVUJ0LTl3aU8xMnhjODNWZkpVdkdEMjZ1Y051V0ZCalF3eTBtbzN3RkNOZjdXeTBmRDBR?oc=5"
+  },
+  {
+   "title": "거제시 파크골프장 거주지 이용 제한 없앴다",
+   "press": "경남신문",
+   "date": "2026-12-29T14:16:40+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5xVkk3a0Jwb0k1RVNWTnhxNlFCU3BfaUNKbkh0aGc0Z1dmZTI2dE45YXJHSkNxYTdscUdaZmk5enZocDFqWXBXRVl2R2lveC1mT1ZDSXYyMjdjQQ?oc=5"
   },
   {
    "title": "생활체육은 누구의 것인가, 영등포 체육행정에 묻는다",
@@ -382,12 +388,6 @@
    "press": "수도권지역뉴스",
    "date": "2026-12-28T11:18:15+09:00",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1V2FwWm9FUWpfc2tDQVN4b0QyRDZvTzR2a3hMUUkydS1lZ3JkVnBhN2c5MzlaNU9VSjBwbkc4X2FOWnV1VzE3UmJuMzAzd3prNGNYTnM0SV9QT0tYeTZrd0hCMTQ3aENV?oc=5"
-  },
-  {
-   "title": "원주시, '파크골프장 이용자 안전교육' 운영",
-   "press": "코리아타임뉴스",
-   "date": "2026-12-28T08:12:30+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9JYnZKYjhMZUtpbVVJdzZUbFhHRDVDbnpmc0xNU3R5WkhBQzJtLVk4RUcxNm5QTzZVWUtjbW5PNExTalE1akNrNnh0YVY1OVVLV3pRZFNPMHdGaFVuNkY3OGx2R0xWTVdTeHc?oc=5"
   },
   {
    "title": "VR필드, 골프·파크골프 결합한 하이브리드 시스템 개발",
