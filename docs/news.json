@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T05:30:13+09:00",
+ "generated_at": "2027-01-01T07:29:49+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 87,
+ "count": 85,
  "articles": [
   {
    "title": "대전 중구, 유등천변 9홀 파크골프장 준공…내년 봄까지 출입 제한",
@@ -132,18 +132,6 @@
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0UFJJT0I5NVFzcWJrNkotRGs4WE80R2FWaW54cWxrV192Y21tLWthQWRobnJxMmZPcDg0VHRzYVI0aGl4b0VTbmgxTWlLazRlaUNrWEROdlgzNVF1YTRnUV8zWjVFQjY5Y1ZtNQ?oc=5"
   },
   {
-   "title": "[위클리오늘] 산업일반 소식_한미사이언스, 대원헬스(12.31)",
-   "press": "위클리오늘",
-   "date": "2026-12-31T10:13:42+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tTGxoandUREtZNFhxWTNxZENNNENxMEtkSEhGWGc1X25MSE1kRkVySzctaWdQTV9XbTR5dEwxdDNmajRUUXhGa2hiUTFkRnB5bEF2T1ZpaXpVRlM3V3N6RjNxdXM1cjNaWDBhYlFn?oc=5"
-  },
-  {
-   "title": "한미사이언스 ‘케어미’, 스크린 파크골프 대회서 시니어 접점 넓혀",
-   "press": "비즈월드",
-   "date": "2026-12-31T09:23:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE82RS10emlvSGhZdlJrNGt1ZXM5dUdpYndnekQ3UGpCcjF6ZnBZcjVfYUp1cU1zQkJGMFRJSFR4MkZaY2xSb1c5UTMzVEtxTVhmTzh2VHdTcndzSHowR1JOWWgxQmEzdFRCZFE?oc=5"
-  },
-  {
    "title": "한미사이언스, 케어미 앞세워 시니어 고객층 확대",
    "press": "FETV",
    "date": "2026-12-31T09:13:23+09:00",
@@ -208,6 +196,12 @@
    "press": "여주신문",
    "date": "2026-12-30T19:57:28+09:00",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14aGNrT1UyVkt6NExRRmNBS29ZTVdmN1JIaVBqenlxcGdZSkJpNUE2UEJZNHdKZjZ0Y1hEelpfRlFjelN5SHZkcWlyejRYLWNZZXBIdHdOR19hTXdQQ1BMWEI0RTE0VHVSNGtYUWRB?oc=5"
+  },
+  {
+   "title": "이천농협, 농심천심·하나로 파크골프클럽 회원 상견례 및 임시총회 개최",
+   "press": "하나로신문/일보",
+   "date": "2026-12-30T19:22:28+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1qVEtDVE9WcWtXaC0xX0JDeGxUeFdRanZFckpfa0hiLUx5d3pvYW5XRHljOE5NaDd6MmszclM1LVZCRC1lSkpfLUlPa0JNQkFfbEZV?oc=5"
   },
   {
    "title": "이천농협, 조합원·준조합원 파크골프클럽 2개 만든다",
@@ -466,12 +460,6 @@
    "press": "참뉴스",
    "date": "2026-12-29T13:10:22+09:00",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XYWZhcmgzRkVYczE3RVZzM2tvTHc1SmpaTjRob3dDSmJlMVU3cEJtb0ZySzVBT0JlaVJhM2JqV1ZYb0paYVpJRFdaQVpKNHl6a2V2eHFYMzlpWlE1WmFaUkdrSVFLT0NYQ0RR?oc=5"
-  },
-  {
-   "title": "여주도시공사, '2026 홀인원 파크골프 공유학교' 성황리에 운영",
-   "press": "코리아타임뉴스",
-   "date": "2026-12-29T11:13:12+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jNlB0TzQ2Wkg3RUhSN0xpeFdRdEloZGpTelM3RTlGSWowWDFXRy1zYXc1MlZqM2c2LUVXczdIb2JweE50ZXI3Xy14REhQaThwbHdxSGVCN1NKcGJBLTdRd0VPaDVxMlVib3c?oc=5"
   },
   {
    "title": "울산북구파크골프협회, 이웃돕기 성금 200만원",
