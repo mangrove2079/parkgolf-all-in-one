@@ -1,10 +1,52 @@
 {
- "generated_at": "2026-12-31T13:48:35+09:00",
+ "generated_at": "2026-12-31T15:55:08+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 85,
+ "count": 86,
  "articles": [
+  {
+   "title": "대전 중구, 중촌 파크골프장 준공식…내년 봄 정식 개장 계획",
+   "press": "충남일보",
+   "date": "2026-12-31T15:46:20+09:00",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0yQzIyLTdXWV9DMW05VUVWS1RFbFBPa205X3lkR0FqVVRkVVNZdTlXQTZBZnZpVUUxeU5tdkRjQ1VsX3ZDbFk5bXF2Tzd1SDlFeFlEMVZsQzJ1UUxuTHlGQWo0ei0yVVVRRzNiT2hkTldhSDg?oc=5"
+  },
+  {
+   "title": "한미사이언스, 파크골프에 영양 더하다…‘케어미’ 마케팅",
+   "press": "한스경제",
+   "date": "2026-12-31T15:32:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5qemhOQXl1aHdSSlJxRWhaQVpaXzA0c3ZWVDZ0aU5xY0x1Z2I1QnNIS0FlTXZ0ZU85X0ltaVM3U2cwc2FCSmZIWjZkT2hteksyaVNCVTMwMXk3TzVRSVZMa2pvUGpZbDNCMUNZ?oc=5"
+  },
+  {
+   "title": "청송군 현서파크골프클럽, 이웃돕기 성금 100만 원 기탁",
+   "press": "씨원뉴스",
+   "date": "2026-12-31T15:30:33+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9EV0U4Ql93V29LS3Y0aWMzRjN2SXlNeUxvVTdsSFREZWxhTlhVcnVTcld0dkdZV3dDM0F1Q2l5ZUlBaElKTUZlbjlmc2FtamsyOVFTMGFFMVNUbURveFFhWXVXOHp4N28?oc=5"
+  },
+  {
+   "title": "[포커스] 연탄 3만 장의 약속…김선우 회장, 은평서 나눔 릴레이",
+   "press": "파크골프투데이",
+   "date": "2026-12-31T15:04:07+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5yZzR3NDBrQlpweHdUNTFRUEg1ajhFS2FQMUEzTFBuVTNhcmNUSU9xRDdmQ1VndlVRT2dTRGJDSHJsMW1mc1FOSTRDTzRwT1BIUE9ncmVfUm9PQ3pabTBUMlZrRDhUc0N5RnIxOTZPcw?oc=5"
+  },
+  {
+   "title": "대전 유등천변 '중촌파크골프장' 준공…개장은 내년 봄",
+   "press": "로컬투데이",
+   "date": "2026-12-31T15:01:44+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ISEtFSUlubVgtUGFJbXJlTUh3UUJyXzZnZlkxWjZHenBHQ1d1amJyYzBvVy1wVGNvcVdqdWJkY1l0bWFHSkY0d2gtYWNpbXlnTU1rc3hrZF83MXp2eUFDUE1UT0VhR1d4cHBCcHpIczY?oc=5"
+  },
+  {
+   "title": "“파크골프로 건강과 행복을 나누다” 홀인파크 무스탕 사수대리점 김영미 대표",
+   "press": "정안뉴스",
+   "date": "2026-12-31T14:16:38+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9nNThTSGVGYVJvaFl2WG9vbU5XNnpyUjJkSWR6N1VDNkJNYVh4Nm9ISDhRWGx4TG1jcXkxcUxDaENBNi1ZYU1JVEpYNTg4aXdwSkFTRUhHTVg3a3NMTFp1RVFnckk?oc=5"
+  },
+  {
+   "title": "이천농협, 파크골프클럽 창립 준비 본격화",
+   "press": "농민신문",
+   "date": "2026-12-31T14:09:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBHcEpIZi0yVFhfaXMwX2I1d01ydWt3ZF9lcF95QkMxME1YYUE2amlVTW55YUVVdGRtRnJRTEd1aGprVTBsa3N5MjloYnR2X2RhdWdkQTFtdWRUUQ?oc=5"
+  },
   {
    "title": "‘파크골프의 뼈대를 세우다’ 제1회 대한민국 파크골프 산업박람회 개최",
    "press": "데일리안",
@@ -25,9 +67,9 @@
   },
   {
    "title": "대전 중구, 유등천변 ‘중촌파크골프장’준공",
-   "press": "도민연합뉴스",
+   "press": "메가충청뉴스",
    "date": "2026-12-31T11:11:01+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAxajVJVFhacURkM0JrNlVvd0g5dnhpcFVybHBRbzgyZElTUGRtQnREWXNxUFNxcXhZVDJXaEh4MV83cE9KSWJmVFlGZGNKaS1Ga3RsWXFidW4wYk1jeG90UTJOYV9zYVc0S1E?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WMnBsdG5qaEVLMDMycXl1MndLU0c2U2l6STV1WTdkZmJaNHktdkhHVmlaU0txNlpqWk1RUHhGdVBSclByVy1OOHBLWnJUQjh1MmtaTkd0SDdXV202NWxvUXVfMzNPc2RoUnkzNQ?oc=5"
   },
   {
    "title": "크로커다일레이디 '파크로' 다운점퍼, 기존보다 판매율 12%p↑",
@@ -138,12 +180,6 @@
    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1qVEtDVE9WcWtXaC0xX0JDeGxUeFdRanZFckpfa0hiLUx5d3pvYW5XRHljOE5NaDd6MmszclM1LVZCRC1lSkpfLUlPa0JNQkFfbEZV?oc=5"
   },
   {
-   "title": "[연예PICK] 김연경, 여성 운동선수 최초 MBC 연예대상 #shorts #김연경 #배구 #MBC #연예대상",
-   "press": "MSN",
-   "date": "2026-12-30T18:33:49+09:00",
-   "link": "https://news.google.com/rss/articles/CBMizgNBVV95cUxOMFM2RFN1d0NkV3hXQldCdWFGeWxtRWZLUFdnX1kxSTJySlI3Tl85U3FGdE9ISkJta3pXcEZ6OGRpblVzaVlHTUQwRkhEbHZqQmhrandDbTRtMzhzWUc5bXJDQWF2VVpxX2NDeURPZVhybDVPclNWM1Z5RDFyTDFBMl8tV3ZNNXNLS3lSR0syajd4bGZGMF8zcXVsX0VNZFJpbVgwYW1oLXhjeFdlbEZZWFBvdlRzNFN2QnVSV2p3bzVocGNWajkzbU1Hd1BjVDNSaTU5LU55ZTF1Wi1hRU9wbDJHeXFWY19JTkl3cnl5ZkZXM2xTMnZyR2ZqWkJoblN4VFdjd19pS2RTeWFiaW9KdDQwMDQ1RTBlSUhMWktuNWlRWGVEcjhwaU84WlNlSFROdmRiVmxibzc4aDNlN2FsN0JxcHF3ODltdzFCQzRnMDYwYnowc2JOWnk5Q2Jtd1VvZDNrc190d1d3ZVpKTnpCUkVRV05sSHpyY0ZvaHBmWC1XcU8xRmNKUFFSaHJ5a2dpSHV0ZXRDRFMzY1F4MFc1a3djZXlfYkYxcThVbjg3azVnVlh5TThNdUMtbVVtQTlac3hxUS02LUMwUTRVY1E?oc=5"
-  },
-  {
    "title": "이천농협, 조합원·준조합원 파크골프클럽 2개 만든다",
    "press": "경기일보",
    "date": "2026-12-30T18:15:37+09:00",
@@ -166,12 +202,6 @@
    "press": "헬스이슈앤뉴스",
    "date": "2026-12-30T17:38:02+09:00",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXVDlsTEZqeEhFdGNJNDVYRElCV19vN3c0NGoxekZlVUlBdGpKalpTaFJ5V2k5UWtIUXFtclgzMENyVVNuSk0wM0MyVVlCcF9VT25KWFlCVmV2aGRscklzeXpYdXpHZ216?oc=5"
-  },
-  {
-   "title": "한미사이언스 DK센텔리안 外(제약보국)",
-   "press": "뉴스클레임",
-   "date": "2026-12-30T17:20:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5naWY2NUFmSG5WcXlURm5iZHByY05ubGVXakZOR2xQdXk5WC1rR01NSVd4bXJHcjc1THQwMWRiUlJieHIwVURFTWlKUHRGVzZtQWtQN3dBZk96NWdWc2ptT213TnU5QTNiOXh6dzZHb3g?oc=5"
   },
   {
    "title": "총상금 8,000만 원… 임팩트파크골프 ‘제2차 겨울파크왕 선발전’ 개최",
@@ -282,6 +312,12 @@
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBZdDhMYXQwVTNLd0g2TmZ5X2tmQVZtSS1QcGc1dFNyTEYzMVRUcXRES25sSU9pUjJkZm12SWNoMkpzTF9PdlFMRHBVTXk0RUd4dXc?oc=5"
   },
   {
+   "title": "한미사이언스 '케어미', 파크골프 통해 시니어 시장 공략",
+   "press": "메디파나뉴스",
+   "date": "2026-12-30T13:52:41+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82ZS1pYjZCeTdIR3BHZDBqZkdoREJGZUJLeDJablhsMF9XdG5YUnVqaXFsT0VxNVBwY3prMU9Qb090Skx6eC1CcW51QzhOTWhiT2xyTEsyQ0dOREd3RmlEdUYwYnl2OF9wNnpr?oc=5"
+  },
+  {
    "title": "[포토뉴스]양양군파크골프협회 회원 김희정씨 인재육성장학기금 전달",
    "press": "강원일보",
    "date": "2026-12-30T13:49:03+09:00",
@@ -342,12 +378,6 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OZDVid0RHaEhaWXZfVjNTYk5hb3lVWC0tc1VXVlg1b1hMRXpPa3h0MFZNNmNMTmtEdnJCVllJLTNUbTlFaXhxb1gzbnMwUFlWTktsSU5CZEFhUjZuR1dWRkxPZnBOdnhoLTNXeWxlbw?oc=5"
   },
   {
-   "title": "발달장애인 프로파크골퍼, 내년 세계 첫 배출 도전",
-   "press": "파이낸셜리뷰",
-   "date": "2026-12-30T07:42:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4wMXhRZWtVX1Q1WEFzTjdEOUV4UF9PQnNYcGJFa2VlRE0zNVhaZUk3YjEwb3JQYVZna0lDUzNpQW41YThZdzhSSUd5NGloeU8zYWxoaEN1ZG1LMnBiUzg3ckNIOHkwWnpfcjRNUlJSY2gzbDYzdEE?oc=5"
-  },
-  {
    "title": "[파크골프 산업 大賞] 대한민국 파크골프 산업을 빛낸 주역들…시상식 성료",
    "press": "지이코노미",
    "date": "2026-12-29T20:14:30+09:00",
@@ -396,6 +426,12 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPdS1WQ0pUaXNGUkJaaGxqVFlMSlI0b0liUE9VS0xzWkFzcTNGSnpaTHhpeWljZUhsR3BUM0l5c3RxN1hQTGRFRFB2ckJYS0tzWFVTN19zdk00NFlmOEtoaVpydUlIY2gxVU1hTm56QQ?oc=5"
   },
   {
+   "title": "고서증암천 파크골프장 임시 개장",
+   "press": "담양자치신문",
+   "date": "2026-12-29T16:01:12+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjS1hhd0pfeS1EcWM5cnAxR1IyenhGbXJVSllyUFMzUm1oVV9USnNkUkRMajhmTnpOam9VeEU5VURnTmRYQ0hmRmV2bm9NdjN3VDE5QjRBbWZYTGJXeFA0alZBNU9xaTFXNEhZdUlqQQ?oc=5"
+  },
+  {
    "title": "[예천인터넷뉴스] 이게 논이지 파크골프장? 시설 엉망 이용자 분통!",
    "press": "예천인터넷뉴스",
    "date": "2026-12-29T16:00:05+09:00",
@@ -403,9 +439,9 @@
   },
   {
    "title": "사하구 파크골프협회, 이웃돕기 성금 기탁",
-   "press": "부산일보",
-   "date": "2026-12-29T15:36:19+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQN0Nid2REdU5vdmdSV2RXQzNzV1c0S3ZDb25KYXJhTVVDaXBmQk9xSmVlYXhOblpoYk5iWEFnLVd5SkJ1UlFWd014cWdMRzUzVDF3VV81Nzk1NFRvNzRpWXlKemdUelVZOUZvaklCS3FkZmQ3aVIxcllrU25QdjI4QmdB?oc=5"
+   "press": "국제신문",
+   "date": "2026-12-29T15:30:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPOXdLTGdyYV9xc3MxV1JhQ2lUNUlaN19LQWhONk1yMWpNQnJDWjk1aE1TU2M1dFBLV1VpR0Iwa3J2TVVfSEZWUTBzSFZoTHlBdy16VFpLdWloRlRFdmFnRjk4X1ZkeU05TzhyOThQX2RwY290ZUpjZklHbGFpZ2lOZWFLTHFodDhYTUZZ?oc=5"
   },
   {
    "title": "청송군 진성파크골프클럽, 이웃돕기 성금 50만 원 기탁",
@@ -430,24 +466,6 @@
    "press": "뉴스팟",
    "date": "2026-12-29T10:40:24+09:00",
    "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9MeGRPekFKVzdEUGtvRFZJNEpqY0hsVHN1bUp0SW9FRU9xdk1DSTNnTGs4R3hWem1HMUVoRHFzQ2NOU2s?oc=5"
-  },
-  {
-   "title": "대구 달성군, 하빈파크골프장 준공…전 읍·면 파크골프 기반 완성",
-   "press": "헤럴드경제",
-   "date": "2026-12-29T06:03:45+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OZkQ0M1hWT0RhcTR5UURUdGpzMEZyVk1JbEhhNzJMVEdiS193bHdLYm1aMFZmWEx1Qml6NlNNQldVbmdwYW9oSzAxSmtkSGVMSWc3MTNn?oc=5"
-  },
-  {
-   "title": "파크골프협회교육, 자격증 취득을 넘어 건강 증진과 의료복지 지원까지",
-   "press": "정안뉴스",
-   "date": "2026-12-28T19:13:22+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LTjRaMjl3anZnUWlkVl85Q3dPenR5ei12SHQ5MTYzQ2NkclV5YnVLNGh6Y2ZIZkVYUm1GZnhsWmhnbGQ2Z3l4aU54VzA3RUVlVnV6VnQ3Rm1CVEFONFdpcnk3WUM?oc=5"
-  },
-  {
-   "title": "[화제] 달성군 파크골프 ‘마지막 퍼즐’ 맞췄다!…하빈 준공으로 243홀 확보",
-   "press": "파크골프투데이",
-   "date": "2026-12-28T17:38:41+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZYVhQNWNVTjBFRnFqVURnWGJKcTdmQzFqdzB5MVpjTG45V3pJVUdrTUJFS3BKbktPZm40V0U5eng4QjQ4X3VuT2VqeUxNeVFJRXpaaWtZOEJSYlVTdFBReTZpaUpEblVIdmhsX29nZw?oc=5"
   },
   {
    "title": "충북인삼농협, ‘파크골프클럽’ 창단식 열어",
@@ -484,18 +502,6 @@
    "press": "파크골프투데이",
    "date": "2026-12-28T12:58:56+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBuUUZrWnM1cmh0RXR5LV9ISVpsaEQyczEwNWRVcUJiY2p4NHhGX0VsNU9rS0dCYlVkdmE4SnpsTS1ybkgtWmRsQVpQNEtJNmdRaHptQl9WbDB4MnFQeFNDaEI4d0xzYWh6MHhmdno3aw?oc=5"
-  },
-  {
-   "title": "달성군, 하빈파크골프장 준공…9개 읍·면 ‘생활체육 기반’ 완성",
-   "press": "뉴데일리 대구경북",
-   "date": "2026-12-28T12:10:56+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9WSmVWX1FYeDQwZ2t0NUtHUVFfTlN5bUtWN1F3azJqcHFHYzY3QXFFZDJSc2FsQVVYWjJoQzhwOW5BSS1RU09hNl9TSE9CQkNoVU1LQktsV0xmbjZEMG1UWnJROTF0U2czd3J0RG84MWVEVnphX1Izb2l30gF_QVVfeXFMTlEzWi1iZnhEdkhZSnRhaktDYWtaQTdGQnp0ck4xbEVfNHM5dHRRS203MGxPWjhRV2c5eXF6LWNuQ1NBdFhaa29sMmFhRm00ekFLT0U1R0NjZHBaVmdsVjE4elNveUp5ZlpWb1RZYjVHTFNFZlhXbUxLYnFCdXNjUQ?oc=5"
-  },
-  {
-   "title": "군위군, 총 180홀 규모 파크골프장 조성 박차… 2단계 99홀 전략환경영향평가 공개",
-   "press": "스트레이트뉴스",
-   "date": "2026-12-28T12:08:52+09:00",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9HOVBlNEctN1gyZk51WGx5Rlp1MnVpaGZDN1lNd0tiaF9rYk55QUlSQzdEMGJVNjJ1ZDQ3TkE3RzhPdmVQY1pwTFl5eHVrM1JSMmQ3amVmN3Y3SG9GU1VyN3diSTk2TVlVT3NrQlZ0c3lkelnSAXdBVV95cUxPeDJzWDV2aEsxZDlJcUdPQ0k0T2dxTkFXNXFiM1QyR25PbmlWa2hoWEVfZlF5enZTcHZsS1FCNzd1VXBJS1ZycVZkc3BaYktYVGdsMU55QkJ1WFY5ZUxXbzVPLXBLRjRIUFhMVVFOTG9tRW5KeGdVRQ?oc=5"
   },
   {
    "title": "임팩트파크골프, 국민체육진흥공단 ‘2026년 우수 스포츠용품’ 선정",
