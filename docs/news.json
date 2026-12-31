@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T01:41:06+09:00",
+ "generated_at": "2027-01-01T03:37:26+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 89,
+ "count": 90,
  "articles": [
   {
    "title": "대전 중구, 유등천변 9홀 파크골프장 준공…내년 봄까지 출입 제한",
@@ -84,6 +84,12 @@
    "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOWlFyc3dmY2lfaUxkYUF5TFFKUnd1c25YYVg2V0lpUjhxdU9fb0ZMeUxiVzFJeGhQd2RTVXFzX25VZVgwaHFSYU9WZWliT1RzYlpqLWRkNEZUdzlpbF82dWp2S2dtZXhGZU9tVVE1Wkp6d3ZwbGVKRGhJQi14UnNNaUVQaS1Fc19Tdno4aUMzUFdJSEgzQUphQi1LNjdYbmhIaFl3OXo0QWJBTDg1ajBrVDZxWG9pVnBkaTZXNl9URzlOTFRhNEFUWHFJZHoxX19GLTFMdHVzRjVVWVpNVHZhS3VTdl9TMC1hU2J4ZlU3SngzaXZBd0tHTEE1YVNTTmdXOGNibFFYdktBTWNjUDZaVXRQTUpDSjBS?oc=5"
   },
   {
+   "title": "대전 유등천변 ‘중촌파크골프장’ 준공... 내년 봄 정식 개장",
+   "press": "비알뉴스",
+   "date": "2026-12-31T12:25:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5kbElLNHE4dVpwMXpiUm1kelNQYmdVX3ptZHJLQ3NLOHI4akFXNW1hQTNxSXhLTnNiN05iZ19CYjdla1VHdzBLd2ptc0dyY05ab2ZldGFNb2RjdlFHbERDUTdkcHctaF9DREE?oc=5"
+  },
+  {
    "title": "등굣길 파크골프·점심리그, 옥천중 교육감 표창",
    "press": "옥천신문",
    "date": "2026-12-31T11:57:02+09:00",
@@ -124,6 +130,12 @@
    "press": "미래경제",
    "date": "2026-12-31T10:30:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0UFJJT0I5NVFzcWJrNkotRGs4WE80R2FWaW54cWxrV192Y21tLWthQWRobnJxMmZPcDg0VHRzYVI0aGl4b0VTbmgxTWlLazRlaUNrWEROdlgzNVF1YTRnUV8zWjVFQjY5Y1ZtNQ?oc=5"
+  },
+  {
+   "title": "[위클리오늘] 산업일반 소식_한미사이언스, 대원헬스(12.31)",
+   "press": "위클리오늘",
+   "date": "2026-12-31T10:13:42+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tTGxoandUREtZNFhxWTNxZENNNENxMEtkSEhGWGc1X25MSE1kRkVySzctaWdQTV9XbTR5dEwxdDNmajRUUXhGa2hiUTFkRnB5bEF2T1ZpaXpVRlM3V3N6RjNxdXM1cjNaWDBhYlFn?oc=5"
   },
   {
    "title": "한미사이언스 ‘케어미’, 스크린 파크골프 대회서 시니어 접점 넓혀",
@@ -414,22 +426,10 @@
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5hOE8tMmN3UjZZckdIUEp5azdfOUVtSjJtRF9uakgtTUlXNWpQWWI5OG9BMExCMTNFb3dxaDNyZ2F0LThSRkN4YndXaUttQkt2UGFzbnY2MGRYSUt5N19sM2hZWQ?oc=5"
   },
   {
-   "title": "[화제] 군산 섬마을 폐교 2곳, 파크골프장으로 ‘부활 티샷’",
-   "press": "파크골프투데이",
-   "date": "2026-12-29T16:01:35+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPdS1WQ0pUaXNGUkJaaGxqVFlMSlI0b0liUE9VS0xzWkFzcTNGSnpaTHhpeWljZUhsR3BUM0l5c3RxN1hQTGRFRFB2ckJYS0tzWFVTN19zdk00NFlmOEtoaVpydUlIY2gxVU1hTm56QQ?oc=5"
-  },
-  {
    "title": "고서증암천 파크골프장 임시 개장",
    "press": "담양자치신문",
    "date": "2026-12-29T16:01:12+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjS1hhd0pfeS1EcWM5cnAxR1IyenhGbXJVSllyUFMzUm1oVV9USnNkUkRMajhmTnpOam9VeEU5VURnTmRYQ0hmRmV2bm9NdjN3VDE5QjRBbWZYTGJXeFA0alZBNU9xaTFXNEhZdUlqQQ?oc=5"
-  },
-  {
-   "title": "[예천인터넷뉴스] 이게 논이지 파크골프장? 시설 엉망 이용자 분통!",
-   "press": "예천인터넷뉴스",
-   "date": "2026-12-29T16:00:05+09:00",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vYWR3emEwTHpJM014cURHN0RYa2FxWEs2VDNGS3ZybTVDSTRoZ0tuVy1ZQW9JdDdxTzYtZlZ5RmVEOTVmbEpyRkE2Q3hSQWVHMkFYMXFYdHY4SnpyekRIYktqOGZ4SDI0RkotYUc4N2lMWXNa?oc=5"
   },
   {
    "title": "사하구 파크골프협회, 이웃돕기 성금 기탁",
@@ -460,12 +460,6 @@
    "press": "울산신문",
    "date": "2026-12-28T20:10:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8tSXRQeWs0MmdBTDczMHZGNFk1TThIV0FaZ2pHVV9NRURQYVFLeENWWXZCQnU5SmNlY1lydlBmajc0V3hjbEp1VU1rUTEwWHJhN0hwdlpDRTFjN2UyLW41alVJRnRJczlFVkRkSEdn0gFyQVVfeXFMTWxNUFgxblJldXdxY2YtUXVXRUIxYThhX0k1QS1jWDF3bzlzSWh6Q3cybU1YQXl6ay0tdG9PZ2RaNHpYa2w0R0EtdUViT2RSR0hjLU90UG0zYW1YUTZiNEo3a1MwdmFpX0ZoMGlXaGxlOXZ3?oc=5"
-  },
-  {
-   "title": "파크골프협회교육, 자격증 취득을 넘어 건강 증진과 의료복지 지원까지",
-   "press": "정안뉴스",
-   "date": "2026-12-28T19:13:22+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LTjRaMjl3anZnUWlkVl85Q3dPenR5ei12SHQ5MTYzQ2NkclV5YnVLNGh6Y2ZIZkVYUm1GZnhsWmhnbGQ2Z3l4aU54VzA3RUVlVnV6VnQ3Rm1CVEFONFdpcnk3WUM?oc=5"
   },
   {
    "title": "[화제] 달성군 파크골프 ‘마지막 퍼즐’ 맞췄다!…하빈 준공으로 243홀 확보",
@@ -534,10 +528,22 @@
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kdE9wYXhzdHlZRHY0c3NOa0kwYnVSXzg1QkZ4bnB6RjB3NkExcFczTnNacWFqN21OM1hYbjZ0ZGVvWVQ4OTE1ck1FSlJiVmZuN0ZyYy1xMmIybVl3Umk5clduY3ZLVUxGWEV5ZDZoX2xhRHc?oc=5"
   },
   {
+   "title": "파크골프협회·구체육회 운영 실태 지적",
+   "press": "영등포투데이",
+   "date": "2026-12-28T11:58:57+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90VUZZWGZRUmJvR1FkZVdGR091QW5EMUdXVE5URC1Nc1RsUmY3eHFmNVFRVDNVeGk5WldNZ1k1ODVhOXA5ZnNiRlZmYzFKVG8wamw3dmM2SnJRZWNLcDA4M3JxUzJyVmpMaXc?oc=5"
+  },
+  {
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
+  },
+  {
+   "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
+   "press": "경북매일",
+   "date": "2026-12-27T10:45:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pQURjSU9ZTC1ReTd1Q1hoaVdJRTZ1WmNrNWVPU2UwSk5RY0lCeWVHMTlrRkNjcTQzT3g3d3dZRVZsTi12RDhIR0duSDlYWWs1NWlyOGJSdGc5UQ?oc=5"
   }
  ]
 }
