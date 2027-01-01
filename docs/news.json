@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-02T01:38:34+09:00",
+ "generated_at": "2027-01-02T03:34:53+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 56,
+ "count": 58,
  "articles": [
   {
    "title": "크로커다일레이디, 파크골프 라인 ‘파크로’...나티, 아카이브 세일&SS27 신규 입점",
@@ -108,16 +108,16 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5kbElLNHE4dVpwMXpiUm1kelNQYmdVX3ptZHJLQ3NLOHI4akFXNW1hQTNxSXhLTnNiN05iZ19CYjdla1VHdzBLd2ptc0dyY05ab2ZldGFNb2RjdlFHbERDUTdkcHctaF9DREE?oc=5"
   },
   {
-   "title": "등굣길 파크골프·점심리그, 옥천중 교육감 표창",
-   "press": "옥천신문",
-   "date": "2026-12-31T11:57:02+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55TjZlR0dnNlpxNWNuckNvT1lhTUxuSDNsdkxNRW1ZdVJyeUlqQmN2M0s3UlJibGFPaXRpUC1tS3FMY2FJT0diWlJ0NldrMDBSZlI5Mnk3OEkyX1phWUdPRFJFWkJZWm52TVE?oc=5"
-  },
-  {
    "title": "대한파크골프협회, '제1회 대한민국 파크골프 산업박람회' 개최",
    "press": "MTN 머니투데이방송",
    "date": "2026-12-31T11:37:46+09:00",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ldUFLNGZmTUFMM2R0WTFTVUFrQmVHOG02MUE4eS1rZzRuS0tPUnVVR3ZuTXFyVlNkdWZOQXo0TnRJaFViMWdqMWRzMlhKdHVsUXQ2ajFaSm45Rm5YSE1J?oc=5"
+  },
+  {
+   "title": "패션그룹형지 ‘크로커다일레이디’, 2026 100대 브랜드 선정",
+   "press": "한국섬유신문",
+   "date": "2026-12-31T10:41:49+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBuaGpBOUw0Qy1VY25PaWlOS1VESVRJb3JfcFRTNkU1WHdtUHlpN3plVlQtYS1WaW42NmJnTlg5N1FudmpSN3ZPV2R0VVhVMXczS29ia1ZrSl92YzRjM3VtQXFxcU1zQ3Bj?oc=5"
   },
   {
    "title": "한미사이언스 ‘케어미’, 파크골프 대회 참가",
@@ -228,6 +228,12 @@
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42WG9GRGstYi1ta2I1bFlFN0ZSeWRJNHd1LWxRdU00QThfN3kxTktiT3BhYmZqSjRWbnA2NGlLb0xGNVlQeDE2bjBwSzdDQ2o4NzJzdTRXOFNtcTg?oc=5"
   },
   {
+   "title": "아산 온양6동 파크골프클럽 회원 일동, 이웃사랑 후원금·백미 기탁",
+   "press": "아산데스크",
+   "date": "2026-12-30T13:13:46+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE14R3NtTnhCdXUtVk92WW5SbU9fSWNPWkpsczY5VFE3aEQ2WUtPWGpkblVCazZYQmRhekVYbUludktkaEN6Zk16TjltaE53V1pzOXpObm1VNDRhXzRYU2Jhd0xwQk9wcVZOOWdJ?oc=5"
+  },
+  {
    "title": "한미사이언스, 스크린 파크골프 대회서 시니어 영양식 체험 지원",
    "press": "메디포뉴스",
    "date": "2026-12-30T13:06:08+09:00",
@@ -274,6 +280,12 @@
    "press": "파크골프투데이",
    "date": "2026-12-29T16:44:45+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBIYnNxNm5UYmZNcnJjQl9FRGlkTDkzSGFhSVN0U3prZW5wWHl1eHBzajFzZzRTeFpsTVRNcDFkaDZkTXFYSkVXX1dwS0todGtxT3NMYjRSM1MtR0RLdUtZZDJFY1JTeV9Jc2l3T0VaYw?oc=5"
+  },
+  {
+   "title": "[화제] 군산 섬마을 폐교 2곳, 파크골프장으로 ‘부활 티샷’",
+   "press": "파크골프투데이",
+   "date": "2026-12-29T16:01:35+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPdS1WQ0pUaXNGUkJaaGxqVFlMSlI0b0liUE9VS0xzWkFzcTNGSnpaTHhpeWljZUhsR3BUM0l5c3RxN1hQTGRFRFB2ckJYS0tzWFVTN19zdk00NFlmOEtoaVpydUlIY2gxVU1hTm56QQ?oc=5"
   },
   {
    "title": "사하구 파크골프협회, 이웃돕기 성금 기탁",
