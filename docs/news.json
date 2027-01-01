@@ -1,10 +1,16 @@
 {
- "generated_at": "2027-01-01T11:45:39+09:00",
+ "generated_at": "2027-01-01T13:52:01+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 83,
+ "count": 81,
  "articles": [
+  {
+   "title": "[따뜻한 동행] 김선우 쉼터파크골프 회장, 연탄나눔 동참…동장군도 녹인 사랑의 온기",
+   "press": "지이코노미",
+   "date": "2027-01-01T12:03:01+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCTGFkcGtTRjA3UXZvc1FpZWdzajY4N3RVQXpWQnV5OWNFNEFEb3Z2dFRHQjU2d1ZGVUNrazdaR0dFZHZnUWxvU252Q1NRbFhuZlJsTUktbHU3bW9lQzEzWTgyOVk?oc=5"
+  },
   {
    "title": "파크골프자격증 취득 이후에도 이어지는 인연, 대구경북본부 스크린 대회 및 송년회 개최",
    "press": "정안뉴스",
@@ -420,12 +426,6 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPdS1WQ0pUaXNGUkJaaGxqVFlMSlI0b0liUE9VS0xzWkFzcTNGSnpaTHhpeWljZUhsR3BUM0l5c3RxN1hQTGRFRFB2ckJYS0tzWFVTN19zdk00NFlmOEtoaVpydUlIY2gxVU1hTm56QQ?oc=5"
   },
   {
-   "title": "고서증암천 파크골프장 임시 개장",
-   "press": "담양자치신문",
-   "date": "2026-12-29T16:01:12+09:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjS1hhd0pfeS1EcWM5cnAxR1IyenhGbXJVSllyUFMzUm1oVV9USnNkUkRMajhmTnpOam9VeEU5VURnTmRYQ0hmRmV2bm9NdjN3VDE5QjRBbWZYTGJXeFA0alZBNU9xaTFXNEhZdUlqQQ?oc=5"
-  },
-  {
    "title": "[예천인터넷뉴스] 이게 논이지 파크골프장? 시설 엉망 이용자 분통!",
    "press": "예천인터넷뉴스",
    "date": "2026-12-29T16:00:05+09:00",
@@ -454,12 +454,6 @@
    "press": "헤럴드경제",
    "date": "2026-12-29T06:03:45+09:00",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OZkQ0M1hWT0RhcTR5UURUdGpzMEZyVk1JbEhhNzJMVEdiS193bHdLYm1aMFZmWEx1Qml6NlNNQldVbmdwYW9oSzAxSmtkSGVMSWc3MTNn?oc=5"
-  },
-  {
-   "title": "울산북구파크골프협회, 이웃돕기 성금 200만원",
-   "press": "울산신문",
-   "date": "2026-12-28T20:10:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8tSXRQeWs0MmdBTDczMHZGNFk1TThIV0FaZ2pHVV9NRURQYVFLeENWWXZCQnU5SmNlY1lydlBmajc0V3hjbEp1VU1rUTEwWHJhN0hwdlpDRTFjN2UyLW41alVJRnRJczlFVkRkSEdn0gFyQVVfeXFMTWxNUFgxblJldXdxY2YtUXVXRUIxYThhX0k1QS1jWDF3bzlzSWh6Q3cybU1YQXl6ay0tdG9PZ2RaNHpYa2w0R0EtdUViT2RSR0hjLU90UG0zYW1YUTZiNEo3a1MwdmFpX0ZoMGlXaGxlOXZ3?oc=5"
   },
   {
    "title": "충북인삼농협, ‘파크골프클럽’ 창단식 열어",
@@ -496,12 +490,6 @@
    "press": "인천일보",
    "date": "2026-12-27T11:57:01+09:00",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11QjU3MGRJZmJhVW1kOEFiVU5CblhtQUlwdGFXdWI1N3NBaGxrNFlWY0ZiTlVnVnoyNVVUWHpRWXZ4dndRczRZdVNrem1aaXRQaHFNeHRTSHpaX2s1S3J0dDA2V2hJUFJiT0ZPOURiems?oc=5"
-  },
-  {
-   "title": "예천군, 파크골프장 운영 개선 주민 의견 수렴 이용 형평성 높인다",
-   "press": "경북매일",
-   "date": "2026-12-27T10:45:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pQURjSU9ZTC1ReTd1Q1hoaVdJRTZ1WmNrNWVPU2UwSk5RY0lCeWVHMTlrRkNjcTQzT3g3d3dZRVZsTi12RDhIR0duSDlYWWs1NWlyOGJSdGc5UQ?oc=5"
   }
  ]
 }
