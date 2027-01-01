@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-02T05:29:33+09:00",
+ "generated_at": "2027-01-02T07:28:32+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 58,
+ "count": 57,
  "articles": [
   {
    "title": "크로커다일레이디, 파크골프 라인 ‘파크로’...나티, 아카이브 세일&SS27 신규 입점",
@@ -54,12 +54,6 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE91aVZHaF9NampMVHowM21EaHNMUW9uMjh2eXI0dEJBNU1kcHFTNlpQbXk4SURLTmZDM1RnOE1uQzRGREk1ZVFnY2NhcVZ1MHVnNHFDOG5KU0t3N1pXMzlibG9aSDFQb3FHWWE4UWd0QQ?oc=5"
   },
   {
-   "title": "[웰컴 투 우리동네] 수도권매립지 파크골프장으로",
-   "press": "OBS경인TV",
-   "date": "2026-12-31T17:51:15+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBXaGFMUUxTQ1dPUnJ4Vy1KcHdWZ0JfemRLeXloZEZ4NXBiOWJSYWZCNTV2ZHZGU3N6WWxGd1dtSXdWOF9ZalRFcDBQZmZlUHVaLThfdjBzM3NWdkhKTFl1RG1haUhqSFZLTTRJRWln?oc=5"
-  },
-  {
    "title": "청송군 현서파크골프클럽, 희망2027나눔캠페인 이웃돕기 성금 전달",
    "press": "다경뉴스",
    "date": "2026-12-31T17:25:00+09:00",
@@ -108,16 +102,16 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5kbElLNHE4dVpwMXpiUm1kelNQYmdVX3ptZHJLQ3NLOHI4akFXNW1hQTNxSXhLTnNiN05iZ19CYjdla1VHdzBLd2ptc0dyY05ab2ZldGFNb2RjdlFHbERDUTdkcHctaF9DREE?oc=5"
   },
   {
+   "title": "등굣길 파크골프·점심리그, 옥천중 교육감 표창",
+   "press": "옥천신문",
+   "date": "2026-12-31T11:57:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55TjZlR0dnNlpxNWNuckNvT1lhTUxuSDNsdkxNRW1ZdVJyeUlqQmN2M0s3UlJibGFPaXRpUC1tS3FMY2FJT0diWlJ0NldrMDBSZlI5Mnk3OEkyX1phWUdPRFJFWkJZWm52TVE?oc=5"
+  },
+  {
    "title": "대한파크골프협회, '제1회 대한민국 파크골프 산업박람회' 개최",
    "press": "MTN 머니투데이방송",
    "date": "2026-12-31T11:37:46+09:00",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ldUFLNGZmTUFMM2R0WTFTVUFrQmVHOG02MUE4eS1rZzRuS0tPUnVVR3ZuTXFyVlNkdWZOQXo0TnRJaFViMWdqMWRzMlhKdHVsUXQ2ajFaSm45Rm5YSE1J?oc=5"
-  },
-  {
-   "title": "패션그룹형지 ‘크로커다일레이디’, 2026 100대 브랜드 선정",
-   "press": "한국섬유신문",
-   "date": "2026-12-31T10:41:49+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBuaGpBOUw0Qy1VY25PaWlOS1VESVRJb3JfcFRTNkU1WHdtUHlpN3plVlQtYS1WaW42NmJnTlg5N1FudmpSN3ZPV2R0VVhVMXczS29ia1ZrSl92YzRjM3VtQXFxcU1zQ3Bj?oc=5"
   },
   {
    "title": "한미사이언스 ‘케어미’, 파크골프 대회 참가",
