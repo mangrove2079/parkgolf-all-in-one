@@ -1,15 +1,21 @@
 {
- "generated_at": "2027-01-01T09:42:53+09:00",
+ "generated_at": "2027-01-01T11:45:39+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 84,
+ "count": 83,
  "articles": [
+  {
+   "title": "파크골프자격증 취득 이후에도 이어지는 인연, 대구경북본부 스크린 대회 및 송년회 개최",
+   "press": "정안뉴스",
+   "date": "2027-01-01T10:10:58+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWUEFLYXhjbVRWTzhjRlVyMlVBRFNBM28tTUxFdUpZckxHREc4RlhwR2ZLZFRZLUVTejFCRUhtOFdLVllseXFYc3kwYWRSMS03MUM5ck9HTGRCdHVvWDBDMlhndVc?oc=5"
+  },
   {
    "title": "대전 중구, 유등천변에 9홀 규모 파크골프장 조성",
    "press": "중도일보",
    "date": "2027-01-01T08:39:08+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1aZlh3OFBKcmU1UXVxZ2dtYUQ3MXpCMW9jX0Q3N09NZUZMVHZlSV91Q3dLM2E3SzZjQTVlYTFaUXJuOXFHNjFBZ3VJN25uUGoxcmdXbEtLeGhNSTd6ZG02dk8wWk0?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NSTBfNUwwTUhDLTlKNFUwdG5BY0oxNmpUUk93dWFxZE9MandKM29JaUE4YVNaNml2NUt0QmREVFg2ZjNfcUpxU3ItTC1PQnB2ZWxOQldoTmkzOEZkc0JjelVHOGJLeTVQbzU2TA?oc=5"
   },
   {
    "title": "대전 중구, 유등천변 9홀 파크골프장 준공…내년 봄까지 출입 제한",
@@ -192,22 +198,10 @@
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14aGNrT1UyVkt6NExRRmNBS29ZTVdmN1JIaVBqenlxcGdZSkJpNUE2UEJZNHdKZjZ0Y1hEelpfRlFjelN5SHZkcWlyejRYLWNZZXBIdHdOR19hTXdQQ1BMWEI0RTE0VHVSNGtYUWRB?oc=5"
   },
   {
-   "title": "이천농협, 농심천심·하나로 파크골프클럽 회원 상견례 및 임시총회 개최",
-   "press": "하나로신문/일보",
-   "date": "2026-12-30T19:22:28+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1qVEtDVE9WcWtXaC0xX0JDeGxUeFdRanZFckpfa0hiLUx5d3pvYW5XRHljOE5NaDd6MmszclM1LVZCRC1lSkpfLUlPa0JNQkFfbEZV?oc=5"
-  },
-  {
    "title": "이천농협, 조합원·준조합원 파크골프클럽 2개 만든다",
    "press": "경기일보",
    "date": "2026-12-30T18:15:37+09:00",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZSVhwd0plUjlPRnZJTHQyN0xhOFBqM3JlSTZjTnZZMEN0WjRDV0lvZEtLcXdSZGpzdUxHV0l1cDdoVTNqTjRVcW9LX2pLSXFXdHIxRjRMV1lxT0U?oc=5"
-  },
-  {
-   "title": "경북 청송영양축협, ‘청송영양축협 파크골프클럽’ 창단",
-   "press": "농수축산신문",
-   "date": "2026-12-30T17:56:41+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYeUg3SWJ1a1FDOUpER0hPdVZ5UTFIZ25QSmdiUEh0NkpRTmd1TTdFYmxXMmR1Q2FRd1VYUzNYZXdqcHRZZWRnU3hVTHJaYUQ4RVUwbHdxVG85UHJ4Nk9zMThPemdVdVpoWW1UVg?oc=5"
   },
   {
    "title": "스크린 파크골프 대회에 오른 ‘케어미’...한미사이언스, 시니어 접점 넓힌다",
@@ -366,6 +360,12 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OZDVid0RHaEhaWXZfVjNTYk5hb3lVWC0tc1VXVlg1b1hMRXpPa3h0MFZNNmNMTmtEdnJCVllJLTNUbTlFaXhxb1gzbnMwUFlWTktsSU5CZEFhUjZuR1dWRkxPZnBOdnhoLTNXeWxlbw?oc=5"
   },
   {
+   "title": "2026 대구 체육인의 밤 성황리 개최",
+   "press": "OMATE 시니어",
+   "date": "2026-12-30T08:18:47+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ucEtiSnFxTk4xVjBDUF9mWDVycUlCSDZmTWhOYnFYMW9NR0x0RWp6dURodTZ3S0RkT0FkZGM4bkljV19TNHAySGd2T09sbGlVRXgxNWc3TXVVV3VydG9qSnUwX1c?oc=5"
+  },
+  {
    "title": "[파크골프 산업 大賞] 대한민국 파크골프 산업을 빛낸 주역들…시상식 성료",
    "press": "지이코노미",
    "date": "2026-12-29T20:14:30+09:00",
@@ -477,7 +477,7 @@
    "title": "대구 달성군, 하빈파크골프장 준공…군 전역 읍·면 파크골프 인프라 마무리",
    "press": "대한경제",
    "date": "2026-12-28T16:26:25+09:00",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5tdUN1TGdPd0xOR0xkRXR3a3hHWDQ0eW5lQXRIQzhvdDRzRkR2UGI5enN0YnBWeUF3bkZuVUVDQ2M2bVNJWnd5VDdyeE1rQzlXT3dISVgtMGRKajl2bkZFOXJDa1E1dkF3Vkx0R1BoWkNBMVU?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBoaWhyNXNwajBXZXlDZ0hEeUVHRkVUOEs0ZmhFYTR5anhIZGxoU1YtcXB6eXJrZmFvYU9lR2JJVnpScFVRenVIeTZNLUs0dXU2eXBCYmFaVmY0QzR4eFhUVzdkZnVNRXdNandLVTM3Y3JtRnY1?oc=5"
   },
   {
    "title": "[기고] 제주 관광의 새 미래, 파크골프 등 스포츠 인프라에서 답을 찾다",
@@ -490,12 +490,6 @@
    "press": "대한경제",
    "date": "2026-12-28T12:07:22+09:00",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kdE9wYXhzdHlZRHY0c3NOa0kwYnVSXzg1QkZ4bnB6RjB3NkExcFczTnNacWFqN21OM1hYbjZ0ZGVvWVQ4OTE1ck1FSlJiVmZuN0ZyYy1xMmIybVl3Umk5clduY3ZLVUxGWEV5ZDZoX2xhRHc?oc=5"
-  },
-  {
-   "title": "파크골프협회·구체육회 운영 실태 지적",
-   "press": "영등포투데이",
-   "date": "2026-12-28T11:58:57+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90VUZZWGZRUmJvR1FkZVdGR091QW5EMUdXVE5URC1Nc1RsUmY3eHFmNVFRVDNVeGk5WldNZ1k1ODVhOXA5ZnNiRlZmYzFKVG8wamw3dmM2SnJRZWNLcDA4M3JxUzJyVmpMaXc?oc=5"
   },
   {
    "title": "한국학교파크골프연맹, 내년 1월 13일 ‘2027 신년 SPG어울마당’ 개최",
