@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T17:44:40+09:00",
+ "generated_at": "2027-01-01T19:41:33+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 62,
+ "count": 60,
  "articles": [
   {
    "title": "402개 구장 돌아 173곳 추려 담은 ‘파크골프장 가이드’",
@@ -27,7 +27,7 @@
    "title": "대전 중구, 유등천변에 9홀 규모 파크골프장 조성",
    "press": "중도일보",
    "date": "2027-01-01T08:39:08+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52RU9leTZ0bE1sb2ZNaV91cGttQnFUWFBIM19iZ2RaU0dDVFUzXzFiUlJEVFNiOF9INXFzQ3JybDlPbGZ5Rk5SOC1WWUJIckl1YmIwWHNWMnZveFVCcVFsRmdwSQ?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NSTBfNUwwTUhDLTlKNFUwdG5BY0oxNmpUUk93dWFxZE9MandKM29JaUE4YVNaNml2NUt0QmREVFg2ZjNfcUpxU3ItTC1PQnB2ZWxOQldoTmkzOEZkc0JjelVHOGJLeTVQbzU2TA?oc=5"
   },
   {
    "title": "대전 중구, 유등천변 9홀 파크골프장 준공…내년 봄까지 출입 제한",
@@ -63,7 +63,7 @@
    "title": "대전 중구, 유등천변 중촌파크골프장 준공",
    "press": "뉴스파고",
    "date": "2026-12-31T15:59:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1WOVJHeWRHQkQzMzhrdjZ4T2tqbDF6NWlQMEktVEV3Vzhfd3U0VG5BR2owZE5sYjRNZTZmNXFwZlI0QjFtdlE?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zMlpMZGFvWEM1Rkk3bEZpanQ3aXYxa251SFE5SzR5N1Z3NEZVSG1uQ1N2ei1LSk9VTzZ5TzZFVXE1QnNjX1UtV2I5bVRpXzVkZkE?oc=5"
   },
   {
    "title": "한미사이언스, 파크골프에 영양 더하다…‘케어미’ 마케팅",
@@ -144,22 +144,10 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HNUFKSFhxZTdyVGRDTm14T05MRkZ0RGowTFpwSVpJLTBacUtmc0pTMEpTc2E4WTdrM1B0VUQ5N2dGUzR6YkJFeUdTR25haXFBekpTWWV4RzhmRENMOHlWQnFLdExncUF2NWc?oc=5"
   },
   {
-   "title": "한미사이언스, 케어미 앞세워 시니어 고객층 확대",
-   "press": "FETV",
-   "date": "2026-12-31T09:13:23+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fWUpBcldZVzQxYl9reGVFaGppZDNzbUdNSl9waF9HRl9DalJ5STlHT0NiYXBfQlo2RmF2cFhtOVJORnQyVWsyRU1mZ09Bc1FFUEVZSUQ3cTdJLVU5el9xV1B1WUdxSlBO?oc=5"
-  },
-  {
    "title": "한미사이언스 ‘케어미’, 파크골프 대회서 시니어 건강한 일상 응원",
    "press": "한국의약통신",
    "date": "2026-12-31T09:11:12+09:00",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQSlJuejlyaW9ZUTdKeV9Idmg3RllzQUNQUnd2RE5oZ3NtZlNXbWFBN3hjdE9USXgtV0VpcWN4emhjQlF3MEdXMnBLYU5BRFkzSHZlRjhfbThqQUxYQTJKQW44RDRRLTctOXA0?oc=5"
-  },
-  {
-   "title": "한미사이언스 ‘케어미’, 파크골프 대회서 시니어 접점 확대",
-   "press": "한국금융신문",
-   "date": "2026-12-31T09:07:25+09:00",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBiOXI0NUxpMzVXdWt6ZjIzZklSVU12S01rcEFNak14bHZSN3NJY0JTNGlPU1dSSGM4YTlfRUlrc2tzeXFhdERSWGZGYTdpLTkzczlVckhnTlRGZ205bmc5NTdHeEg2QVV4Um15aWRYc3BLb1VMSmhKbGMtbw?oc=5"
   },
   {
    "title": "﻿한미사이언스 케어미, 시니어 파크골프 지원",
@@ -202,6 +190,12 @@
    "press": "농수축산신문",
    "date": "2026-12-30T17:56:41+09:00",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYeUg3SWJ1a1FDOUpER0hPdVZ5UTFIZ25QSmdiUEh0NkpRTmd1TTdFYmxXMmR1Q2FRd1VYUzNYZXdqcHRZZWRnU3hVTHJaYUQ4RVUwbHdxVG85UHJ4Nk9zMThPemdVdVpoWW1UVg?oc=5"
+  },
+  {
+   "title": "제약업계, 영양식·관절 건기식으로 시니어 시장 공략",
+   "press": "포쓰저널",
+   "date": "2026-12-30T17:33:56+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9tbzJqM0RTWUFOODdSUG8xd0h0dHI1OWVRUHhEemthSXVtOFE0eFlIZjVOYWJKOHRvb0RDTC1FTWVXZHYwWTVDcm1CZ00zMWQ1bjg3MWpiZUlSMWhwQTBCWURISGQ?oc=5"
   },
   {
    "title": "군위군파크골프협회, 연말 이웃돕기 성금 100만원 전달",
@@ -318,22 +312,10 @@
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oMUpaT2M2amxtS1hvejZDa0gxUkFicUwwaWxQbHNlRldabVJmVjRoejQwSVFWeXAzWER1emh0M1MyVHhCb1FxWXN6ekJ6TjJxWC1Dbk14RXAtMDRLV1dtNFdBN1lQbVk?oc=5"
   },
   {
-   "title": "광양시 파크골프장 내년 직영·유료화 시행",
-   "press": "광양경제신문",
-   "date": "2026-12-29T14:27:02+09:00",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE93TnFfWHVKekZadkFrT1pORmppcVB0TWtkaktYMWJEQnhyR29ZUE1IRFpGNFNTTGZadTE5ZkF1bUtYaktjX2NjbjdyVlZxRWFPT3dEYTloRVl1ZldJdzV5c3YycWN3VGJtbUJB?oc=5"
-  },
-  {
    "title": "영월파크골프협회 동강클럽, 이웃돕기 성금 기탁",
    "press": "참뉴스",
    "date": "2026-12-29T13:10:22+09:00",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XYWZhcmgzRkVYczE3RVZzM2tvTHc1SmpaTjRob3dDSmJlMVU3cEJtb0ZySzVBT0JlaVJhM2JqV1ZYb0paYVpJRFdaQVpKNHl6a2V2eHFYMzlpWlE1WmFaUkdrSVFLT0NYQ0RR?oc=5"
-  },
-  {
-   "title": "영월군파크골프협회 동강클럽, 이웃돕기 성금 100만 원 기탁",
-   "press": "뉴스팟",
-   "date": "2026-12-29T10:40:24+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9MeGRPekFKVzdEUGtvRFZJNEpqY0hsVHN1bUp0SW9FRU9xdk1DSTNnTGs4R3hWem1HMUVoRHFzQ2NOU2s?oc=5"
   },
   {
    "title": "대구 달성군, 하빈파크골프장 준공…전 읍·면 파크골프 기반 완성",
@@ -358,6 +340,12 @@
    "press": "대한경제",
    "date": "2026-12-28T16:26:25+09:00",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBoaWhyNXNwajBXZXlDZ0hEeUVHRkVUOEs0ZmhFYTR5anhIZGxoU1YtcXB6eXJrZmFvYU9lR2JJVnpScFVRenVIeTZNLUs0dXU2eXBCYmFaVmY0QzR4eFhUVzdkZnVNRXdNandLVTM3Y3JtRnY1?oc=5"
+  },
+  {
+   "title": "“군산 옥산파크골프장 조성사업 예산 복원하라”",
+   "press": "전북일보 인터넷신문",
+   "date": "2026-12-28T13:27:10+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ka0pFWExpOGlra08zVlVYVlh1MmJKYnQ2eVh0MUZKTmdHZm45bnMzeGo4RGxGMDBYQzY5NDRmcThmbGdjQmF2ajNQWExqN1pMOWt4d9IBWEFVX3lxTFA1NGdSbmpRY2xER3ZfdVhnRDhyekNrek9sV2RGTnEwMHhOWnRxMDdOVldUMjMwQVBDWlZaTXdUMXJJQTBHdEJ4aWExTkgyRHM1SlB6MWlwemk?oc=5"
   },
   {
    "title": "[기고] 제주 관광의 새 미래, 파크골프 등 스포츠 인프라에서 답을 찾다",
