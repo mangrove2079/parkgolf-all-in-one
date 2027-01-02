@@ -1,10 +1,22 @@
 {
- "generated_at": "2027-01-02T11:40:28+09:00",
+ "generated_at": "2027-01-02T13:39:24+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 57,
+ "count": 74,
  "articles": [
+  {
+   "title": "한미사이언스, 파크골프 통해 시니어 공략…케어푸드 ‘케어미’ 마케팅 확대",
+   "press": "더퍼블릭",
+   "date": "2027-01-02T12:49:39+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBINWNtNHFwRVMxa0VRdXpKZERqSHlGZV9QRFJrZEZCNkdpTk4yZEc0Q0xGY3VIOVROYlRjU0J3RGZqb0lSQzJ5NGhRczBkampSbFo3bUhzRlhrUUhwdEd6ekdCN01HM2tCWUxN0gFvQVVfeXFMT2xqY1YtekxwZUdPVldYellodFZQc2J1eTdveHZOX2tlWGUzaUJQbXNSZVFCMTNUanItZ0g4eE1RMGRQTmlpSkVSdUdoSjdtaUw3SGU0VFN2SVRrZDBLVmgwaFF0bXhmbkY1UzU4NjJv?oc=5"
+  },
+  {
+   "title": "8000원 내던 60대, 새해엔 2만원…확 달라진 여주 파크골프장 이용료",
+   "press": "서울경제",
+   "date": "2027-01-02T11:00:05+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9qQUhlUm0tclkySXRKVnZfM3ZxWVJfOEhPZFhLRWN6dGdXMWYzUmhFR3dKclVpcUJRSUpYeFZhSkxkT3piWUdhTG5haFhGR05WT1E?oc=5"
+  },
   {
    "title": "여주시파크골프협회, 이웃성금 200만원 기탁…“나눔 실천하고 상생 해법 찾자”",
    "press": "경기일보",
@@ -54,12 +66,6 @@
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9VY3RtdlM2azhVYl9aNXg1RlBVSzltMjBkbGdHX0IzYWZyWFQxX2p4QkxhckFKbm1sTWhaTy1nMlQ3aWtRWG95Z2xEbGxHdk5ZeTdwQw?oc=5"
   },
   {
-   "title": "대전 중구, 유등천변 ‘중촌파크골프장’ 준공",
-   "press": "웹이코노미",
-   "date": "2026-12-31T18:10:52+09:00",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uU092NlYxTDNnSWR4VFg2ZUsyWXkzaWxpLVgtUnRUSW13d2YwS0EtSWM5N2h1LUgtRTZmSnlJbDRCalBjZWxFOXAza0JhSkRQaDU3WEQ3TVZfQ2tVZzMzWkVOZkRoUVN0eFB5d1JOeXppUQ?oc=5"
-  },
-  {
    "title": "[지역] 대전 중촌파크골프장 준공!…회원 1,900명에 여전히 27홀뿐",
    "press": "파크골프투데이",
    "date": "2026-12-31T17:54:54+09:00",
@@ -70,6 +76,12 @@
    "press": "뉴스파고",
    "date": "2026-12-31T15:59:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zMlpMZGFvWEM1Rkk3bEZpanQ3aXYxa251SFE5SzR5N1Z3NEZVSG1uQ1N2ei1LSk9VTzZ5TzZFVXE1QnNjX1UtV2I5bVRpXzVkZkE?oc=5"
+  },
+  {
+   "title": "한미사이언스, 파크골프에 영양 더하다…‘케어미’ 마케팅",
+   "press": "한스경제",
+   "date": "2026-12-31T15:32:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5qemhOQXl1aHdSSlJxRWhaQVpaXzA0c3ZWVDZ0aU5xY0x1Z2I1QnNIS0FlTXZ0ZU85X0ltaVM3U2cwc2FCSmZIWjZkT2hteksyaVNCVTMwMXk3TzVRSVZMa2pvUGpZbDNCMUNZ?oc=5"
   },
   {
    "title": "청송군 현서파크골프클럽, 이웃돕기 성금 100만 원 기탁",
@@ -120,10 +132,34 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HNUFKSFhxZTdyVGRDTm14T05MRkZ0RGowTFpwSVpJLTBacUtmc0pTMEpTc2E4WTdrM1B0VUQ5N2dGUzR6YkJFeUdTR25haXFBekpTWWV4RzhmRENMOHlWQnFLdExncUF2NWc?oc=5"
   },
   {
+   "title": "파크골프장 찾은 케어푸드…한미사이언스, 시니어 시장 공략",
+   "press": "미래경제",
+   "date": "2026-12-31T10:30:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0UFJJT0I5NVFzcWJrNkotRGs4WE80R2FWaW54cWxrV192Y21tLWthQWRobnJxMmZPcDg0VHRzYVI0aGl4b0VTbmgxTWlLazRlaUNrWEROdlgzNVF1YTRnUV8zWjVFQjY5Y1ZtNQ?oc=5"
+  },
+  {
+   "title": "한미사이언스, 케어미 앞세워 시니어 고객층 확대",
+   "press": "FETV",
+   "date": "2026-12-31T09:13:23+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fWUpBcldZVzQxYl9reGVFaGppZDNzbUdNSl9waF9HRl9DalJ5STlHT0NiYXBfQlo2RmF2cFhtOVJORnQyVWsyRU1mZ09Bc1FFUEVZSUQ3cTdJLVU5el9xV1B1WUdxSlBO?oc=5"
+  },
+  {
    "title": "한미사이언스 ‘케어미’, 파크골프 대회서 시니어 건강한 일상 응원",
    "press": "한국의약통신",
    "date": "2026-12-31T09:11:12+09:00",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQSlJuejlyaW9ZUTdKeV9Idmg3RllzQUNQUnd2RE5oZ3NtZlNXbWFBN3hjdE9USXgtV0VpcWN4emhjQlF3MEdXMnBLYU5BRFkzSHZlRjhfbThqQUxYQTJKQW44RDRRLTctOXA0?oc=5"
+  },
+  {
+   "title": "한미사이언스 ‘케어미’, 파크골프 대회서 시니어 접점 확대",
+   "press": "한국금융신문",
+   "date": "2026-12-31T09:07:25+09:00",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBiOXI0NUxpMzVXdWt6ZjIzZklSVU12S01rcEFNak14bHZSN3NJY0JTNGlPU1dSSGM4YTlfRUlrc2tzeXFhdERSWGZGYTdpLTkzczlVckhnTlRGZ205bmc5NTdHeEg2QVV4Um15aWRYc3BLb1VMSmhKbGMtbw?oc=5"
+  },
+  {
+   "title": "[뉴스워커_한미사이언스] 스크린 파크골프 대회서 ‘케어미’ 제품 체험 제공",
+   "press": "뉴스워커",
+   "date": "2026-12-31T08:06:42+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLVHZINzZwX2I2ZS11YjZMd2VjOFpuRk5ldm5UdjQ5bVVmMkNjMkl2emRjWHhsQWwxek50QlFjTG1MWjlINERqWm1wNFJORUlyNTg0cTRxZ3RaUnBuQ0wxaW9SOURTUW1ITC1YbHo4TXnSAXRBVV95cUxQTWEzY1hpaUw1WjFpb1Jvalc0OUY4a3F3VnFFTVl6SjBJM0dVdHAxakxOMnFaa2lucjRhQ0U5UHkzaFA4TFJzckdRekh5dzJ2cjJ3R0pqejNFTFh1UU9YelJ1elpJeE5CRU1DaW5wbzc3dzIxXw?oc=5"
   },
   {
    "title": "﻿한미사이언스 케어미, 시니어 파크골프 지원",
@@ -142,6 +178,12 @@
    "press": "내외일보",
    "date": "2026-12-30T23:58:36+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HekI5S0ludHRES1JYZXVCXzBuQVl3bkd1WXpaRG1sdUVTajBQZWlINEdyMEt5OFNGcHRQN0RuWTFSRzYtSlo5YUx4SU5OMG9udm05b1dySHNReFRpSjl1SmZITUNPZndneWJoeHRJQQ?oc=5"
+  },
+  {
+   "title": "한미사이언스, 전국 스크린 파크골프 대회서 시니어 영양식 선보여",
+   "press": "로이슈",
+   "date": "2026-12-30T20:19:53+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IeXNoejUyS1dfanVkNFNrT3AxenFjbkYxdktZQlhaZ3lYTXZFSjZIZUNCSnQ2OTNVWm8yREN5QWZXdmYtM2t4Y3RZVllVZkRXa0pZU19sUkwwR3B1ZlFKQVd6V0dYN2RFOVNfd255cnVKRnFLSXlkN29B?oc=5"
   },
   {
    "title": "여주도시공사, 파크골프장 이용객 중심 편의시설 확충",
@@ -174,10 +216,58 @@
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYeUg3SWJ1a1FDOUpER0hPdVZ5UTFIZ25QSmdiUEh0NkpRTmd1TTdFYmxXMmR1Q2FRd1VYUzNYZXdqcHRZZWRnU3hVTHJaYUQ4RVUwbHdxVG85UHJ4Nk9zMThPemdVdVpoWW1UVg?oc=5"
   },
   {
-   "title": "제약업계, 영양식·관절 건기식으로 시니어 시장 공략",
-   "press": "포쓰저널",
-   "date": "2026-12-30T17:33:56+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9tbzJqM0RTWUFOODdSUG8xd0h0dHI1OWVRUHhEemthSXVtOFE0eFlIZjVOYWJKOHRvb0RDTC1FTWVXZHYwWTVDcm1CZ00zMWQ1bjg3MWpiZUlSMWhwQTBCWURISGQ?oc=5"
+   "title": "한미사이언스 '케어미', 파크골프 대회서 시니어 건강한 일상 응원",
+   "press": "헬스이슈앤뉴스",
+   "date": "2026-12-30T17:38:02+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXVDlsTEZqeEhFdGNJNDVYRElCV19vN3c0NGoxekZlVUlBdGpKalpTaFJ5V2k5UWtIUXFtclgzMENyVVNuSk0wM0MyVVlCcF9VT25KWFlCVmV2aGRscklzeXpYdXpHZ216?oc=5"
+  },
+  {
+   "title": "한미사이언스, 스크린 파크골프 대회서 케어푸드 브랜드 ‘케어미’ 홍보",
+   "press": "인사이트코리아",
+   "date": "2026-12-30T16:44:49+09:00",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAxM2J6QVZqNnNDc3VhdnR5ellsVlgyYThSZEFUR2dGRWszQk9XcjBwTmVHZjNDWU43T3I5bVVoQUR2N1VOdDJRT1M4QUlxcTVMOHN0alhaa2daeXRubmF3Q3JwTWZ3LUoxbXdZaEVvdk1ka1HSAXdBVV95cUxQTTN6WXE2djdONzhNVnJUM19RZWNLRlJJWWM0MDUyc1g0TjhYaHAxYUl2eURtc1pXM0dobXQwZnlzT0JGSjRxYmd4aWJOdGtpbjBWNE44OEdNX2Z3eTJCRF9RVFl5R3Q2VG1CT2xkamV5OF9hWGdjWQ?oc=5"
+  },
+  {
+   "title": "[제약소식]한미사이언스 ‘케어미’, 파크골프 대회서 시니어 건강한 일상 응원",
+   "press": "웹이코노미",
+   "date": "2026-12-30T16:40:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ZS21DaUhhLUZHT09QQ0N2TGZoOElLUlhfOFNKeGp6UWZrQlFlbGk2eWVGOEhtWEVJZ1A2amtqYzRpNE9VSFBSR2VuZXR0S3ZpRXhNNzdVQ2FwTXpnSzQxclN0M3NOeDFwaklXLV9oTXpoUQ?oc=5"
+  },
+  {
+   "title": "한미사이언스 '케어미', 스크린 파크골프 대회서 시니어 공략",
+   "press": "서울타임즈뉴스",
+   "date": "2026-12-30T16:08:03+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9vaktqN3JLbm5VYi14X3hLNFl2cGJfbFY4dmNFNEZoN3dlVXU5VnExTlpGeTVDWG9UXzlrVGRLRGZmRlNjUy1fWVV1VGFiTktnZTRxS21vd0FCdDZUbTU4RzB2LWJxZ0VHOWxv?oc=5"
+  },
+  {
+   "title": "한미사이언스, 액티브 시니어 겨냥…파크골프서 케어미 선봬",
+   "press": "이지경제",
+   "date": "2026-12-30T16:04:10+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBkZWY4VnZZeS1mRFZqVUFyUWh2TXlmOTVObFZ0end2OG5IWWk4MDZKazNmUk1Ibm80LUpDODZWMk1BOGJleVYycG9xVjNGTmI4bnE1YV9kMjE4MTMzcURRWENLb2F1cEpEck9ZbzZn?oc=5"
+  },
+  {
+   "title": "한미사이언스, 케어미·마실파크골프 협업…액티브 시니어 수요 잡는다",
+   "press": "스마트경제",
+   "date": "2026-12-30T16:00:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1JeHBXUjZ5d0pjNkFDeGtNQkIxdl9nM3E3WXBCNUFpTmpTVXlyaFBEWDVMWVlXbi11dGZvVTNUNTZqY2haX1NEYzM0THZnemRoU1JnaWlwY0QyeHVZZjBSUmRPZ2xiMW5LcjNOcDF1WHo?oc=5"
+  },
+  {
+   "title": "한미사이언스 '케어미', 마실파크골프와 시니어 협업 마케팅",
+   "press": "컨슈머타임스",
+   "date": "2026-12-30T15:55:32+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90dGNVcVNVelVsdHI1QTJkN3lkR1gzX2tUZjJyWTB2V0NXRHpQU0t2V2tLVUdRZnRIdVRnVHBWeHZkNUtCRnV5cDc5aEQ2Y01TM0tWU1dwNC15TjNSSFBkdFVQVmxiaDVKWkE?oc=5"
+  },
+  {
+   "title": "한미사이언스, 파크골프와 손잡고 시니어 시장 공략… 케어미 체험 확대",
+   "press": "Korea IT Times",
+   "date": "2026-12-30T15:38:46+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yRGFueUNyaHd6ZEJDa3I3c3EtNWxsZjRLaW1YU1NLYzJnNGxaQnBqbGNRRE9ZdkxEMkZ0cnlGLWtLei1Ha2NoY3ByRThPMGR2a0V3d2xlSnhZQ2JtX3QwXzlndVh4RGJLRHA2QVBpdGE?oc=5"
+  },
+  {
+   "title": "한미사이언스 케어미, 마실파크골프 통해 고객층 확대",
+   "press": "시사캐스트",
+   "date": "2026-12-30T15:31:56+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE82QTZmVVlWUHlaemVweE8xVkFGSFdveEtQUHpKU2JtN2pmMXVSV01rS0IxSkpnNElISERPbk9aQkZyREw3a2ZMTnpPX2V1YTBPWmhuMjIyM2EzX0Zoak9BSzgtUTBZRmJj?oc=5"
   },
   {
    "title": "군위군파크골프협회, 연말 이웃돕기 성금 100만원 전달",
@@ -186,16 +276,22 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZMzdBYXF4dEo2ZDJDbm5JVHVxMjhKMGs4clk0UlpjcTRkdmw5cmUxZlhqNE1NR3l5dUtwdXZ2VFd2VjZzMGYzcXRiRVpkQThRdW9pc3B4LTlmS3QyR0QxYnVwQzVvcDJ4R3Y5NDc0Yw?oc=5"
   },
   {
-   "title": "한국프로파크골프협회, 발달장애인 프로 파크골퍼 키운다",
-   "press": "서울경제",
-   "date": "2026-12-30T15:24:46+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1FbHlWTnRIZ0Vwd1VLLUtqTFFYdEd4YVBfSHgyclZwQzdjSHU2RDlkMEhCTkZoMzJxLWJFRnZuRWJtY2x3bm0tN2RiOVBSQ3N0UlHSAVNBVV95cUxPRGluYkR4TWZGZHBqSmFaTnB6ZUkxSUJDb3dGWnQzVjZXd2hxX2h0MzlPcFVqRi1JLVphZVpvZ19KWWtKaFE2RU5tam1SaVVRZHpHdw?oc=5"
-  },
-  {
    "title": "세종 파크골프 활성화… 어르신 여가활동 넘어 일자리 창출까지",
    "press": "중도일보",
    "date": "2026-12-30T15:19:35+09:00",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9CamV3Y3JfVFlOdUsweFdXM3dVVkJDSGp5MFdxdmZRa2Z3aWJSeUpHZ01rTmNndHdjYUdIZGZNZ1ZFVGtmYnJXX1BBRkZ5bGgyZHhLaTBMZXlrR3VaN3U0bjh0UQ?oc=5"
+  },
+  {
+   "title": "한미사이언스, 스크린 파크골프로 시니어 마케팅 확대",
+   "press": "주간한국",
+   "date": "2026-12-30T14:47:03+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15Qi15akRnVmNSYzZUclRpX0lzVVYtZDZ4TWk0cmZ5by1RMHhwSFpHeS1UZ21JZDhyTTBuUEx0ZmUyUHNhTzhTb1RUVFM1dE44aDg3V0NZQWJQdTJSR2JzNnZKektVWS14QXA0bmQwamvSAXRBVV95cUxPQzdOMWt1cktrX2FpN3VoalZDelRacGk2dC16WktSTldSRF9lWWc2QWhuZ1E5TjhmZFJ0WmZkOU9kbTd1NnV0THB6cFBDTFBHSG5Ybzh4a2Y4NHdxZUlPMi1HRElPWXY4aGJLaC1ja3ZTemIyLQ?oc=5"
+  },
+  {
+   "title": "한미, 파크골프장 뜬 '케어미'…\"영양도 굿 샷\"",
+   "press": "메트로신문",
+   "date": "2026-12-30T14:25:39+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBoYjgycTU0VG1MYnY3QnRNMnQwZzZHcTBKbEM2VFpZbFl1RXJUVFZGdnpyNzNyeXJMRXpnYjJBdWtkUXNMYW1UanM3RGUyN2Q5OUJQQWFlZGlYczR5dGtybw?oc=5"
   },
   {
    "title": "한미사이언스, 파크골프 대회서 시니어층 대상 영양식 마케팅",
@@ -210,6 +306,12 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB3LUE5V19pNUg5V2F0X3Z3Q012c0ROcm5lelBhdmJwM2xCWUNWTDN3SUduZGtZNWd6SDN2ZVpoMXBlcHlpMWE4Q0VFbGZmSlFVcjlscHcyRnI5X3YxNloxcmdDZTdqNm5UUkE?oc=5"
   },
   {
+   "title": "한미사이언스 '케어미', 파크골프 대회서 시니어 고객 공략",
+   "press": "뉴스1",
+   "date": "2026-12-30T14:04:22+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBZdDhMYXQwVTNLd0g2TmZ5X2tmQVZtSS1QcGc1dFNyTEYzMVRUcXRES25sSU9pUjJkZm12SWNoMkpzTF9PdlFMRHBVTXk0RUd4dXc?oc=5"
+  },
+  {
    "title": "한미사이언스 '케어미', 파크골프 통해 시니어 시장 공략",
    "press": "메디파나뉴스",
    "date": "2026-12-30T13:52:41+09:00",
@@ -222,6 +324,24 @@
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42WG9GRGstYi1ta2I1bFlFN0ZSeWRJNHd1LWxRdU00QThfN3kxTktiT3BhYmZqSjRWbnA2NGlLb0xGNVlQeDE2bjBwSzdDQ2o4NzJzdTRXOFNtcTg?oc=5"
   },
   {
+   "title": "한미사이언스 케어미, 파크골프 연계 시니어 마케팅 확대",
+   "press": "PRESS9",
+   "date": "2026-12-30T13:43:29+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pM1B0SmlMWVgwajBLVVptbWw0ZVc5eTBmU0twbWRtMGt6SlJWdGZfWEZRQlkzZFN6Y1diNlRRT0RYVU45WVhuaUNWTnpnTmJ3MGF0MnNZb3dGZndlcDhORVJYOEI1QQ?oc=5"
+  },
+  {
+   "title": "한미사이언스, 파크골프 대회서 시니어 영양식 체험 진행",
+   "press": "라이센스뉴스",
+   "date": "2026-12-30T13:38:42+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBXempLU3dtTTQ4WnJmQ25yZl83WTM4cEtnQklBMldkb19wWGVnSVFJOEVTbVJ2cWpLSVQ5OC0yNHlOcE4yODhEV2JyeG9aUk1FVnREVmlMZXpsY1JEWmZmQ1dkZHNVS0c3VzJ3?oc=5"
+  },
+  {
+   "title": "한미사이언스, 파크골프 즐기는 액티브 시니어 만나다…운동에 영양 관리 더해",
+   "press": "이코노미사이언스",
+   "date": "2026-12-30T13:35:42+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9JWHBmM3Z0bnQ0cTBfekotVGVWdHJDX0c1a1otS1pLdzRXN3lGTHhlVk9HVU03Z1lJZnlxamdmRDdlNnZ4SVVXaHRMRHJZaFdRUDdlOHk4NnNHM2ZMWTdvNkVObFp6WkhtZExROVJndw?oc=5"
+  },
+  {
    "title": "아산 온양6동 파크골프클럽 회원 일동, 이웃사랑 후원금·백미 기탁",
    "press": "아산데스크",
    "date": "2026-12-30T13:13:46+09:00",
@@ -232,6 +352,18 @@
    "press": "메디포뉴스",
    "date": "2026-12-30T13:06:08+09:00",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBHVjk1alJWMWI3bXVRcDVJTndnT0VRbS1nZGRXM3k1ZF9TS0V1SjdtLS03ZDRwOF92cjR3MzNIZkJGNHhKS2NBODlIc1oydTM1VV9DdDhGWHBjV2wweFIyUk8zVVo?oc=5"
+  },
+  {
+   "title": "파크골프 즐기는 액티브 시니어 건강 챙긴다…한미사이언스 ‘케어미’, 전국대회 현장 마케팅",
+   "press": "더페어",
+   "date": "2026-12-30T12:50:53+09:00",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PeHdQQ2Vnc19fdVM2dnhwNlR0TWdSSUhNWGd0c2lIT04wY05BRUlsRmh0VWlpY1pOY3dnTmpGMEZlM0tqUmU1UFprd1I2QjhlNXNpY1l5eEctVzNBMVUxZzF5dzN3akZvNkpoSFF2ZHTSAXRBVV95cUxQeVFVLXVXNHdYdmtnc0pCUmVFOElYZGlILWZZZW9OQlhsU3lOYzR0XzFMaTJ0UmlQRFdtQUx4WVNPbmh3S0tWWlZpYXBNQUd3VkUySXZaTGpnR1QxSzk3ZGNwb2xtLU8xTmJLTVhsay1oZlNwNw?oc=5"
+  },
+  {
+   "title": "색깔로 코스 찾고 벤치에서 쉬고…여주 파크골프장 이용환경 개선",
+   "press": "팔당유역신문",
+   "date": "2026-12-30T12:16:51+09:00",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4zbUVock5qaFBxNi1MRl9WUUdHcmxkeVlzOHNhUG5xbEI4RnJJd0JCbTRRQVdEOHk0SGtaV2o2WGlhRDF2UnFJT0tTSU9tSngyUG9aQ0RUckM1Znc4d2IxLXNqUFV4XzlpdnBz?oc=5"
   },
   {
    "title": "[기자노트] 송구영신, 여주 파크골프 새 요금제에 묻는 ‘무실역행’",
@@ -258,12 +390,6 @@
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4ySGwycXQ5dk1DSEVvandkZktPRVc2NkFCTVh0UU5Ra25kdFppb29yMUhZbWJGbzRBVEJJMFJFcXh5SlBEdTdZYXU3c3BST0xRSUFBVm9scExRZGIyQXlSSzF4Z0ZlSjMy?oc=5"
   },
   {
-   "title": "[2026 레저 연말결산] 러닝·파크골프 전성시대… 레저산업 주도권 재편",
-   "press": "뉴스컬처",
-   "date": "2026-12-29T18:10:23+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5yZ3d5dENYbnZWNFBDdDA1b05sR21kOGlVQTVXYjZXRDJveURPSjJHakNzNmpTZDYyejR3RlRlY1duYWppanZWdEJmWEN6Rk5KQ09HYzFGci1uMzBWdVJzb3pVSmtQdw?oc=5"
-  },
-  {
    "title": "대전 중구, 중촌 파크골프장 준공식…내년 봄 정식 개장 계획",
    "press": "충남일보",
    "date": "2026-12-29T17:00:00+09:00",
@@ -280,30 +406,6 @@
    "press": "파크골프투데이",
    "date": "2026-12-29T16:01:35+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPdS1WQ0pUaXNGUkJaaGxqVFlMSlI0b0liUE9VS0xzWkFzcTNGSnpaTHhpeWljZUhsR3BUM0l5c3RxN1hQTGRFRFB2ckJYS0tzWFVTN19zdk00NFlmOEtoaVpydUlIY2gxVU1hTm56QQ?oc=5"
-  },
-  {
-   "title": "사하구 파크골프협회, 이웃돕기 성금 기탁",
-   "press": "국제신문",
-   "date": "2026-12-29T15:30:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPOXdLTGdyYV9xc3MxV1JhQ2lUNUlaN19LQWhONk1yMWpNQnJDWjk1aE1TU2M1dFBLV1VpR0Iwa3J2TVVfSEZWUTBzSFZoTHlBdy16VFpLdWloRlRFdmFnRjk4X1ZkeU05TzhyOThQX2RwY290ZUpjZklHbGFpZ2lOZWFLTHFodDhYTUZZ?oc=5"
-  },
-  {
-   "title": "청송군 진성파크골프클럽, 이웃돕기 성금 50만 원 기탁",
-   "press": "씨원뉴스",
-   "date": "2026-12-29T14:38:19+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oMUpaT2M2amxtS1hvejZDa0gxUkFicUwwaWxQbHNlRldabVJmVjRoejQwSVFWeXAzWER1emh0M1MyVHhCb1FxWXN6ekJ6TjJxWC1Dbk14RXAtMDRLV1dtNFdBN1lQbVk?oc=5"
-  },
-  {
-   "title": "영월파크골프협회 동강클럽, 이웃돕기 성금 기탁",
-   "press": "참뉴스",
-   "date": "2026-12-29T13:10:22+09:00",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XYWZhcmgzRkVYczE3RVZzM2tvTHc1SmpaTjRob3dDSmJlMVU3cEJtb0ZySzVBT0JlaVJhM2JqV1ZYb0paYVpJRFdaQVpKNHl6a2V2eHFYMzlpWlE1WmFaUkdrSVFLT0NYQ0RR?oc=5"
-  },
-  {
-   "title": "영월군파크골프협회 동강클럽, 이웃돕기 성금 100만 원 기탁",
-   "press": "뉴스팟",
-   "date": "2026-12-29T10:40:24+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9MeGRPekFKVzdEUGtvRFZJNEpqY0hsVHN1bUp0SW9FRU9xdk1DSTNnTGs4R3hWem1HMUVoRHFzQ2NOU2s?oc=5"
   },
   {
    "title": "대구 달성군, 하빈파크골프장 준공…전 읍·면 파크골프 기반 완성",
