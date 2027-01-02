@@ -1,10 +1,22 @@
 {
- "generated_at": "2027-01-02T07:28:32+09:00",
+ "generated_at": "2027-01-02T09:39:27+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 57,
+ "count": 58,
  "articles": [
+  {
+   "title": "여주시파크골프협회, 이웃성금 200만원 기탁…“나눔 실천하고 상생 해법 찾자”",
+   "press": "경기일보",
+   "date": "2027-01-02T09:26:31+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Dbld0MThDTXhETHR3ZXVFbl9IR2RGUnc2dWpyODNsZDE1NUNIS3VNX3l6NXpHektRbnVuajBlUDNKbGV1TGM0dDR0bG5ycFNLbnEzSmMxRlZuRjg?oc=5"
+  },
+  {
+   "title": "청송군 현서파크골프클럽, ‘희망2027나눔캠페인’ 이웃돕기 성금 전달",
+   "press": "청송군민신문",
+   "date": "2027-01-02T07:57:55+09:00",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5NnZLRWN1bVNIRkJnRk9xYjQ5Uk1fZzE4TFBKei1pSU9FT0FIMEJieldma3JtWjZvR2l4MXJqNFRJd2EtZ1pja3FwTVdJcmxabjRnY1cyWjJ2TmFDdGo3WWxyT2Q4bXJnRXNKS1BVbzRlYWs?oc=5"
+  },
   {
    "title": "크로커다일레이디, 파크골프 라인 ‘파크로’...나티, 아카이브 세일&SS27 신규 입점",
    "press": "싱글리스트",
@@ -33,7 +45,7 @@
    "title": "대전 중구, 유등천변에 9홀 규모 파크골프장 조성",
    "press": "중도일보",
    "date": "2027-01-01T08:39:08+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NSTBfNUwwTUhDLTlKNFUwdG5BY0oxNmpUUk93dWFxZE9MandKM29JaUE4YVNaNml2NUt0QmREVFg2ZjNfcUpxU3ItTC1PQnB2ZWxOQldoTmkzOEZkc0JjelVHOGJLeTVQbzU2TA?oc=5"
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52RU9leTZ0bE1sb2ZNaV91cGttQnFUWFBIM19iZ2RaU0dDVFUzXzFiUlJEVFNiOF9INXFzQ3JybDlPbGZ5Rk5SOC1WWUJIckl1YmIwWHNWMnZveFVCcVFsRmdwSQ?oc=5"
   },
   {
    "title": "대전 중구, 유등천변 9홀 파크골프장 준공…내년 봄까지 출입 제한",
@@ -52,12 +64,6 @@
    "press": "파크골프투데이",
    "date": "2026-12-31T17:54:54+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE91aVZHaF9NampMVHowM21EaHNMUW9uMjh2eXI0dEJBNU1kcHFTNlpQbXk4SURLTmZDM1RnOE1uQzRGREk1ZVFnY2NhcVZ1MHVnNHFDOG5KU0t3N1pXMzlibG9aSDFQb3FHWWE4UWd0QQ?oc=5"
-  },
-  {
-   "title": "청송군 현서파크골프클럽, 희망2027나눔캠페인 이웃돕기 성금 전달",
-   "press": "다경뉴스",
-   "date": "2026-12-31T17:25:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBKOWR0VGtZVGRLb09mYkd4YnBZQTl6SXFYdVpRY2tDbHVJLXNrWEVSYy13d29LaG9VMko1QmtSZHpfOWRY?oc=5"
   },
   {
    "title": "대전 중구, 유등천변 중촌파크골프장 준공",
@@ -300,6 +306,12 @@
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XYWZhcmgzRkVYczE3RVZzM2tvTHc1SmpaTjRob3dDSmJlMVU3cEJtb0ZySzVBT0JlaVJhM2JqV1ZYb0paYVpJRFdaQVpKNHl6a2V2eHFYMzlpWlE1WmFaUkdrSVFLT0NYQ0RR?oc=5"
   },
   {
+   "title": "영월군파크골프협회 동강클럽, 이웃돕기 성금 100만 원 기탁",
+   "press": "뉴스팟",
+   "date": "2026-12-29T10:40:24+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9MeGRPekFKVzdEUGtvRFZJNEpqY0hsVHN1bUp0SW9FRU9xdk1DSTNnTGs4R3hWem1HMUVoRHFzQ2NOU2s?oc=5"
+  },
+  {
    "title": "대구 달성군, 하빈파크골프장 준공…전 읍·면 파크골프 기반 완성",
    "press": "헤럴드경제",
    "date": "2026-12-29T06:03:45+09:00",
@@ -322,12 +334,6 @@
    "press": "대한경제",
    "date": "2026-12-28T16:26:25+09:00",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBoaWhyNXNwajBXZXlDZ0hEeUVHRkVUOEs0ZmhFYTR5anhIZGxoU1YtcXB6eXJrZmFvYU9lR2JJVnpScFVRenVIeTZNLUs0dXU2eXBCYmFaVmY0QzR4eFhUVzdkZnVNRXdNandLVTM3Y3JtRnY1?oc=5"
-  },
-  {
-   "title": "“군산 옥산파크골프장 조성사업 예산 복원하라”",
-   "press": "전북일보 인터넷신문",
-   "date": "2026-12-28T13:27:10+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ka0pFWExpOGlra08zVlVYVlh1MmJKYnQ2eVh0MUZKTmdHZm45bnMzeGo4RGxGMDBYQzY5NDRmcThmbGdjQmF2ajNQWExqN1pMOWt4d9IBWEFVX3lxTFA1NGdSbmpRY2xER3ZfdVhnRDhyekNrek9sV2RGTnEwMHhOWnRxMDdOVldUMjMwQVBDWlZaTXdUMXJJQTBHdEJ4aWExTkgyRHM1SlB6MWlwemk?oc=5"
   },
   {
    "title": "[기고] 제주 관광의 새 미래, 파크골프 등 스포츠 인프라에서 답을 찾다",
