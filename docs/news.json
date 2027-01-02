@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-02T13:39:24+09:00",
+ "generated_at": "2027-01-02T15:40:24+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 74,
+ "count": 73,
  "articles": [
   {
    "title": "한미사이언스, 파크골프 통해 시니어 공략…케어푸드 ‘케어미’ 마케팅 확대",
@@ -168,12 +168,6 @@
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9EcGpnX1RsaUhzRGJPYXk1QVlTamdZQW1vcUFoTEl4eGtuSklyNmZhZGZEalNkc1JKTmh4MkI0UTBoNzFTaWp6MmkzMTFsVnl4b0V2aTBiVWdUSmFreGFSM05nczU?oc=5"
   },
   {
-   "title": "이천농협, 생활체육 활성화 팔 걷었다… 파크골프클럽 창립 본",
-   "press": "서희신문",
-   "date": "2026-12-31T05:55:21+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80NkE5dUFYc3JCVlcxM0FtT2ZxQUEyMHdkalFuX2NFMTRyZGpfU1NSdUFoWGVvSk1lNzVYWE91YzBYdFF3cnhSU1JVSFlndGVRbDRncVp0cEFDYlI3c2hDUmk4QnQ2bE9aLVZDTg?oc=5"
-  },
-  {
    "title": "대구시 군위군 파크골프협회, 희망2027나눔캠페인 성금 100만원 기탁 !!",
    "press": "내외일보",
    "date": "2026-12-30T23:58:36+09:00",
@@ -198,22 +192,10 @@
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14aGNrT1UyVkt6NExRRmNBS29ZTVdmN1JIaVBqenlxcGdZSkJpNUE2UEJZNHdKZjZ0Y1hEelpfRlFjelN5SHZkcWlyejRYLWNZZXBIdHdOR19hTXdQQ1BMWEI0RTE0VHVSNGtYUWRB?oc=5"
   },
   {
-   "title": "이천농협, 농심천심·하나로 파크골프클럽 회원 상견례 및 임시총회 개최",
-   "press": "하나로신문/일보",
-   "date": "2026-12-30T19:22:28+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1qVEtDVE9WcWtXaC0xX0JDeGxUeFdRanZFckpfa0hiLUx5d3pvYW5XRHljOE5NaDd6MmszclM1LVZCRC1lSkpfLUlPa0JNQkFfbEZV?oc=5"
-  },
-  {
    "title": "이천농협, 조합원·준조합원 파크골프클럽 2개 만든다",
    "press": "경기일보",
    "date": "2026-12-30T18:15:37+09:00",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZSVhwd0plUjlPRnZJTHQyN0xhOFBqM3JlSTZjTnZZMEN0WjRDV0lvZEtLcXdSZGpzdUxHV0l1cDdoVTNqTjRVcW9LX2pLSXFXdHIxRjRMV1lxT0U?oc=5"
-  },
-  {
-   "title": "경북 청송영양축협, ‘청송영양축협 파크골프클럽’ 창단",
-   "press": "농수축산신문",
-   "date": "2026-12-30T17:56:41+09:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYeUg3SWJ1a1FDOUpER0hPdVZ5UTFIZ25QSmdiUEh0NkpRTmd1TTdFYmxXMmR1Q2FRd1VYUzNYZXdqcHRZZWRnU3hVTHJaYUQ4RVUwbHdxVG85UHJ4Nk9zMThPemdVdVpoWW1UVg?oc=5"
   },
   {
    "title": "한미사이언스 '케어미', 파크골프 대회서 시니어 건강한 일상 응원",
@@ -402,10 +384,22 @@
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBIYnNxNm5UYmZNcnJjQl9FRGlkTDkzSGFhSVN0U3prZW5wWHl1eHBzajFzZzRTeFpsTVRNcDFkaDZkTXFYSkVXX1dwS0todGtxT3NMYjRSM1MtR0RLdUtZZDJFY1JTeV9Jc2l3T0VaYw?oc=5"
   },
   {
+   "title": "여주 파크골프장, 내년 이용료 인상…관외 주민 2만 원",
+   "press": "경인미래신문",
+   "date": "2026-12-29T16:41:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9XVDFVZWRhYW9IZmJWRjd0dXVaN2tqVkk3d0YwVEt4QzRNZWR0VFRVS1h1NmNLbEREZC1WcmZYQ1pIc2JmWlE?oc=5"
+  },
+  {
    "title": "[화제] 군산 섬마을 폐교 2곳, 파크골프장으로 ‘부활 티샷’",
    "press": "파크골프투데이",
    "date": "2026-12-29T16:01:35+09:00",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPdS1WQ0pUaXNGUkJaaGxqVFlMSlI0b0liUE9VS0xzWkFzcTNGSnpaTHhpeWljZUhsR3BUM0l5c3RxN1hQTGRFRFB2ckJYS0tzWFVTN19zdk00NFlmOEtoaVpydUlIY2gxVU1hTm56QQ?oc=5"
+  },
+  {
+   "title": "청송군 진성파크골프클럽, 이웃돕기 성금 50만 원 기탁",
+   "press": "씨원뉴스",
+   "date": "2026-12-29T14:38:19+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oMUpaT2M2amxtS1hvejZDa0gxUkFicUwwaWxQbHNlRldabVJmVjRoejQwSVFWeXAzWER1emh0M1MyVHhCb1FxWXN6ekJ6TjJxWC1Dbk14RXAtMDRLV1dtNFdBN1lQbVk?oc=5"
   },
   {
    "title": "대구 달성군, 하빈파크골프장 준공…전 읍·면 파크골프 기반 완성",
