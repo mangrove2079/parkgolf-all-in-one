@@ -1,10 +1,16 @@
 {
- "generated_at": "2027-01-02T19:26:57+09:00",
+ "generated_at": "2027-01-02T21:34:59+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 73,
+ "count": 72,
  "articles": [
+  {
+   "title": "전남광주통합특별시 서구드림파크골프팀 창단식 개최",
+   "press": "전국매일신문",
+   "date": "2027-01-02T18:38:59+09:00",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HSXZ3b1dFay1SbmpuVEJUaFJLaGk2Z3dIaDg3elpWQndwU3BNOHdlZ2EwQ2phVjJKVUloaUZJQzVmaE9GRmZOTjJabWYzaDZnc09EX2tqUjBmcGQ5SjZjSzRsME84Ukp0a2VWR0dR?oc=5"
+  },
   {
    "title": "김선우 쉼터파크골프 회장, 사랑의 연탄나눔 봉사활동에 참여 지역사회 에너지 취약계층 위한 이웃사랑 실천",
    "press": "정경시사 FOCUS",
@@ -54,22 +60,16 @@
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCTGFkcGtTRjA3UXZvc1FpZWdzajY4N3RVQXpWQnV5OWNFNEFEb3Z2dFRHQjU2d1ZGVUNrazdaR0dFZHZnUWxvU252Q1NRbFhuZlJsTUktbHU3bW9lQzEzWTgyOVk?oc=5"
   },
   {
-   "title": "파크골프자격증 취득 이후에도 이어지는 인연, 대구경북본부 스크린 대회 및 송년회 개최",
-   "press": "정안뉴스",
-   "date": "2027-01-01T10:10:58+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWUEFLYXhjbVRWTzhjRlVyMlVBRFNBM28tTUxFdUpZckxHREc4RlhwR2ZLZFRZLUVTejFCRUhtOFdLVllseXFYc3kwYWRSMS03MUM5ck9HTGRCdHVvWDBDMlhndVc?oc=5"
-  },
-  {
    "title": "대전 중구, 유등천변에 9홀 규모 파크골프장 조성",
    "press": "중도일보",
    "date": "2027-01-01T08:39:08+09:00",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52RU9leTZ0bE1sb2ZNaV91cGttQnFUWFBIM19iZ2RaU0dDVFUzXzFiUlJEVFNiOF9INXFzQ3JybDlPbGZ5Rk5SOC1WWUJIckl1YmIwWHNWMnZveFVCcVFsRmdwSQ?oc=5"
   },
   {
-   "title": "대전 중구, 유등천변 중촌파크골프장 준공",
-   "press": "뉴스파고",
-   "date": "2026-12-31T15:59:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zMlpMZGFvWEM1Rkk3bEZpanQ3aXYxa251SFE5SzR5N1Z3NEZVSG1uQ1N2ei1LSk9VTzZ5TzZFVXE1QnNjX1UtV2I5bVRpXzVkZkE?oc=5"
+   "title": "대전 중구, 유등천변 ‘중촌파크골프장’준공",
+   "press": "다원뉴스",
+   "date": "2026-12-31T15:39:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0yX0hic25CZG5QNnpEX3doNGwySkR4U3BtU0E2dEFHUEx6Y0hQc0FEOC1tbUJ0WENVM2FSb0hzZlVxNXY4dlA2UnVJMlBhdl9XTG5ScFlUcGxVX05jYkdFOGRRNnNlTzd3V0padXZVYw?oc=5"
   },
   {
    "title": "한미사이언스, 파크골프에 영양 더하다…‘케어미’ 마케팅",
@@ -106,12 +106,6 @@
    "press": "데일리안",
    "date": "2026-12-31T13:17:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOWlFyc3dmY2lfaUxkYUF5TFFKUnd1c25YYVg2V0lpUjhxdU9fb0ZMeUxiVzFJeGhQd2RTVXFzX25VZVgwaHFSYU9WZWliT1RzYlpqLWRkNEZUdzlpbF82dWp2S2dtZXhGZU9tVVE1Wkp6d3ZwbGVKRGhJQi14UnNNaUVQaS1Fc19Tdno4aUMzUFdJSEgzQUphQi1LNjdYbmhIaFl3OXo0QWJBTDg1ajBrVDZxWG9pVnBkaTZXNl9URzlOTFRhNEFUWHFJZHoxX19GLTFMdHVzRjVVWVpNVHZhS3VTdl9TMC1hU2J4ZlU3SngzaXZBd0tHTEE1YVNTTmdXOGNibFFYdktBTWNjUDZaVXRQTUpDSjBS?oc=5"
-  },
-  {
-   "title": "대전 유등천변 ‘중촌파크골프장’ 준공... 내년 봄 정식 개장",
-   "press": "비알뉴스",
-   "date": "2026-12-31T12:25:00+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5kbElLNHE4dVpwMXpiUm1kelNQYmdVX3ptZHJLQ3NLOHI4akFXNW1hQTNxSXhLTnNiN05iZ19CYjdla1VHdzBLd2ptc0dyY05ab2ZldGFNb2RjdlFHbERDUTdkcHctaF9DREE?oc=5"
   },
   {
    "title": "등굣길 파크골프·점심리그, 옥천중 교육감 표창",
