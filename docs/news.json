@@ -1,10 +1,16 @@
 {
- "generated_at": "2027-01-02T17:36:34+09:00",
+ "generated_at": "2027-01-02T19:26:57+09:00",
  "source": "https://news.google.com/rss/search?q=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84&hl=ko&gl=KR&ceid=KR:ko",
  "provider": "Google 뉴스 RSS",
  "note": "최근 7일 기사 제목·언론사·날짜·원문 링크만 제공합니다.",
- "count": 68,
+ "count": 73,
  "articles": [
+  {
+   "title": "김선우 쉼터파크골프 회장, 사랑의 연탄나눔 봉사활동에 참여 지역사회 에너지 취약계층 위한 이웃사랑 실천",
+   "press": "정경시사 FOCUS",
+   "date": "2027-01-02T17:12:31+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ST3d2eV9OdU1QT2E5SjlMdHF6MGhjM0M0clZfbHNUdEYtRVdQeDE3am9aWjdKckFDb3JJN3ZDOHRvYVRwbm91M0JVUTNmVEgzUE5zTHJvZG1sMGFqb0VwXzNBWHVWYVVo?oc=5"
+  },
   {
    "title": "한미사이언스, 파크골프 통해 시니어 공략…케어푸드 ‘케어미’ 마케팅 확대",
    "press": "더퍼블릭",
@@ -60,12 +66,6 @@
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52RU9leTZ0bE1sb2ZNaV91cGttQnFUWFBIM19iZ2RaU0dDVFUzXzFiUlJEVFNiOF9INXFzQ3JybDlPbGZ5Rk5SOC1WWUJIckl1YmIwWHNWMnZveFVCcVFsRmdwSQ?oc=5"
   },
   {
-   "title": "대전 중구, 유등천변 ‘중촌파크골프장’ 준공",
-   "press": "웹이코노미",
-   "date": "2026-12-31T18:10:52+09:00",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uU092NlYxTDNnSWR4VFg2ZUsyWXkzaWxpLVgtUnRUSW13d2YwS0EtSWM5N2h1LUgtRTZmSnlJbDRCalBjZWxFOXAza0JhSkRQaDU3WEQ3TVZfQ2tVZzMzWkVOZkRoUVN0eFB5d1JOeXppUQ?oc=5"
-  },
-  {
    "title": "대전 중구, 유등천변 중촌파크골프장 준공",
    "press": "뉴스파고",
    "date": "2026-12-31T15:59:00+09:00",
@@ -84,6 +84,12 @@
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9EV0U4Ql93V29LS3Y0aWMzRjN2SXlNeUxvVTdsSFREZWxhTlhVcnVTcld0dkdZV3dDM0F1Q2l5ZUlBaElKTUZlbjlmc2FtamsyOVFTMGFFMVNUbURveFFhWXVXOHp4N28?oc=5"
   },
   {
+   "title": "[포커스] 연탄 3만 장의 약속…김선우 회장, 은평서 나눔 릴레이",
+   "press": "파크골프투데이",
+   "date": "2026-12-31T15:04:07+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5yZzR3NDBrQlpweHdUNTFRUEg1ajhFS2FQMUEzTFBuVTNhcmNUSU9xRDdmQ1VndlVRT2dTRGJDSHJsMW1mc1FOSTRDTzRwT1BIUE9ncmVfUm9PQ3pabTBUMlZrRDhUc0N5RnIxOTZPcw?oc=5"
+  },
+  {
    "title": "대전 유등천변 '중촌파크골프장' 준공…개장은 내년 봄",
    "press": "로컬투데이",
    "date": "2026-12-31T15:01:44+09:00",
@@ -94,6 +100,12 @@
    "press": "농민신문",
    "date": "2026-12-31T14:09:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBHcEpIZi0yVFhfaXMwX2I1d01ydWt3ZF9lcF95QkMxME1YYUE2amlVTW55YUVVdGRtRnJRTEd1aGprVTBsa3N5MjloYnR2X2RhdWdkQTFtdWRUUQ?oc=5"
+  },
+  {
+   "title": "‘파크골프의 뼈대를 세우다’ 제1회 대한민국 파크골프 산업박람회 개최",
+   "press": "데일리안",
+   "date": "2026-12-31T13:17:00+09:00",
+   "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOWlFyc3dmY2lfaUxkYUF5TFFKUnd1c25YYVg2V0lpUjhxdU9fb0ZMeUxiVzFJeGhQd2RTVXFzX25VZVgwaHFSYU9WZWliT1RzYlpqLWRkNEZUdzlpbF82dWp2S2dtZXhGZU9tVVE1Wkp6d3ZwbGVKRGhJQi14UnNNaUVQaS1Fc19Tdno4aUMzUFdJSEgzQUphQi1LNjdYbmhIaFl3OXo0QWJBTDg1ajBrVDZxWG9pVnBkaTZXNl9URzlOTFRhNEFUWHFJZHoxX19GLTFMdHVzRjVVWVpNVHZhS3VTdl9TMC1hU2J4ZlU3SngzaXZBd0tHTEE1YVNTTmdXOGNibFFYdktBTWNjUDZaVXRQTUpDSjBS?oc=5"
   },
   {
    "title": "대전 유등천변 ‘중촌파크골프장’ 준공... 내년 봄 정식 개장",
@@ -234,6 +246,12 @@
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yRGFueUNyaHd6ZEJDa3I3c3EtNWxsZjRLaW1YU1NLYzJnNGxaQnBqbGNRRE9ZdkxEMkZ0cnlGLWtLei1Ha2NoY3ByRThPMGR2a0V3d2xlSnhZQ2JtX3QwXzlndVh4RGJLRHA2QVBpdGE?oc=5"
   },
   {
+   "title": "군위군 파크골프협회, 희망2027나눔캠페인 성금 100만원 기탁",
+   "press": "데일리대구경북뉴스",
+   "date": "2026-12-30T15:36:05+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qeEVxTTlHN3hveHQ1RFgzSkdXV19WOFkwZjBxWVRVOVE2amJKTFZHZDFXMUlvbVJLei1HV3hhRXN0SkFCT3N6d1ZVMUdXbkl4ZGlDa0h1eDVoa2tPbTNXWHRVd1lNdw?oc=5"
+  },
+  {
    "title": "한미사이언스 케어미, 마실파크골프 통해 고객층 확대",
    "press": "시사캐스트",
    "date": "2026-12-30T15:31:56+09:00",
@@ -262,12 +280,6 @@
    "press": "뉴스핌",
    "date": "2026-12-30T14:20:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4zVENGVzloekpiOFhES2RIRDBBbDhSMl9GcHBFZE1ZRGppUERPVFVxcHhjTXQ4N2stcEtzNkVLMDVQTDd1OEkzdXhkQlpheWNMMFBFMVNwNHdjX05n?oc=5"
-  },
-  {
-   "title": "군위군 파크골프협회, 희망2027나눔캠페인 성금 100만원 기탁",
-   "press": "www.hidomin.com",
-   "date": "2026-12-30T14:13:21+09:00",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB3LUE5V19pNUg5V2F0X3Z3Q012c0ROcm5lelBhdmJwM2xCWUNWTDN3SUduZGtZNWd6SDN2ZVpoMXBlcHlpMWE4Q0VFbGZmSlFVcjlscHcyRnI5X3YxNloxcmdDZTdqNm5UUkE?oc=5"
   },
   {
    "title": "한미사이언스 '케어미', 파크골프 대회서 시니어 고객 공략",
@@ -336,6 +348,12 @@
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1pRFRZSzJvb2RQeXhxcXJkSURXX2pyTm1lM0hUQ2o2YWhTRXcxM1Mwa3BMbGxlTWJ5SlhjZVB6WU1aalJTTjRrUEk1cF8yRUhVUXJKM0Q2SERfNW8?oc=5"
   },
   {
+   "title": "[산업] 파크골프 27만 시대!…제1회 산업박람회 1월 서울 개막",
+   "press": "파크골프투데이",
+   "date": "2026-12-30T09:51:47+09:00",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OZDVid0RHaEhaWXZfVjNTYk5hb3lVWC0tc1VXVlg1b1hMRXpPa3h0MFZNNmNMTmtEdnJCVllJLTNUbTlFaXhxb1gzbnMwUFlWTktsSU5CZEFhUjZuR1dWRkxPZnBOdnhoLTNXeWxlbw?oc=5"
+  },
+  {
    "title": "2026 대구 체육인의 밤 성황리 개최",
    "press": "OMATE 시니어",
    "date": "2026-12-30T08:18:47+09:00",
@@ -364,6 +382,18 @@
    "press": "경인미래신문",
    "date": "2026-12-29T16:41:00+09:00",
    "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9XVDFVZWRhYW9IZmJWRjd0dXVaN2tqVkk3d0YwVEt4QzRNZWR0VFRVS1h1NmNLbEREZC1WcmZYQ1pIc2JmWlE?oc=5"
+  },
+  {
+   "title": "제1회 대한민국 파크골프 산업박람회 내년 1월 진행",
+   "press": "파이낸셜포스트",
+   "date": "2026-12-29T16:30:11+09:00",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1rNld0Nk53eFFLTDJodmNpWGFfRWFUVGdkZWtQLWxTbEdYazVpR01scTduMmxJUEpubjhRdHpLZDVNTGdsTV92UE0wNTk3MkdjV2tEdFRIb1VqWE9UNEgxRndOZEctbVlNeDUxNGoyN0ppamNJ?oc=5"
+  },
+  {
+   "title": "파크골프 산업의 현재와 미래가 한자리에…제1회 대한민국 파크골프 산업박람회 내년 1월 개최",
+   "press": "MHN스포츠",
+   "date": "2026-12-29T16:28:35+09:00",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5hOE8tMmN3UjZZckdIUEp5azdfOUVtSjJtRF9uakgtTUlXNWpQWWI5OG9BMExCMTNFb3dxaDNyZ2F0LThSRkN4YndXaUttQkt2UGFzbnY2MGRYSUt5N19sM2hZWQ?oc=5"
   },
   {
    "title": "[화제] 군산 섬마을 폐교 2곳, 파크골프장으로 ‘부활 티샷’",
